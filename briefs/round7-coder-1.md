@@ -1,0 +1,17 @@
+# Vòng 7, coder-1 (engine + vi mô): thí nghiệm Cu + HNO₃ (đặc và loãng). Vùng ghi: src/engine/**, src/micro/** và reports/coder-1.md
+Làm SAU vòng 6. Đọc AGENTS.md, src/contract.ts (leader vừa mở rộng, CHỈ cộng thêm: ExperimentId, compare, gas, equation, solutionColor/brownFrac trong progressAt), src/data/experiments.ts (HNO3_CASES, EXPLAIN_VI, màu), src/data/safety.ts (SAFETY_CU_HNO3). Tất cả CHỈ ĐỌC. Không thêm thư viện; không chép code từ repo tham khảo.
+Đây là thí nghiệm mức VIRTUAL_ONLY (khí độc): chỉ mô phỏng ĐỊNH TÍNH, không đưa hướng dẫn thao tác, không ghi nồng độ acid ra giao diện/nhãn.
+
+A. ENGINE (src/engine/index.ts; giữ nguyên hành vi mọi thí nghiệm metal-hcl hiện có, test cũ phải còn đạt)
+ 1. `input.experiment ?? 'metal-hcl'`. Với 'cu-hno3-dilute' | 'cu-hno3-conc': kim loại là Cu (CU_M); nCu = mZn / CU_M (mZn là khối lượng Cu); nAcid = nominalAcidM * vHCl / 1000; BỎ QUA cHCl và tempC. Chặn mZn trong CU_RANGES.mCu và vHCl trong CU_RANGES.vAcid.
+ 2. Hợp thức theo HNO3_CASES[id]: xi = min(nCu, nAcid / acidPerCu); nGas = xi * gasPerCu. limiting là 'Cu' hoặc 'HNO3'; excess tương ứng (vừa đủ sai số 2% như cũ). nH2Max = 0, gas = { formula: 'NO2'|'NO', nMax: nGas, colorless: gas==='NO', turnsBrownInAir: gas==='NO' }, equation = HNO3_CASES[id].equation. reacts = true.
+ 3. Với metal-hcl cũng điền gas = { formula: 'H2', nMax: nH2Max, colorless: true, turnsBrownInAir: false } và equation tương ứng kim loại (Cu: 'Cu + HCl: không phản ứng').
+ 4. progressAt cho Cu + HNO₃: tiến trình theo thời gian chạy ~ HNO3_CASES[id].seconds ở mặc định (đặc mạnh và nhanh hơn loãng; chậm dần khi hết chất, như vòng 4); nH2 = mol khí chính đã sinh; znRemainingFrac = phần Cu còn lại; solutionColor nội suy COLORLESS_SOLUTION -> BLUE_CU2 theo phần Cu đã tan; brownFrac: với NO2 = 1 ngay khi có khí; với NO = 0 lúc đầu tăng dần (làm trễ nhẹ) lên 1 để mô tả khí gặp không khí ở miệng ống. state.solutionColor = COLORLESS_SOLUTION. rate (0-1) vẫn dùng cho số bọt/cường độ, đặc > loãng cùng điều kiện, sàn 0,1.
+ 5. Test (src/engine/index.test.ts hoặc tệp mới trong src/engine): hợp thức đúng 2 phương trình (nCu, nAcid, limiting, nGas); acid dư / Cu dư; khí đặc là NO2 không màu=false, khí loãng là NO colorless=true turnsBrownInAir=true; tiến trình đơn điệu, về nGas; đặc xong nhanh hơn loãng cùng điều kiện; brownFrac đúng quy ước; cHCl/tempC không ảnh hưởng kết quả Cu + HNO₃; chặn biên; mọi test metal-hcl cũ còn nguyên.
+B. VI MÔ (src/micro/index.tsx): khi input.experiment là cu-hno3-*, vẽ cảnh vi mô tương ứng (cảnh riêng, tái dùng cấu trúc đang có, tối đa ~200 instance):
+ - lưới nguyên tử Cu (METALS.Cu.solidColor) và ion NO₃⁻ (nhãn) cùng H⁺ trong dung dịch; nguyên tử Cu rời lưới thành ion Cu²⁺ (màu xanh lam), 2 electron chuyển sang N⁺⁵ trong NO₃⁻.
+ - Đặc: phân tử NO₂ (nâu đỏ) bay lên (N⁺⁵ + 1e⁻ → N⁺⁴). Loãng: phân tử NO (không màu, vẽ hạt trắng trong suốt) bay lên rồi gặp "không khí" ở miệng và đổi sang NO₂ nâu.
+ - Chú thích đúng phương trình bán phản ứng từ HNO3_CASES[id].redox, giữ thước tỉ lệ và dòng "Mô hình trực quan hóa để quan sát, không theo đúng tỉ lệ thật."
+ - Đảm bảo dòng chú thích dưới cùng không bị cắt ở khung hình thấp (lần chụp vòng 6 bị cắt ở 560 px cao).
+ - Còn chỗ trống thì sửa: ion Cl⁻ ở cảnh HCl hiện khó thấy trong ảnh chụp; kiểm tra có đang hiện đúng không.
+Chạy `npm test`, `npx tsc --noEmit`, `npm run build`. Ghi reports/coder-1.md mục "Vòng 7": bảng thời gian xong (đặc/loãng, mặc định), test mới, điều chưa kiểm tra bằng mắt.

@@ -1,0 +1,153 @@
+body {
+  margin: 0;
+}
+
+#root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  height: 100dvh;
+}
+
+/* Canvas is fixed inline by the application entry point. */
+#root > :first-child {
+  position: relative !important;
+  min-height: 0;
+}
+
+.lab-controls {
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #b2c4cb;
+  background: #f5fafb;
+  color: #20323e;
+  font: 0.9rem/1.4 system-ui, sans-serif;
+}
+
+.lab-controls h1 {
+  margin: 0 0 0.8rem;
+  font-size: 1.15rem;
+}
+
+.lab-choice {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.lab-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.lab-slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  accent-color: #386877;
+}
+
+.lab-controls table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lab-controls caption, .lab-controls th {
+  text-align: left;
+}
+
+.lab-controls caption {
+  font-weight: 700;
+}
+
+.lab-controls th, .lab-controls td {
+  border-bottom: 1px solid #c7d6db;
+  padding: 0.25rem 0;
+}
+
+.lab-controls th {
+  font-weight: 400;
+}
+
+.lab-controls td {
+  text-align: right;
+}
+
+.lab-equation {
+  margin: 0.8rem 0 0;
+  color: #234d60;
+}
+
+.lab-controls button {
+  min-height: 2.75rem;
+  width: 100%;
+  border: 1px solid #386877;
+  border-radius: 0.35rem;
+  background: #dbeef3;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lab-replay-hint {
+  margin: 0.35rem 0 0.8rem;
+}
+
+@media (max-width: 640px) {
+  #root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .lab-slider input {
+    min-height: 1.5rem;
+  }
+}
+
+.lab-controls fieldset {
+  min-width: 0;
+  margin: 0.75rem 0;
+  padding: 0.65rem;
+  border: 1px solid #b2c4cb;
+}
+
+.lab-controls details,
+.lab-controls h1,
+.lab-controls fieldset button + button {
+  margin-top: 0.65rem;
+}
+
+.lab-controls summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lab-safety,
+.lab-catalog-card {
+  padding: 0.65rem;
+  border: 1px solid #b2c4cb;
+  border-radius: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.lab-safety {
+  background: #fff4d9;
+}
+
+.lab-catalog-card h4,
+.lab-catalog-card p {
+  margin: 0.25rem 0;
+}
+
+.lab-temp-hint {
+  grid-column: 1 / -1;
+}
+
+.lab-safety-virtual {
+  background: #fff0e7;
+  border-color: #ae452b;
+  color: #742718;
+}
