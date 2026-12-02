@@ -3,7 +3,27 @@
 Phòng thí nghiệm Hóa học 3D chạy trên trình duyệt cho học sinh lớp 8–12, dự thi **SV_STARTUP IX**.
 Học sinh làm thí nghiệm ảo, rồi "phóng to" xuống mức vi mô để thấy mạng tinh thể và ion.
 
-> **Trạng thái:** bản demo đang phát triển. Một thí nghiệm chạy được (kim loại + dung dịch HCl). Chưa có tài khoản, chatbot, chấm điểm tự động hay máy chủ. Chưa đo với học sinh thật nên chưa có số liệu hiệu quả.
+> **Trạng thái:** bản demo đang phát triển. Một thí nghiệm chạy được (kim loại + dung dịch HCl). Trợ lý AI (chatbot), chấm điểm tự động, tài khoản và máy chủ **đã thiết kế nhưng chưa lập trình**. Chưa đo với học sinh thật nên chưa có số liệu hiệu quả.
+
+## Trợ lý AI (chatbot) hỗ trợ học tập
+
+Đây là một trong năm trụ cột của sản phẩm: học sinh hỏi ngay trong lúc làm thí nghiệm hoặc quan sát vi mô, và nhận câu trả lời đúng ngữ cảnh. **Trạng thái: đã thiết kế (mục 2.5 tài liệu thiết kế), chưa lập trình.** Chatbot chưa có trong bản demo.
+
+**Hai tầng, để rẻ, nhanh và an toàn:**
+
+| Tầng | Cách hoạt động | Gọi mô hình ngôn ngữ? |
+|---|---|---|
+| 1. Câu hỏi soạn sẵn (FAQ) | Hệ thống biết học sinh đang ở thí nghiệm nào, hoặc đang xem chất nào ở lớp vi mô nào, rồi đưa ra các gợi ý bấm nhanh. Gõ tự do thì so khớp từ khóa, đạt ngưỡng 80% mới trả lời. | Không |
+| Ngoài chủ đề | Từ chối lịch sự, không tốn lượt gọi. | Không |
+| 2. Mô hình ngôn ngữ | Chỉ khi câu hỏi đúng chủ đề mà tầng 1 không có đáp án. Gửi ngữ cảnh tối thiểu, giới hạn độ dài trả lời, giới hạn số lượt hỏi. | Có |
+
+**Ràng buộc quan trọng:**
+
+- Chatbot **giải thích**, không **tạo ra kết quả hóa học**. Số mol, màu, khí, tốc độ luôn do động cơ tất định tính; chatbot chỉ diễn giải kết quả đó.
+- Không hướng dẫn quy trình, lượng hay tỉ lệ cho chất độc hoặc nổ, và không giúp "trộn tự do".
+- Mọi câu hỏi tầng 1 không trả lời được sẽ được ghi lại để bổ sung vào bộ FAQ.
+- Chỉ số mục tiêu: tỉ lệ tầng 1 tự trả lời được từ 70% trở lên. **Đây là mục tiêu, chưa đo.**
+- Chưa chọn nhà cung cấp mô hình (Gemini hoặc OpenAI); sẽ quyết định cùng nhóm.
 
 ## Vì sao cần phòng thí nghiệm ảo
 
@@ -24,6 +44,7 @@ Học sinh làm thí nghiệm ảo, rồi "phóng to" xuống mức vi mô để
 | An toàn và luyện kỹ năng | Bảng cảnh báo theo thí nghiệm; bài luyện kỹ năng trước khi làm; mục "vì sao mô phỏng". |
 | Danh mục theo lớp | 54 mục: 53 hồ sơ thí nghiệm nguy hiểm lớp 10–12 (nhập từ tài liệu nhóm) và 1 mục của nhóm. Phần lớn chỉ là thẻ thông tin. |
 | Năng lực, phẩm chất | Đối chiếu với chương trình GDPT 2018 trong `src/data/curriculum.ts`. |
+| Trợ lý AI (chatbot) | **Chưa có**, xem mục "Trợ lý AI" ở trên. |
 | Cu + HNO₃ (đặc, loãng) | **Đang phát triển.** Hợp đồng dữ liệu, dữ liệu và giao diện đã có; động cơ hóa học và cảnh vi mô còn thiếu. |
 
 ## Chạy thử
@@ -88,7 +109,8 @@ Mọi đóng góp về dữ liệu hóa học cần có nguồn và được gi�
 | Kim loại + HCl, mức vi mô, an toàn, danh mục theo lớp | Có bản demo, chưa thử với học sinh |
 | Cu + HNO₃ (so sánh đặc/loãng cạnh nhau) | Đang làm |
 | HCl + NaOH với chỉ thị; CuSO₄ + NaOH | Chưa làm |
-| Chatbot hai tầng, chấm báo cáo theo rubric, tài khoản và tiến độ | Chưa làm (nằm trong thiết kế) |
+| **Chatbot hai tầng** (FAQ theo ngữ cảnh, sau đó mô hình ngôn ngữ) | Chưa làm, ưu tiên cao sau khi xong thí nghiệm Cu + HNO₃ |
+| Chấm báo cáo theo rubric, tài khoản và tiến độ | Chưa làm (nằm trong thiết kế) |
 
 Mốc cuộc thi: Demo Day 23/01/2027, bán kết 02/2027, chung kết 04/2027.
 
