@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import type { LibraryItem } from '../contract'
+import type { LibraryItem, ReactionInput } from '../contract'
 import { Bench } from './bench'
 import { LibraryTab } from './library-tab'
 import { ProgressTab } from './progress-tab'
@@ -10,7 +10,13 @@ import './shell.css'
 
 export const TABS = ['Thư viện', 'Dụng cụ', 'Luyện tập', 'Bài tính', 'Tiến độ', 'Dành cho giáo viên'] as const
 
-type Open = { kind: 'steps'; item: LibraryItem } | { kind: 'bench' } | null
+type Open = { kind: 'steps'; item: LibraryItem } | { kind: 'bench'; initial?: Partial<ReactionInput> } | null
+
+// Mục thư viện có mô phỏng 3D riêng (engine Cu + HNO₃). Còn lại dùng khung 5 bước.
+const BENCH_ITEMS: Record<string, Partial<ReactionInput>> = {
+  'HH11-NS-008': { experiment: 'cu-hno3-conc', metal: 'Cu', vHCl: 10, mZn: 1 },
+  'HH11-NS-009': { experiment: 'cu-hno3-dilute', metal: 'Cu', vHCl: 10, mZn: 1 },
+}
 
 export function Shell() {
   const [tab, setTab] = useState(0)
@@ -51,9 +57,9 @@ export function Shell() {
           : open ? (
             <>
               <button type="button" className="back" onClick={() => setOpen(null)}>← Về thư viện</button>
-              {open.kind === 'bench' ? <Bench /> : <Steps key={open.item.code} item={open.item} />}
+              {open.kind === 'bench' ? <Bench initial={open.initial} /> : <Steps key={open.item.code} item={open.item} />}
             </>
-          ) : <LibraryTab onOpen={(i: LibraryItem) => setOpen({ kind: 'steps', item: i })} onOpenBench={() => setOpen({ kind: 'bench' })} />}
+          ) : <LibraryTab onOpen={(i: LibraryItem) => setOpen(BENCH_ITEMS[i.code] ? { kind: 'bench', initial: BENCH_ITEMS[i.code] } : { kind: 'steps', item: i })} onOpenBench={() => setOpen({ kind: 'bench' })} />}
       </main>
     </div>
   )

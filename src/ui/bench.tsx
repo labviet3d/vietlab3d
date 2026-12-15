@@ -6,9 +6,9 @@ import { Controls } from '.'
 import type { ReactionInput } from '../contract'
 
 /** Bàn thí nghiệm 3D hiện có (kim loại + HCl, Cu + HNO₃), giữ nguyên hành vi. */
-export function Bench() {
+export function Bench({ initial }: { initial?: Partial<ReactionInput> }) {
   const [view, setView] = useState<'lab' | 'micro'>('lab')
-  const [input, setInput] = useState<ReactionInput>({ cHCl: 1, vHCl: 50, mZn: 1, tempC: 25 })
+  const [input, setInput] = useState<ReactionInput>({ cHCl: 1, vHCl: 50, mZn: 1, tempC: 25, ...initial })
   return (
     <div className="bench">
       <Canvas style={{ position: 'fixed', inset: 0 }}>{view === 'lab' ? <Lab input={input} /> : <Micro input={input} />}</Canvas>

@@ -5,7 +5,7 @@ import { DynamicDrawUsage, Object3D } from 'three'
 import type { InstancedMesh, MeshStandardMaterial, PerspectiveCamera as Camera } from 'three'
 import type { ReactionInput } from '../contract'
 import { METALS } from '../data/metals'
-import { computeReaction } from '../engine'
+import { computeReaction } from '../scene/compute'
 
 const side = 8
 const spacing = 0.43

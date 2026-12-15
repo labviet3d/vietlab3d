@@ -38,3 +38,11 @@ describe('Worksheet', () => {
     expect(ITEM.level >= 3).toBe(html.includes('CHỈ MÔ PHỎNG'))
   })
 })
+
+describe('Cu + HNO₃ trong Thư viện', () => {
+  it('hai mục NS-008/009 tồn tại để mở bàn 3D', () => {
+    const codes = (raw as LibraryItem[]).map((i) => i.code)
+    expect(codes).toContain('HH11-NS-008')
+    expect(codes).toContain('HH11-NS-009')
+  })
+})
