@@ -1,0 +1,182 @@
+{
+ "VM": {
+  "dkc": 24.79,
+  "dktc": 22.4
+ },
+ "KA2": 0.012,
+ "metals": {
+  "Ca": {
+   "id": "Ca",
+   "name": "Calcium",
+   "symbol": "Ca",
+   "M": 40,
+   "z": 2,
+   "reactive": true,
+   "color": "#e2ded3",
+   "dark": "#aaa597",
+   "look": "mẩu kim loại màu trắng bạc, mềm"
+  },
+  "Mg": {
+   "id": "Mg",
+   "name": "Magnesium",
+   "symbol": "Mg",
+   "M": 24,
+   "z": 2,
+   "reactive": true,
+   "color": "#cdd2d6",
+   "dark": "#8f979d",
+   "look": "dải kim loại màu trắng bạc"
+  },
+  "Al": {
+   "id": "Al",
+   "name": "Aluminium",
+   "symbol": "Al",
+   "M": 27,
+   "z": 3,
+   "reactive": true,
+   "color": "#e3e6e9",
+   "dark": "#aab0b5",
+   "look": "lá kim loại màu trắng bạc"
+  },
+  "Zn": {
+   "id": "Zn",
+   "name": "Zinc",
+   "symbol": "Zn",
+   "M": 65,
+   "z": 2,
+   "reactive": true,
+   "color": "#b7c1cb",
+   "dark": "#7d8994",
+   "look": "hạt kim loại màu xám xanh nhạt"
+  },
+  "Fe": {
+   "id": "Fe",
+   "name": "Iron",
+   "symbol": "Fe",
+   "M": 56,
+   "z": 2,
+   "reactive": true,
+   "color": "#8c8f94",
+   "dark": "#55585d",
+   "look": "iron dạng mạt, màu xám đen"
+  },
+  "Cu": {
+   "id": "Cu",
+   "name": "Copper",
+   "symbol": "Cu",
+   "M": 64,
+   "z": 2,
+   "reactive": false,
+   "color": "#cf7d50",
+   "dark": "#8f4d2a",
+   "look": "copper dạng mạt, màu đỏ nâu"
+  }
+ },
+ "metalOrder": [
+  "Ca",
+  "Mg",
+  "Al",
+  "Zn",
+  "Fe",
+  "Cu"
+ ],
+ "acids": {
+  "HCl": {
+   "id": "HCl",
+   "name": "Hydrochloric acid",
+   "short": "HCl",
+   "formulaText": "HCl",
+   "h": 1,
+   "M": 36.5,
+   "anionMassPerCharge": 35.5,
+   "anion": {
+    "formula": "Cl",
+    "charge": 1
+   }
+  },
+  "H2SO4": {
+   "id": "H2SO4",
+   "name": "Sulfuric acid loãng",
+   "short": "H₂SO₄ loãng",
+   "formulaText": "H2SO4",
+   "h": 2,
+   "M": 98,
+   "anionMassPerCharge": 48,
+   "anion": {
+    "formula": "SO4",
+    "charge": 2
+   },
+   "ka2": 0.012
+  }
+ },
+ "acidOrder": [
+  "HCl",
+  "H2SO4"
+ ],
+ "kinetics": {
+  "HCl": {
+   "Ca": {
+    "kappa": 0.003
+   },
+   "Mg": {
+    "kappa": 0.001
+   },
+   "Al": {
+    "kappa": 0.0005,
+    "ind": 25
+   },
+   "Zn": {
+    "kappa": 0.00022
+   },
+   "Fe": {
+    "kappa": 0.0001
+   }
+  },
+  "H2SO4": {
+   "Ca": {
+    "kappa": 0.002,
+    "coatLimit": 0.4
+   },
+   "Mg": {
+    "kappa": 0.0009
+   },
+   "Al": {
+    "kappa": 0.0002,
+    "ind": 45
+   },
+   "Zn": {
+    "kappa": 0.0002
+   },
+   "Fe": {
+    "kappa": 0.00009
+   }
+  }
+ },
+ "obsShort": {
+  "Ca|HCl": "Ca tan rất nhanh, sủi bọt khí dữ dội, ống nghiệm nóng lên; dung dịch không màu",
+  "Ca|H2SO4": "Ca sủi bọt khí rồi chậm dần; có chất rắn màu trắng (CaSO₄) bám quanh mẫu, dung dịch hơi đục",
+  "Mg|HCl": "Mg tan nhanh, sủi bọt khí mạnh, ống nghiệm nóng lên; dung dịch không màu",
+  "Mg|H2SO4": "Mg tan nhanh, sủi bọt khí mạnh, ống nghiệm nóng lên; dung dịch không màu",
+  "Al|HCl": "Ban đầu hầu như không có khí; sau một lúc bọt khí tăng dần, Al tan; dung dịch không màu",
+  "Al|H2SO4": "Ban đầu hầu như không có khí (lâu hơn trong HCl); sau đó bọt khí tăng dần, Al tan; dung dịch không màu",
+  "Zn|HCl": "Bọt khí thoát đều, Zn tan dần; dung dịch không màu",
+  "Zn|H2SO4": "Bọt khí thoát đều, Zn tan dần; dung dịch không màu",
+  "Fe|HCl": "Bọt khí nhỏ, thoát chậm, Fe tan dần; dung dịch chuyển dần sang màu lục nhạt",
+  "Fe|H2SO4": "Bọt khí nhỏ, thoát chậm, Fe tan dần; dung dịch chuyển dần sang màu lục nhạt",
+  "Cu|HCl": "Không có hiện tượng: Cu không tan, không có bọt khí",
+  "Cu|H2SO4": "Không có hiện tượng: Cu không tan, không có bọt khí"
+ },
+ "why": {
+  "Ca": "Ca đứng trước H trong dãy hoạt động hóa học và là kim loại rất mạnh nên nhường electron cho H⁺ rất nhanh, phản ứng tỏa nhiều nhiệt (Ca còn tác dụng được với nước).",
+  "Mg": "Mg đứng trước H trong dãy hoạt động hóa học nên bị H⁺ oxi hóa thành Mg²⁺, giải phóng H₂; phản ứng tỏa nhiệt.",
+  "Al": "Al đứng trước H nên đẩy được H₂, nhưng bề mặt Al có lớp Al₂O₃ mỏng, bền. Acid phải hòa tan lớp oxide này trước (Al₂O₃ + 6H⁺ → 2Al³⁺ + 3H₂O, không sinh khí) nên lúc đầu chưa thấy bọt khí.",
+  "Zn": "Zn đứng trước H trong dãy hoạt động hóa học nên bị H⁺ oxi hóa thành Zn²⁺; phản ứng xảy ra đều, chậm hơn Mg trong cùng điều kiện mô phỏng.",
+  "Fe": "Fe đứng trước H nên đẩy được H₂. H⁺ là chất oxi hóa yếu chỉ đưa Fe lên Fe²⁺ (không lên Fe³⁺), muối Fe(II) làm dung dịch có màu lục nhạt.",
+  "Cu": "Cu đứng sau H trong dãy hoạt động hóa học; H⁺ của acid loãng (HCl, H₂SO₄ loãng) không oxi hóa được Cu nên không có phản ứng."
+ },
+ "whySpecial": {
+  "Ca|H2SO4": "CaSO₄ ít tan nên kết tủa thành lớp rắn bao quanh mẫu Ca, ngăn acid tiếp xúc với kim loại → phản ứng chậm dần và có thể dừng sớm dù Ca còn dư.",
+  "Al|H2SO4": "Trong cùng điều kiện, Al thường phản ứng chậm hơn với H₂SO₄ loãng so với HCl vì ion Cl⁻ phá lớp oxide hiệu quả hơn ion SO₄²⁻.",
+  "Zn|H2SO4": "Zn rất tinh khiết phản ứng với H₂SO₄ loãng khá chậm; Zn thương phẩm có lẫn tạp chất thường phản ứng nhanh hơn."
+ }
+}
