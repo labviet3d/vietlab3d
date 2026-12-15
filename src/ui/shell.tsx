@@ -4,6 +4,7 @@ import type { LibraryItem, ReactionInput } from '../contract'
 import { Bench } from './bench'
 import { LibraryTab } from './library-tab'
 import { ProgressTab } from './progress-tab'
+import { CalcTab, PracticeTab } from './quiz'
 import { Steps } from './steps'
 import { TeacherTab } from './teacher-tab'
 import './shell.css'
@@ -51,7 +52,9 @@ export function Shell() {
         ))}
       </div>
       <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        {tab === 4 ? <ProgressTab />
+        {tab === 2 ? <PracticeTab />
+          : tab === 3 ? <CalcTab />
+          : tab === 4 ? <ProgressTab />
           : tab === 5 ? <TeacherTab onPresent={() => setPresent(true)} />
           : tab !== 0 ? <p className="soon" role="status">“{TABS[tab]}” đang chuyển từ bản phát thảo.</p>
           : open ? (

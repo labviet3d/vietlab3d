@@ -73,7 +73,7 @@ export function drawVessel(c: CanvasRenderingContext2D, kind: string, st: Vessel
   c.restore()
   c.strokeStyle = 'rgba(70,100,120,.9)'; c.lineWidth = 3; b.path(c); c.stroke()
   const sm = num(st, 'sm') // khói/hơi bay lên từ miệng
-  if (sm > 0) { c.fillStyle = col(st, 'smc', '#dddddd'); c.globalAlpha = Math.min(1, sm) * 0.6; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(cx + Math.sin(t + i) * 14, b.top - 8 - i * 12, 10 + i * 3, 0, Math.PI * 2); c.fill() } c.globalAlpha = 1 }
+  if (sm > 0) { c.fillStyle = col(st, 'smc', '#dddddd'); c.globalAlpha = Math.min(1, sm) * 0.6; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(cx + Math.sin(t + i) * 10, b.top - 4 - i * 7, 7 + i * 2, 0, Math.PI * 2); c.fill() } c.globalAlpha = 1 }
   if (num(st, 'fl') > 0) { c.fillStyle = col(st, 'flc', '#ff9a2a'); c.globalAlpha = 0.85; c.beginPath(); c.ellipse(cx, b.top - 10, 14, 24 + 4 * Math.sin(t * 8), 0, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1 }
   const gl = num(st, 'gl')
   if (gl > 0) { c.fillStyle = `rgba(255,80,20,${0.5 * Math.min(1, gl)})`; c.fillRect(cx - 12, b.bot - 40, 24, 30) }
