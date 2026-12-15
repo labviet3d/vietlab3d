@@ -14,6 +14,8 @@ Trạng thái: `ĐÃ CÓ` · `MỘT PHẦN` · `CHƯA` · `MỞ` (cần chủ d�
 | D4 | Bắt đầu chuyển bằng cách tách mã từ file HTML đóng gói (chưa có nguồn rời) | 2026-12-15 |
 | D5 | Kết quả hóa học chỉ do mã tất định tính; chatbot chỉ diễn giải | từ đầu |
 | D6 | Nhà cung cấp mô hình cho chatbot tầng 2: **MỞ** (đang cân nhắc DeepSeek; vướng quyền riêng tư dữ liệu học sinh) | |
+| D7 | Mô hình hóa học chuẩn của `src/core` = bản HTML (khối lượng mol nguyên theo SGK, tốc độ tuyệt đối, thêm Ca/Al/H₂SO₄ loãng, thời gian cảm ứng Al); nén thời gian hoạt ảnh ở lớp hiển thị | 2026-12-15 |
+| D8 | Phòng thí nghiệm tự do được **giữ** cho học sinh khám phá; điều kiện kèm theo ở 5.4, chờ chủ dự án duyệt | 2026-12-15 |
 
 Mốc: Demo Day 2027-01-23; bán kết 02/2027; chung kết 04/2027.
 
@@ -23,7 +25,7 @@ Mốc: Demo Day 2027-01-23; bán kết 02/2027; chung kết 04/2027.
 |---|---|---|
 | Thí nghiệm | 110 (53 nguy hiểm/khó + 57 dạy học), lớp 10: 30, 11: 42, 12: 38 | 1 mô phỏng chạy được (kim loại + HCl), 54 thẻ danh mục |
 | Mức nguy hiểm | SAFE_DEMO 18, SUPERVISED 52, VIRTUAL_ONLY 27, HIGH_RISK 13 | theo cùng bảng |
-| Phương trình | 134, **134/134 cân bằng nguyên tử và điện tích** (hàm `check` của nó) | |
+| Phương trình | 134, **127 cân bằng + 7 bỏ qua + 0 sai trong 134 phương trình (nguyên tử và điện tích)** (hàm `check` của nó) | |
 | Phòng thí nghiệm tự do | 231 luật, 98 loại hạt, 52 hóa chất | không có |
 | Quy trình học | 5 bước, phiếu học tập (in/Word), chế độ trình chiếu | không có |
 | Luyện tập | 12 dạng câu hỏi, 12 dạng bài tính, tab tiến độ, tab giáo viên | luyện kỹ năng an toàn |
@@ -91,7 +93,7 @@ Mỗi nhiệm vụ có mã `T`. "Xong khi" là điều kiện kiểm được.
 |---|---|---|---|
 | T1.1 | Script tách 36 khối script từ HTML ra `legacy/js` | M3 | chạy lại được, ra đủ file theo thứ tự |
 | T1.2 | Bộ số liệu cơ sở từ legacy (110, 134, 231, 98, 52) thành JSON vàng | M3 | file vàng được commit, script tái lập được |
-| T1.3 | Chuyển `library.js` sang TS (đọc phương trình, kiểm cân bằng, lọc, sắp xếp, cây) | M1 | 134/134 cân bằng khớp legacy |
+| T1.3 | Chuyển `library.js` sang TS (đọc phương trình, kiểm cân bằng, lọc, sắp xếp, cây) | M1 | khớp legacy: 127 cân bằng, 7 bỏ qua (2 hằng số K_C, 5 polymer/hệ số n), 0 sai |
 | T1.4 | `library.json` + kiểu `LibraryItem` (bàn giao H1 cho coder-2) | M2 | 110 mục, test schema đạt |
 | T1.5 | Chuyển `data.js`, `reactions.js`, `simulation.js` (kim loại + acid) sang TS | M1 | kết quả khớp legacy trên lưới đầu vào |
 | T1.6 | Mô hình đối tượng `Substance` + luật `MetalAcid` (mục 5.1) | M1 | thêm Al, H₂SO₄ loãng chỉ bằng dữ liệu |
@@ -101,7 +103,7 @@ Mỗi nhiệm vụ có mã `T`. "Xong khi" là điều kiện kiểm được.
 | T2.4 | Khung 5 bước (Dự đoán → Vận dụng) cho một thí nghiệm | M5 | bước 1–2 chạy với một mục mẫu |
 
 ### G1 · Lõi và giao diện ngang legacy (22/12–02/01)
-- M1: chuyển `grading`, `calc-bank`, `questions` (12 + 12 dạng); chuyển `ops-core`; chuyển `sandbox` chỉ sau khi chủ dự án chốt chính sách (5.4).
+- M1: chuyển `grading`, `calc-bank`, `questions` (12 + 12 dạng); chuyển `ops-core`; chuyển `sandbox` theo D8 (lõi trước, giao diện sau).
 - M2: `scenes.json`, `procs.json`, DSL thí nghiệm bằng TS có kiểu.
 - M5: tab Luyện tập, Bài tính, Tiến độ (IndexedDB), Giáo viên; phiếu học tập in qua CSS.
 - M6: bắt đầu chuyển bộ vẽ cảnh 2D (dữ liệu cảnh + một bộ vẽ).
@@ -140,7 +142,7 @@ Tầng 1 (0 token, offline): truy xuất cục bộ (BM25) trên `doc` của th�
 
 ### 5.4 An toàn và nội dung
 - Mức SAFE_DEMO < SUPERVISED < VIRTUAL_ONLY < HIGH_RISK. Học sinh chỉ chạy thí nghiệm có trong danh mục, chỉnh trong khoảng cho phép; VIRTUAL_ONLY/HIGH_RISK chỉ "xem sẵn" hoặc thao tác ảo định tính, không hiện lượng thật.
-- **Phòng thí nghiệm tự do (legacy)** cho trộn bất kỳ chất nào, có SO₂, H₂S, Pb²⁺, Ba²⁺: mâu thuẫn quy định "không cho trộn tự do" của tài liệu hồ sơ nguy hiểm. **MỞ:** chủ dự án chọn giữ, giới hạn bộ chất, hay hoãn. Cho đến khi chốt, M1 không chuyển `sandbox`.
+- **Phòng thí nghiệm tự do (D8, giữ).** Chủ dự án quyết giữ để học sinh khám phá tự do nhất có thể. Còn mâu thuẫn với quy định "không cho trộn tự do" của tài liệu hồ sơ nguy hiểm (và có SO₂, H₂S, Pb²⁺, Ba²⁺). Điều kiện kèm theo **đề xuất**, chờ duyệt (Q7): chỉ kết quả định tính, không lượng thao tác thật; không hiển thị quy trình điều chế hay tổng hợp; mọi kết quả ghi "mô phỏng"; bộ chất và các chất độc do giáo viên duyệt trước khi công bố; nêu rõ trong báo cáo hồ sơ thi để ban giám khảo thấy cách xử lý rủi ro.
 - Mọi dữ liệu `reviewed:false` cho đến khi giáo viên Hóa duyệt (chương/bài, mức, cảnh báo, hiện tượng).
 - 57 thí nghiệm dạy học và các đoạn giải thích trong bản HTML chưa rà bản quyền hay giáo viên; repo công khai. **MỞ:** chủ dự án quyết trước khi đưa nội dung đó vào PR.
 
@@ -151,7 +153,7 @@ PWA cache bản build và dữ liệu, có nút làm mới dữ liệu; bản ch
 | Lớp | Cách | Trạng thái |
 |---|---|---|
 | Lõi | test đơn vị + **test hồi quy so với legacy** (đầu ra vàng sinh từ mã cũ) | CHƯA |
-| Dữ liệu | schema; 134/134 phương trình cân bằng; kiểm danh pháp | MỘT PHẦN |
+| Dữ liệu | schema; 127 phương trình cân bằng, 7 bỏ qua, 0 sai; kiểm danh pháp | MỘT PHẦN |
 | Hiển thị | snapshot `VisualState`; ảnh chụp headless | MỘT PHẦN |
 | Chatbot | Golden Eval | CHƯA |
 | Thiết bị | điện thoại/máy yếu: FPS, offline | CHƯA |

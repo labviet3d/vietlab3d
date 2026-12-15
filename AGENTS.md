@@ -68,4 +68,4 @@ Không viết "đã chạy" nếu chưa chạy. Số liệu phải là đầu ra
 
 ## Nguồn tham chiếu (legacy)
 
-Bản HTML phát thảo `docs/chemistry-lab-standalone (3).html` là **tham chiếu hành vi**: 110 thí nghiệm, logic thuần JS. Hướng đã chọn: chuyển dần sang React + TypeScript trong repo này (hướng B). Mã tách từ HTML nằm ở `legacy/` (không commit) và chỉ để đối chiếu. Số liệu cơ sở cần khớp: 110 thí nghiệm, 134 phương trình cân bằng, 231 luật phòng tự do, 98 loại hạt, 52 hóa chất.
+Bản HTML phát thảo `docs/chemistry-lab-standalone (3).html` là **tham chiếu hành vi**: 110 thí nghiệm, logic thuần JS. Hướng đã chọn: chuyển dần sang React + TypeScript trong repo này (hướng B). Mã tách từ HTML nằm ở `legacy/` (không commit) và chỉ để đối chiếu. Số liệu cơ sở cần khớp: 110 thí nghiệm, 134 phương trình (127 cân bằng, 7 bỏ qua, 0 sai), 231 luật phòng tự do, 98 loại hạt, 52 hóa chất.

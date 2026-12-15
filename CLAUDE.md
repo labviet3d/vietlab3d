@@ -39,7 +39,7 @@ python3 -I scripts/import-catalog.py   # nhập danh mục từ docx (đọc doc
 - Cấu trúc hợp đồng: `src/contract.ts` (`ReactionInput`, `ReactionState`).
 
 ### Bản HTML phát thảo (`docs/chemistry-lab-standalone (3).html`, ngoài git)
-Đo ngày 2026-12-15: 1,96 MB, 36 khối script, tải 0,3–0,4 s, 0 lỗi console, 2D ≈60 FPS (headless; FPS 3D chưa đo được vì không có GPU). 110 thí nghiệm (53 nguy hiểm + 57 dạy học; lớp 10/11/12 = 30/42/38), mức SAFE_DEMO 18, SUPERVISED 52, VIRTUAL_ONLY 27, HIGH_RISK 13. 134/134 phương trình cân bằng nguyên tử và điện tích. Phòng thí nghiệm tự do: 231 luật, 98 hạt, 52 hóa chất. Quy trình 5 bước, phiếu học tập, 12 dạng câu hỏi, 12 dạng bài tính, tab giáo viên. **Không có** chatbot, offline, backend.
+Đo ngày 2026-12-15: 1,96 MB, 36 khối script, tải 0,3–0,4 s, 0 lỗi console, 2D ≈60 FPS (headless; FPS 3D chưa đo được vì không có GPU). 110 thí nghiệm (53 nguy hiểm + 57 dạy học; lớp 10/11/12 = 30/42/38), mức SAFE_DEMO 18, SUPERVISED 52, VIRTUAL_ONLY 27, HIGH_RISK 13. 127 phương trình cân bằng, 7 bỏ qua, 0 sai nguyên tử và điện tích. Phòng thí nghiệm tự do: 231 luật, 98 hạt, 52 hóa chất. Quy trình 5 bước, phiếu học tập, 12 dạng câu hỏi, 12 dạng bài tính, tab giáo viên. **Không có** chatbot, offline, backend.
 
 ### Hồ sơ thi và GitHub
 - `report/bao-cao.tex` → `report/ChemQuest3D_Bao-cao-ho-so.pdf` (13 trang, xelatex): Mẫu 1/2 (đăng ký, tự đánh giá) + Phụ lục 01. Điền sẵn trưởng nhóm Phan Đức Tiến (SP Hóa học, ĐHSP Huế) và người hướng dẫn Nguyễn Thị Thùy Trang (Cố vấn); mục khác để trống. **Báo cáo hiện còn mô tả sản phẩm là 1 thí nghiệm**; cần cập nhật theo sản phẩm thật. Phụ lục C là ghi chú nội bộ, bỏ trước khi nộp. `report/` ngoài git.
@@ -47,6 +47,8 @@ python3 -I scripts/import-catalog.py   # nhập danh mục từ docx (đọc doc
 
 ## Quyết định đã chốt (2026-12-15)
 Hướng B: chuyển bản HTML sang React + TS trong repo này, giữ HTML làm tham chiếu/dự phòng. Chia vùng coder-1 (lõi, dữ liệu, chatbot, hạ tầng) và coder-2 (giao diện, cảnh, vi mô, offline). Mỗi coder một nhánh/worktree, chủ dự án duyệt PR. Tách mã từ HTML đóng gói để bắt đầu. Chi tiết ở `SYSTEM_DESIGN.md` mục 0.
+
+**Cập nhật 2026-12-15 (sau Sprint 1):** coder-1 xong T1.1–T1.6 (`src/core`, `src/data/library.json` 110 mục, lớp `Substance` + luật `MetalAcid`; 66 test), coder-2 xong khung 6 tab, 5 bước, tab Thư viện (60 test); hai nhánh chưa hợp nhất. D7: mô hình chuẩn là bản HTML (khối lượng mol nguyên SGK). D8: giữ phòng thí nghiệm tự do (điều kiện kèm theo chờ duyệt). 134 phương trình của bản HTML = 127 cân bằng + 7 bỏ qua + 0 sai (số "134/134" từng ghi là sai).
 
 ## Ràng buộc thiết kế (giữ nguyên)
 - **AI không tạo kết quả hóa học.** Số mol, chất dư, thể tích khí, màu, tốc độ, hiện tượng do mã tất định tính; chatbot chỉ diễn giải.
