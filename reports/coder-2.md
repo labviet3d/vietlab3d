@@ -1,24 +1,24 @@
-# coder-2 · Sprint 3 (S3.1, S3.2, S3.3 bản đầu) · 2026-12-16
-Nhánh: coder-2/s3-ui (worktree ../vietlab3d-coder-2, trên coder-1/s3-integration b6615af)   Commit cuối mã: e5e3e37
+# coder-2 · Sprint 3 · S3.3 vẽ nốt khóa 2D + đối chiếu legacy · 2026-12-16
+Nhánh: coder-2/s3-ui (trên coder-1/s3-integration b6615af)   Commit mã: 607150e
 ## Đã làm
-- S3.1 xong (fbd6b47): `scene/compute.ts` đưa đường chính (metal-hcl: ui, micro, scene) qua `computeReactionCore`. **Cu + HNO₃ vẫn dùng engine cũ** vì lõi chưa có nhánh HNO₃ (comment `shortcut`). Thẻ HH11-NS-008/009 mở bàn 3D đúng chế độ đặc/loãng. Chưa "bỏ hẳn" src/engine.
-- S3.2 xong (e5e3e37): bước 1 Dự đoán dùng `phenOptions` theo từng thẻ (có đúng/sai, ghi vào Tiến độ); bước 3–5 đọc `doc` + `questions`/`gradeLib`; tab Luyện tập (11 dạng, bỏ dạng lab) và Bài tính (12 dạng, lý thuyết/phương pháp) dùng `src/core/legacy` + `G.grade`. Không còn câu mẫu Zn+HCl.
-- S3.3 bản đầu (24cae65, e5e3e37): `scene/scene2d.ts` (cộng dồn giai đoạn, nội suy), `scene2d-draw.ts` (7 kiểu bình, ~30 khóa), `scene2d-view.tsx` (nhiều bình, thanh thời gian, nhãn). Bước Quan sát của mọi thẻ dùng cảnh 2D này (110/110 có cảnh; 22 cảnh nhiều bình vẽ cạnh nhau).
-- Chưa: S3.3 chất lượng hình (xem dưới), S3.6 (từ 01/01).
-## Số liệu thật (chạy lại sau e5e3e37, checkout sạch + legacy đã commit)
-- `npx tsc --noEmit`: No errors found
-- `npm test`: 20 file, 100/100 đạt
-- `npm run build`: đạt
-- Chrome headless (CDP, swiftshader): duyệt cả 110 thẻ (chọn dự đoán → khóa → Quan sát → kéo thời gian 0/1/2): 108 thẻ có canvas, 0 lỗi console; 2 thẻ còn lại là NS-008/009 mở bàn 3D (đúng thiết kế). Ảnh: `reports/coder-2-shots/` (8 kiểu cảnh + Cu/HNO₃; chưa commit).
+- Bảng đếm khóa (số thẻ dùng) → vẽ nốt: gz 11, ck/cc 6, flp 6, b1/b2 5, glc 4, tp 4, fs 2, mir 2, et/spk/st/mb/el(+bu)/vo/ac 1; cấp cảnh: hood 18, rc/rl 6, pin 1. Đã vẽ cả 44 khóa trừ `burette` (1 thẻ DH11-006): legacy scene.js cũng không vẽ khóa này nên bỏ.
+- Viết lại bộ vẽ theo hình học legacy: 1 canvas 760×340 mỗi cảnh (như legacy), mọi kiểu bình, giá/kẹp, đèn cồn, nhiệt kế, bóng đèn dẫn điện, nguồn + điện cực, cầu muối + vôn kế, lò phản ứng có nhãn, tủ hút.
+- Thẻ HH11-NS-008/009: vào khung 5 bước (có cảnh 2D) và nút "Mở bàn thí nghiệm 3D" ở bước Quan sát.
+## Số liệu thật (chạy lại sau 607150e)
+- `npx tsc --noEmit`: No errors found · `npm test`: 20 file, 100/100 · `npm run build`: đạt
+- Chrome headless (CDP, swiftshader): 110/110 thẻ ra cảnh 2D ở 3 mốc, 0 lỗi console; nút bàn 3D của NS-008 mở đúng "cu-hno3-conc".
+## Đối chiếu legacy (ảnh: reports/coder-2-shots/s0–s7.png, trái = legacy, phải = bản mới; 53 thẻ)
+- Chạy legacy scene.js trong headless: chỉ **53/110** cảnh có trong `data-scenes.js`; 57 cảnh còn lại (DH*) legacy sinh lúc chạy nên **không có ảnh gốc để so** (chỉ tự duyệt, xem rare-keys.png).
+- Khớp tốt: màu/mức chất lỏng, khí, kết tủa, khói, lửa, lò phản ứng, điện phân, nhiều bình, tủ hút.
+- Khác biệt đã biết: (1) không có mặt thoáng/viền kính 3D mức cao, bóng đổ dưới bình; (2) ngọn lửa đèn khí/burner nhỏ hơn legacy; (3) kết tủa chỉ dạng sóng, không phân bông/vón cục/mịn; (4) không có hiệu ứng trộn hai dung dịch, rót/nhỏ giọt (thuộc ops); (5) bọt không đổi theo loại khí; (6) nền bàn có vân gỗ legacy không vẽ; (7) cảnh căn giữa canvas (legacy để chỗ cho nhãn bên phải, nhãn dùng danh sách HTML).
+## Tự duyệt 110 thẻ × 3 mốc (reports/coder-2-shots/all-110/, 5 MB, không commit; commit: sheets + metrics ≈ 1,7 MB)
+- Không có thẻ trống (ít điểm ảnh nhất 3040 px/ cảnh, là cảnh burner). 8 thẻ giống nhau giữa mốc 0 và 2: NLH-012, HC-015, DH12-017 (ngọn lửa chỉ ở mốc giữa), HAL-008, KLCT-013, DH11-009, DH12-006, DH12-018 (màu quay về ban đầu) — đúng theo dữ liệu, không phải lỗi.
+- Mới xem tay bằng mắt: 53 cảnh (so legacy) + 7 cảnh khóa hiếm; **chưa xem tay từng ảnh** của ~50 cảnh DH còn lại.
 ## Thay đổi hợp đồng
-không. Ghi chú: comment `Scene` trong contract nói cảnh nhiều bình dùng khóa '0','1','2'; dữ liệu thật là **mảng** theo bình trong mỗi giai đoạn (code đã theo dữ liệu).
-## File
-- src/scene: thêm compute, scene2d(+test), scene2d-draw, scene2d-view; sửa index
-- src/ui: thêm quiz(+test); viết lại steps; sửa shell(.css, test), bench, index; src/micro/index.tsx đổi import
-## Chưa kiểm chứng / hạn chế
-- Hình 2D là bản vẽ mới của tôi, KHÔNG so với bộ vẽ legacy (scene.js); chỉ ~30/44 khóa trạng thái được vẽ (chưa: e/b1/b2/mb điện phân chi tiết, mir, et, spk, fs, st, tp, ck, burette, rc, rl, pin, hood). Chưa duyệt từng ảnh trong 110; mới xem tay 4–5 ảnh. Cần giáo viên/chủ dự án xem.
-- Chưa thử Chrome có GPU, chưa đo FPS (chưa đo). Máy yếu chưa thử. Chưa in thật. Bàn phím chưa thử tương tác thật.
-- Dạng câu hỏi `lab` chưa có giao diện. Rate/thời gian lõi mới chưa so sánh bằng mắt với cảnh cũ Mg/Zn/Fe.
+không
+## Chưa kiểm chứng
+- FPS chưa đo; chưa thử GPU thật, máy yếu, trình duyệt khác Chrome. Vòng lặp vẽ chạy ở mọi khung hình khi đang phát (chưa tối ưu).
+- Bàn phím/trình đọc màn hình: canvas có aria-label, chưa thử với trình đọc thật. Chưa in thật.
 ## Cần từ phiên khác / chủ dự án
-- coder-1: nhánh HNO₃ trong lõi để bỏ engine cũ; xác nhận độ đúng 2D của các khóa chưa vẽ.
-- Chủ dự án: xem ảnh và duyệt hướng 2D trước khi tôi làm tiếp 22 cảnh nhiều bình và S3.6.
+- Giáo viên/chủ dự án xem s0–s7.png và duyệt độ giống; chọn có làm 7 khác biệt trên không.
+- S3.6 (3D) chưa làm trước 01/01.
