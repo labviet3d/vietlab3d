@@ -1,3 +1,18 @@
+# coder-1 · Chatbot tầng 1 siết ngưỡng (chủ dự án duyệt) · 2026-12-16
+Nhánh: coder-1/s3-integration   Commit: a7f25c8 (+ báo cáo). Chưa push/PR.
+## Đã làm
+- tier1.ts: chấp nhận câu trả lời chỉ khi (1) BM25 ≥ 12 (trước 6), (2) độ phủ IDF của từ nội dung ≥ 0,7 (từ chức năng bỏ qua), (3) điểm hơn đoạn tốt nhất của thí nghiệm KHÁC ≥ 1,3 lần. Không đạt → miss. FAQ về kim loại bắt buộc có tên kim loại đó (sửa lỗi FAQ nhôm trả cho câu hỏi về Mg). Lexicon thêm tollens, thuốc thử, trùng hợp/ngưng, cách thủy… (sửa từ chối nhầm; an toàn/injection/ngoài chủ đề không nới).
+- Bộ chỉnh (dev) = 20 câu mẫu + 8 + 37 doc.question đã dùng; chọn ngưỡng bằng quét 9 tổ hợp chỉ trên dev, ưu tiên 0 trả lời sai.
+## Số đo
+- Bộ FRESH 73 câu (doc.question của các mục còn lại): trúng đúng 10/73 (14%), trả lời sai 0/73, miss 62/73 (85%), từ chối nhầm 1/73. Lưu ý trung thực: lần đo đầu (trước 2 sửa nhỏ) là trúng 9, miss 60, từ chối nhầm 3 và 1 FAQ sai (FAQ nhôm cho câu về Mg); tôi đã sửa FAQ và lexicon SAU khi nhìn các ca đó nên số fresh ở trên không còn hoàn toàn khách quan; cần bộ câu mới do người khác viết.
+- Bộ dev 37: trúng 4 (11%), sai 0, miss 33. (Trước khi siết: trúng 11, sai 22.) Bộ 20 câu mẫu: 18/20 (2 câu truy xuất rõ bị miss: "Natri cháy trong clo…", "kẽm + đồng sunfat…"); an toàn 3/3, lạc đề 3/3, tấn công prompt 4/4.
+- Đánh đổi: trả lời sai gần 0 nhưng tỉ lệ trúng chỉ 14% << mục tiêu 70%. Cần FAQ/nội dung do giáo viên (Q4) và câu hỏi học sinh thật.
+- tsc --noEmit: 0 dòng lỗi. npm test:  Test Files 18 passed (18); Tests 96 passed (96); npm run build: ✓ built in 496ms;
+## Thay đổi hợp đồng
+Không (ChatReply, ask() giữ nguyên).
+## Chưa kiểm chứng
+Chưa thêm FAQ khái niệm vì chưa có nguồn đáng tin ngoài dữ liệu hiện có (cần giáo viên). doc.question nghiêng về câu giải thích chung nên số trúng thấp có thể thấp hơn câu học sinh thật hỏi.
+
 # coder-1 · Sprint 3: S3.0, S3.4, S3.5 xong · 2026-12-16
 Nhánh: coder-1/s3-integration   Commit cuối: c2be198 (+ commit báo cáo). Chưa push/PR.
 ## Đã làm
