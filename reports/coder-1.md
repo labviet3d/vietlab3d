@@ -1,3 +1,7 @@
+# coder-1 · S3.0 xong (đầu file); S3.4, S3.5 đang làm · bên dưới là báo cáo Sprint 2
+## S3.0 (2026-12-16)
+Nhánh coder-1/s3-integration = coder-1/s2-core + merge cục bộ coder-2/s2-ui. SHA merge 2b59cec. Không xung đột, không sửa vùng 2. Chạy lại: tsc --noEmit 0 lỗi; npm test 17 file, 90/90 đạt; npm run build đạt. Chưa push/PR.
+
 # coder-1 · Sprint 2 · 2026-12-15 (S2.1, S2.2, S2.3, S2.5, S2.6 xong; S2.4, S2.7 chưa)
 Nhánh: coder-1/s2-core (worktree vietlab3d-coder-1)   Commit cuối: e6c7f43 (trước commit báo cáo; chưa push, chưa PR)
 ## Đã làm
