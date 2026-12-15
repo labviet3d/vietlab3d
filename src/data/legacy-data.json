@@ -1,0 +1,776 @@
+{
+ "VM": {
+  "dkc": 24.79,
+  "dktc": 22.4
+ },
+ "GAS_LABEL": {
+  "dkc": "(ở đkc: 25&nbsp;°C, 1 bar)",
+  "dktc": "(ở đktc: 0&nbsp;°C, 1 atm)"
+ },
+ "KA2": 0.012,
+ "metals": {
+  "Ca": {
+   "id": "Ca",
+   "name": "Calcium",
+   "symbol": "Ca",
+   "M": 40,
+   "z": 2,
+   "reactive": true,
+   "color": "#e2ded3",
+   "dark": "#aaa597",
+   "look": "mẩu kim loại màu trắng bạc, mềm"
+  },
+  "Mg": {
+   "id": "Mg",
+   "name": "Magnesium",
+   "symbol": "Mg",
+   "M": 24,
+   "z": 2,
+   "reactive": true,
+   "color": "#cdd2d6",
+   "dark": "#8f979d",
+   "look": "dải kim loại màu trắng bạc"
+  },
+  "Al": {
+   "id": "Al",
+   "name": "Aluminium",
+   "symbol": "Al",
+   "M": 27,
+   "z": 3,
+   "reactive": true,
+   "color": "#e3e6e9",
+   "dark": "#aab0b5",
+   "look": "lá kim loại màu trắng bạc"
+  },
+  "Zn": {
+   "id": "Zn",
+   "name": "Zinc",
+   "symbol": "Zn",
+   "M": 65,
+   "z": 2,
+   "reactive": true,
+   "color": "#b7c1cb",
+   "dark": "#7d8994",
+   "look": "hạt kim loại màu xám xanh nhạt"
+  },
+  "Fe": {
+   "id": "Fe",
+   "name": "Iron",
+   "symbol": "Fe",
+   "M": 56,
+   "z": 2,
+   "reactive": true,
+   "color": "#8c8f94",
+   "dark": "#55585d",
+   "look": "iron dạng mạt, màu xám đen"
+  },
+  "Cu": {
+   "id": "Cu",
+   "name": "Copper",
+   "symbol": "Cu",
+   "M": 64,
+   "z": 2,
+   "reactive": false,
+   "color": "#cf7d50",
+   "dark": "#8f4d2a",
+   "look": "copper dạng mạt, màu đỏ nâu"
+  }
+ },
+ "metalOrder": [
+  "Ca",
+  "Mg",
+  "Al",
+  "Zn",
+  "Fe",
+  "Cu"
+ ],
+ "acids": {
+  "HCl": {
+   "id": "HCl",
+   "name": "Hydrochloric acid",
+   "short": "HCl",
+   "formulaHtml": "HCl",
+   "formulaText": "HCl",
+   "h": 1,
+   "M": 36.5,
+   "anionMassPerCharge": 35.5,
+   "anionHtml": "Cl<sup>−</sup>"
+  },
+  "H2SO4": {
+   "id": "H2SO4",
+   "name": "Sulfuric acid loãng",
+   "short": "H₂SO₄ loãng",
+   "formulaHtml": "H<sub>2</sub>SO<sub>4</sub>",
+   "formulaText": "H2SO4",
+   "h": 2,
+   "M": 98,
+   "anionMassPerCharge": 48,
+   "anionHtml": "SO<sub>4</sub><sup>2−</sup>"
+  }
+ },
+ "acidOrder": [
+  "HCl",
+  "H2SO4"
+ ],
+ "salts": {
+  "Ca": {
+   "HCl": {
+    "formulaHtml": "CaCl<sub>2</sub>",
+    "formulaText": "CaCl2",
+    "name": "calcium chloride",
+    "M": 111,
+    "perMetal": 1
+   },
+   "H2SO4": {
+    "formulaHtml": "CaSO<sub>4</sub>",
+    "formulaText": "CaSO4",
+    "name": "calcium sulfate",
+    "M": 136,
+    "perMetal": 1
+   }
+  },
+  "Mg": {
+   "HCl": {
+    "formulaHtml": "MgCl<sub>2</sub>",
+    "formulaText": "MgCl2",
+    "name": "magnesium chloride",
+    "M": 95,
+    "perMetal": 1
+   },
+   "H2SO4": {
+    "formulaHtml": "MgSO<sub>4</sub>",
+    "formulaText": "MgSO4",
+    "name": "magnesium sulfate",
+    "M": 120,
+    "perMetal": 1
+   }
+  },
+  "Al": {
+   "HCl": {
+    "formulaHtml": "AlCl<sub>3</sub>",
+    "formulaText": "AlCl3",
+    "name": "aluminium chloride",
+    "M": 133.5,
+    "perMetal": 1
+   },
+   "H2SO4": {
+    "formulaHtml": "Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>",
+    "formulaText": "Al2(SO4)3",
+    "name": "aluminium sulfate",
+    "M": 342,
+    "perMetal": 0.5
+   }
+  },
+  "Zn": {
+   "HCl": {
+    "formulaHtml": "ZnCl<sub>2</sub>",
+    "formulaText": "ZnCl2",
+    "name": "zinc chloride",
+    "M": 136,
+    "perMetal": 1
+   },
+   "H2SO4": {
+    "formulaHtml": "ZnSO<sub>4</sub>",
+    "formulaText": "ZnSO4",
+    "name": "zinc sulfate",
+    "M": 161,
+    "perMetal": 1
+   }
+  },
+  "Fe": {
+   "HCl": {
+    "formulaHtml": "FeCl<sub>2</sub>",
+    "formulaText": "FeCl2",
+    "name": "iron(II) chloride",
+    "M": 127,
+    "perMetal": 1
+   },
+   "H2SO4": {
+    "formulaHtml": "FeSO<sub>4</sub>",
+    "formulaText": "FeSO4",
+    "name": "iron(II) sulfate",
+    "M": 152,
+    "perMetal": 1
+   }
+  }
+ },
+ "oxides": {
+  "Zn": {
+   "formulaHtml": "ZnO",
+   "formulaText": "ZnO",
+   "M": 81,
+   "hPlus": 2,
+   "metalPerOxide": 1
+  },
+  "Mg": {
+   "formulaHtml": "MgO",
+   "formulaText": "MgO",
+   "M": 40,
+   "hPlus": 2,
+   "metalPerOxide": 1
+  },
+  "Al": {
+   "formulaHtml": "Al<sub>2</sub>O<sub>3</sub>",
+   "formulaText": "Al2O3",
+   "M": 102,
+   "hPlus": 6,
+   "metalPerOxide": 2
+  }
+ },
+ "kinetics": {
+  "HCl": {
+   "Ca": {
+    "kappa": 0.003
+   },
+   "Mg": {
+    "kappa": 0.001
+   },
+   "Al": {
+    "kappa": 0.0005,
+    "ind": 25
+   },
+   "Zn": {
+    "kappa": 0.00022
+   },
+   "Fe": {
+    "kappa": 0.0001
+   }
+  },
+  "H2SO4": {
+   "Ca": {
+    "kappa": 0.002,
+    "coatLimit": 0.4
+   },
+   "Mg": {
+    "kappa": 0.0009
+   },
+   "Al": {
+    "kappa": 0.0002,
+    "ind": 45
+   },
+   "Zn": {
+    "kappa": 0.0002
+   },
+   "Fe": {
+    "kappa": 0.00009
+   }
+  }
+ },
+ "obsShort": {
+  "Ca|HCl": "Ca tan rất nhanh, sủi bọt khí dữ dội, ống nghiệm nóng lên; dung dịch không màu",
+  "Ca|H2SO4": "Ca sủi bọt khí rồi chậm dần; có chất rắn màu trắng (CaSO<sub>4</sub>) bám quanh mẫu, dung dịch hơi đục",
+  "Mg|HCl": "Mg tan nhanh, sủi bọt khí mạnh, ống nghiệm nóng lên; dung dịch không màu",
+  "Mg|H2SO4": "Mg tan nhanh, sủi bọt khí mạnh, ống nghiệm nóng lên; dung dịch không màu",
+  "Al|HCl": "Ban đầu hầu như không có khí; sau một lúc bọt khí tăng dần, Al tan; dung dịch không màu",
+  "Al|H2SO4": "Ban đầu hầu như không có khí (lâu hơn trong HCl); sau đó bọt khí tăng dần, Al tan; dung dịch không màu",
+  "Zn|HCl": "Bọt khí thoát đều, Zn tan dần; dung dịch không màu",
+  "Zn|H2SO4": "Bọt khí thoát đều, Zn tan dần; dung dịch không màu",
+  "Fe|HCl": "Bọt khí nhỏ, thoát chậm, Fe tan dần; dung dịch chuyển dần sang màu lục nhạt",
+  "Fe|H2SO4": "Bọt khí nhỏ, thoát chậm, Fe tan dần; dung dịch chuyển dần sang màu lục nhạt",
+  "Cu|HCl": "Không có hiện tượng: Cu không tan, không có bọt khí",
+  "Cu|H2SO4": "Không có hiện tượng: Cu không tan, không có bọt khí"
+ },
+ "why": {
+  "Ca": "Ca đứng trước H trong dãy hoạt động hóa học và là kim loại rất mạnh nên nhường electron cho H<sup>+</sup> rất nhanh, phản ứng tỏa nhiều nhiệt (Ca còn tác dụng được với nước).",
+  "Mg": "Mg đứng trước H trong dãy hoạt động hóa học nên bị H<sup>+</sup> oxi hóa thành Mg<sup>2+</sup>, giải phóng H<sub>2</sub>; phản ứng tỏa nhiệt.",
+  "Al": "Al đứng trước H nên đẩy được H<sub>2</sub>, nhưng bề mặt Al có lớp Al<sub>2</sub>O<sub>3</sub> mỏng, bền. Acid phải hòa tan lớp oxide này trước (Al<sub>2</sub>O<sub>3</sub> + 6H<sup>+</sup> → 2Al<sup>3+</sup> + 3H<sub>2</sub>O, không sinh khí) nên lúc đầu chưa thấy bọt khí.",
+  "Zn": "Zn đứng trước H trong dãy hoạt động hóa học nên bị H<sup>+</sup> oxi hóa thành Zn<sup>2+</sup>; phản ứng xảy ra đều, chậm hơn Mg trong cùng điều kiện mô phỏng.",
+  "Fe": "Fe đứng trước H nên đẩy được H<sub>2</sub>. H<sup>+</sup> là chất oxi hóa yếu chỉ đưa Fe lên Fe<sup>2+</sup> (không lên Fe<sup>3+</sup>), muối Fe(II) làm dung dịch có màu lục nhạt.",
+  "Cu": "Cu đứng sau H trong dãy hoạt động hóa học; H<sup>+</sup> của acid loãng (HCl, H<sub>2</sub>SO<sub>4</sub> loãng) không oxi hóa được Cu nên không có phản ứng."
+ },
+ "whySpecial": {
+  "Ca|H2SO4": "CaSO<sub>4</sub> ít tan nên kết tủa thành lớp rắn bao quanh mẫu Ca, ngăn acid tiếp xúc với kim loại → phản ứng chậm dần và có thể dừng sớm dù Ca còn dư.",
+  "Al|H2SO4": "Trong cùng điều kiện, Al thường phản ứng chậm hơn với H<sub>2</sub>SO<sub>4</sub> loãng so với HCl vì ion Cl<sup>−</sup> phá lớp oxide hiệu quả hơn ion SO<sub>4</sub><sup>2−</sup>.",
+  "Zn|H2SO4": "Zn rất tinh khiết phản ứng với H<sub>2</sub>SO<sub>4</sub> loãng khá chậm; Zn thương phẩm có lẫn tạp chất thường phản ứng nhanh hơn."
+ },
+ "tfBank": {
+  "Ca": [
+   [
+    "Ca tác dụng với dung dịch HCl tạo CaCl<sub>2</sub> và khí H<sub>2</sub>.",
+    true,
+    "Ca + 2HCl → CaCl<sub>2</sub> + H<sub>2</sub>↑."
+   ],
+   [
+    "Ca tác dụng với H<sub>2</sub>SO<sub>4</sub> loãng tạo muối CaSO<sub>4</sub> tan tốt nên phản ứng xảy ra đều cho đến hết.",
+    false,
+    "CaSO<sub>4</sub> ít tan, kết tủa bao quanh mẫu Ca và cản trở phản ứng."
+   ],
+   [
+    "Ca còn tác dụng được với nước ở nhiệt độ thường.",
+    true,
+    "Ca + 2H<sub>2</sub>O → Ca(OH)<sub>2</sub> + H<sub>2</sub>↑."
+   ],
+   [
+    "Dung dịch CaCl<sub>2</sub> thu được có màu vàng nâu.",
+    false,
+    "CaCl<sub>2</sub> tan trong nước tạo dung dịch không màu."
+   ]
+  ],
+  "Mg": [
+   [
+    "Mg đứng trước H nên đẩy được H<sub>2</sub> ra khỏi dung dịch HCl và H<sub>2</sub>SO<sub>4</sub> loãng.",
+    true,
+    "Mg đứng trước H trong dãy hoạt động hóa học."
+   ],
+   [
+    "Phản ứng của Mg với acid là phản ứng tỏa nhiệt.",
+    true,
+    "Ống nghiệm nóng lên khi Mg tan."
+   ],
+   [
+    "Trong phản ứng, Mg bị khử thành Mg<sup>2+</sup>.",
+    false,
+    "Mg nhường electron nên bị oxi hóa thành Mg<sup>2+</sup>."
+   ],
+   [
+    "Khí thoát ra làm đục dung dịch calcium hydroxide (nước vôi trong).",
+    false,
+    "Khí là H<sub>2</sub>, không phản ứng với dung dịch calcium hydroxide (nước vôi trong) (khí làm đục dung dịch calcium hydroxide (nước vôi trong) là CO<sub>2</sub>)."
+   ]
+  ],
+  "Al": [
+   [
+    "Lúc đầu Al phản ứng ngay rất mạnh vì Al là kim loại hoạt động mạnh.",
+    false,
+    "Lớp Al<sub>2</sub>O<sub>3</sub> bảo vệ làm phản ứng khởi đầu chậm."
+   ],
+   [
+    "Acid hòa tan lớp Al<sub>2</sub>O<sub>3</sub> trước mà không giải phóng khí H<sub>2</sub>.",
+    true,
+    "Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O."
+   ],
+   [
+    "Muối thu được là AlCl<sub>3</sub> (với HCl) hoặc Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (với H<sub>2</sub>SO<sub>4</sub> loãng).",
+    true,
+    "Aluminium có hóa trị III trong muối."
+   ],
+   [
+    "Trong muối tạo thành, aluminium có hóa trị II.",
+    false,
+    "Aluminium có hóa trị III."
+   ]
+  ],
+  "Zn": [
+   [
+    "Khí thoát ra là H<sub>2</sub>, không màu, không mùi.",
+    true,
+    "Zn + 2H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub>↑."
+   ],
+   [
+    "Dung dịch thu được có màu xanh lam.",
+    false,
+    "Muối zinc tan cho dung dịch không màu (màu xanh lam là của ion Cu<sup>2+</sup>)."
+   ],
+   [
+    "Zn bị oxi hóa thành Zn<sup>2+</sup>.",
+    true,
+    "Zn → Zn<sup>2+</sup> + 2e."
+   ],
+   [
+    "Tăng nhiệt độ thì tốc độ phản ứng giảm.",
+    false,
+    "Tăng nhiệt độ làm tăng tốc độ phản ứng."
+   ]
+  ],
+  "Fe": [
+   [
+    "Fe tác dụng với HCl hoặc H<sub>2</sub>SO<sub>4</sub> loãng tạo muối iron(II).",
+    true,
+    "Fe + 2HCl → FeCl<sub>2</sub> + H<sub>2</sub>↑; Fe + H<sub>2</sub>SO<sub>4</sub> → FeSO<sub>4</sub> + H<sub>2</sub>↑."
+   ],
+   [
+    "Phản ứng tạo FeCl<sub>3</sub> hoặc Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>.",
+    false,
+    "H<sup>+</sup> chỉ oxi hóa Fe lên Fe<sup>2+</sup>."
+   ],
+   [
+    "Dung dịch sau phản ứng có màu lục nhạt.",
+    true,
+    "Ion Fe<sup>2+</sup> trong dung dịch có màu lục nhạt."
+   ],
+   [
+    "Fe đứng sau H trong dãy hoạt động hóa học.",
+    false,
+    "Fe đứng trước H nên phản ứng được."
+   ]
+  ],
+  "Cu": [
+   [
+    "Cu không phản ứng với HCl và H<sub>2</sub>SO<sub>4</sub> loãng vì đứng sau H trong dãy hoạt động hóa học.",
+    true,
+    "H<sup>+</sup> không oxi hóa được Cu."
+   ],
+   [
+    "Có bọt khí H<sub>2</sub> thoát ra chậm trên bề mặt Cu.",
+    false,
+    "Không có phản ứng nên không có khí."
+   ],
+   [
+    "Dung dịch chuyển sang màu xanh lam do tạo CuCl<sub>2</sub> hoặc CuSO<sub>4</sub>.",
+    false,
+    "Cu không tan trong acid loãng khi không có chất oxi hóa mạnh."
+   ],
+   [
+    "Không thể dùng Cu để điều chế H<sub>2</sub> từ dung dịch acid loãng.",
+    true,
+    "Cu không đẩy được H<sub>2</sub>; thường dùng Zn hoặc Fe."
+   ]
+  ]
+ },
+ "explainBank": {
+  "Ca": {
+   "right": [
+    "Ca đứng trước H trong dãy hoạt động hóa học nên đẩy được H<sub>2</sub>.",
+    "Phản ứng tỏa nhiều nhiệt nên ống nghiệm nóng lên."
+   ],
+   "wrong": [
+    "Ca đứng sau H nên không tác dụng với acid.",
+    "Khí thoát ra là O<sub>2</sub> từ nước.",
+    "Dung dịch có màu xanh vì tạo Ca<sup>2+</sup>."
+   ]
+  },
+  "Mg": {
+   "right": [
+    "Mg đứng trước H trong dãy hoạt động hóa học.",
+    "Mg nhường electron cho H<sup>+</sup> tạo Mg<sup>2+</sup> và H<sub>2</sub>."
+   ],
+   "wrong": [
+    "Mg đứng sau H nên không phản ứng.",
+    "Khí thoát ra là Cl<sub>2</sub> hoặc SO<sub>2</sub>.",
+    "Mg bị khử nên khối lượng thanh Mg tăng."
+   ]
+  },
+  "Al": {
+   "right": [
+    "Bề mặt aluminium có lớp Al<sub>2</sub>O<sub>3</sub> mỏng, bền, ngăn cách kim loại với acid.",
+    "Acid hòa tan Al<sub>2</sub>O<sub>3</sub> trước mà chưa sinh khí H<sub>2</sub>."
+   ],
+   "wrong": [
+    "Aluminium đứng sau hydrogen trong dãy hoạt động hóa học.",
+    "Phải đun nóng mạnh thì aluminium mới phản ứng được với acid loãng.",
+    "Khí đầu tiên thoát ra là hơi nước."
+   ]
+  },
+  "Zn": {
+   "right": [
+    "Zn đứng trước H trong dãy hoạt động hóa học.",
+    "Zn bị oxi hóa thành Zn<sup>2+</sup> còn H<sup>+</sup> bị khử thành H<sub>2</sub>."
+   ],
+   "wrong": [
+    "Zn bị khử thành Zn<sup>2+</sup>.",
+    "Dung dịch có màu lục nhạt vì tạo Zn<sup>3+</sup>.",
+    "Zn không tan vì đứng sau H."
+   ]
+  },
+  "Fe": {
+   "right": [
+    "Fe đứng trước H nên đẩy được H<sub>2</sub>.",
+    "H<sup>+</sup> chỉ oxi hóa Fe lên Fe<sup>2+</sup> nên dung dịch có màu lục nhạt."
+   ],
+   "wrong": [
+    "Fe bị oxi hóa lên Fe<sup>3+</sup> nên dung dịch màu vàng nâu.",
+    "Fe đứng sau H nên không phản ứng.",
+    "Sản phẩm khí là SO<sub>2</sub> với H<sub>2</sub>SO<sub>4</sub> loãng."
+   ]
+  },
+  "Cu": {
+   "right": [
+    "Cu đứng sau H trong dãy hoạt động hóa học.",
+    "Ion H<sup>+</sup> trong acid loãng không oxi hóa được Cu thành Cu<sup>2+</sup>."
+   ],
+   "wrong": [
+    "Cu bị thụ động hóa bởi lớp oxide dày nên không tan.",
+    "Acid loãng quá yếu nên không phản ứng với bất kì kim loại nào.",
+    "Cu tan nhưng muối copper tạo thành không màu."
+   ]
+  }
+ },
+ "series": [
+  {
+   "s": "K",
+   "n": "Potassium"
+  },
+  {
+   "s": "Na",
+   "n": "Sodium"
+  },
+  {
+   "s": "Ca",
+   "n": "Calcium"
+  },
+  {
+   "s": "Mg",
+   "n": "Magnesium"
+  },
+  {
+   "s": "Al",
+   "n": "Aluminium"
+  },
+  {
+   "s": "Zn",
+   "n": "Zinc"
+  },
+  {
+   "s": "Fe",
+   "n": "Iron"
+  },
+  {
+   "s": "Ni",
+   "n": "Nickel"
+  },
+  {
+   "s": "Sn",
+   "n": "Tin"
+  },
+  {
+   "s": "Pb",
+   "n": "Lead"
+  },
+  {
+   "s": "H",
+   "n": "Hydrogen"
+  },
+  {
+   "s": "Cu",
+   "n": "Copper"
+  },
+  {
+   "s": "Ag",
+   "n": "Silver"
+  },
+  {
+   "s": "Au",
+   "n": "Gold"
+  }
+ ],
+ "activitySeries": [
+  "K",
+  "Na",
+  "Ca",
+  "Mg",
+  "Al",
+  "Zn",
+  "Fe",
+  "Ni",
+  "Sn",
+  "Pb",
+  "H",
+  "Cu",
+  "Ag",
+  "Au"
+ ],
+ "predictObs": [
+  {
+   "id": "gasNow",
+   "label": "Có bọt khí thoát ra ngay khi cho kim loại vào acid"
+  },
+  {
+   "id": "gasLate",
+   "label": "Lúc đầu chưa thấy khí, một lúc sau mới có bọt khí"
+  },
+  {
+   "id": "dissolve",
+   "label": "Kim loại tan dần"
+  },
+  {
+   "id": "warm",
+   "label": "Ống nghiệm nóng lên rõ rệt (phản ứng tỏa nhiệt mạnh)"
+  },
+  {
+   "id": "color",
+   "label": "Dung dịch chuyển dần sang màu lục nhạt"
+  },
+  {
+   "id": "white",
+   "label": "Có chất rắn màu trắng bám quanh mẫu kim loại, dung dịch hơi đục"
+  },
+  {
+   "id": "blue",
+   "label": "Dung dịch chuyển sang màu xanh lam"
+  },
+  {
+   "id": "brown",
+   "label": "Xuất hiện kết tủa màu nâu đỏ"
+  },
+  {
+   "id": "none",
+   "label": "Không có hiện tượng gì"
+  }
+ ],
+ "predictReasons": [
+  {
+   "id": "series",
+   "label": "Vị trí của kim loại so với H trong dãy hoạt động hóa học"
+  },
+  {
+   "id": "look",
+   "label": "Màu sắc, độ cứng hoặc vẻ ngoài của kim loại"
+  },
+  {
+   "id": "weight",
+   "label": "Kim loại nặng hay nhẹ"
+  },
+  {
+   "id": "guess",
+   "label": "Em chưa chắc, đoán thử"
+  }
+ ],
+ "expect": {
+  "Ca": {
+   "HCl": {
+    "react": true,
+    "gasNow": true,
+    "gasLate": false,
+    "dissolve": true,
+    "warm": true,
+    "color": false,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": false
+   },
+   "H2SO4": {
+    "react": true,
+    "gasNow": true,
+    "gasLate": false,
+    "dissolve": null,
+    "warm": null,
+    "color": false,
+    "white": true,
+    "blue": false,
+    "brown": false,
+    "none": false
+   }
+  },
+  "Mg": {
+   "HCl": {
+    "react": true,
+    "gasNow": true,
+    "gasLate": false,
+    "dissolve": true,
+    "warm": true,
+    "color": false,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": false
+   },
+   "H2SO4": {
+    "react": true,
+    "gasNow": true,
+    "gasLate": false,
+    "dissolve": true,
+    "warm": true,
+    "color": false,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": false
+   }
+  },
+  "Al": {
+   "HCl": {
+    "react": true,
+    "gasNow": false,
+    "gasLate": true,
+    "dissolve": true,
+    "warm": null,
+    "color": false,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": false
+   },
+   "H2SO4": {
+    "react": true,
+    "gasNow": false,
+    "gasLate": true,
+    "dissolve": true,
+    "warm": null,
+    "color": false,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": false
+   }
+  },
+  "Zn": {
+   "HCl": {
+    "react": true,
+    "gasNow": true,
+    "gasLate": false,
+    "dissolve": true,
+    "warm": null,
+    "color": false,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": false
+   },
+   "H2SO4": {
+    "react": true,
+    "gasNow": true,
+    "gasLate": false,
+    "dissolve": true,
+    "warm": null,
+    "color": false,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": false
+   }
+  },
+  "Fe": {
+   "HCl": {
+    "react": true,
+    "gasNow": true,
+    "gasLate": false,
+    "dissolve": true,
+    "warm": null,
+    "color": true,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": false
+   },
+   "H2SO4": {
+    "react": true,
+    "gasNow": true,
+    "gasLate": false,
+    "dissolve": true,
+    "warm": null,
+    "color": true,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": false
+   }
+  },
+  "Cu": {
+   "HCl": {
+    "react": false,
+    "gasNow": false,
+    "gasLate": false,
+    "dissolve": false,
+    "warm": false,
+    "color": false,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": true
+   },
+   "H2SO4": {
+    "react": false,
+    "gasNow": false,
+    "gasLate": false,
+    "dissolve": false,
+    "warm": false,
+    "color": false,
+    "white": false,
+    "blue": false,
+    "brown": false,
+    "none": true
+   }
+  }
+ }
+}

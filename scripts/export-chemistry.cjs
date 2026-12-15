@@ -38,3 +38,6 @@ for (const m of metals) for (const a of acids) for (const massG of [0.5, 2]) for
 }
 fs.writeFileSync(path.join(__dirname, '..', 'src', 'core', '__golden__', 'chemistry-golden.json'), JSON.stringify(gold) + '\n');
 console.log(gold.reactions.length, gold.stoich.length, gold.sim.length);
+
+// S2.2: toan bo CL.data (gom ngan hang cau hoi, chuoi HTML) cho cac module chuyen nguyen van.
+fs.writeFileSync(path.join(__dirname, '..', 'src', 'data', 'legacy-data.json'), JSON.stringify(D, null, 1) + '\n');

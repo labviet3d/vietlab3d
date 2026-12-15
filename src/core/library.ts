@@ -249,3 +249,75 @@ export function format(it: LibraryItem): string {
     3: 'Video chuyên nghiệp và mô phỏng 2D/3D; học sinh không tự thực hiện.',
     4: 'Chỉ mô phỏng khoa học và hoạt ảnh; KHÔNG làm thí nghiệm trong lớp học.' }[it.level]
 }
+
+// ---- S2.2: HTML công thức và bộ câu hỏi của thư viện (chuyển từ legacy library.js) ----
+const esc = (s: unknown) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+export function speciesHtml(f: string): string {
+  let s = esc(f), ch = ''
+  const m = s.match(/\^(\d*)([+-])$/)
+  if (m) { ch = `<sup>${m[1]}${m[2] === '+' ? '+' : '−'}</sup>`; s = s.slice(0, m.index) }
+  s = s.replace(/_n/g, '<sub>n</sub>').replace(/([A-Za-z)\]])(\d+)/g, '$1<sub>$2</sub>').replace(/<sub>n<\/sub>/g, '<sub><i>n</i></sub>')
+  return s + ch
+}
+export function exprHtml(raw: string): string {
+  const fm = (t: string) => esc(t).replace(/\^(\d+)/g, '<sup>$1</sup>').replace(/([A-Za-z\]])(\d+)/g, '$1<sub>$2</sub>').replace(/_([A-Za-z]+)/g, '<sub>$1</sub>')
+  const m = raw.match(/^(.*?)@\((.*)\|(.*)\)\s*$/)
+  if (!m) return fm(raw)
+  return `${fm(m[1])}<span class="frac"><span class="num">${fm(m[2])}</span><span class="den">${fm(m[3])}</span></span>`
+}
+export function eqHtml(eq: ParsedEq): string {
+  if (eq.type === 'expr') return exprHtml(eq.raw)
+  const side = (a: Term[]) => a.map((x) => (x.coef > 1 ? `<span class="coef">${x.coef}</span>` : '') + speciesHtml(x.formula)).join(' + ')
+  const arrow = `<span class="arr${eq.cond ? ' has-cond' : ''}">${eq.cond ? `<span class="cond">${esc(eq.cond)}</span>` : ''}<span class="arrow">${eq.arrow}</span></span>`
+  return `${side(eq.lhs)} ${arrow} ${side(eq.rhs)}`
+}
+export function gcdReduced(eq: Extract<ParsedEq, { type: 'rxn' }>): boolean {
+  const g = (a: number, b: number): number => (b ? g(b, a % b) : a)
+  return eq.lhs.concat(eq.rhs).map((x) => x.coef).reduce(g, 0) === 1
+}
+
+export function shuffle<T>(arr: T[], seed: number): T[] { // xáo trộn có hạt giống (LCG của legacy)
+  const a = arr.slice()
+  let s = seed
+  const r = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296 }
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] }
+  return a
+}
+export function hash(str: string): number { let h = 7; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 1000003; return h }
+const firstSentence = (s: string) => String(s || '').split(/(?<=[.;])\s/)[0].replace(/\s+$/, '')
+export const levelOptions = () => ([1, 2, 3, 4] as HazardLevel[]).map((l) => ({ id: l, text: LEVELS[l].name }))
+
+/** 4 phương án hiện tượng: 1 đúng + 3 nhiễu từ phản ứng khác (bước "Dự đoán"). */
+export function phenOptions(it: LibraryItem, list: LibraryItem[]): { text: string; ok: boolean }[] {
+  const right = firstSentence(it.phen), seed = hash(it.code)
+  const pool = shuffle(list.filter((x) => x.code !== it.code && firstSentence(x.phen) !== right), seed).slice(0, 3)
+  return shuffle([{ text: right, ok: true }, ...pool.map((x) => ({ text: firstSentence(x.phen), ok: false }))], seed + 1)
+}
+
+export interface LibQuestion {
+  id: string; type: 'mcq' | 'num'; prompt: string; html?: boolean; explain: string
+  options?: { id: string; text: string }[]; answer: string | number
+}
+/** Bộ câu hỏi vận dụng của một thí nghiệm (3–4 câu). */
+export function questions(it: LibraryItem, list: LibraryItem[]): LibQuestion[] {
+  const qs: LibQuestion[] = [], seed = hash(it.code), lv = LEVELS[it.level]
+  qs.push({ id: `${it.code}-q1`, type: 'mcq', prompt: `Phản ứng “${it.name}” được xếp vào mức nguy hiểm nào?`,
+    options: levelOptions().map((o) => ({ id: String(o.id), text: o.text })), answer: String(it.level),
+    explain: `${lv.name}: ${lv.vi}${it.doc.risk?.[0] ? ` Cơ sở: ${it.doc.risk[0]}` : ''}` })
+  const po = phenOptions(it, list)
+  qs.push({ id: `${it.code}-q2`, type: 'mcq', prompt: `Hiện tượng nào mô tả đúng phản ứng “${it.name}”?`,
+    options: po.map((o, i) => ({ id: `o${i}`, text: o.text })), answer: `o${po.map((o) => o.ok).indexOf(true)}`,
+    explain: `${it.doc.macro ? `Vĩ mô: ${it.doc.macro} ` : ''}${it.doc.micro ? `Vi mô: ${it.doc.micro}` : ''}` })
+  const eq = it.eqs.map(parseEq).find((e): e is Extract<ParsedEq, { type: 'rxn' }> => e.type === 'rxn' && !check(e).skipped && gcdReduced(e))
+  if (eq) qs.push({ id: `${it.code}-q3`, type: 'num', prompt: `Tổng hệ số các chất trong phương trình (hệ số nguyên, tối giản): ${eqHtml(eq)}`, html: true, answer: sumCoef(eq),
+    explain: `Cộng tất cả hệ số: ${eq.lhs.concat(eq.rhs).map((x) => x.coef).join(' + ')} = ${sumCoef(eq)}.` })
+  const wrong = ['Tự làm thí nghiệm ở bàn học với lượng hóa chất bất kì', 'Trộn các hóa chất tùy ý để quan sát', 'Không cần xem cảnh báo, chỉ cần theo video']
+  qs.push({ id: `${it.code}-q4`, type: 'mcq', prompt: `Cách học nào PHÙ HỢP nhất với phản ứng “${it.name}”?`,
+    options: shuffle([{ id: 'ok', text: format(it) }, ...wrong.map((w, i) => ({ id: `w${i}`, text: w }))], seed + 2), answer: 'ok', explain: `${lv.name}. ${lv.vi}` })
+  return qs
+}
+/** Chấm một câu thư viện: 1 hoặc 0. */
+export function gradeLib(q: LibQuestion, val: unknown): 0 | 1 {
+  if (q.type === 'num') { const v = parseFloat(String(val).replace(',', '.')); return isFinite(v) && Math.abs(v - (q.answer as number)) < 1e-9 ? 1 : 0 }
+  return String(val) === String(q.answer) ? 1 : 0
+}
