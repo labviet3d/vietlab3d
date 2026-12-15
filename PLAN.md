@@ -72,3 +72,19 @@ Sau Demo Day (P1): B7 tài khoản thật và lớp học; B8 kho tri thức tro
 | Q10 | Demo Day 23/01 có cần tài khoản thật không (giả định hiện tại: không, dùng đăng nhập ẩn danh) | B0, B2 |
 | Q11 | Duyệt D9–D16 (phương án B) | toàn bộ backend |
 | Q12 | Pilot khi nào, quy mô, nhà trường có yêu cầu lưu dữ liệu trong nước; ngân sách tiền mặt mỗi tháng và ai giữ tài khoản thanh toán | P1 |
+
+## Sprint 3: 16–31/12/2026 (chủ dự án duyệt kế hoạch ngày 16/12)
+Mục tiêu: một bản demo chạy được trên trình duyệt thật, đủ 110 thí nghiệm có cảnh (2D), khoảng 10 cảnh 3D, mọi thứ dùng `src/core`. Brief: `briefs/s3-coder-1.md`, `briefs/s3-coder-2.md`.
+**D17 (chủ dự án chọn qua "tiến hành như kế hoạch")**: S2.d phương án lai: 2D cho cả 110, 3D cho ~10 cảnh phổ biến, máy yếu rơi về 2D. Chưa có FPS đo thật nên 3D là cam kết có điều kiện.
+**Cổng chưa duyệt, không làm:** S2.7 sandbox (Q7), đưa 57 mục dạy học vào repo công khai (Q2), mọi backend (Q9, Q11).
+
+| Mã | Việc | Chủ | Xong khi |
+|---|---|---|---|
+| S3.0 | Hợp nhất cục bộ `coder-2/s2-ui` vào nhánh mới `coder-1/s3-integration` (không push), chạy tsc/test/build | coder-1 | số thật; coder-2 rebase lên nhánh này |
+| S3.1 | Nối `computeReactionCore` + `VisualState` vào giao diện; bỏ phụ thuộc `src/engine` cũ ở đường chính; mở lại Cu + HNO₃ ở Thư viện | coder-2 (sau S3.0) | test + chạy được |
+| S3.2 | Luyện tập, Bài tính, bước 1 Dự đoán theo từng thẻ (API H3) | coder-2 | không còn câu mẫu Zn+HCl cố định |
+| S3.3 | Bộ vẽ 2D cho 110 thí nghiệm theo `scenes.json` (ưu tiên 22 cảnh nhiều bình sau) | coder-2 | ảnh chụp 110 cảnh, không lỗi console |
+| S3.4 | `ops-core` (thao tác ảo) | coder-1 | hồi quy so với legacy |
+| S3.5 | Chatbot tầng 1 nối giao diện chat client (FAQ + BM25, quay về FAQ khi lỗi); bộ đánh giá held-out ≥30 câu do người khác viết | coder-1 rồi coder-2 | số đo held-out, không chỉnh ngưỡng trên bộ đo |
+| S3.6 | 3D cho ~10 cảnh ống nghiệm/cốc, tái dùng bộ vẽ Lab; đo FPS thật nếu có GPU | coder-2 (từ 01/01) | số đo hoặc ghi rõ "chưa đo" |
+Hạn nội bộ: S3.0 xong 17/12; S3.1–S3.2 xong 19/12; S3.3 xong 31/12.
