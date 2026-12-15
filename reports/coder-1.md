@@ -1,6 +1,18 @@
-# coder-1 · S3.0 xong (đầu file); S3.4, S3.5 đang làm · bên dưới là báo cáo Sprint 2
-## S3.0 (2026-12-16)
-Nhánh coder-1/s3-integration = coder-1/s2-core + merge cục bộ coder-2/s2-ui. SHA merge 2b59cec. Không xung đột, không sửa vùng 2. Chạy lại: tsc --noEmit 0 lỗi; npm test 17 file, 90/90 đạt; npm run build đạt. Chưa push/PR.
+# coder-1 · Sprint 3: S3.0, S3.4, S3.5 xong · 2026-12-16
+Nhánh: coder-1/s3-integration   Commit cuối: c2be198 (+ commit báo cáo). Chưa push/PR.
+## Đã làm
+- S3.0 2b59cec: coder-1/s2-core + merge cục bộ coder-2/s2-ui, không xung đột. Sửa lỗi coder-2 báo (b6615af): .gitignore `legacy/` không neo làm src/core/legacy/*.ts không vào git; đã đổi `/legacy/` và commit. Kiểm trên checkout sạch: tsc 0 lỗi, test 93/93, build đạt.
+- S3.4 65fe664: ops-core chuyển sang src/core/legacy/opsCore.ts (+ sceneCore.ts: norm/merge/blend của scene.js). Hồi quy: lời giải chuẩn guided 110/110 quy trình và self 40/40 giống hệt legacy (kết quả, trạng thái, nhật ký, băm); 25 ca lỗi (dụng cụ sai, thao tác sai, free) giống hệt; hint, cleanupQ 5 mục. Chưa phủ: hold() vượt max, rò khí theo thời gian (leak), tick dài.
+- S3.5: src/chat/index.ts `ask(q): ChatReply` (đồng bộ, không mạng, lỗi → miss để UI quay về FAQ, cắt 500 ký tự). Kiểu ChatReply = answer|faq|refuse|miss.
+## Số liệu thật (chạy lại)
+- tsc --noEmit: 0 dòng lỗi. npm test:  Test Files 18 passed (18); Tests 95 passed (95); npm run build: ✓ built in 917ms;
+- Held-out tầng 1 (src/chat/heldout.ts; 37 câu = doc.question của mọi mục thứ 3, nguồn do tác giả bản HTML viết, không nằm trong chỉ mục; không chỉnh luật/ngưỡng sau khi đo): trúng top-1 11/37 (30%), trong top-3 14/37 (38%), TRẢ LỜI SAI 22/37 (59%), từ chối nhầm 1 (Tollens bị coi ngoài chủ đề), miss 0, FAQ 0. Dưới xa mục tiêu 70%. Nguyên nhân: nhiều câu là khái niệm/chung ("Vì sao dùng nhiệt độ vừa phải?") không có từ khóa; BM25 vẫn trả đoạn gần nhất vì MIN_SCORE=6 quá thấp. Bộ 20 câu cũ (20/20) và 8 câu held-out cũ (7/8) lạc quan, không dùng để báo tỉ lệ.
+## Thay đổi hợp đồng
+Không. (API chat ở src/chat/index.ts, không ở contract.ts.)
+## Chưa kiểm chứng
+Chưa có câu hỏi học sinh thật; bộ held-out nghiêng về câu giải thích. Đề xuất (không làm khi chưa được duyệt, vì chỉnh ngưỡng): nâng ngưỡng/ép ngữ cảnh thí nghiệm hiện tại để giảm trả lời sai, ưu tiên "miss" hơn trả lời sai; thêm FAQ cho câu khái niệm. ops-core và legacy ts-nocheck. Chưa thêm 57 mục teach, chưa làm S2.7 (theo yêu cầu).
+## Cần từ chủ dự án
+Chọn: giảm trả lời sai bằng cách nâng ngưỡng (ít trả lời hơn nhưng đúng hơn)? Q2, Q7 vẫn mở.
 
 # coder-1 · Sprint 2 · 2026-12-15 (S2.1, S2.2, S2.3, S2.5, S2.6 xong; S2.4, S2.7 chưa)
 Nhánh: coder-1/s2-core (worktree vietlab3d-coder-1)   Commit cuối: e6c7f43 (trước commit báo cáo; chưa push, chưa PR)
