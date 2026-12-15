@@ -10,7 +10,7 @@ import { Worksheet } from './worksheet'
 const LIB = raw as LibraryItem[]
 export const STEPS = ['Dự đoán', 'Quan sát', 'Giải thích', 'Kết nối', 'Vận dụng'] as const
 
-export function Steps({ item }: { item: LibraryItem }) {
+export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => void }) {
   const [step, setStep] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
   const [locked, setLocked] = useState(false)
@@ -44,7 +44,7 @@ export function Steps({ item }: { item: LibraryItem }) {
           {locked ? <p role="status">Đã khóa dự đoán. Chuyển sang bước Quan sát.</p> : <button type="submit" disabled={choice === null}>Khóa dự đoán</button>}
         </form>
       )}
-      {step === 1 && <Observe item={item} predicted={choice === null ? null : options[choice].ok} correctText={options.find((o) => o.ok)?.text ?? ''} />}
+      {step === 1 && <Observe item={item} onBench={onBench} predicted={choice === null ? null : options[choice].ok} correctText={options.find((o) => o.ok)?.text ?? ''} />}
       {step === 2 && <Explain item={item} />}
       {step === 3 && <Connect item={item} />}
       {step === 4 && <Apply item={item} />}
@@ -52,10 +52,11 @@ export function Steps({ item }: { item: LibraryItem }) {
   )
 }
 
-function Observe({ item, predicted, correctText }: { item: LibraryItem; predicted: boolean | null; correctText: string }) {
+function Observe({ item, predicted, correctText, onBench }: { item: LibraryItem; predicted: boolean | null; correctText: string; onBench?: () => void }) {
   return (
     <div>
       <Scene2D key={item.code} code={item.code} />
+      {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
       <p><strong>Hiện tượng:</strong> {item.phen}</p>
       {predicted !== null && <p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : `Dự đoán của em chưa khớp. Hiện tượng đúng: ${correctText}`}</p>}
     </div>

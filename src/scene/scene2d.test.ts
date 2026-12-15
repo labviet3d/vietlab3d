@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
-import { drawVessel } from './scene2d-draw'
-import { stateAt, stateAtStage, tagsAt, vesselCount, vesselKind } from './scene2d'
+import { drawScene } from './scene2d-draw'
+import { stateAt, stateAtStage, tagsAt, vesselCount } from './scene2d'
 
 const all = Object.entries(scenes as unknown as Record<string, Scene>)
-const ctx = new Proxy({}, { get: (_t, k) => (k === 'canvas' ? {} : () => undefined), set: () => true }) as unknown as CanvasRenderingContext2D
+const grad = { addColorStop: () => undefined }
+const fns: Record<string, unknown> = { createLinearGradient: () => grad, createRadialGradient: () => grad, measureText: () => ({ width: 10 }) }
+const ctx = new Proxy({}, { get: (_t, k) => fns[k as string] ?? (() => undefined), set: () => true }) as unknown as CanvasRenderingContext2D
 
 describe('scene2d', () => {
   it('cộng dồn các giai đoạn (legacy chỉ ghi phần đổi)', () => {
@@ -26,8 +28,7 @@ describe('scene2d', () => {
     const s = all[0][1]
     expect(tagsAt(s, 0).map((t) => t.text)).toEqual(['Cl₂: khí vàng lục'])
   })
-  it('vẽ mọi bình của 110 cảnh ở mọi giai đoạn không ném lỗi', () => {
-    for (const [code, s] of all) for (let i = 0; i < vesselCount(s); i++) for (const p of [0, 0.5, 1, 1.5, 2])
-      expect(() => drawVessel(ctx, vesselKind(s, i), stateAt(s, p, i), p), code).not.toThrow()
+  it('vẽ cả 110 cảnh ở mọi giai đoạn không ném lỗi', () => {
+    for (const [code, s] of all) for (const p of [0, 0.5, 1, 1.5, 2]) expect(() => drawScene(ctx, s, p, p), code).not.toThrow()
   })
 })

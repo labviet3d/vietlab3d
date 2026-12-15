@@ -60,9 +60,10 @@ export function Shell() {
           : open ? (
             <>
               <button type="button" className="back" onClick={() => setOpen(null)}>← Về thư viện</button>
-              {open.kind === 'bench' ? <Bench initial={open.initial} /> : <Steps key={open.item.code} item={open.item} />}
+              {open.kind === 'bench' ? <Bench initial={open.initial} /> : <Steps key={open.item.code} item={open.item}
+                  onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}
             </>
-          ) : <LibraryTab onOpen={(i: LibraryItem) => setOpen(BENCH_ITEMS[i.code] ? { kind: 'bench', initial: BENCH_ITEMS[i.code] } : { kind: 'steps', item: i })} onOpenBench={() => setOpen({ kind: 'bench' })} />}
+          ) : <LibraryTab onOpen={(i: LibraryItem) => setOpen({ kind: 'steps', item: i })} onOpenBench={() => setOpen({ kind: 'bench' })} />}
       </main>
     </div>
   )

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
-import { drawVessel, VESSEL_H, VESSEL_W } from './scene2d-draw'
-import { stateAt, tagsAt, vesselCount, vesselKind, vesselLabel } from './scene2d'
+import { drawScene, H, W } from './scene2d-draw'
+import { tagsAt, vesselCount, vesselLabel } from './scene2d'
 
 const SCENES = scenes as unknown as Record<string, Scene>
 export const STAGES = ['Trước phản ứng', 'Trong phản ứng', 'Sau phản ứng']
@@ -15,7 +15,7 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   const scene = SCENES[code]
   const [p, setP] = useState(0)
   const [playing, setPlaying] = useState(autoplay)
-  const canvases = useRef<(HTMLCanvasElement | null)[]>([])
+  const canvas = useRef<HTMLCanvasElement>(null)
   const clock = useRef(performance.now())
   const last = scene ? scene.ph.length - 1 : 0
 
@@ -24,10 +24,8 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
     let raf = 0
     const draw = (now: number) => {
       const sec = (now - clock.current) / 1000
-      for (let i = 0; i < vesselCount(scene); i++) {
-        const c = canvases.current[i]?.getContext('2d')
-        if (c) drawVessel(c, vesselKind(scene, i), stateAt(scene, p, i), sec)
-      }
+      const c = canvas.current?.getContext('2d')
+      if (c) drawScene(c, scene, p, sec)
       if (playing) raf = requestAnimationFrame(draw)
     }
     raf = requestAnimationFrame(draw)
@@ -56,13 +54,8 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   return (
     <div className="scene2d">
       <div className="vessels">
-        {Array.from({ length: n }, (_, i) => (
-          <figure key={i}>
-            <canvas ref={(el) => { canvases.current[i] = el }} width={VESSEL_W} height={VESSEL_H} role="img"
-              aria-label={`${vesselLabel(scene, i)} — ${STAGES[stage]}`} />
-            <figcaption>{vesselLabel(scene, i)}</figcaption>
-          </figure>
-        ))}
+        <canvas ref={canvas} width={W} height={H} role="img"
+          aria-label={`${Array.from({ length: n }, (_, i) => vesselLabel(scene, i)).join('; ')} — ${STAGES[stage]}`} />
       </div>
       <label className="timeline">Thời gian: <strong>{STAGES[stage]}</strong>
         <input type="range" min={0} max={last} step={0.01} value={p} onChange={(e) => { setPlaying(false); setP(e.currentTarget.valueAsNumber) }}

@@ -1,7 +1,7 @@
 import type { Scene, ScenePhase } from '../contract'
 
 /** Khóa trạng thái dạng chuỗi (không nội suy). Mọi khóa còn lại là số hoặc màu hex. */
-const CATEGORICAL = new Set(['sk', 'sp', 'flp', 'ck', 'tp'])
+const CATEGORICAL = new Set(['sk', 'sp', 'flp'])
 export type VesselState = Record<string, unknown>
 
 export const vesselCount = (s: Scene) => (Array.isArray(s.v) ? s.v.length : 1)
