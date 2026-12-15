@@ -5,6 +5,7 @@ export interface ReactionInput {
   experiment?: ExperimentId // default 'metal-hcl'. For cu-hno3-*: metal is Cu, acid kind/strength is FIXED by the id (no free mixing),
                             // cHCl and tempC are ignored, mZn = Cu mass (g), vHCl = acid volume (mL).
   compare?: boolean         // true + a cu-hno3-* id: render the dilute and the concentrated case side by side, same Cu mass and acid volume.
+  acid?: 'HCl' | 'H2SO4' // Sprint 2: mặc định 'HCl'; chỉ adapter lõi (src/core/adapter.ts) đọc
   metal?: MetalId // default 'Zn'. Cu = no reaction with dilute HCl (teaching case).
   form?: MetalForm // default 'granule'. Finer form = larger surface area = faster (qualitative).
   cHCl: number  // mol/L, 0.1-3
@@ -52,4 +53,16 @@ export interface LibraryItem {
   refs: string[]; kw: string; source: string
   kind: LibraryKind // legacy chỉ ghi ở 57 mục 'teach'; file JSON đã điền đủ cho 110 mục
   doc: LibraryDoc
+}
+
+// --- Sprint 2 (S2.1): trường trung tính, SONG SONG với nZn/znRemainingFrac (không xóa trường cũ). ---
+// ReactionInput.acid  : 'HCl' | 'H2SO4' (mặc định 'HCl'); metal có thêm 'Ca' | 'Al' khi dùng lõi (adapter src/core/adapter.ts).
+// ReactionState.progressAt(t) trả thêm: solidRemainingFrac (= znRemainingFrac), gasMl, rate (mol/s), heat, flags, phenomena.
+// ReactionState trả thêm: limitedBy, duration (giây mô phỏng thật), timeScale.
+export interface ReactionStateExt {
+  limitedBy?: 'metal' | 'acid' | 'both' | 'none' | 'coating'
+  duration?: number; timeScale?: number
+}
+export interface ProgressExt {
+  solidRemainingFrac?: number; gasMl?: number; rate?: number; heat?: number; phenomena?: string[]
 }

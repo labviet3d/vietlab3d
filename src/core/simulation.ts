@@ -12,13 +12,14 @@ export interface Tube {
   induction: number; rate: number; maxRate: number; heat: number
   flags: Partial<Record<'induction' | 'gas' | 'dissolve' | 'warm' | 'green' | 'white' | 'stalled', boolean>>
   tGas: number | null
+  rateScale: number // hệ số bề mặt/dạng mẫu nhân vào tốc độ (mặc định 1; ngoài mô hình legacy)
 }
 export type TubeParam = 'massG' | 'volMl' | 'conc' | 'tempC'
 
 export function createTube(id: string): Tube {
   return {
     id, metalId: null, massG: 0.5, acidId: null, volMl: 10, conc: 1.0, tempC: 25, status: 'empty', ended: null,
-    t: 0, nMetal0: 0, nMetal: 0, nAcid0: 0, nAcid: 0, nH2: 0, nSalt: 0, induction: 0, rate: 0, maxRate: 0, heat: 0, flags: {}, tGas: null,
+    t: 0, nMetal0: 0, nMetal: 0, nAcid0: 0, nAcid: 0, nH2: 0, nSalt: 0, induction: 0, rate: 0, maxRate: 0, heat: 0, flags: {}, tGas: null, rateScale: 1,
   }
 }
 
@@ -37,9 +38,9 @@ export function clear(t: Tube) { Object.assign(t, createTube(t.id)) }
 /** Về trạng thái "sẵn sàng": giữ hóa chất và thông số, xóa tiến trình. */
 export function reset(t: Tube) {
   if (!t.metalId && !t.acidId) return clear(t)
-  const { metalId, acidId, massG, volMl, conc, tempC } = t
+  const { metalId, acidId, massG, volMl, conc, tempC, rateScale } = t
   clear(t)
-  Object.assign(t, { metalId, acidId, massG, volMl, conc, tempC })
+  Object.assign(t, { metalId, acidId, massG, volMl, conc, tempC, rateScale })
   refreshStatus(t)
 }
 
@@ -81,7 +82,7 @@ export function step(t: Tube, dt: number) {
   const fReacted = (t.nMetal0 - t.nMetal) / t.nMetal0
   const coat = kin.coatLimit ? Math.max(0, 1 - fReacted / kin.coatLimit) : 1
   const surf = Math.pow(Math.max(t.nMetal * metal.M, 0.02), 2 / 3) // diện tích bề mặt tương đối ~ m^(2/3)
-  const r = kin.kappa * surf * hp * tf * coat // mol kim loại/s
+  const r = kin.kappa * surf * hp * tf * coat * t.rateScale // mol kim loại/s
 
   let dn = Math.min(r * dt, t.nMetal, (t.nAcid * acid.h) / metal.z)
   const dnPhys = dn // lượng theo động học, dùng cho tốc độ hiển thị
