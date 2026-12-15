@@ -24,3 +24,7 @@ export function normalizeQuery(q: string): string {
   return norm(s).replace(/[^a-z0-9()+\-\s]/g, ' ').replace(/\s+/g, ' ').trim()
 }
 export const tokens = (s: string): string[] => s.split(/\s+/).filter((w) => w.length > 1)
+
+// Từ chức năng tiếng Việt (đã bỏ dấu): không mang nội dung hóa học, bỏ khi tính độ phủ của câu hỏi.
+export const STOP = new Set('gi nao la co khong the sao vi tai ra duoc cua voi va cho thi se bi nhu khi nay do mot cac nhung hay hoac nen can phai o trong ma thu hien dang da roi lai het'.split(' '))
+export const contentTokens = (s: string): string[] => tokens(s).filter((w) => !STOP.has(w))

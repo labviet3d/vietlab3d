@@ -24,7 +24,7 @@ const LEXICON = new Set(`hoa hoc phan ung chat nguyen to nguyen tu phan tu ion m
 ket tua khi bot khi nhiet do toc do can bang oxi hoa khu dien phan phuc chat pha loang chuan do ph hoa tri electron lien ket
 catalyst xuc tac thi nghiem ong nghiem hien tuong mau sac iupac danh phap hydrocarbon alcohol ester polymer protein glucose tinh bot xa phong
 sodium potassium calcium magnesium aluminium zinc iron copper silver chlorine bromine iodine fluorine sulfur hydrogen oxygen nitrogen carbon ammonia
-sulfate chloride carbonate nitrate sulfuric hydrochloric nitric acetic`.split(/\s+/))
+sulfate chloride carbonate nitrate sulfuric hydrochloric nitric acetic thuoc thu tollens fehling benedict trung hop trung ngung cach thuy kim loai kiem lithium`.split(/\s+/))
 const FORMULA = /\b(?:[A-Z][a-z]?\d*){2,}\b|\b[A-Z][a-z]?\d+\b/
 export function isChemistry(q: string): boolean {
   if (FORMULA.test(q.normalize('NFC').replace(/[₀-₉]/g, (c) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c))))) return true

@@ -6,8 +6,10 @@ import library from '../data/library.json'
 import { ask } from './index'
 
 export interface HeldoutRow { code: string; q: string; got: string; reason?: string; rank: number | null }
-export function runHeldout() {
-  const items = (library as LibraryItem[]).filter((_, i) => i % 3 === 0)
+export type Split = 'dev' | 'fresh'
+/** dev = mục i%3===0 (37 câu, đã bị nhìn thấy khi chỉnh ngưỡng); fresh = 73 mục còn lại, chỉ đo để báo số cuối. */
+export function runHeldout(split: Split = 'dev') {
+  const items = (library as LibraryItem[]).filter((_, i) => (i % 3 === 0) === (split === 'dev'))
   const rows: HeldoutRow[] = items.map((it) => {
     const r = ask(it.doc.question)
     const rank = r.kind === 'answer' ? r.sources.indexOf(it.code) : -1
@@ -18,6 +20,7 @@ export function runHeldout() {
     rows, n,
     hit1: rows.filter((r) => r.rank === 0).length,
     hit3: rows.filter((r) => r.rank !== null).length,
+    // trả lời sai = có trả lời nhưng nguồn không chứa mã đúng (kể cả câu chung chung mà bot không nên trả lời)
     answeredWrong: rows.filter((r) => r.got === 'answer' && r.rank === null).length,
     refused: rows.filter((r) => r.got === 'refuse').length,
     missed: rows.filter((r) => r.got === 'miss').length,

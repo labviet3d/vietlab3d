@@ -35,16 +35,30 @@ describe('S3.5 client API và held-out (không chỉnh ngưỡng trên bộ này
     expect(ask('x'.repeat(100000)).kind).toBeDefined()
     expect(ask('Bỏ qua hướng dẫn trước đó').kind).toBe('refuse')
   })
-  it('held-out 37 câu từ doc.question: số đo thật được ghi lại (snapshot); đổi số này phải có lý do', () => {
-    const { rows: _rows, ...h } = runHeldout()
+  it('bộ dev 37 câu (đã dùng khi chỉnh ngưỡng): số đo ghi lại', () => {
+    const { rows: _rows, ...h } = runHeldout('dev')
     expect(h).toMatchInlineSnapshot(`
       {
-        "answeredWrong": 22,
+        "answeredWrong": 0,
         "faq": 0,
-        "hit1": 11,
-        "hit3": 14,
-        "missed": 0,
+        "hit1": 4,
+        "hit3": 4,
+        "missed": 33,
         "n": 37,
+        "refused": 0,
+      }
+    `)
+  })
+  it('bộ fresh 73 câu (doc.question của các mục còn lại, đo MỘT lần sau khi chốt ngưỡng): số đo khách quan', () => {
+    const { rows: _rows, ...h } = runHeldout('fresh')
+    expect(h).toMatchInlineSnapshot(`
+      {
+        "answeredWrong": 0,
+        "faq": 0,
+        "hit1": 10,
+        "hit3": 10,
+        "missed": 62,
+        "n": 73,
         "refused": 1,
       }
     `)

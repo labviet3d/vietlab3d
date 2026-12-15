@@ -15,6 +15,14 @@ export class BM25 {
     this.avg = this.len.reduce((a, b) => a + b, 0) / Math.max(1, docs.length)
   }
   has(t: string) { return this.df.has(t) }
+  private idf(t: string) { const N = this.tf.length, n = this.df.get(t) ?? 0; return Math.log(1 + (N - n + 0.5) / (n + 0.5)) }
+  /** Tỉ lệ khối lượng IDF của các token truy vấn có mặt trong đoạn `id` (token lạ tính idf lớn nhất → kéo tỉ lệ xuống). */
+  coverage(q: string[], id: number): number {
+    const uniq = [...new Set(q)]
+    let hit = 0, all = 0
+    for (const t of uniq) { const w = this.idf(t); all += w; if (this.tf[id].has(t)) hit += w }
+    return all ? hit / all : 0
+  }
   search(q: string[], limit = 5): Hit[] {
     const N = this.tf.length, out: Hit[] = []
     for (let i = 0; i < N; i++) {
