@@ -1,23 +1,18 @@
-# coder-1 · Sprint 1 · 2026-12-15
-Nhánh: coder-1/s1-core   Commit cuối: 1ff9fc4 (chưa push, chưa mở PR)
+# coder-1 · Sprint 2 (tạm: S2.1, S2.2 xong) · 2026-12-15
+Nhánh: coder-1/s2-core (worktree vietlab3d-coder-1, từ coder-1/s1-core)   Commit cuối: 3580ac9
 ## Đã làm
-- T1.1 xong: scripts/extract-legacy.py → legacy/js (36 khối, manifest.json; legacy/ ngoài git)
-- T1.2 xong: scripts/legacy-stats.cjs → src/core/__golden__/legacy-baseline.json (+ library-golden.json)
-- T1.4 xong (H1): src/data/library.json 110 mục + LibraryItem; test schema 3/3
-- T1.3 xong (H2): src/core/library.ts. Xuất: parseSpecies, parseEq, check, sumCoef, speciesUni, eqUni, norm, category, kindOf, haystack, chapNum, lessonIdx, sort, filter(list,{grade,chapter,lesson,level,kind,category,q}), tree, uniq, format, LEVELS, LESSON_ORDER. Chưa chuyển: HTML công thức, sinh câu hỏi (Sprint 2).
-- T1.5 xong: src/core/{reactions,simulation}.ts + src/data/chemistry.json (Ca,Mg,Al,Zn,Fe,Cu × HCl, H₂SO₄ loãng). Văn bản là Unicode, không HTML. Chưa chuyển phần ngân hàng câu hỏi/đúng-sai của data.js.
-- T1.6 xong: src/core/substance.ts (Substance, Metal, Acid, Base, Salt, Gas, Indicator, ReactionRule, MetalAcid, react). Test dựng bộ dữ liệu không có Al/H₂SO₄ rồi thêm bản ghi: ra 2Al + 3H2SO4 -> Al2(SO4)3 + 3H2, không thêm mã.
+- S2.1 xong (edd685d): src/core/visual.ts (createReaction, VisualState, progressAt, timeScaleFor), src/core/adapter.ts (computeReactionCore: thay thế được computeReaction của src/engine). src/engine KHÔNG đổi.
+- S2.2 xong (H3): chuyển nguyên văn grading/questions/calc-bank/util; API cho coder-2 ở src/core/legacy/: questions (TYPES, typeLabel, generate(type,opt), forTube, fromTube, compare, tubeTitle, labTasks), calcBank (forms, generate(i), example(i)), grading (grade(q,resp,ctx), gradeEquation, matchFill, parseEquation, store), util (U.seed/rand/fmt/parseNum/close, plainText); src/core/library.ts: questions(it,list), phenOptions, gradeLib, eqHtml, speciesHtml, exprHtml, shuffle, hash.
+- S2.3–S2.7: chưa
 ## Số liệu thật
-- npx tsc --noEmit: không lỗi. npm test: 10 file, 66/66 đạt (baseline trước sửa: 51/51). npm run build: đạt (587 module).
-- Đối chiếu legacy: 110 mục (53+57); 134 phương trình = 127 cân bằng + 7 bị bỏ qua + 0 sai (KHÔNG phải 134/134 kiểm tự động: 2 biểu thức K_C và 5 polymer/hệ số n, legacy cũng bỏ qua); 231 luật, 98 hạt, 52 hóa chất (số từ legacy, sandbox chưa chuyển).
-- Hồi quy: 12 cặp phản ứng, 432 stoich, 384 lần chạy mô phỏng đến cuối khớp legacy (sai số tương đối 1e-9).
+- tsc --noEmit: không lỗi. npm test: 12 file, 76/76 đạt. npm run build: đạt.
+- Hồi quy S2.2 (hạt giống cố định, JSON giống hệt): 60/60 câu hỏi (12 dạng × 5 hạt), 60/60 bài tính + 12/12 ví dụ mẫu, 120 kết quả chấm (đáp án đúng và sai; dạng "lab" bỏ qua vì có hàm), 7 phương trình viết tay, 8 bộ forTube/compare (4 cặp), 110/110 bộ L.questions. Không mục nào bị bỏ qua trừ "lab" (12 dạng × 5 hạt có 5 câu lab chỉ so JSON, không chạy check).
+- S2.1 hồi quy: 384/384 lần chạy mô phỏng khớp legacy (thời gian kết thúc, nH₂ cuối).
 ## Thay đổi hợp đồng
-Chỉ thêm LibraryKind, HazardLevel, HazardLabel, LibraryDoc, LibraryItem. Chưa đổi znRemainingFrac/nZn; đề xuất đổi tên khi coder-2 sẵn sàng.
-## File
-scripts/ (extract-legacy.py, legacy-stats.cjs, export-library.cjs, export-chemistry.cjs); src/core/ (library, substance, reactions, simulation, test, __golden__); src/data/ (library.json, chemistry.json, library.test.ts); src/contract.ts
+Chỉ thêm: ReactionInput.acid?, ReactionStateExt, ProgressExt (limitedBy, duration, timeScale; solidRemainingFrac, gasMl, rate, heat, phenomena). Giữ nguyên nZn/znRemainingFrac. Ánh xạ: nZn→nSolid (start.nSolid), znRemainingFrac→solidRemainingFrac (bằng nhau, đã test), limiting→limitedBy.
+## So bản cũ (src/engine) và lõi (9 ca Mg/Zn/Fe × 3 điều kiện)
+nH₂ tối đa lệch ≤1,3% (khối lượng mol nguyên vs chính xác); limiting khớp trên ca thử trừ khi hai bên cân bằng sát. Thời gian: lõi chạy giây mô phỏng thật (Mg 1 M 50 mL 1 g: 133 s; Zn: 326 s; Fe: 1007 s; ca 60 °C 3 M: 2–10 s), adapter nén về 18,6 s. Tỉ lệ thời gian Mg:Zn:Fe lõi ≈ 1:2,5:7,6, engine cũ dùng κ 4:1:0,4.
 ## Chưa kiểm chứng
-- Nội dung hóa học chưa giáo viên duyệt. Muối chưa có tên (legacy có name; luật chỉ sinh công thức và M). Chưa nối src/core với src/engine hay UI.
-- Mâu thuẫn engine cũ ↔ legacy (không chọn bên): khối lượng mol (engine 24,305/65,38/55,845/63,546; legacy 24/65/56/64); κ (engine tương đối Mg 4, Zn 1, Fe 0,4; legacy tuyệt đối 1e-3, 2,2e-4, 1e-4); engine chỉ có Mg/Zn/Fe/Cu + HCl, thời gian hoạt ảnh bị nén; legacy thêm Ca/Al, H₂SO₄ và thời gian cảm ứng Al, lớp CaSO₄.
-## Cần từ chủ dự án
-- Q2: 57 mục teach trong library.json lên repo công khai khi PR duyệt.
-- Chọn mô hình chuẩn: engine cũ hay legacy (khối lượng mol, κ) để hợp nhất vào src/core.
+Module chuyển nguyên văn dùng // @ts-nocheck (sinh bởi scripts/port-legacy.py); văn bản câu hỏi có thẻ <sub>/<sup> (render có làm sạch hoặc U.plainText). Adapter chưa nối vào UI. rate 0–1 của adapter là ngưỡng chọn tay.
+## Cần từ phiên khác
+Coder-2: đổi sang computeReactionCore khi sẵn sàng. Chưa có Q về nội dung 57 mục teach (Q2).
