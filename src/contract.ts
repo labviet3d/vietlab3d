@@ -66,3 +66,36 @@ export interface ReactionStateExt {
 export interface ProgressExt {
   solidRemainingFrac?: number; gasMl?: number; rate?: number; heat?: number; phenomena?: string[]
 }
+
+// --- Sprint 2 (S2.3, H4): cảnh, quy trình thao tác ảo, dụng cụ. Nguồn: src/data/{scenes,procs,apparatus}.json (110/110/33). ---
+/** Một giai đoạn cảnh (trước – trong – sau). Khóa dùng chung của bản legacy: lq màu lỏng, lv mức lỏng, gc/ga màu/độ đậm khí, sk/sc/sa/sp rắn, bb bọt, lamp đèn… Mọi khóa tùy chọn. */
+export type ScenePhase = Record<string, unknown> // cảnh nhiều bình (v là mảng): mỗi giai đoạn khóa '0','1','2' → ScenePhase của từng bình
+export interface Scene {
+  v: string | string[]             // kiểu cảnh: 'tube' | 'jar' | 'beaker' | 'flask' | 'burner' | 'reactor' | 'cell'; MẢNG khi cảnh có nhiều bình (22/110)
+  lab: string | string[]           // cùng độ dài với v
+  ph: ScenePhase[]                 // 3 giai đoạn (một số mục có ít hơn)
+  tags: [string, number, number, string][] // [nhãn, từ giai đoạn, đến giai đoạn, vị trí]
+  hood?: boolean; rc?: unknown; rl?: unknown; burette?: unknown; pin?: unknown
+}
+export interface ProcChem {
+  id: string; name: string; f: string // f: 'l' | 's' | 'g' | …
+  c?: string; hz: string; waste?: string
+  x?: boolean; msg?: string; safety?: boolean // x: chất gây nhiễu/không dùng
+}
+export interface ProcStep {
+  op: 'pour' | 'drop' | 'shake' | 'observe' | 'open' | 'ignite' | 'close' | 'spoon' | 'heat' | 'auto' | 'join' | 'bubble' | 'place' | 'power'
+  id: string; short: string; text: string; hint: string
+  set: Record<string, unknown>
+  chem?: string; v?: number; amt?: number | number[]; qual?: string; n?: number; warn?: string; early?: unknown; q?: unknown
+  [k: string]: unknown
+}
+export interface Proc {
+  chems: ProcChem[]; steps: ProcStep[]
+  need: [string, ...unknown[]][]   // dụng cụ cần: [id dụng cụ, …]
+  trap: unknown; rules: unknown; base?: unknown
+}
+export interface Apparatus {
+  id: string; vi: string; intl: string
+  svg: string                      // SVG nội tuyến của bản legacy
+  use: string; how: string; err: string; safe: string
+}

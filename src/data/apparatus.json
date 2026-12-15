@@ -1,0 +1,332 @@
+[
+ {
+  "id": "tube",
+  "vi": "Ống nghiệm",
+  "intl": "Test tube",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6v28a6 6 0 0 0 12 0V6\"/><path d=\"M16 6h16\"/><path d=\"M18 24h12\" stroke=\"#2f8fd6\"/></svg>",
+  "use": "Chứa và thực hiện phản ứng với lượng nhỏ hóa chất.",
+  "how": "Chỉ cho hóa chất vào khoảng 1/4 – 1/3 ống; giữ ống bằng kẹp hoặc đặt trên giá; khi đun, hơ đều rồi đun đáy ống, nghiêng khoảng 45°.",
+  "err": "Cho quá đầy; đun tập trung một chỗ; hướng miệng ống về phía người.",
+  "safe": "Miệng ống luôn hướng ra xa người và xa bạn bên cạnh. Ống nghiệm vỡ phải báo giáo viên, không tự nhặt bằng tay."
+ },
+ {
+  "id": "rack",
+  "vi": "Giá ống nghiệm",
+  "intl": "Test tube rack",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"18\" width=\"36\" height=\"5\"/><path d=\"M10 23v18M38 23v18M6 41h36M14 8v10M24 8v10M34 8v10\"/></svg>",
+  "use": "Giữ nhiều ống nghiệm thẳng đứng trên bàn.",
+  "how": "Đặt giá trên mặt bàn phẳng; cắm ống vào lỗ, không chất quá nhiều ống một bên.",
+  "err": "Đặt giá sát mép bàn; để ống chứa hóa chất nghiêng.",
+  "safe": "Không để giá sát mép bàn. Lau sạch khi dính hóa chất."
+ },
+ {
+  "id": "holder",
+  "vi": "Kẹp ống nghiệm",
+  "intl": "Test tube holder",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 42L30 14\"/><path d=\"M12 36l12-2 8-14M30 14l8-6M32 20l8-6\"/></svg>",
+  "use": "Cầm ống nghiệm khi đun nóng hoặc lắc.",
+  "how": "Kẹp ở khoảng 1/3 ống kể từ miệng; giữ chắc khi lắc.",
+  "err": "Kẹp gần đáy ống; kẹp quá lỏng làm rơi ống.",
+  "safe": "Không cầm trực tiếp ống đang nóng bằng tay."
+ },
+ {
+  "id": "stand",
+  "vi": "Giá sắt có kẹp",
+  "intl": "Retort stand with clamp",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 42h28M18 42V6M18 16h18\"/><rect x=\"32\" y=\"12\" width=\"8\" height=\"8\"/></svg>",
+  "use": "Giữ cố định ống nghiệm, bình cầu hoặc burette.",
+  "how": "Vặn chặt kẹp, kẹp vào thân dụng cụ ở vị trí chắc; điều chỉnh độ cao phù hợp với đèn cồn.",
+  "err": "Kẹp quá chặt làm nứt thủy tinh; để giá nghiêng.",
+  "safe": "Kiểm tra giá vững trước khi đun."
+ },
+ {
+  "id": "beaker",
+  "vi": "Cốc thủy tinh",
+  "intl": "Beaker",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 8v30a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V8\"/><path d=\"M10 8h28\" /><path d=\"M12 24h24\" stroke=\"#2f8fd6\"/></svg>",
+  "use": "Đựng, pha trộn, hòa tan, đun nóng lượng hóa chất lớn hơn ống nghiệm.",
+  "how": "Dùng vạch chia chỉ để ước lượng thể tích; khi đun phải đặt trên kiềng và lưới tản nhiệt.",
+  "err": "Dùng vạch cốc để đo chính xác thể tích; đun trực tiếp không có lưới.",
+  "safe": "Cốc nóng phải để nguội hoặc dùng kẹp gắp."
+ },
+ {
+  "id": "flask",
+  "vi": "Bình tam giác",
+  "intl": "Erlenmeyer (conical) flask",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 6h10M20 6v12L9 38a3 3 0 0 0 3 4h24a3 3 0 0 0 3-4L28 18V6\"/><path d=\"M14 32h20\" stroke=\"#2f8fd6\"/></svg>",
+  "use": "Chứa dung dịch khi chuẩn độ, phản ứng cần lắc.",
+  "how": "Lắc xoay tròn nhẹ để trộn; miệng hẹp hạn chế bắn.",
+  "err": "Lắc mạnh làm bắn dung dịch.",
+  "safe": "Nếu có hơi độc, thực hiện trong tủ hút."
+ },
+ {
+  "id": "cyl",
+  "vi": "Ống đong",
+  "intl": "Graduated cylinder",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 6h16M18 6v32M30 6v32M14 42h20M18 38h12M18 16h6M18 22h6M18 28h6\"/></svg>",
+  "use": "Đo thể tích chất lỏng gần đúng.",
+  "how": "Đặt trên mặt phẳng, đọc thể tích ở đáy khum, mắt ngang vạch.",
+  "err": "Đọc nghiêng mắt; đo trong khi cầm trên tay.",
+  "safe": "Không dùng để đun hay pha hóa chất tỏa nhiệt mạnh."
+ },
+ {
+  "id": "vflask",
+  "vi": "Bình định mức",
+  "intl": "Volumetric flask",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 4h6v14c8 3 11 10 11 16a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6c0-6 3-13 11-16V4z\"/><path d=\"M21 11h6\"/></svg>",
+  "use": "Pha dung dịch có thể tích chính xác.",
+  "how": "Hòa tan chất trong cốc trước, chuyển vào bình, thêm nước đến vạch.",
+  "err": "Hòa tan trực tiếp trong bình; không lắc đều sau khi định mức.",
+  "safe": "Không đun, không sấy bình định mức."
+ },
+ {
+  "id": "burette",
+  "vi": "Burette",
+  "intl": "Burette",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 4v32l4 8 4-8V4\"/><path d=\"M20 12h4M20 18h4M20 24h4M20 30h4\"/></svg>",
+  "use": "Nhỏ dung dịch chính xác từng giọt khi chuẩn độ.",
+  "how": "Tráng bằng dung dịch cần dùng, đuổi bọt khí ở đầu ống, đọc thể tích trước và sau khi nhỏ.",
+  "err": "Còn bọt khí ở đầu; không tráng burette; đọc sai mức khum.",
+  "safe": "Dùng phễu nhỏ khi rót dung dịch vào burette, không để tràn."
+ },
+ {
+  "id": "pipette",
+  "vi": "Pipet chia vạch",
+  "intl": "Graduated pipette",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 4h4v28l-2 10-2-10z\"/><path d=\"M22 12h4M22 18h4M22 24h4\"/></svg>",
+  "use": "Lấy một thể tích chất lỏng khá chính xác.",
+  "how": "Dùng quả bóp cao su để hút; không hút bằng miệng.",
+  "err": "Hút bằng miệng; chạm đầu pipet vào đáy bình.",
+  "safe": "Không bao giờ hút hóa chất bằng miệng."
+ },
+ {
+  "id": "dropper",
+  "vi": "Ống hút nhỏ giọt",
+  "intl": "Dropper (dropping pipette)",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12a4 4 0 0 1 8 0v8h-8z\"/><path d=\"M21 20h6v14l-3 8-3-8z\"/></svg>",
+  "use": "Nhỏ từng giọt hóa chất vào ống nghiệm.",
+  "how": "Bóp quả bóp, hút chất lỏng, nhỏ từng giọt ở độ cao vừa phải, không chạm thành ống.",
+  "err": "Để đầu ống chạm thành ống làm nhiễm bẩn; dùng chung một ống hút cho nhiều hóa chất.",
+  "safe": "Mỗi hóa chất một ống hút riêng; không đặt ống hút nằm ngang khi còn chất lỏng."
+ },
+ {
+  "id": "spoon",
+  "vi": "Thìa xúc hóa chất",
+  "intl": "Spatula / chemical spoon",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 42L28 22\"/><ellipse cx=\"34\" cy=\"16\" rx=\"8\" ry=\"5\" transform=\"rotate(-45 34 16)\"/></svg>",
+  "use": "Lấy hóa chất rắn dạng bột, hạt nhỏ.",
+  "how": "Dùng thìa sạch, khô; lấy lượng nhỏ; mỗi hóa chất một thìa.",
+  "err": "Dùng chung một thìa cho nhiều chất; lấy quá nhiều.",
+  "safe": "Không dùng tay lấy trực tiếp hóa chất rắn."
+ },
+ {
+  "id": "rod",
+  "vi": "Đũa thủy tinh",
+  "intl": "Glass rod",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 40L40 8\"/></svg>",
+  "use": "Khuấy trộn, dẫn chất lỏng khi rót, thử mẫu.",
+  "how": "Khuấy nhẹ theo một chiều, không chạm mạnh vào thành cốc.",
+  "err": "Khuấy mạnh làm vỡ cốc; dùng chung đũa cho nhiều dung dịch mà không rửa.",
+  "safe": "Đũa vỡ phải báo giáo viên."
+ },
+ {
+  "id": "lamp",
+  "vi": "Đèn cồn",
+  "intl": "Alcohol lamp",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 42h20l4-12H10z\"/><path d=\"M22 30v-6h4v6\"/><path d=\"M24 6c4 5 4 8 0 12-4-4-4-7 0-12z\" stroke=\"#e67e22\"/></svg>",
+  "use": "Đun nóng nhẹ khi cần thiết.",
+  "how": "Cồn chiếm khoảng 1/3 – 2/3 đèn; châm lửa bằng que diêm/bật lửa; tắt đèn bằng nắp, đậy kín.",
+  "err": "Châm đèn này từ đèn khác; thổi tắt; thêm cồn khi đèn đang cháy.",
+  "safe": "Không để vật dễ cháy gần đèn. Đèn đổ cháy: dùng khăn ướt hoặc cát dập, báo giáo viên ngay."
+ },
+ {
+  "id": "tripod",
+  "vi": "Kiềng ba chân và lưới tản nhiệt",
+  "intl": "Tripod with wire gauze",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 14h32M12 14l-4 26M36 14l4 26M10 24h28\"/></svg>",
+  "use": "Đỡ cốc, bình khi đun bằng đèn.",
+  "how": "Đặt lưới tản nhiệt lên kiềng; đặt cốc ở giữa lưới.",
+  "err": "Đun cốc trực tiếp không có lưới; kiềng không vững.",
+  "safe": "Kiềng và lưới còn rất nóng sau khi đun."
+ },
+ {
+  "id": "funnel",
+  "vi": "Phễu lọc và giấy lọc",
+  "intl": "Funnel with filter paper",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 8h32L28 24v16h-8V24z\"/></svg>",
+  "use": "Rót chất lỏng vào miệng hẹp, lọc tách chất rắn khỏi chất lỏng.",
+  "how": "Gấp giấy lọc, ép sát thành phễu, thấm ướt rồi rót dung dịch theo đũa thủy tinh.",
+  "err": "Rót đầy quá mép giấy lọc.",
+  "safe": "Dùng phễu sạch, khô để tránh phản ứng ngoài ý muốn."
+ },
+ {
+  "id": "dish",
+  "vi": "Chén sứ / bát sứ",
+  "intl": "Evaporating dish",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 22h32c0 10-7 16-16 16S8 32 8 22z\"/></svg>",
+  "use": "Cô cạn dung dịch, đốt chất lỏng dễ cháy lượng rất nhỏ.",
+  "how": "Đặt trên kiềng, đun đều, tắt đèn khi còn một ít dung dịch.",
+  "err": "Đun đến cạn khô gây bắn.",
+  "safe": "Chén sứ nóng lâu nguội."
+ },
+ {
+  "id": "crucible",
+  "vi": "Chén nung",
+  "intl": "Crucible",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 12h24l-4 26H16z\"/><path d=\"M10 12h28\"/></svg>",
+  "use": "Nung chất rắn ở nhiệt độ cao.",
+  "how": "Dùng kẹp chịu nhiệt gắp; để nguội trong bình hút ẩm.",
+  "err": "Đặt chén nóng lên bề mặt lạnh, ướt.",
+  "safe": "Chỉ giáo viên thực hiện khi cần nung nhiệt độ cao."
+ },
+ {
+  "id": "tongs",
+  "vi": "Kẹp gắp",
+  "intl": "Tongs",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 6l10 36M34 6L24 42\"/></svg>",
+  "use": "Gắp mẫu chất rắn (viên kim loại, mảnh vật liệu).",
+  "how": "Kẹp chắc; gắp nhẹ nhàng, không làm rơi vào dung dịch mạnh.",
+  "err": "Thả mạnh mẫu làm bắn dung dịch.",
+  "safe": "Không dùng tay gắp hóa chất rắn."
+ },
+ {
+  "id": "therm",
+  "vi": "Nhiệt kế",
+  "intl": "Thermometer",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"21\" y=\"4\" width=\"6\" height=\"30\" rx=\"3\"/><circle cx=\"24\" cy=\"38\" r=\"5\" fill=\"#d9342b\"/><path d=\"M24 14v22\" stroke=\"#d9342b\"/></svg>",
+  "use": "Đo nhiệt độ của dung dịch.",
+  "how": "Nhúng bầu nhiệt kế ngập trong chất lỏng, không chạm đáy hoặc thành; đợi ổn định rồi đọc.",
+  "err": "Dùng nhiệt kế để khuấy; để chạm đáy cốc.",
+  "safe": "Nhiệt kế vỡ: báo giáo viên, không tự thu dọn."
+ },
+ {
+  "id": "balance",
+  "vi": "Cân kỹ thuật",
+  "intl": "Technical balance",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 38h32l-4-10H12z\"/><path d=\"M14 28v-6h20v6M20 22v-8h8v8\"/></svg>",
+  "use": "Cân khối lượng hóa chất.",
+  "how": "Đặt giấy/cốc cân, chỉnh về 0 rồi mới cân chất; thao tác nhẹ.",
+  "err": "Đổ hóa chất trực tiếp lên đĩa cân.",
+  "safe": "Giữ cân sạch, khô; lau ngay hóa chất rơi vãi."
+ },
+ {
+  "id": "bottle",
+  "vi": "Bình tia nước cất",
+  "intl": "Wash bottle",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 18h16v22H16z\"/><path d=\"M20 18v-6h8v6M28 12l10-4\"/></svg>",
+  "use": "Tráng rửa dụng cụ, thêm nước cất.",
+  "how": "Bóp nhẹ để nước chảy thành tia nhỏ.",
+  "err": "Dùng nước máy thay nước cất khi cần nước cất.",
+  "safe": "Không dùng bình tia đựng hóa chất khác."
+ },
+ {
+  "id": "delivery",
+  "vi": "Nút cao su và ống dẫn khí",
+  "intl": "Stopper with delivery tube",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 12h10v10H8zM18 17h14c6 0 8 4 8 10v12\"/></svg>",
+  "use": "Dẫn khí từ bình điều chế/khí có sẵn vào ống nghiệm hoặc dung dịch.",
+  "how": "Lắp ống chắc vào nút; đầu ống ngập trong dung dịch khi sục khí; tháo ống ra khỏi dung dịch trước khi ngừng đun.",
+  "err": "Để dung dịch bị hút ngược; nút lắp lỏng gây rò rỉ khí.",
+  "safe": "Chỉ dùng nơi thoáng/tủ hút; tránh xa lửa khi dùng khí dễ cháy."
+ },
+ {
+  "id": "goggles",
+  "vi": "Kính bảo hộ và găng tay",
+  "intl": "Safety goggles and gloves",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18h36v8c0 5-4 8-9 8s-7-3-9-3-4 3-9 3-9-3-9-8z\"/></svg>",
+  "use": "Bảo vệ mắt và da khỏi hóa chất bắn, dính.",
+  "how": "Đeo trước khi lấy hóa chất; mặc áo choàng, buộc tóc gọn.",
+  "err": "Tháo kính khi vẫn còn đang làm thí nghiệm.",
+  "safe": "Luôn bắt buộc trong mọi thí nghiệm, kể cả thí nghiệm có hóa chất loãng."
+ },
+ {
+  "id": "bath",
+  "vi": "Cốc nước nóng (đun cách thủy)",
+  "intl": "Water bath",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 16v22a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V16\"/><path d=\"M10 16h28M18 6c0 3 3 3 0 7M26 4c0 3 3 3 0 9\" stroke=\"#e67e22\"/></svg>",
+  "use": "Đun nóng nhẹ, đều, an toàn hơn đun trực tiếp.",
+  "how": "Đặt ống nghiệm vào cốc nước nóng ~60–80 °C; không để nước vào ống.",
+  "err": "Đun trực tiếp bằng ngọn lửa mạnh khi chỉ cần đun nhẹ.",
+  "safe": "Cẩn thận bỏng nước nóng."
+ },
+ {
+  "id": "burner",
+  "vi": "Đèn khí / bếp gas",
+  "intl": "Gas burner",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 40h8V16h-8z\"/><path d=\"M14 42h20\"/><path d=\"M24 4c4 4 4 8 0 10-4-2-4-6 0-10z\" stroke=\"#4a8fe0\"/></svg>",
+  "use": "Cung cấp ngọn lửa mạnh khi cần đốt/nung (giáo viên thực hiện).",
+  "how": "Kiểm tra ống dẫn, mở van từ từ rồi mồi lửa ngay; tắt van sau khi dùng.",
+  "err": "Mở van lâu rồi mới tìm lửa (khí tích tụ); để lửa gần nơi có hơi dễ cháy.",
+  "safe": "Không có hóa chất dễ cháy gần ngọn lửa. Có bình chữa cháy, cát hoặc khăn ướt."
+ },
+ {
+  "id": "lighter",
+  "vi": "Bật lửa / que diêm dài",
+  "intl": "Lighter / long match",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"16\" y=\"18\" width=\"16\" height=\"22\" rx=\"3\"/><path d=\"M20 18v-6h8v6\"/><path d=\"M24 4c3 3 3 5 0 7-3-2-3-4 0-7z\" stroke=\"#e67e22\"/></svg>",
+  "use": "Châm đèn cồn, đèn khí.",
+  "how": "Châm lửa ở nơi thoáng, kề ngọn lửa sát miệng đèn.",
+  "err": "Để bật lửa gần hóa chất dễ cháy.",
+  "safe": "Chỉ dùng khi giáo viên cho phép; cất đi sau khi châm xong."
+ },
+ {
+  "id": "psu",
+  "vi": "Nguồn điện một chiều",
+  "intl": "DC power supply",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"14\" width=\"36\" height=\"22\" rx=\"3\"/><path d=\"M14 25h8M30 25h8M34 21v8\"/><circle cx=\"14\" cy=\"42\" r=\"2\"/><circle cx=\"34\" cy=\"42\" r=\"2\"/></svg>",
+  "use": "Cung cấp dòng điện một chiều để điện phân, mạ điện.",
+  "how": "Nối cực dương (+) với anode, cực âm (–) với cathode; chỉnh điện áp nhỏ (khoảng 3–6 V) rồi mới bật.",
+  "err": "Nối nhầm cực; để hai điện cực chạm nhau (đoản mạch).",
+  "safe": "Không chạm tay ướt vào dây dẫn; tắt nguồn trước khi chạm vào điện cực."
+ },
+ {
+  "id": "electrode",
+  "vi": "Điện cực (than chì, đồng, kẽm…)",
+  "intl": "Electrodes",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 6v32M34 6v32\"/><path d=\"M10 6h8M30 6h8\"/><path d=\"M10 38h8M30 38h8\" stroke=\"#e67e22\"/></svg>",
+  "use": "Dẫn dòng điện vào dung dịch (điện phân, pin điện hóa).",
+  "how": "Chọn điện cực đúng bản chất (trơ hay tham gia phản ứng); nhúng ngập một phần, không để hai điện cực chạm nhau.",
+  "err": "Dùng điện cực sai kim loại; để dây dẫn chạm dung dịch.",
+  "safe": "Rửa sạch điện cực bằng nước cất sau khi dùng."
+ },
+ {
+  "id": "voltmeter",
+  "vi": "Vôn kế",
+  "intl": "Voltmeter",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"24\" r=\"16\"/><path d=\"M24 24l8-8M16 30h16\"/><path d=\"M24 10v3M10 24h3M38 24h-3\"/></svg>",
+  "use": "Đo hiệu điện thế (suất điện động) của pin điện hóa.",
+  "how": "Mắc song song với hai điện cực; cực dương nối với cực dương của pin.",
+  "err": "Mắc nối tiếp vào mạch; đọc số khi chưa ổn định.",
+  "safe": "Kiểm tra dây dẫn không hở trước khi nối."
+ },
+ {
+  "id": "bridge",
+  "vi": "Cầu muối",
+  "intl": "Salt bridge",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 40V16a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v24\"/><path d=\"M16 16h16\" stroke=\"#2f8fd6\"/></svg>",
+  "use": "Nối hai nửa pin, cho ion di chuyển để trung hòa điện tích hai dung dịch.",
+  "how": "Dùng ống chữ U chứa dung dịch muối trơ (KNO₃, KCl…) bịt bằng bông/agar; nhúng hai đầu vào hai cốc.",
+  "err": "Để cầu muối khô; dùng muối tạo kết tủa với ion trong dung dịch.",
+  "safe": "Không để dung dịch muối của cầu chảy ra bàn."
+ },
+ {
+  "id": "conduct",
+  "vi": "Bộ thử độ dẫn điện (đèn + hai điện cực)",
+  "intl": "Conductivity tester",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"14\" r=\"8\"/><path d=\"M20 22v18M28 22v18M16 40h16\"/><path d=\"M24 4v-2M14 10l-2-2M34 10l2-2\" stroke=\"#e67e22\"/></svg>",
+  "use": "Kiểm tra dung dịch hoặc chất lỏng có dẫn điện hay không (có ion tự do).",
+  "how": "Nhúng hai điện cực vào chất cần thử, không để chạm nhau, rồi bật nguồn; đèn sáng nghĩa là dẫn điện.",
+  "err": "Quên rửa điện cực giữa các lần thử; hai điện cực chạm nhau.",
+  "safe": "Tắt nguồn trước khi lấy điện cực ra; không chạm vào điện cực khi có điện."
+ },
+ {
+  "id": "nichrome",
+  "vi": "Dây nichrome (hoặc que platinum)",
+  "intl": "Nichrome wire loop",
+  "svg": "<svg viewBox=\"0 0 48 48\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 42L34 10\"/><circle cx=\"36\" cy=\"8\" r=\"4\"/></svg>",
+  "use": "Đưa mẫu muối vào ngọn lửa để thử màu ngọn lửa.",
+  "how": "Nhúng đầu dây vào HCl rồi hơ trong lửa cho sạch trước mỗi mẫu; chấm mẫu rồi đưa vào phần lửa không màu.",
+  "err": "Không làm sạch dây giữa các mẫu nên lẫn màu của Na⁺.",
+  "safe": "Dây nóng đỏ không chạm tay; làm nguội trước khi cất."
+ }
+]

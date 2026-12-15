@@ -1,0 +1,4903 @@
+{
+ "HH10-HAL-001": {
+  "v": "jar",
+  "lab": "Bình khí Cl₂ có nước",
+  "ph": [
+   {
+    "lq": "#d9eef7",
+    "lv": 0.22,
+    "gc": "#c9d44a",
+    "ga": 0.85
+   },
+   {
+    "ga": 0.45,
+    "lq": "#e8efb8"
+   },
+   {
+    "ga": 0.12,
+    "lq": "#eef0a6",
+    "lv": 0.26
+   }
+  ],
+  "tags": [
+   [
+    "Cl₂: khí vàng lục",
+    0,
+    1,
+    "top"
+   ],
+   [
+    "Nước chlorine vàng nhạt",
+    1,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH10-HAL-002": {
+  "v": "jar",
+  "lab": "Bình khí Cl₂ + dung dịch NaOH",
+  "ph": [
+   {
+    "lq": "#e4f2f8",
+    "lv": 0.22,
+    "gc": "#c9d44a",
+    "ga": 0.85
+   },
+   {
+    "ga": 0.35,
+    "ht": 0.3
+   },
+   {
+    "ga": 0,
+    "ht": 0,
+    "lq": "#f3f3d8"
+   }
+  ],
+  "tags": [
+   [
+    "Cl₂ bị hấp thụ",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Nước Javel (tẩy màu)",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH10-HAL-003": {
+  "v": "jar",
+  "lab": "Bình khí Cl₂ (làm trong tủ hút)",
+  "hood": true,
+  "ph": [
+   {
+    "gc": "#c9d44a",
+    "ga": 0.85,
+    "sk": "wire",
+    "sc": "#8a8f98",
+    "sa": 0.9,
+    "sp": "hang"
+   },
+   {
+    "sc": "#e24a2b",
+    "gl": 1,
+    "sm": 0.85,
+    "smc": "#b5651d",
+    "ht": 0.6
+   },
+   {
+    "gl": 0,
+    "ht": 0,
+    "sm": 0.1,
+    "ga": 0.12,
+    "sc": "#7a3b1d",
+    "pc": "#8a3b1d",
+    "pa": 0.35
+   }
+  ],
+  "tags": [
+   [
+    "Sợi sắt xám",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Sắt nóng đỏ, khói nâu đỏ",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "FeCl₃ nâu đỏ bám thành bình",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH10-HAL-004": {
+  "v": "jar",
+  "lab": "Bình khí Cl₂ (làm trong tủ hút)",
+  "hood": true,
+  "ph": [
+   {
+    "gc": "#c9d44a",
+    "ga": 0.85,
+    "sk": "lump",
+    "sc": "#cfd4da",
+    "sa": 0.8,
+    "sp": "hang"
+   },
+   {
+    "fl": 1,
+    "flc": "#ffd23a",
+    "flp": "sol",
+    "gl": 0.5,
+    "glc": "#ffb347",
+    "sm": 0.9,
+    "smc": "#ffffff",
+    "ht": 0.8,
+    "sa": 0.5
+   },
+   {
+    "fl": 0,
+    "gl": 0,
+    "ht": 0,
+    "ga": 0,
+    "sa": 0,
+    "sm": 0.15,
+    "pc": "#f7f7f2",
+    "pa": 0.5
+   }
+  ],
+  "tags": [
+   [
+    "Na: mềm, ánh bạc",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Cháy sáng vàng, khói trắng NaCl",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Bột trắng NaCl, mất màu vàng lục",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH10-HAL-005": {
+  "v": "jar",
+  "lab": "Hỗn hợp H₂ + Cl₂ (mô phỏng sơ đồ)",
+  "hood": true,
+  "ph": [
+   {
+    "gc": "#c9d44a",
+    "ga": 0.6
+   },
+   {
+    "fs": 1,
+    "ga": 0.3,
+    "ht": 1
+   },
+   {
+    "fs": 0,
+    "ht": 0,
+    "ga": 0,
+    "sm": 0.8,
+    "smc": "#ffffff"
+   }
+  ],
+  "tags": [
+   [
+    "Hỗn hợp có thể nổ: chỉ xem mô phỏng",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "HCl: sương mù trắng với hơi ẩm",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH10-HAL-006": {
+  "v": "beaker",
+  "lab": "F₂ + nước (mô phỏng sơ đồ)",
+  "hood": true,
+  "ph": [
+   {
+    "lq": "#d9eef7",
+    "lv": 0.4,
+    "gc": "#e7edb0",
+    "ga": 0.4
+   },
+   {
+    "bb": 1,
+    "sm": 0.9,
+    "smc": "#ffffff",
+    "ht": 1,
+    "fs": 0.25
+   },
+   {
+    "bb": 0.1,
+    "sm": 0.2,
+    "ht": 0.2,
+    "fs": 0,
+    "lq": "#d6ecf3",
+    "ga": 0
+   }
+  ],
+  "tags": [
+   [
+    "Phản ứng mãnh liệt, tỏa nhiệt",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "HF (dung dịch) và O₂ thoát ra",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH10-HAL-007": {
+  "v": "tube",
+  "lab": "Thủy tinh + HF (mô phỏng sơ đồ)",
+  "hood": true,
+  "ph": [
+   {
+    "lq": "#dcefff",
+    "lv": 0.3
+   },
+   {
+    "et": 0.5,
+    "sm": 0.3,
+    "smc": "#ffffff"
+   },
+   {
+    "et": 1,
+    "sm": 0
+   }
+  ],
+  "tags": [
+   [
+    "Thủy tinh trong suốt",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Bề mặt bị ăn mòn",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Vết khắc mờ; SiF₄ (khí)",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH10-HAL-008": {
+  "v": "tube",
+  "lab": "NaCl rắn + H₂SO₄ đặc",
+  "hood": true,
+  "ph": [
+   {
+    "sk": "powder",
+    "sc": "#f5f5f5",
+    "sa": 0.5,
+    "lq": "#e8e4d0",
+    "lv": 0.18
+   },
+   {
+    "lamp": 1,
+    "bb": 0.5,
+    "sm": 0.7,
+    "smc": "#ffffff"
+   },
+   {
+    "lamp": 0,
+    "bb": 0,
+    "sm": 0.2,
+    "sc": "#eeeeee"
+   }
+  ],
+  "tags": [
+   [
+    "NaCl rắn trắng",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Sủi khí HCl, khói trắng",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Còn lại NaHSO₄",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH10-HAL-009": {
+  "v": "tube",
+  "lab": "NaI + H₂SO₄ đặc",
+  "hood": true,
+  "ph": [
+   {
+    "sk": "powder",
+    "sc": "#f7f7f7",
+    "sa": 0.5,
+    "lq": "#f0eedc",
+    "lv": 0.2
+   },
+   {
+    "lq": "#6b3b1f",
+    "bb": 0.4,
+    "sm": 0.6,
+    "smc": "#7b3fa0",
+    "gc": "#7b3fa0",
+    "ga": 0.4
+   },
+   {
+    "lq": "#3a2230",
+    "pc": "#2b1b3a",
+    "pa": 0.5,
+    "ga": 0.3,
+    "sm": 0.2
+   }
+  ],
+  "tags": [
+   [
+    "Dung dịch nâu, hơi tím (I₂)",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "I₂ tím đen; mùi H₂S",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH10-HAL-010": {
+  "v": "flask",
+  "lab": "KMnO₄ + HCl đặc",
+  "hood": true,
+  "ph": [
+   {
+    "lq": "#7a1fa2",
+    "lv": 0.32
+   },
+   {
+    "lq": "#c79ad6",
+    "bb": 0.6,
+    "gc": "#c9d44a",
+    "ga": 0.5
+   },
+   {
+    "lq": "#f4e4ee",
+    "ga": 0.55,
+    "bb": 0.1
+   }
+  ],
+  "tags": [
+   [
+    "KMnO₄ tím",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Màu tím nhạt dần, khí Cl₂ vàng lục",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Gần không màu/hồng nhạt (Mn²⁺)",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH10-HAL-011": {
+  "v": "tube",
+  "lab": "Dung dịch NaBr + nước chlorine",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "lq": "#f3e6a0"
+   },
+   {
+    "lq": "#eca64a"
+   }
+  ],
+  "tags": [
+   [
+    "NaBr không màu",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Chuyển vàng",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Br₂ hòa tan: vàng – cam",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH10-NLH-012": {
+  "v": "burner",
+  "lab": "Khí butane cháy",
+  "ph": [
+   {},
+   {
+    "fl": 1,
+    "flc": "#4aa3ff",
+    "flp": "mouth",
+    "ht": 0.6
+   },
+   {
+    "fl": 0,
+    "ht": 0
+   }
+  ],
+  "tags": [
+   [
+    "Khí gas không màu",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Ngọn lửa xanh, tỏa nhiệt",
+    1,
+    1,
+    "top"
+   ]
+  ]
+ },
+ "HH10-NLH-013": {
+  "v": "tube",
+  "lab": "CaCO₃ nung",
+  "ph": [
+   {
+    "sk": "lump",
+    "sc": "#f1efe6",
+    "sa": 0.8,
+    "sp": "bottom"
+   },
+   {
+    "lamp": 1,
+    "gl": 0.35,
+    "glc": "#ff9a3c",
+    "ht": 0.5,
+    "gz": 0.7
+   },
+   {
+    "lamp": 0,
+    "gl": 0,
+    "ht": 0,
+    "gz": 0,
+    "sc": "#fbfbf5",
+    "sa": 0.55
+   }
+  ],
+  "tags": [
+   [
+    "Đá vôi trắng",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "CO₂ thoát ra (không màu)",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Chất rắn trắng CaO",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH10-TDPU-014": {
+  "v": "tube",
+  "lab": "Na₂S₂O₃ + H₂SO₄ loãng",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "ta": 0.5,
+    "tc": "#e9dd6a",
+    "gz": 0.4
+   },
+   {
+    "ta": 0.1,
+    "pc": "#e8dc3a",
+    "pa": 0.5,
+    "gz": 0.2
+   }
+  ],
+  "tags": [
+   [
+    "Đục dần, vàng nhạt",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "S lắng; khí SO₂ mùi hắc",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH11-CBHH-001": {
+  "v": "reactor",
+  "lab": "Tháp tổng hợp NH₃ (sơ đồ công nghiệp)",
+  "rc": [
+   "#5b7fd6",
+   "#9aa4ad",
+   "#2e9d62"
+  ],
+  "rl": [
+   "N₂",
+   "H₂",
+   "NH₃"
+  ],
+  "ph": [
+   {
+    "d1": 0.8,
+    "d2": 0.95,
+    "d3": 0
+   },
+   {
+    "d1": 0.55,
+    "d2": 0.65,
+    "d3": 0.4,
+    "ht": 0.6
+   },
+   {
+    "d1": 0.45,
+    "d2": 0.5,
+    "d3": 0.5
+   }
+  ],
+  "tags": [
+   [
+    "t° cao, p cao, xúc tác Fe",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Cân bằng động: còn cả N₂, H₂, NH₃",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH11-CBHH-002": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ngâm nước đá (hạ nhiệt)",
+   "Ngâm nước nóng (tăng nhiệt)"
+  ],
+  "ph": [
+   [
+    {
+     "gc": "#b5651d",
+     "ga": 0.6
+    },
+    {
+     "gc": "#b5651d",
+     "ga": 0.6
+    }
+   ],
+   [
+    {
+     "ga": 0.22
+    },
+    {
+     "ga": 0.95
+    }
+   ],
+   [
+    {},
+    {}
+   ]
+  ],
+  "tags": [
+   [
+    "Hỗn hợp nâu đỏ",
+    0,
+    0,
+    "top"
+   ],
+   [
+    "Hạ nhiệt: nhạt; tăng nhiệt: đậm",
+    1,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH11-NS-003": {
+  "v": "jar",
+  "lab": "N₂ + O₂ (tia lửa điện)",
+  "ph": [
+   {
+    "gz": 0.5
+   },
+   {
+    "spk": 1
+   },
+   {
+    "spk": 0,
+    "gz": 0,
+    "gc": "#b5651d",
+    "ga": 0.5
+   }
+  ],
+  "tags": [
+   [
+    "N₂, O₂ không màu",
+    0,
+    0,
+    "top"
+   ],
+   [
+    "Tia lửa điện",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "NO → NO₂ nâu đỏ",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH11-NS-004": {
+  "v": "jar",
+  "lab": "NO gặp không khí",
+  "ph": [
+   {
+    "gz": 0.6
+   },
+   {
+    "gz": 0,
+    "gc": "#b5651d",
+    "ga": 0.5
+   },
+   {
+    "ga": 0.9
+   }
+  ],
+  "tags": [
+   [
+    "NO không màu",
+    0,
+    0,
+    "top"
+   ],
+   [
+    "Hóa nâu đỏ (NO₂)",
+    1,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH11-NS-005": {
+  "v": "jar",
+  "lab": "NO₂ + O₂ + nước",
+  "ph": [
+   {
+    "gc": "#b5651d",
+    "ga": 0.8,
+    "lq": "#d9eef7",
+    "lv": 0.22
+   },
+   {
+    "ga": 0.4,
+    "lv": 0.34
+   },
+   {
+    "ga": 0.04,
+    "lq": "#e2f0f6",
+    "lv": 0.4
+   }
+  ],
+  "tags": [
+   [
+    "NO₂ nâu đỏ",
+    0,
+    0,
+    "top"
+   ],
+   [
+    "Hòa tan vào nước",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Dung dịch HNO₃",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH11-NS-006": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "NH₃ đặc (hơi bay)",
+   "HCl đặc (hơi bay)"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#e4f2f8",
+     "lv": 0.25
+    },
+    {
+     "lq": "#eaf3f6",
+     "lv": 0.25
+    }
+   ],
+   [
+    {
+     "sm": 0.8,
+     "smc": "#ffffff"
+    },
+    {
+     "sm": 0.8,
+     "smc": "#ffffff"
+    }
+   ],
+   [
+    {
+     "sm": 0.3,
+     "pc": "#ffffff",
+     "pa": 0.35
+    },
+    {
+     "sm": 0.3,
+     "pc": "#ffffff",
+     "pa": 0.35
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Hơi gặp nhau: khói trắng",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Tinh thể NH₄Cl bám thành bình",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH11-NS-007": {
+  "v": "tube",
+  "lab": "NH₃ + O₂ qua xúc tác Pt nóng",
+  "ph": [
+   {
+    "gz": 0.5,
+    "sk": "wire",
+    "sc": "#aab2bb",
+    "sa": 0.9,
+    "sp": "mid"
+   },
+   {
+    "gl": 1,
+    "glc": "#ff6a3a",
+    "gz": 0.6
+   },
+   {
+    "gl": 0.15,
+    "gz": 0,
+    "gc": "#b5651d",
+    "ga": 0.45
+   }
+  ],
+  "tags": [
+   [
+    "Xúc tác nóng đỏ",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "NO → NO₂ nâu",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH11-NS-008": {
+  "v": "tube",
+  "lab": "Cu + HNO₃ đặc",
+  "hood": true,
+  "ph": [
+   {
+    "sk": "lump",
+    "sc": "#c8663a",
+    "sa": 0.7,
+    "sp": "bottom",
+    "lq": "#eaf4f9",
+    "lv": 0.35
+   },
+   {
+    "bb": 1,
+    "gc": "#b5651d",
+    "ga": 0.9,
+    "lq": "#4da6c9",
+    "sa": 0.4
+   },
+   {
+    "ga": 0.55,
+    "bb": 0.2,
+    "lq": "#2d9bd3",
+    "sa": 0.1
+   }
+  ],
+  "tags": [
+   [
+    "Cu đỏ",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Khí NO₂ nâu đỏ sủi mạnh",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Dung dịch xanh lam",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH11-NS-009": {
+  "v": "tube",
+  "lab": "Cu + HNO₃ loãng",
+  "ph": [
+   {
+    "sk": "lump",
+    "sc": "#c8663a",
+    "sa": 0.7,
+    "sp": "bottom",
+    "lq": "#eaf4f9",
+    "lv": 0.35
+   },
+   {
+    "bb": 0.6,
+    "gz": 0.5,
+    "lq": "#a9d9ee",
+    "sa": 0.4
+   },
+   {
+    "gz": 0,
+    "gc": "#b5651d",
+    "ga": 0.35,
+    "bb": 0.15,
+    "lq": "#4da6c9",
+    "sa": 0.1
+   }
+  ],
+  "tags": [
+   [
+    "Sủi khí NO không màu",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "NO hóa nâu ở miệng ống; dung dịch xanh",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH11-NS-010": {
+  "v": "jar",
+  "lab": "S cháy trong O₂",
+  "hood": true,
+  "ph": [
+   {
+    "sk": "lump",
+    "sc": "#e8d33a",
+    "sa": 0.7,
+    "sp": "hang"
+   },
+   {
+    "fl": 1,
+    "flc": "#5aa7ff",
+    "flp": "sol",
+    "sm": 0.6,
+    "smc": "#f4f4f4",
+    "ht": 0.5
+   },
+   {
+    "fl": 0,
+    "ht": 0,
+    "sa": 0.1,
+    "sm": 0.3
+   }
+  ],
+  "tags": [
+   [
+    "S màu vàng",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Cháy lửa xanh",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "SO₂ không màu, mùi hắc",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH11-NS-011": {
+  "v": "reactor",
+  "lab": "Bộ chuyển hóa SO₂ → SO₃ (sơ đồ công nghiệp)",
+  "rc": [
+   "#d6c13a",
+   "#5b7fd6",
+   "#8e44ad"
+  ],
+  "rl": [
+   "SO₂",
+   "O₂",
+   "SO₃"
+  ],
+  "ph": [
+   {
+    "d1": 0.8,
+    "d2": 0.65,
+    "d3": 0
+   },
+   {
+    "d1": 0.45,
+    "d2": 0.4,
+    "d3": 0.45,
+    "ht": 0.5
+   },
+   {
+    "d1": 0.2,
+    "d2": 0.25,
+    "d3": 0.75
+   }
+  ],
+  "tags": [
+   [
+    "Xúc tác V₂O₅",
+    1,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH11-NS-012": {
+  "v": "beaker",
+  "lab": "SO₃ gặp ẩm (mô phỏng sơ đồ)",
+  "hood": true,
+  "ph": [
+   {
+    "gz": 0.6
+   },
+   {
+    "sm": 1,
+    "smc": "#ffffff",
+    "ht": 1,
+    "lq": "#e0eef5",
+    "lv": 0.2
+   },
+   {
+    "sm": 0.2,
+    "ht": 0.3,
+    "gz": 0
+   }
+  ],
+  "tags": [
+   [
+    "Gặp ẩm: mù trắng",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "H₂SO₄",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH11-NS-013": {
+  "v": "tube",
+  "lab": "Cu + H₂SO₄ đặc, đun nóng",
+  "hood": true,
+  "ph": [
+   {
+    "sk": "lump",
+    "sc": "#c8663a",
+    "sa": 0.7,
+    "sp": "bottom",
+    "lq": "#eee9d9",
+    "lv": 0.3
+   },
+   {
+    "lamp": 1,
+    "bb": 0.6,
+    "gz": 0.5,
+    "lq": "#6fb8cf"
+   },
+   {
+    "lamp": 0,
+    "bb": 0,
+    "gz": 0,
+    "lq": "#2d8fc0",
+    "sa": 0.2
+   }
+  ],
+  "tags": [
+   [
+    "Đun nóng: sủi khí SO₂",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Dung dịch xanh",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH11-NS-014": {
+  "v": "beaker",
+  "lab": "Đường + H₂SO₄ đặc",
+  "hood": true,
+  "ph": [
+   {
+    "sk": "powder",
+    "sc": "#f8f8f8",
+    "sa": 0.6
+   },
+   {
+    "sk": "foam",
+    "sc": "#6b3a14",
+    "sa": 0.5,
+    "sm": 0.5,
+    "smc": "#dddddd",
+    "ht": 0.5
+   },
+   {
+    "sc": "#111111",
+    "sa": 1,
+    "sm": 0.3
+   }
+  ],
+  "tags": [
+   [
+    "Đường trắng",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Hóa nâu rồi đen, phồng lên",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Khối carbon xốp; SO₂, CO₂",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH11-HC-015": {
+  "v": "burner",
+  "lab": "Khí methane cháy",
+  "ph": [
+   {},
+   {
+    "fl": 1,
+    "flc": "#4aa3ff",
+    "flp": "mouth",
+    "ht": 0.6
+   },
+   {
+    "fl": 0,
+    "ht": 0
+   }
+  ],
+  "tags": [
+   [
+    "Khí không màu, không mùi",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Mồi lửa: lửa xanh",
+    1,
+    1,
+    "top"
+   ]
+  ]
+ },
+ "HH11-HC-016": {
+  "v": "beaker",
+  "lab": "CaC₂ + nước",
+  "ph": [
+   {
+    "sk": "lump",
+    "sc": "#8a8f98",
+    "sa": 0.5,
+    "sp": "bottom",
+    "lq": "#d9eef7",
+    "lv": 0.4
+   },
+   {
+    "bb": 1,
+    "tc": "#e8e8e8",
+    "ta": 0.4,
+    "sa": 0.2
+   },
+   {
+    "bb": 0.1,
+    "ta": 0.6,
+    "sa": 0
+   }
+  ],
+  "tags": [
+   [
+    "CaC₂ xám",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Sủi khí C₂H₂ mạnh",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Huyền phù Ca(OH)₂",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH11-HC-017": {
+  "v": "tube",
+  "lab": "Dung dịch AgNO₃/NH₃ + C₂H₂",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "bb": 0.6,
+    "ta": 0.4,
+    "tc": "#e8d04a"
+   },
+   {
+    "bb": 0,
+    "ta": 0.1,
+    "pc": "#e8d04a",
+    "pa": 0.7
+   }
+  ],
+  "tags": [
+   [
+    "Sục C₂H₂: vẩn vàng",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Kết tủa vàng",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH11-HC-018": {
+  "v": "tube",
+  "lab": "Nước bromine + C₂H₄",
+  "ph": [
+   {
+    "lq": "#e8a23a",
+    "lv": 0.3
+   },
+   {
+    "bb": 0.6,
+    "lq": "#f0c77a"
+   },
+   {
+    "bb": 0,
+    "lq": "#f4f8fa"
+   }
+  ],
+  "tags": [
+   [
+    "Nước bromine nâu cam",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Sục C₂H₄",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Dung dịch mất màu",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH11-HC-019": {
+  "v": "tube",
+  "lab": "Benzene + Br₂ (xúc tác Fe)",
+  "hood": true,
+  "ph": [
+   {
+    "lq": "#d8601f",
+    "lv": 0.3
+   },
+   {
+    "sk": "powder",
+    "sc": "#555555",
+    "sa": 0.3,
+    "lq": "#e0a06a",
+    "bb": 0.5,
+    "sm": 0.4,
+    "smc": "#ffffff"
+   },
+   {
+    "lq": "#e8d2b8",
+    "bb": 0.1,
+    "sm": 0.1
+   }
+  ],
+  "tags": [
+   [
+    "Br₂ nâu đỏ trong benzene",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Mất màu, sủi HBr",
+    1,
+    1,
+    "top"
+   ]
+  ]
+ },
+ "HH11-HC-020": {
+  "v": "tube",
+  "lab": "Benzene + hỗn hợp acid (mô phỏng sơ đồ)",
+  "hood": true,
+  "ph": [
+   {
+    "lq": "#eef0f0",
+    "lv": 0.22,
+    "l2": "#ffffff",
+    "l2v": 0.1
+   },
+   {
+    "l2": "#f0d56a",
+    "l2v": 0.12,
+    "ht": 0.4
+   },
+   {
+    "l2": "#e8c83a",
+    "l2v": 0.14,
+    "ht": 0
+   }
+  ],
+  "tags": [
+   [
+    "Hai lớp chất lỏng",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Lớp dầu vàng: nitrobenzene",
+    1,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH11-ROH-021": {
+  "v": "tube",
+  "lab": "Ethanol + H₂SO₄ đặc (mô phỏng sơ đồ)",
+  "hood": true,
+  "ph": [
+   {
+    "lq": "#eef0f0",
+    "lv": 0.3
+   },
+   {
+    "lamp": 1,
+    "bb": 0.5,
+    "gz": 0.4,
+    "lq": "#d8cba8"
+   },
+   {
+    "lamp": 0,
+    "bb": 0,
+    "gz": 0,
+    "lq": "#c9b78a"
+   }
+  ],
+  "tags": [
+   [
+    "Đun nóng: sủi khí C₂H₄",
+    1,
+    1,
+    "top"
+   ]
+  ]
+ },
+ "HH11-ROH-022": {
+  "v": "tube",
+  "lab": "Phenol + nước bromine",
+  "ph": [
+   {
+    "lq": "#e6f0f4",
+    "lv": 0.3
+   },
+   {
+    "lq": "#f3d49a",
+    "ta": 0.5,
+    "tc": "#ffffff"
+   },
+   {
+    "pc": "#fbfbfb",
+    "pa": 0.6,
+    "ta": 0.1,
+    "lq": "#f1e2c4"
+   }
+  ],
+  "tags": [
+   [
+    "Kết tủa trắng xuất hiện",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Kết tủa lắng",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH11-CAR-023": {
+  "v": "tube",
+  "lab": "Thuốc thử Tollens + CH₃CHO",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "lamp": 0.6,
+    "ta": 0.3,
+    "tc": "#6b6b6b"
+   },
+   {
+    "lamp": 0,
+    "ta": 0,
+    "mir": 1
+   }
+  ],
+  "tags": [
+   [
+    "Đun nhẹ: tạo bạc",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Gương bạc bám thành ống",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-EST-001": {
+  "v": "tube",
+  "lab": "Acid + alcohol, H₂SO₄ đặc xúc tác",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "lamp": 0.5,
+    "bb": 0.15
+   },
+   {
+    "lamp": 0,
+    "bb": 0,
+    "l2": "#f3ecc8",
+    "l2v": 0.08
+   }
+  ],
+  "tags": [
+   [
+    "Đun nóng: có mùi thơm",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Lớp ester nổi trên mặt",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH12-EST-002": {
+  "v": "beaker",
+  "lab": "Chất béo + dung dịch kiềm",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3,
+    "l2": "#f1e6a8",
+    "l2v": 0.12
+   },
+   {
+    "lamp": 0.6,
+    "l2v": 0.06
+   },
+   {
+    "lamp": 0,
+    "l2": "#faf6e8",
+    "l2v": 0.1,
+    "lq": "#e5eef2"
+   }
+  ],
+  "tags": [
+   [
+    "Chất béo không tan",
+    0,
+    0,
+    "top"
+   ],
+   [
+    "Xà phòng tách lớp",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH12-CAB-003": {
+  "v": "beaker",
+  "lab": "Bông + hỗn hợp acid (mô phỏng sơ đồ)",
+  "hood": true,
+  "ph": [
+   {
+    "sk": "paper",
+    "sc": "#fafafa",
+    "sa": 0.7,
+    "lq": "#eef0f0",
+    "lv": 0.3
+   },
+   {
+    "lq": "#e8e4b0",
+    "sc": "#f4f0d0"
+   },
+   {
+    "sc": "#f4f0e0",
+    "sa": 0.6
+   }
+  ],
+  "tags": [
+   [
+    "Bông trắng",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Sản phẩm dễ cháy nổ: chỉ xem mô phỏng",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "HH12-NIT-004": {
+  "v": "tube",
+  "lab": "Aniline + nước bromine",
+  "ph": [
+   {
+    "lq": "#f3e9c8",
+    "lv": 0.3
+   },
+   {
+    "ta": 0.5,
+    "tc": "#ffffff"
+   },
+   {
+    "ta": 0.1,
+    "pc": "#fbfbfb",
+    "pa": 0.6
+   }
+  ],
+  "tags": [
+   [
+    "Kết tủa trắng",
+    1,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-POL-005": {
+  "v": "reactor",
+  "lab": "Trùng hợp ethylene (sơ đồ công nghiệp)",
+  "rc": [
+   "#5b7fd6",
+   "#9aa4ad",
+   "#2e9d62"
+  ],
+  "rl": [
+   "C₂H₄ (monomer)",
+   "",
+   "PE (polymer)"
+  ],
+  "ph": [
+   {
+    "d1": 0.9,
+    "d2": 0,
+    "d3": 0
+   },
+   {
+    "d1": 0.5,
+    "d3": 0.5,
+    "ht": 0.6
+   },
+   {
+    "d1": 0.1,
+    "d3": 0.9,
+    "ht": 0
+   }
+  ],
+  "tags": [
+   [
+    "Chất khơi mào, t°, p",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Hạt PE",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-POL-006": {
+  "v": "reactor",
+  "lab": "Trùng hợp vinyl chloride (sơ đồ công nghiệp)",
+  "rc": [
+   "#5b7fd6",
+   "#9aa4ad",
+   "#2e9d62"
+  ],
+  "rl": [
+   "CH₂=CHCl (monomer)",
+   "",
+   "PVC (polymer)"
+  ],
+  "ph": [
+   {
+    "d1": 0.9,
+    "d2": 0,
+    "d3": 0
+   },
+   {
+    "d1": 0.5,
+    "d3": 0.5,
+    "ht": 0.6
+   },
+   {
+    "d1": 0.1,
+    "d3": 0.9,
+    "ht": 0
+   }
+  ],
+  "tags": [
+   [
+    "Điều kiện công nghiệp",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Bột PVC trắng",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-POL-007": {
+  "v": "reactor",
+  "lab": "Trùng ngưng phenol – formaldehyde (sơ đồ)",
+  "rc": [
+   "#5b7fd6",
+   "#d6a23a",
+   "#2e9d62"
+  ],
+  "rl": [
+   "Phenol",
+   "HCHO",
+   "Nhựa PF"
+  ],
+  "ph": [
+   {
+    "d1": 0.8,
+    "d2": 0.8,
+    "d3": 0
+   },
+   {
+    "d1": 0.45,
+    "d2": 0.45,
+    "d3": 0.45,
+    "ht": 0.6
+   },
+   {
+    "d1": 0.15,
+    "d2": 0.15,
+    "d3": 0.8,
+    "ht": 0
+   }
+  ],
+  "tags": [
+   [
+    "Đun nóng, có xúc tác",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Nhựa PF + nước",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-DP-008": {
+  "v": "cell",
+  "lab": "Điện phân NaCl nóng chảy (sơ đồ)",
+  "ph": [
+   {
+    "lq": "#f4a742",
+    "lv": 0.45
+   },
+   {
+    "e": 1,
+    "b1": 1,
+    "b1c": "#c9d44a",
+    "b2": 0,
+    "ht": 0.6,
+    "pc": "#c9ced6",
+    "pa": 0.15
+   },
+   {
+    "pa": 0.3
+   }
+  ],
+  "tags": [
+   [
+    "Anode (+): khí Cl₂",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Cathode (–): Na lỏng",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH12-DP-009": {
+  "v": "cell",
+  "lab": "Điện phân dung dịch NaCl (có màng ngăn)",
+  "ph": [
+   {
+    "lq": "#e4f2f8",
+    "lv": 0.5,
+    "mb": 1
+   },
+   {
+    "e": 1,
+    "b1": 1,
+    "b1c": "#c9d44a",
+    "b2": 1,
+    "b2c": "#ffffff"
+   },
+   {
+    "lq": "#eef2d8"
+   }
+  ],
+  "tags": [
+   [
+    "Anode (+): Cl₂ vàng lục",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Cathode (–): H₂, dung dịch có NaOH",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH12-LK-010": {
+  "v": "cell",
+  "lab": "Điện phân Al₂O₃ nóng chảy trong criolit (sơ đồ)",
+  "ph": [
+   {
+    "lq": "#f2b25a",
+    "lv": 0.45
+   },
+   {
+    "e": 1,
+    "b1": 1,
+    "b1c": "#9aa0a6",
+    "ht": 0.6,
+    "pc": "#d3d7dd",
+    "pa": 0.15
+   },
+   {
+    "pa": 0.45
+   }
+  ],
+  "tags": [
+   [
+    "Anode (C): khí CO₂/CO",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Al lỏng ở đáy",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "HH12-IA-011": {
+  "v": "beaker",
+  "lab": "Na + nước",
+  "hood": true,
+  "ph": [
+   {
+    "lq": "#d9eef7",
+    "lv": 0.4,
+    "sk": "lump",
+    "sc": "#cfd4da",
+    "sa": 0.5,
+    "sp": "float"
+   },
+   {
+    "bb": 1,
+    "ht": 0.5,
+    "sa": 0.3
+   },
+   {
+    "sa": 0,
+    "bb": 0.1,
+    "ht": 0,
+    "lq": "#f2c1d7"
+   }
+  ],
+  "tags": [
+   [
+    "Na mềm, ánh bạc",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Chạy trên mặt nước, sủi khí H₂",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "NaOH làm hồng phenolphthalein",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-IIA-012": {
+  "v": "beaker",
+  "lab": "CaO + nước (tôi vôi)",
+  "ph": [
+   {
+    "sk": "lump",
+    "sc": "#f1efe6",
+    "sa": 0.6,
+    "sp": "bottom",
+    "lq": "#d9eef7",
+    "lv": 0.35
+   },
+   {
+    "st": 1,
+    "ht": 1,
+    "bb": 0.3,
+    "ta": 0.5,
+    "tc": "#f4f4f4"
+   },
+   {
+    "st": 0.2,
+    "ht": 0.3,
+    "ta": 0.7,
+    "sa": 0,
+    "pc": "#f7f7f2",
+    "pa": 0.4
+   }
+  ],
+  "tags": [
+   [
+    "Nước nóng, hơi nước",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Vôi tôi Ca(OH)₂",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-KLCT-013": {
+  "v": "tube",
+  "lab": "Cân bằng chromate ⇌ dichromate",
+  "ph": [
+   {
+    "lq": "#e6c91a",
+    "lv": 0.35
+   },
+   {
+    "lq": "#e87a1e"
+   },
+   {
+    "lq": "#e6c91a"
+   }
+  ],
+  "tags": [
+   [
+    "CrO₄²⁻ vàng",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Thêm acid: Cr₂O₇²⁻ da cam",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Thêm base: về vàng",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-KLCT-014": {
+  "v": "tube",
+  "lab": "Fe²⁺ + MnO₄⁻ (môi trường acid)",
+  "ph": [
+   {
+    "lq": "#d6e8c8",
+    "lv": 0.35
+   },
+   {
+    "lq": "#e9eee3"
+   },
+   {
+    "lq": "#f0cfe0"
+   }
+  ],
+  "tags": [
+   [
+    "Fe²⁺ lục nhạt",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Nhỏ KMnO₄: mất màu",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Dư 1 giọt: hồng nhạt",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-KLCT-015": {
+  "v": "tube",
+  "lab": "Cu²⁺ + NH₃",
+  "ph": [
+   {
+    "lq": "#8ec6e6",
+    "lv": 0.35
+   },
+   {
+    "pc": "#5aa7d6",
+    "pa": 0.6,
+    "ta": 0.4,
+    "tc": "#6bb5de"
+   },
+   {
+    "pa": 0,
+    "ta": 0,
+    "lq": "#1f5fbf"
+   }
+  ],
+  "tags": [
+   [
+    "Kết tủa xanh Cu(OH)₂",
+    1,
+    1,
+    "bottom"
+   ],
+   [
+    "NH₃ dư: tan, xanh lam đậm",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "HH12-LK-016": {
+  "v": "reactor",
+  "lab": "Lò cao luyện gang (sơ đồ công nghiệp)",
+  "rc": [
+   "#8a8f98",
+   "#9aa4ad",
+   "#c9ced6"
+  ],
+  "rl": [
+   "CO",
+   "",
+   "CO₂"
+  ],
+  "ph": [
+   {
+    "sk": "lump",
+    "sc": "#8a3b1d",
+    "sa": 0.6,
+    "sp": "bottom",
+    "d1": 0.6,
+    "d3": 0,
+    "d2": 0
+   },
+   {
+    "gl": 1,
+    "ht": 1,
+    "d1": 0.4,
+    "d3": 0.35,
+    "sc": "#b04a22"
+   },
+   {
+    "sc": "#8a3b1d",
+    "sa": 0.05,
+    "pc": "#d8dde4",
+    "pa": 0.35,
+    "gl": 0.5,
+    "d1": 0.2,
+    "d3": 0.5
+   }
+  ],
+  "tags": [
+   [
+    "Quặng oxide nâu đỏ",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Lò rất nóng",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Sắt nóng chảy",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH10-001": {
+  "v": "tube",
+  "lab": "Mg + nước nóng + phenolphthalein",
+  "ph": [
+   {
+    "lq": "#d9eef7",
+    "lv": 0.3
+   },
+   {
+    "sk": "wire",
+    "sc": "#c9ced6",
+    "sa": 0.9,
+    "sp": "mid",
+    "lamp": 1,
+    "bb": 0.35,
+    "bc": "#ffffff"
+   },
+   {
+    "lamp": 0,
+    "bb": 0.2,
+    "lq": "#f2a6c8"
+   }
+  ],
+  "tags": [
+   [
+    "Nước + phenolphthalein: không màu",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Bọt khí H₂ quanh dải Mg",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Dung dịch hồng (OH⁻)",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH10-002": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: thêm acid",
+   "Ống 2: thêm base dư"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "pc": "#f4f4ee",
+     "pa": 0.8,
+     "tc": "#f4f4ee",
+     "ta": 0.55
+    },
+    {
+     "pc": "#f4f4ee",
+     "pa": 0.8,
+     "tc": "#f4f4ee",
+     "ta": 0.55
+    }
+   ],
+   [
+    {
+     "pa": 0,
+     "ta": 0
+    },
+    {
+     "pa": 0,
+     "ta": 0
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Cả hai ống: Al(OH)₃ kết tủa keo trắng",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Ống 1 (HCl dư) và ống 2 (NaOH dư): kết tủa tan",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH10-003": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Nước",
+   "Hexane"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#d9eef7",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eef0ea",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "sk": "powder",
+     "sc": "#3b2f4a",
+     "sa": 0.2
+    },
+    {
+     "sk": "powder",
+     "sc": "#3b2f4a",
+     "sa": 0.2
+    }
+   ],
+   [
+    {
+     "lq": "#e6c27a",
+     "sa": 0.14
+    },
+    {
+     "lq": "#8e44ad",
+     "sa": 0
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1 (nước): vàng nâu nhạt, còn tinh thể I₂",
+    2,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2 (hexane): dung dịch tím, I₂ tan hết",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH10-004": {
+  "v": [
+   "beaker",
+   "beaker",
+   "beaker"
+  ],
+  "lab": [
+   "Nước cất",
+   "Dung dịch NaCl",
+   "Dung dịch đường"
+  ],
+  "ph": [
+   [
+    {
+     "el": 1,
+     "lq": "#d9eef7",
+     "lv": 0.35
+    },
+    {
+     "el": 1,
+     "lq": "#eaf4f9",
+     "lv": 0.35
+    },
+    {
+     "el": 1,
+     "lq": "#eef4f6",
+     "lv": 0.35
+    }
+   ],
+   [
+    {},
+    {
+     "bu": 0.6
+    },
+    {}
+   ],
+   [
+    {},
+    {
+     "bu": 1
+    },
+    {}
+   ]
+  ],
+  "tags": [
+   [
+    "Cốc 1 và 3: đèn không sáng (không có ion tự do)",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Cốc 2: đèn sáng (có ion Na⁺, Cl⁻)",
+    1,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH10-005": {
+  "v": "tube",
+  "lab": "Zn + dung dịch CuSO₄",
+  "ph": [
+   {
+    "lq": "#8ec6e6",
+    "lv": 0.3,
+    "sk": "lump",
+    "sc": "#aab0b8",
+    "sa": 0.5,
+    "sp": "bottom"
+   },
+   {
+    "lq": "#a9d5ea",
+    "sc": "#a8774f"
+   },
+   {
+    "lq": "#d7ebf3",
+    "sc": "#b5651d"
+   }
+  ],
+  "tags": [
+   [
+    "Zn xám bạc, dung dịch xanh lam",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Cu đỏ nâu bám trên Zn",
+    1,
+    2,
+    "bottom"
+   ],
+   [
+    "Dung dịch nhạt màu xanh",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH10-006": {
+  "v": "tube",
+  "lab": "Dây Cu + dung dịch AgNO₃",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "sk": "wire",
+    "sc": "#c8663a",
+    "sa": 0.9,
+    "sp": "hang",
+    "ck": 0.4,
+    "cc": "#d9dde2",
+    "lq": "#e1eff5"
+   },
+   {
+    "ck": 0.9,
+    "lq": "#c6e3f1"
+   }
+  ],
+  "tags": [
+   [
+    "Dây Cu đỏ, dung dịch không màu",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Ag trắng bạc bám dây",
+    2,
+    2,
+    "bottom"
+   ],
+   [
+    "Cu²⁺ xanh lam nhạt",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH10-007": {
+  "v": "tube",
+  "lab": "KMnO₄ + H₂SO₄ + H₂O₂",
+  "ph": [
+   {
+    "lq": "#7a1fa2",
+    "lv": 0.3
+   },
+   {
+    "lq": "#c79ad6",
+    "bb": 0.6,
+    "bc": "#ffffff"
+   },
+   {
+    "lq": "#f6f0f4",
+    "bb": 0.1
+   }
+  ],
+  "tags": [
+   [
+    "KMnO₄ tím",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Tím nhạt dần, bọt O₂",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Gần không màu (Mn²⁺)",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH10-008": {
+  "v": "tube",
+  "lab": "KI + H₂SO₄ + H₂O₂ + hồ tinh bột",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "lq": "#d9a441"
+   },
+   {
+    "lq": "#2b1b4a"
+   }
+  ],
+  "tags": [
+   [
+    "KI không màu",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "I₂: vàng nâu",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Xanh tím/xanh đen với tinh bột",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH10-009": {
+  "v": "beaker",
+  "lab": "Hòa tan NH₄NO₃",
+  "ph": [
+   {
+    "lq": "#d9eef7",
+    "lv": 0.4,
+    "tp": 25
+   },
+   {
+    "sk": "powder",
+    "sc": "#f5f5f5",
+    "sa": 0.3,
+    "tp": 20
+   },
+   {
+    "sa": 0,
+    "tp": 14
+   }
+  ],
+  "tags": [
+   [
+    "Nhiệt độ ban đầu khoảng 25 °C",
+    0,
+    0,
+    "top"
+   ],
+   [
+    "Nhiệt độ giảm: thu nhiệt",
+    1,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "DH10-010": {
+  "v": "beaker",
+  "lab": "Citric acid + NaHCO₃",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.4,
+    "tp": 25
+   },
+   {
+    "bb": 0.8,
+    "bc": "#ffffff",
+    "tp": 19
+   },
+   {
+    "bb": 0.2,
+    "bc": "#ffffff",
+    "tp": 15
+   }
+  ],
+  "tags": [
+   [
+    "Sủi bọt CO₂",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Nhiệt kế giảm: thu nhiệt",
+    1,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "DH10-011": {
+  "v": "beaker",
+  "lab": "HCl + NaOH",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3,
+    "tp": 25
+   },
+   {
+    "lv": 0.5,
+    "tp": 30,
+    "ht": 0.3
+   },
+   {
+    "tp": 32,
+    "ht": 0
+   }
+  ],
+  "tags": [
+   [
+    "Nhiệt độ ban đầu khoảng 25 °C",
+    0,
+    0,
+    "top"
+   ],
+   [
+    "Nhiệt độ tăng: tỏa nhiệt",
+    1,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "DH10-012": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "HCl loãng",
+   "HCl nồng độ lớn hơn"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "sk": "lump",
+     "sc": "#aab0b8",
+     "sa": 0.4,
+     "sp": "bottom",
+     "bb": 0.25,
+     "bc": "#ffffff"
+    },
+    {
+     "sk": "lump",
+     "sc": "#aab0b8",
+     "sa": 0.4,
+     "sp": "bottom",
+     "bb": 1,
+     "bc": "#ffffff"
+    }
+   ],
+   [
+    {
+     "sa": 0.3,
+     "bb": 0.2
+    },
+    {
+     "sa": 0.1,
+     "bb": 0.8
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: sủi chậm (nồng độ thấp)",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Ống 2: sủi nhanh (nồng độ cao)",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Ống 2: Zn tan nhiều hơn",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH10-013": {
+  "v": [
+   "beaker",
+   "beaker"
+  ],
+  "lab": [
+   "Nước lạnh",
+   "Nước ấm"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#d9eef7",
+     "lv": 0.4,
+     "tp": 10
+    },
+    {
+     "lq": "#d9eef7",
+     "lv": 0.4,
+     "tp": 45
+    }
+   ],
+   [
+    {
+     "sk": "lump",
+     "sc": "#f5f1e1",
+     "sa": 0.4,
+     "sp": "float",
+     "bb": 0.25,
+     "bc": "#ffffff"
+    },
+    {
+     "sk": "lump",
+     "sc": "#f5f1e1",
+     "sa": 0.4,
+     "sp": "float",
+     "bb": 1,
+     "bc": "#ffffff"
+    }
+   ],
+   [
+    {
+     "sa": 0.25,
+     "bb": 0.2
+    },
+    {
+     "sa": 0,
+     "bb": 0.15
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Cốc 1 (lạnh): sủi chậm",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Cốc 2 (ấm): sủi nhanh, mạnh",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Cốc 2: viên tan hết trước",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH10-014": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "CaCO₃ dạng cục",
+   "CaCO₃ dạng bột"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "sk": "lump",
+     "sc": "#f1efe6",
+     "sa": 0.5,
+     "sp": "bottom",
+     "bb": 0.2,
+     "bc": "#ffffff"
+    },
+    {
+     "sk": "powder",
+     "sc": "#f1efe6",
+     "sa": 0.45,
+     "bb": 1,
+     "bc": "#ffffff"
+    }
+   ],
+   [
+    {
+     "sa": 0.42,
+     "bb": 0.15
+    },
+    {
+     "sa": 0.1,
+     "bb": 0.5
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1 (cục): sủi chậm",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Ống 2 (bột): sủi nhanh, mạnh",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Ống 2: bột gần tan hết",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH10-015": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Chỉ có H₂O₂",
+   "H₂O₂ + MnO₂"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "bb": 0.05,
+     "bc": "#ffffff"
+    },
+    {
+     "sk": "powder",
+     "sc": "#3b3b3b",
+     "sa": 0.25,
+     "bb": 0.95,
+     "bc": "#ffffff"
+    }
+   ],
+   [
+    {
+     "bb": 0.03
+    },
+    {
+     "bb": 0.2
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: gần như không sủi",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Ống 2: sủi mạnh khí O₂",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Ống 2: MnO₂ còn nguyên",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH10-016": {
+  "v": [
+   "tube",
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "NaCl",
+   "NaBr",
+   "NaI"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "pc": "#f6f6f2",
+     "pa": 0.45,
+     "tc": "#f6f6f2",
+     "ta": 0.3
+    },
+    {
+     "pc": "#efe3a0",
+     "pa": 0.45,
+     "tc": "#efe3a0",
+     "ta": 0.3
+    },
+    {
+     "pc": "#e9d44a",
+     "pa": 0.45,
+     "tc": "#e9d44a",
+     "ta": 0.3
+    }
+   ],
+   [
+    {
+     "ta": 0
+    },
+    {
+     "ta": 0
+    },
+    {
+     "ta": 0
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1 (NaCl): AgCl↓ trắng",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2 (NaBr): AgBr↓ vàng nhạt",
+    1,
+    2,
+    "mid"
+   ],
+   [
+    "Ống 3 (NaI): AgI↓ vàng",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-001": {
+  "v": [
+   "tube",
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: đối chứng",
+   "Ống 2: thêm FeCl₃",
+   "Ống 3: thêm KSCN"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#efb4a6",
+     "lv": 0.28
+    },
+    {
+     "lq": "#efb4a6",
+     "lv": 0.28
+    },
+    {
+     "lq": "#efb4a6",
+     "lv": 0.28
+    }
+   ],
+   [
+    {},
+    {
+     "lq": "#d9695a"
+    },
+    {
+     "lq": "#d9695a"
+    }
+   ],
+   [
+    {},
+    {
+     "lq": "#b3261e"
+    },
+    {
+     "lq": "#b3261e"
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: màu không đổi (đối chứng)",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2: thêm Fe³⁺ → đỏ đậm",
+    1,
+    2,
+    "mid"
+   ],
+   [
+    "Ống 3: thêm SCN⁻ → đỏ đậm",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-002": {
+  "v": "tube",
+  "lab": "Nước có gas + quỳ tím",
+  "ph": [
+   {
+    "lq": "#e07090",
+    "lv": 0.35,
+    "bb": 0.15,
+    "bc": "#ffffff"
+   },
+   {
+    "lamp": 1,
+    "bb": 0.85
+   },
+   {
+    "lamp": 0,
+    "bb": 0.05,
+    "lq": "#8a6bb8"
+   }
+  ],
+  "tags": [
+   [
+    "Quỳ hóa hồng đỏ (có H⁺)",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Sủi bọt CO₂ mạnh",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Quỳ trở lại tím: CO₂ đã thoát ra",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH11-003": {
+  "v": [
+   "tube",
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: HCl",
+   "Ống 2: nước cất",
+   "Ống 3: NaOH"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#d9eef7",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "lq": "#d6453b"
+    },
+    {
+     "lq": "#7a63b8"
+    },
+    {
+     "lq": "#4d6fd1"
+    }
+   ],
+   [
+    {},
+    {},
+    {}
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: quỳ đỏ (acid)",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2: quỳ tím (trung tính)",
+    1,
+    2,
+    "mid"
+   ],
+   [
+    "Ống 3: quỳ xanh (base)",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-004": {
+  "v": [
+   "tube",
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "HCl 0,1 M",
+   "CH₃COOH 0,1 M",
+   "Nước cất"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#d9eef7",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "lq": "#e5453b"
+    },
+    {
+     "lq": "#f08a3b"
+    },
+    {
+     "lq": "#6fbf5a"
+    }
+   ],
+   [
+    {},
+    {},
+    {}
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: đỏ, pH ≈ 1",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2: cam, pH ≈ 3",
+    1,
+    2,
+    "mid"
+   ],
+   [
+    "Ống 3: lục, pH ≈ 7",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-005": {
+  "v": [
+   "tube",
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Na₂CO₃",
+   "NH₄Cl",
+   "NaCl"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "lq": "#4a5fc1"
+    },
+    {
+     "lq": "#f2b84b"
+    },
+    {
+     "lq": "#6fbf5a"
+    }
+   ],
+   [
+    {},
+    {},
+    {}
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: xanh tím (base)",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2: vàng cam (acid yếu)",
+    1,
+    2,
+    "mid"
+   ],
+   [
+    "Ống 3: lục (trung tính)",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-006": {
+  "v": "flask",
+  "lab": "Chuẩn độ HCl bằng NaOH",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "lq": "#f7d4e4"
+   },
+   {
+    "lq": "#f2b3d1"
+   }
+  ],
+  "tags": [
+   [
+    "HCl + phenolphthalein: không màu",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Màu hồng thoáng qua khi lắc",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Hồng nhạt bền: điểm kết thúc",
+    2,
+    2,
+    "mid"
+   ]
+  ],
+  "burette": true
+ },
+ "DH11-007": {
+  "v": [
+   "tube",
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: CuSO₄",
+   "Ống 2: FeCl₃",
+   "Ống 3: MgCl₂"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#8ec6e6",
+     "lv": 0.28
+    },
+    {
+     "lq": "#e8c15a",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "pc": "#4a86d9",
+     "pa": 0.6,
+     "tc": "#4a86d9",
+     "ta": 0.4
+    },
+    {
+     "pc": "#a0522d",
+     "pa": 0.6,
+     "tc": "#a0522d",
+     "ta": 0.4
+    },
+    {
+     "pc": "#ffffff",
+     "pa": 0.7,
+     "tc": "#ffffff",
+     "ta": 0.5
+    }
+   ],
+   [
+    {
+     "lq": "#d6e9f3",
+     "ta": 0
+    },
+    {
+     "lq": "#efe3c0",
+     "ta": 0
+    },
+    {
+     "ta": 0
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: Cu(OH)₂↓ xanh lam",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2: Fe(OH)₃↓ nâu đỏ",
+    1,
+    2,
+    "mid"
+   ],
+   [
+    "Ống 3: Mg(OH)₂↓ trắng",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-008": {
+  "v": "tube",
+  "lab": "NH₄Cl + NaOH, đun nhẹ",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3,
+    "sk": "strip",
+    "sc": "#8a6bb8",
+    "sa": 0.7
+   },
+   {
+    "lamp": 1,
+    "gz": 0.7,
+    "bb": 0.25,
+    "bc": "#ffffff"
+   },
+   {
+    "lamp": 0,
+    "gz": 0.4,
+    "bb": 0,
+    "sc": "#3d63d1"
+   }
+  ],
+  "tags": [
+   [
+    "Giấy quỳ tím ẩm",
+    0,
+    0,
+    "top"
+   ],
+   [
+    "Khí NH₃ thoát ra (mùi khai)",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Giấy quỳ chuyển xanh",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "DH11-009": {
+  "v": "tube",
+  "lab": "NH₃ + phenolphthalein + HCl",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "lq": "#f08fba"
+   },
+   {
+    "lq": "#eaf4f9"
+   }
+  ],
+  "tags": [
+   [
+    "NH₃: không màu",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Phenolphthalein hồng (môi trường base)",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "HCl trung hòa: mất màu hồng",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH11-010": {
+  "v": "tube",
+  "lab": "Fe + S, nung",
+  "ph": [
+   {
+    "sk": "powder",
+    "sc": "#9c9456",
+    "sa": 0.5
+   },
+   {
+    "lamp": 1,
+    "gl": 0.7,
+    "glc": "#ff6a3c",
+    "sm": 0.15,
+    "smc": "#e6e6d8"
+   },
+   {
+    "lamp": 0,
+    "gl": 0,
+    "sm": 0,
+    "sc": "#2a2a2a",
+    "sa": 0.45
+   }
+  ],
+  "tags": [
+   [
+    "Hỗn hợp Fe (xám) + S (vàng)",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Nóng đỏ, phản ứng tự lan",
+    1,
+    1,
+    "bottom"
+   ],
+   [
+    "FeS đen xám",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-011": {
+  "v": "tube",
+  "lab": "Na₂SO₄ + BaCl₂ + HCl",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "pc": "#ffffff",
+    "pa": 0.7,
+    "tc": "#ffffff",
+    "ta": 0.5
+   },
+   {
+    "ta": 0
+   }
+  ],
+  "tags": [
+   [
+    "Dung dịch Na₂SO₄ không màu",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "BaSO₄↓ trắng",
+    1,
+    1,
+    "bottom"
+   ],
+   [
+    "Kết tủa không tan trong HCl",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-012": {
+  "v": "tube",
+  "lab": "Nhiệt phân NH₄Cl",
+  "ph": [
+   {
+    "sk": "powder",
+    "sc": "#f6f6f2",
+    "sa": 0.5
+   },
+   {
+    "lamp": 1,
+    "sm": 0.7,
+    "smc": "#ffffff",
+    "gz": 0.3
+   },
+   {
+    "lamp": 0,
+    "sm": 0.25,
+    "sa": 0.2,
+    "gz": 0
+   }
+  ],
+  "tags": [
+   [
+    "NH₄Cl rắn trắng",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Khói trắng (NH₃ + HCl tái hợp)",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Chất rắn trắng lắng ở phần nguội",
+    2,
+    2,
+    "top"
+   ]
+  ]
+ },
+ "DH11-013": {
+  "v": "tube",
+  "lab": "C₂H₄ + dung dịch KMnO₄",
+  "ph": [
+   {
+    "lq": "#7a1fa2",
+    "lv": 0.3
+   },
+   {
+    "lq": "#a97fb8",
+    "bb": 0.6,
+    "bc": "#ffffff"
+   },
+   {
+    "lq": "#e3d6dc",
+    "bb": 0.1,
+    "pc": "#5a3a1e",
+    "pa": 0.4
+   }
+  ],
+  "tags": [
+   [
+    "KMnO₄ tím",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Tím nhạt dần khi sục C₂H₄",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "MnO₂↓ nâu đen, mất màu tím",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-014": {
+  "v": "beaker",
+  "lab": "Ethanol cháy (chén sứ minh họa)",
+  "ph": [
+   {
+    "lq": "#eef6f9",
+    "lv": 0.16
+   },
+   {
+    "fl": 1,
+    "flc": "#5aa8ff",
+    "flp": "sol",
+    "ht": 0.5,
+    "lv": 0.1
+   },
+   {
+    "fl": 0,
+    "ht": 0,
+    "lv": 0.02
+   }
+  ],
+  "tags": [
+   [
+    "Ethanol (không màu)",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Ngọn lửa xanh nhạt, tỏa nhiệt",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Ethanol đã cháy hết",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-015": {
+  "v": "tube",
+  "lab": "Ethanol + Na",
+  "ph": [
+   {
+    "lq": "#eef6f9",
+    "lv": 0.25
+   },
+   {
+    "sk": "lump",
+    "sc": "#d4d7dc",
+    "sa": 0.3,
+    "sp": "float",
+    "bb": 0.6,
+    "bc": "#ffffff"
+   },
+   {
+    "sa": 0.02,
+    "bb": 0.1
+   }
+  ],
+  "tags": [
+   [
+    "Ethanol khan",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Na nổi, sủi bọt H₂",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Na đã tan hết",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH11-016": {
+  "v": "tube",
+  "lab": "CuSO₄ + NaOH + glycerol",
+  "ph": [
+   {
+    "lq": "#8ec6e6",
+    "lv": 0.26
+   },
+   {
+    "pc": "#4a86d9",
+    "pa": 0.55,
+    "tc": "#4a86d9",
+    "ta": 0.35,
+    "lq": "#cfe6f2"
+   },
+   {
+    "pa": 0,
+    "ta": 0,
+    "lq": "#2f6fd1"
+   }
+  ],
+  "tags": [
+   [
+    "CuSO₄ xanh nhạt",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Cu(OH)₂↓ xanh lam",
+    1,
+    1,
+    "bottom"
+   ],
+   [
+    "Dung dịch xanh lam đậm",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH11-017": {
+  "v": "tube",
+  "lab": "CH₃CHO + Cu(OH)₂, đun cách thủy",
+  "ph": [
+   {
+    "lq": "#cfe6f2",
+    "lv": 0.3,
+    "pc": "#4a86d9",
+    "pa": 0.5
+   },
+   {
+    "lq": "#d9c76a",
+    "pc": "#a8863a",
+    "pa": 0.5
+   },
+   {
+    "lq": "#e8dcc0",
+    "pc": "#c8452c",
+    "pa": 0.6
+   }
+  ],
+  "tags": [
+   [
+    "Cu(OH)₂↓ xanh",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Chuyển màu khi đun",
+    1,
+    1,
+    "bottom"
+   ],
+   [
+    "Cu₂O↓ đỏ gạch",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-018": {
+  "v": "tube",
+  "lab": "CH₃COOH + CaCO₃",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.28
+   },
+   {
+    "sk": "powder",
+    "sc": "#f1efe6",
+    "sa": 0.4,
+    "bb": 0.8,
+    "bc": "#ffffff"
+   },
+   {
+    "sa": 0.12,
+    "bb": 0.15
+   }
+  ],
+  "tags": [
+   [
+    "Acetic acid không màu",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Sủi bọt CO₂",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "CaCO₃ tan dần",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH11-019": {
+  "v": "tube",
+  "lab": "CH₃COOH + quỳ + Mg",
+  "ph": [
+   {
+    "lq": "#d6453b",
+    "lv": 0.28
+   },
+   {
+    "sk": "wire",
+    "sc": "#c9ced6",
+    "sa": 0.9,
+    "sp": "mid",
+    "bb": 0.5,
+    "bc": "#ffffff"
+   },
+   {
+    "bb": 0.2,
+    "sa": 0.4
+   }
+  ],
+  "tags": [
+   [
+    "Quỳ đỏ (môi trường acid)",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Bọt khí H₂ quanh dải Mg",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Mg tan dần",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH12-001": {
+  "v": "tube",
+  "lab": "Ethyl acetate + NaOH + phenolphthalein",
+  "ph": [
+   {
+    "lq": "#f2a6c8",
+    "lv": 0.24,
+    "l2": "#f1eedd",
+    "l2v": 0.12
+   },
+   {
+    "ht": 0.3,
+    "lq": "#f6cfe0",
+    "l2v": 0.06
+   },
+   {
+    "ht": 0,
+    "lq": "#eaf4f9",
+    "l2v": 0
+   }
+  ],
+  "tags": [
+   [
+    "Lớp ester nổi trên dung dịch NaOH hồng",
+    0,
+    0,
+    "top"
+   ],
+   [
+    "Lớp ester nhỏ dần, màu hồng nhạt đi",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Một lớp đồng nhất, mất màu hồng",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH12-002": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: nước cất",
+   "Ống 2: nước cứng"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#d9eef7",
+     "lv": 0.28
+    },
+    {
+     "lq": "#d9eef7",
+     "lv": 0.28
+    }
+   ],
+   [
+    {},
+    {
+     "lq": "#eef0f2",
+     "ta": 0.65,
+     "tc": "#ffffff",
+     "pa": 0.4,
+     "pc": "#ffffff"
+    }
+   ],
+   [
+    {
+     "bb": 0.75,
+     "bc": "#ffffff"
+    },
+    {
+     "bb": 0.15,
+     "bc": "#ffffff"
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: nhiều bọt bền",
+    2,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2: vẩn đục, cặn trắng, ít bọt",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-003": {
+  "v": "tube",
+  "lab": "Glucose + Cu(OH)₂, đun cách thủy",
+  "ph": [
+   {
+    "lq": "#cfe6f2",
+    "lv": 0.3,
+    "pc": "#4a86d9",
+    "pa": 0.55
+   },
+   {
+    "lq": "#2f6fd1",
+    "pa": 0
+   },
+   {
+    "lq": "#e6dcc0",
+    "pc": "#c8452c",
+    "pa": 0.6
+   }
+  ],
+  "tags": [
+   [
+    "Cu(OH)₂↓ xanh lam",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Kết tủa tan: dung dịch xanh lam đậm",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Cu₂O↓ đỏ gạch khi đun",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-004": {
+  "v": "tube",
+  "lab": "Glucose + thuốc thử Tollens, đun cách thủy",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.28
+   },
+   {
+    "mir": 0.35
+   },
+   {
+    "mir": 0.9,
+    "lq": "#eceef0"
+   }
+  ],
+  "tags": [
+   [
+    "Thuốc thử Tollens trong suốt",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Thành ống bắt đầu mờ ánh bạc",
+    1,
+    1,
+    "bottom"
+   ],
+   [
+    "Lớp gương bạc phủ thành ống",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-005": {
+  "v": "tube",
+  "lab": "Thủy phân saccharose",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "lq": "#efeadb"
+   },
+   {
+    "lq": "#d9c98e",
+    "pc": "#c8452c",
+    "pa": 0.55
+   }
+  ],
+  "tags": [
+   [
+    "Dung dịch saccharose không màu",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Đã thủy phân và trung hòa (hết sủi bọt)",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Cu₂O↓ đỏ gạch",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-006": {
+  "v": "tube",
+  "lab": "Hồ tinh bột + dung dịch iodine",
+  "ph": [
+   {
+    "lq": "#eef0e6",
+    "lv": 0.3
+   },
+   {
+    "lq": "#4a3f9a"
+   },
+   {
+    "lq": "#f1eedc"
+   }
+  ],
+  "tags": [
+   [
+    "Hồ tinh bột trắng đục nhẹ",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Màu xanh tím đậm khi có iodine",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Đun: mất màu (khi nguội màu trở lại)",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH12-007": {
+  "v": [
+   "tube",
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: glycine",
+   "Ống 2: glutamic acid",
+   "Ống 3: lysine"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "lq": "#7a63b8"
+    },
+    {
+     "lq": "#e07090"
+    },
+    {
+     "lq": "#4d6fd1"
+    }
+   ],
+   [
+    {},
+    {},
+    {}
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: quỳ tím (gần trung tính)",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2: quỳ hồng (acid trội)",
+    1,
+    2,
+    "mid"
+   ],
+   [
+    "Ống 3: quỳ xanh (base trội)",
+    1,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-008": {
+  "v": "tube",
+  "lab": "Lòng trắng trứng + NaOH + CuSO₄ (biuret)",
+  "ph": [
+   {
+    "lq": "#ecd98a",
+    "lv": 0.3
+   },
+   {},
+   {
+    "lq": "#8e5bc8"
+   }
+  ],
+  "tags": [
+   [
+    "Dung dịch lòng trắng trứng vàng nhạt",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Thêm NaOH (chưa đổi màu)",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Màu tím đặc trưng của phức biuret",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH12-009": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: đun nhẹ",
+   "Ống 2: thêm acetic acid"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#ecd98a",
+     "lv": 0.28
+    },
+    {
+     "lq": "#ecd98a",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "ta": 0.5,
+     "tc": "#ffffff"
+    },
+    {}
+   ],
+   [
+    {
+     "ta": 0.85,
+     "tc": "#ffffff",
+     "lq": "#efece6"
+    },
+    {
+     "ta": 0.75,
+     "tc": "#ffffff",
+     "lq": "#efece6"
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: đục trắng khi đun (đông tụ)",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2: đục trắng khi thêm acid",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-010": {
+  "v": "beaker",
+  "lab": "PVA + borax: slime",
+  "ph": [
+   {
+    "lq": "#e6eef2",
+    "lv": 0.35
+   },
+   {
+    "ta": 0.45,
+    "tc": "#ffffff"
+   },
+   {
+    "lq": "#e3f1ee",
+    "lv": 0.08,
+    "ta": 0,
+    "sk": "lump",
+    "sc": "#6cc5b0",
+    "sa": 1,
+    "sp": "bottom"
+   }
+  ],
+  "tags": [
+   [
+    "Dung dịch PVA trong, nhớt nhẹ",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Thêm borax: dung dịch bắt đầu đặc",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Khối polymer dẻo (gel)",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-011": {
+  "v": [
+   "beaker",
+   "beaker"
+  ],
+  "lab": [
+   "Cốc 1: Zn | ZnSO₄",
+   "Cốc 2: Cu | CuSO₄"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.4,
+     "sk": "plate",
+     "sc": "#9aa3ab",
+     "sa": 0.7
+    },
+    {
+     "lq": "#8ec6e6",
+     "lv": 0.4,
+     "sk": "plate",
+     "sc": "#c7773d",
+     "sa": 0.7
+    }
+   ],
+   [
+    {
+     "vo": 1.1
+    },
+    {}
+   ],
+   [
+    {
+     "sa": 0.5
+    },
+    {
+     "ck": 0.55,
+     "cc": "#d08a52",
+     "lq": "#b9dcee"
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Cốc 1: Zn mòn dần (cực âm)",
+    2,
+    2,
+    "mid"
+   ],
+   [
+    "Cốc 2: Cu bám thêm (cực dương)",
+    2,
+    2,
+    "bottom"
+   ]
+  ],
+  "pin": true
+ },
+ "DH12-012": {
+  "v": "cell",
+  "lab": "Điện phân dung dịch CuSO₄",
+  "ph": [
+   {
+    "lq": "#8ec6e6",
+    "lv": 0.5
+   },
+   {
+    "e": 1,
+    "b1": 0.5,
+    "b1c": "#ffffff",
+    "ck": 0.3,
+    "cc": "#b5651d"
+   },
+   {
+    "e": 0,
+    "b1": 0,
+    "ck": 0.85,
+    "cc": "#b5651d",
+    "lq": "#cfe8f5"
+   }
+  ],
+  "tags": [
+   [
+    "Dung dịch CuSO₄ xanh lam",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Cực âm phủ Cu, cực dương sủi bọt O₂",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Cực âm dày thêm Cu; dung dịch nhạt màu",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH12-013": {
+  "v": "cell",
+  "lab": "Mạ đồng bằng điện phân",
+  "ph": [
+   {
+    "lq": "#8ec6e6",
+    "lv": 0.5,
+    "ac": "#b5651d"
+   },
+   {
+    "e": 1,
+    "ck": 0.3,
+    "cc": "#b5651d"
+   },
+   {
+    "e": 0,
+    "ck": 0.9,
+    "cc": "#b5651d"
+   }
+  ],
+  "tags": [
+   [
+    "Dung dịch CuSO₄, anode Cu",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Cu bám lên cực âm, không có khí",
+    1,
+    1,
+    "top"
+   ],
+   [
+    "Vật mạ phủ lớp đồng đỏ",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH12-014": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: đinh Fe quấn Cu",
+   "Ống 2: đinh Fe quấn Zn"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.3,
+     "sk": "wire",
+     "sc": "#7f8286",
+     "sa": 0.8,
+     "sp": "hang",
+     "ck": 0.5,
+     "cc": "#c7773d"
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.3,
+     "sk": "wire",
+     "sc": "#7f8286",
+     "sa": 0.8,
+     "sp": "hang",
+     "ck": 0.5,
+     "cc": "#c9ced3"
+    }
+   ],
+   [
+    {
+     "lq": "#ead27a"
+    },
+    {
+     "lq": "#ead27a"
+    }
+   ],
+   [
+    {
+     "lq": "#c9d9ee",
+     "ta": 0.75,
+     "tc": "#1f4fa8"
+    },
+    {}
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: màu xanh Turnbull quanh sắt (có Fe²⁺)",
+    2,
+    2,
+    "mid"
+   ],
+   [
+    "Ống 2: không có màu xanh",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-015": {
+  "v": "tube",
+  "lab": "Đinh sắt + dung dịch CuSO₄",
+  "ph": [
+   {
+    "lq": "#8ec6e6",
+    "lv": 0.3,
+    "sk": "wire",
+    "sc": "#7f8286",
+    "sa": 0.8,
+    "sp": "hang"
+   },
+   {
+    "ck": 0.4,
+    "cc": "#b5651d",
+    "lq": "#b4d9e8"
+   },
+   {
+    "ck": 0.9,
+    "lq": "#d5e8d4"
+   }
+  ],
+  "tags": [
+   [
+    "Đinh sắt xám, dung dịch xanh lam",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Cu đỏ bám trên đinh sắt",
+    1,
+    2,
+    "bottom"
+   ],
+   [
+    "Dung dịch lục nhạt (Fe²⁺)",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH12-016": {
+  "v": "tube",
+  "lab": "Al + dung dịch NaOH",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3,
+    "sk": "lump",
+    "sc": "#c9ced3",
+    "sa": 0.4,
+    "sp": "bottom"
+   },
+   {
+    "bb": 0.7,
+    "bc": "#ffffff",
+    "sa": 0.3,
+    "sp": "float"
+   },
+   {
+    "bb": 0.1,
+    "sa": 0.05
+   }
+  ],
+  "tags": [
+   [
+    "Mảnh nhôm bạc trong dung dịch NaOH",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Sủi bọt khí H₂ mạnh dần",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Nhôm tan gần hết",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-017": {
+  "v": "burner",
+  "lab": "Thử màu ngọn lửa",
+  "ph": [
+   {},
+   {
+    "fl": 1,
+    "flc": "#f5c518",
+    "flp": "mouth",
+    "ht": 0.5
+   },
+   {
+    "fl": 0,
+    "ht": 0
+   }
+  ],
+  "tags": [
+   [
+    "Đèn khí chưa mở",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Màu ngọn lửa đổi theo mẫu (Na: vàng; K: tím; Ca: đỏ cam; Cu: lục)",
+    1,
+    1,
+    "top"
+   ]
+  ]
+ },
+ "DH12-018": {
+  "v": "tube",
+  "lab": "CO₂ + nước vôi trong",
+  "ph": [
+   {
+    "lq": "#eaf4f9",
+    "lv": 0.3
+   },
+   {
+    "ta": 0.85,
+    "tc": "#ffffff",
+    "lq": "#eef0f2"
+   },
+   {
+    "ta": 0,
+    "lq": "#eaf4f9"
+   }
+  ],
+  "tags": [
+   [
+    "Nước vôi trong, trong suốt",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Vẩn đục trắng CaCO₃",
+    1,
+    1,
+    "mid"
+   ],
+   [
+    "Sục CO₂ dư: vẩn đục tan",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ },
+ "DH12-019": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: đun sôi",
+   "Ống 2: thêm Na₂CO₃"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    },
+    {
+     "lq": "#eaf4f9",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "bb": 0.4,
+     "bc": "#ffffff",
+     "ta": 0.3,
+     "tc": "#ffffff"
+    },
+    {}
+   ],
+   [
+    {
+     "bb": 0,
+     "ta": 0.7,
+     "tc": "#ffffff",
+     "lq": "#eef0f2"
+    },
+    {
+     "ta": 0.7,
+     "tc": "#ffffff",
+     "pa": 0.35,
+     "pc": "#ffffff",
+     "lq": "#eef0f2"
+    }
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: đục trắng CaCO₃ khi đun",
+    1,
+    2,
+    "top"
+   ],
+   [
+    "Ống 2: đục trắng CaCO₃ khi thêm Na₂CO₃",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-020": {
+  "v": [
+   "tube",
+   "tube"
+  ],
+  "lab": [
+   "Ống 1: FeSO₄",
+   "Ống 2: FeCl₃"
+  ],
+  "ph": [
+   [
+    {
+     "lq": "#d5e8d4",
+     "lv": 0.28
+    },
+    {
+     "lq": "#e8c15a",
+     "lv": 0.28
+    }
+   ],
+   [
+    {
+     "pc": "#dfe9d5",
+     "pa": 0.6,
+     "lq": "#e9efe3"
+    },
+    {
+     "pc": "#a0522d",
+     "pa": 0.6,
+     "lq": "#efe3c0"
+    }
+   ],
+   [
+    {
+     "pc": "#a0522d"
+    },
+    {}
+   ]
+  ],
+  "tags": [
+   [
+    "Ống 1: Fe(OH)₂↓ trắng xanh",
+    1,
+    1,
+    "bottom"
+   ],
+   [
+    "Ống 2: Fe(OH)₃↓ nâu đỏ",
+    1,
+    2,
+    "mid"
+   ],
+   [
+    "Ống 1: hóa nâu đỏ trong không khí",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-021": {
+  "v": "tube",
+  "lab": "CuSO₄ + NaOH, rồi đun",
+  "ph": [
+   {
+    "lq": "#cfe6f2",
+    "lv": 0.3,
+    "pc": "#4a86d9",
+    "pa": 0.55
+   },
+   {
+    "pc": "#3a5f8f"
+   },
+   {
+    "lq": "#e3eef2",
+    "pc": "#2b2b2b",
+    "pa": 0.6
+   }
+  ],
+  "tags": [
+   [
+    "Cu(OH)₂↓ xanh lam",
+    0,
+    0,
+    "bottom"
+   ],
+   [
+    "Đun: kết tủa sẫm màu dần",
+    1,
+    1,
+    "bottom"
+   ],
+   [
+    "CuO↓ màu đen",
+    2,
+    2,
+    "bottom"
+   ]
+  ]
+ },
+ "DH12-022": {
+  "v": "tube",
+  "lab": "CuSO₄ + NH₃ (ít, rồi dư)",
+  "ph": [
+   {
+    "lq": "#cfe6f2",
+    "lv": 0.3
+   },
+   {
+    "pc": "#4a86d9",
+    "pa": 0.5,
+    "ta": 0.3,
+    "tc": "#4a86d9"
+   },
+   {
+    "pa": 0,
+    "ta": 0,
+    "lq": "#2d4fb5"
+   }
+  ],
+  "tags": [
+   [
+    "Dung dịch CuSO₄ xanh lam nhạt",
+    0,
+    0,
+    "mid"
+   ],
+   [
+    "Cu(OH)₂↓ xanh lam khi nhỏ ít NH₃",
+    1,
+    1,
+    "bottom"
+   ],
+   [
+    "Dung dịch xanh thẫm: phức [Cu(NH₃)₄]²⁺",
+    2,
+    2,
+    "mid"
+   ]
+  ]
+ }
+}
