@@ -1,33 +1,49 @@
-# PLAN — ChemQuest 3D (cập nhật 2026-12-01)
+# PLAN: kế hoạch ngắn hạn theo module
 
-Leader: Claude `3d-laboratory-d0`. Coder: `coder-1` (vùng `src/engine/**`, `src/micro/**`), `coder-2` (vùng `src/scene/**`, `src/ui/**`). Leader giữ `src/contract.ts`, `src/data/**`, `src/main.tsx`, cấu hình, `scripts/`, `briefs/`. Quy tắc vùng ghi và báo cáo ở `AGENTS.md`.
+Chỉ `labviet-research` sửa file này. Coder không sửa; báo kết quả ở `reports/coder-N.md`. Kế hoạch tổng thể: `SYSTEM_DESIGN.md`. Quy ước: `AGENTS.md`.
 
-## Đã xong (đã tự kiểm tra: tsc sạch, 22 test đạt)
-- Demo Zn + 2HCl: engine, cảnh 3D, giao diện, nút Làm lại, tốc độ nhìn được (vòng 1–3).
-- Dữ liệu leader: kim loại (Mg, Zn, Fe, Cu) và hệ số dạng; an toàn; giáo trình (3 năng lực, 3 phẩm chất); danh mục 54 mục (53 hồ sơ nhập từ docx + 1 mục nhóm) có phân lớp.
+## Sprint 1: 15–19/12/2026 (nền tảng)
 
-## Quyết định của chủ dự án (2026-12-01)
-1. Làm xong Zn + HCl trước, rồi mới mở rộng thí nghiệm.
-2. Thí nghiệm kế tiếp: Cu + HNO₃ (lớp 11, mức VIRTUAL_ONLY, đặc và loãng).
-3. Nhập 53 hồ sơ docx làm danh mục; chỉ mô phỏng thí nghiệm đã chọn, còn lại là thẻ thông tin.
-4. Lớp 8–9: chưa có tài liệu; để trống, chỉ lớp 10–12 (và ví dụ Zn + HCl ở lớp 8).
+Giao việc chi tiết: `briefs/s1-coder-1.md`, `briefs/s1-coder-2.md`. Nhánh: `coder-1/s1-core`, `coder-2/s1-shell`, mỗi nhánh một worktree.
 
-## Lộ trình
-| Giai đoạn | Nội dung | Người làm | Trạng thái |
+### Coder-1 · M3, M2, M1 (vùng 1)
+| Mã | Việc | Xong khi | Trạng thái |
 |---|---|---|---|
-| 4 | Nhiều kim loại (Mg, Zn, Fe, Cu), động học theo thời gian; chọn kim loại, hiện tượng | coder-1 (engine), coder-2 (UI) | brief sẵn, chưa chạy |
-| 5 | Theme sáng, kẽm hạt rơi từ miệng ống | coder-2 | brief sẵn, chưa chạy |
-| 6 | Dạng kim loại (diện tích bề mặt), cảnh báo, luyện kỹ năng, "vì sao mô phỏng", kho theo lớp, mức vi mô | coder-1, coder-2 | brief sẵn, chưa chạy |
-| Xem demo | Chủ dự án mở demo, ghi lỗi nhìn thấy | chủ dự án | vòng 6 đã xong, chờ bạn xem |
-| 7 | Cu + HNO₃ (đặc/loãng, chỉ mô phỏng): engine khí NO/NO₂, dung dịch đổi màu, khí hóa nâu, so sánh song song, vi mô, cảnh báo | coder-1 (engine, vi mô), coder-2 (UI, cảnh) | brief sẵn, chưa chạy (`briefs/round7-*.md`) |
+| T1.1 | Script tách 36 khối script từ `docs/chemistry-lab-standalone (3).html` ra `legacy/js` | chạy lại được, ra đủ file theo thứ tự | chưa |
+| T1.2 | Số liệu cơ sở legacy thành JSON vàng: 110 thí nghiệm, 134 phương trình cân bằng, 231 luật, 98 hạt, 52 hóa chất | file vàng + script tái lập | chưa |
+| T1.4 | `src/data/library.json` + kiểu `LibraryItem` trong `src/contract.ts` (**bàn giao H1, hạn 17/12**) | 110 mục, test schema đạt | chưa |
+| T1.3 | Chuyển `library.js` sang `src/core/library.ts` (đọc phương trình, kiểm cân bằng, lọc, sắp, cây) | 134/134 khớp legacy | chưa |
+| T1.5 | Chuyển `data.js`, `reactions.js`, `simulation.js` sang `src/core` | khớp legacy trên lưới đầu vào | chưa |
+| T1.6 | Lớp `Substance` + luật `MetalAcid`; thêm Al và H₂SO₄ loãng chỉ bằng dữ liệu | test đạt | chưa |
 
-## Việc cần người thật (không giao cho coder)
-- Giáo viên Hóa đối chiếu: chương/bài, mức nguy hiểm (`reviewed:false` toàn bộ), nội dung luyện kỹ năng, lời cảnh báo.
-- Tài liệu lớp 8–9.
-- Xem demo bằng mắt trên trình duyệt thật (cả hai coder đều không mở được trình duyệt).
-- Thử với học sinh để có số liệu thực; mô hình tốc độ hiện chỉ định tính, không dùng làm số đo.
+### Coder-2 · M5, M6, M7 (vùng 2)
+| Mã | Việc | Xong khi | Trạng thái |
+|---|---|---|---|
+| T2.1 | Kiểm kê `src/ui`, `src/scene`, `src/micro`: giữ gì, bỏ gì | báo cáo ≤20 dòng | chưa |
+| T2.2 | Khung ứng dụng 6 tab (Thư viện, Dụng cụ, Luyện tập, Bài tính, Tiến độ, Giáo viên), giao diện sáng | chạy được, tab rỗng có khung | chưa |
+| T2.4 | Khung 5 bước (Dự đoán → Vận dụng) với một mục mẫu cứng | bước 1–2 chạy | chưa |
+| T2.3 | Tab Thư viện đọc `library.json` (sau H1): tìm kiếm, lọc, cây lớp→chương→bài | hiển thị 110 mục | chờ H1 |
 
-## Rủi ro đã biết
-- Hai coder lệch hợp đồng: leader chạy tsc/test/build sau mỗi vòng.
-- Mô phỏng chất độc/nguy hiểm: chỉ ở mức định tính, không số liệu thao tác; không cho trộn tự do (xem docx §1.1).
-- Repo tham khảo `Chemistry-lab-01` không có giấy phép: chỉ lấy ý tưởng, không chép code.
+### Bàn giao giữa hai coder
+- **H1** (coder-1 → coder-2, hạn 17/12): `library.json` và `LibraryItem`. Coder-2 làm T2.1, T2.2, T2.4 trước, không chờ.
+- **H2** (hạn 19/12): API thư viện `src/core/library.ts` (lọc, tìm, cây) cho tab Thư viện.
+
+### Cổng nghiệm thu Sprint 1 (research kiểm qua báo cáo)
+1. `npx tsc --noEmit`, `npm test`, `npm run build` đều đạt, số thật trong báo cáo.
+2. 110 mục thư viện; 134/134 phương trình cân bằng khớp legacy.
+3. Tab Thư viện hiển thị 110 mục trên nhánh coder-2 (ảnh chụp hoặc mô tả).
+4. Mỗi coder một nhánh sạch, commit không có dòng Co-Authored-By.
+
+## Việc đang chờ chủ dự án (chặn một phần kế hoạch)
+| # | Việc | Chặn |
+|---|---|---|
+| Q1 | Chính sách phòng thí nghiệm tự do: giữ, giới hạn bộ chất, hay hoãn | chuyển `sandbox` (G1) |
+| Q2 | Có đưa nội dung 57 thí nghiệm dạy học của bản HTML vào repo công khai không | commit `library.json` đầy đủ (T1.4) |
+| Q3 | Nhà cung cấp chatbot tầng 2 và chấp nhận gửi câu hỏi học sinh ra nước ngoài không | M4 tầng 2 (G2) |
+| Q4 | Người viết đoạn kiến thức và duyệt Golden Eval (giáo viên) | M4 đánh giá, M9 |
+| Q5 | Nguồn rời của HTML (js/, tools/build_library.py, tests/, Excel và Word gốc) | không chặn; thay thế bản tách khi có |
+
+Q2 lưu ý: nếu chưa quyết, coder-1 vẫn làm T1.4 trên nhánh riêng; chủ dự án chỉ cần quyết trước khi duyệt PR.
+
+## Sprint 2 (dự kiến 22/12–02/01)
+Theo `SYSTEM_DESIGN.md` mục G1: chuyển grading/calc-bank/questions/ops-core; scenes.json, procs.json; tab Luyện tập, Bài tính, Tiến độ, Giáo viên; bắt đầu cảnh 2D; truy xuất chatbot tầng 1. Chi tiết viết sau khi nhận báo cáo Sprint 1.
