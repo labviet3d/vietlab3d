@@ -29,3 +29,27 @@ export interface ReactionState {
   }
 }
 export type ComputeReaction = (i: ReactionInput) => ReactionState
+
+// --- Thư viện thí nghiệm (T1.4, H1). Nguồn: src/data/library.json (sinh từ CL.library của bản HTML legacy). ---
+export type LibraryKind = 'hazard' | 'teach'
+export type HazardLevel = 1 | 2 | 3 | 4 // 1 SAFE_DEMO, 2 SUPERVISED, 3 VIRTUAL_ONLY, 4 HIGH_RISK
+export type HazardLabel = 'SAFE_DEMO' | 'SUPERVISED' | 'VIRTUAL_ONLY' | 'HIGH_RISK'
+export interface LibraryDoc {
+  ident: string; chem: string; cond: string; before: string; during: string; afterx: string
+  macro: string; micro: string; symbol: string; redox: string; use: string
+  risk: string[]    // mảng chuỗi "Nhãn: nội dung"
+  tools: string     // CHUỖI (không phải mảng), dụng cụ cách nhau bằng dấu phẩy
+  simdesc: string; question: string
+  links: string[]   // tên tài liệu tham khảo, song song với LibraryItem.refs
+}
+export interface LibraryItem {
+  code: string; grade: 10 | 11 | 12; chapter: string; lesson: string; name: string
+  eqs: string[]     // markup phương trình (->, <=>, ->[điều kiện], ^2-, _n); có thể rỗng (7 mục) hoặc là biểu thức K_C
+  hazard: string; phen: string
+  level: HazardLevel; label: HazardLabel
+  ghs: string       // gợi ý, đối chiếu SDS
+  videos: string[]  // thường rỗng (99/110)
+  refs: string[]; kw: string; source: string
+  kind: LibraryKind // legacy chỉ ghi ở 57 mục 'teach'; file JSON đã điền đủ cho 110 mục
+  doc: LibraryDoc
+}
