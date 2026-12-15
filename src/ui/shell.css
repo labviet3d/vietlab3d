@@ -31,3 +31,20 @@
 .stage .soon { margin: 0; border: 0; }
 .row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
 @media (max-width: 800px) { .lib-body { grid-template-columns: 1fr; } }
+.shell header button { margin-top: 0.4rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 1rem; }
+.stats div { border: 1px solid #b2c4cb; padding: 0.5rem 1rem; }
+.stats dt { font-size: 0.85rem; } .stats dd { margin: 0; font-size: 1.6rem; font-weight: 700; }
+.shell table { border-collapse: collapse; margin: 0.5rem 0; }
+.shell th, .shell td { border: 1px solid #b2c4cb; padding: 0.3rem 0.6rem; text-align: left; }
+.muted { color: #4a5f6b; }
+.worksheet { display: none; }
+.ws-line { border-bottom: 1px dotted #000; height: 1.8rem; }
+.present { font-size: 1.4rem; }
+.present .tree, .present .filters { display: none; }
+.present .lib-body { grid-template-columns: 1fr; }
+@media print {
+  .shell > header, .tabs, .back, .exp > :not(.worksheet) { display: none !important; }
+  .worksheet { display: block; color: #000; }
+  .shell { font-size: 12pt; }
+}

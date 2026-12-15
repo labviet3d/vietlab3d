@@ -1,29 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Lab } from '../scene'
-import type { ReactionInput } from '../contract'
+import type { LibraryItem, ReactionInput } from '../contract'
+import { addRecord } from './progress'
+import { Worksheet } from './worksheet'
 
 // Dữ liệu cứng tạm thời (T2.4): thí nghiệm mẫu Zn + HCl, sẽ thay bằng dữ liệu thư viện.
 export const SAMPLE = {
   title: 'Kẽm tác dụng với dung dịch HCl',
   question: 'Khi thả hạt kẽm vào dung dịch HCl, em dự đoán hiện tượng nào xảy ra?',
+  correct: 1,
   options: ['Không có hiện tượng gì', 'Có bọt khí không màu thoát ra, kẽm tan dần', 'Dung dịch chuyển sang màu xanh lam', 'Xuất hiện kết tủa trắng'],
   input: { cHCl: 1, vHCl: 50, mZn: 1, tempC: 25 } as ReactionInput,
 }
 
 export const STEPS = ['Dự đoán', 'Quan sát', 'Giải thích', 'Kết nối', 'Vận dụng'] as const
 
-export function Steps({ title, sample }: { title: string; sample: boolean }) {
+export function Steps({ item }: { item: LibraryItem }) {
+  const title = item.name
+  const sample = title === SAMPLE.title
   const [step, setStep] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
   const [locked, setLocked] = useState(false)
+  useEffect(() => { void addRecord({ type: 'view', code: item.code, name: title, ts: Date.now() }) }, [item.code, title])
   const reachable = (i: number) => i === 0 || locked
 
   return (
     <section className="exp" aria-label={`Thí nghiệm: ${title}`}>
       <h2>{title}</h2>
+      <button type="button" className="no-print" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button>
+      <Worksheet item={item} />
       {!sample && <p className="note" role="note">Nội dung các bước đang dùng dữ liệu mẫu (Zn + HCl), chưa nối với thí nghiệm này.</p>}
-      <ol className="stepper">
+      <ol className="stepper no-print">
         {STEPS.map((name, i) => (
           <li key={name}>
             <button type="button" aria-current={i === step ? 'step' : undefined} disabled={!reachable(i)}
@@ -32,7 +40,10 @@ export function Steps({ title, sample }: { title: string; sample: boolean }) {
         ))}
       </ol>
       {step === 0 && (
-        <form onSubmit={(e) => { e.preventDefault(); if (choice !== null) { setLocked(true); setStep(1) } }}>
+        <form onSubmit={(e) => { e.preventDefault(); if (choice !== null) {
+          setLocked(true); setStep(1)
+          void addRecord({ type: 'predict', code: item.code, name: title, choice: SAMPLE.options[choice], correct: sample ? choice === SAMPLE.correct : null, ts: Date.now() })
+        } }}>
           <fieldset disabled={locked}>
             <legend>{SAMPLE.question}</legend>
             {SAMPLE.options.map((o, i) => (
