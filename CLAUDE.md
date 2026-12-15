@@ -11,7 +11,7 @@ Hướng dẫn cho Claude Code khi làm việc trong repo này. File này **tóm
 | Phiên | Vai trò |
 |---|---|
 | `labviet-research` | Nghiên cứu, hỏi ý kiến chủ dự án, lập kế hoạch. **Không đọc mã**; chỉ đọc `reports/coder-*.md`. Ghi `PLAN.md`, `SYSTEM_DESIGN.md`, `CLAUDE.md`, `AGENTS.md`, `briefs/`, `README.md`. |
-| `coder-1` | Lõi, dữ liệu, chatbot, hạ tầng (`src/core`, `src/data`, `src/chat`, `functions`, `scripts`, cấu hình). |
+| `coder-1` | Lõi, dữ liệu, chatbot, hạ tầng (`src/core`, `src/data`, `src/chat`, `supabase`, `scripts`, cấu hình). |
 | `coder-2` | Giao diện, cảnh 2D/3D, vi mô, offline (`src/ui`, `src/scene`, `src/micro`, `src/main.tsx`, `public`). |
 
 Mỗi coder một nhánh và một git worktree; chủ dự án duyệt PR; commit không có dòng Co-Authored-By.

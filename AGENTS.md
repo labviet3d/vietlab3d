@@ -16,12 +16,14 @@ Chủ dự án là người quyết định cuối cùng và là người duyệ
 
 | Vùng | Đường dẫn | Chủ |
 |---|---|---|
-| 1 | `src/core/**`, `src/data/**`, `src/chat/**`, `src/engine/**` (cũ, đang gộp vào `core`), `src/contract.ts`, `functions/**`, `scripts/**`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `legacy/**` | coder-1 |
+| 1 | `src/core/**`, `src/data/**`, `src/chat/**`, `src/engine/**` (cũ, đang gộp vào `core`), `src/contract.ts`, `supabase/**`, `scripts/**`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `legacy/**` | coder-1 |
 | 2 | `src/ui/**`, `src/scene/**`, `src/micro/**`, `src/main.tsx`, `index.html`, `public/**` | coder-2 |
 
 - `src/contract.ts` là hợp đồng giữa hai vùng. **coder-1 giữ nó.** Chỉ được **thêm** (không đổi tên, không xóa kiểu đang có) trong cùng một sprint. Mọi thay đổi phải ghi trong báo cáo, mục "Thay đổi hợp đồng".
 - coder-2 chỉ **đọc** `src/contract.ts` và `src/core`/`src/data`. Cần đổi hợp đồng thì ghi vào báo cáo mục "Cần từ coder-1".
 - Thêm dependency: chỉ coder-1 sửa `package.json`. coder-2 ghi tên gói cần vào báo cáo mục "Cần dependency".
+- **Backend Supabase (phương án B, đề xuất; xem `SYSTEM_DESIGN.md` mục 2 và B0–B9):** `supabase/**` (migrations, RLS, RPC, Edge Functions) thuộc coder-1. Chỉ làm khi chủ dự án đã duyệt D9–D11 và gán việc trong brief. Không tạo project Supabase hay tài nguyên đám mây, không đẩy migration lên môi trường thật, không dùng API trả phí, không đặt khóa (`service_role`, DeepSeek) vào repo hay bundle giao diện; mọi khóa nằm ở secrets của Supabase hoặc `.env` cục bộ ngoài git. Spike B0 cần chủ dự án cho phép tạo project Free.
+- coder-2 chỉ viết phần client của backend (`supabase-js`, phiên ẩn danh, giao diện chat) sau khi coder-1 công bố hợp đồng API trong `src/contract.ts`. Kiểm tra: client không bao giờ chứa khóa bí mật.
 - Gặp file ngoài vùng của mình cần sửa: dừng, ghi vào báo cáo, không sửa.
 
 ## Git

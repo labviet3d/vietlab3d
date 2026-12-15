@@ -46,12 +46,29 @@ H3 (22/12) questions/grading API; H4 (24/12) scenes/procs/apparatus. Coder-2 là
 ### Cổng nghiệm thu Sprint 2
 1. tsc, test, build đạt; số thật trong báo cáo. 2. Hai nhánh hợp nhất thử với nhau (coder-2 chạy test trên đầu nhánh coder-1). 3. Thư viện 110 mục dùng API core. 4. Bảng phân loại họ phản ứng. 5. Số đo tầng 1 trên 20 câu. 6. Bàn thí nghiệm 3D được chủ dự án mở thử trên trình duyệt thật (việc của người).
 
+## Backend: phương án B Supabase-native (đề xuất, chờ duyệt)
+Chi tiết ở `SYSTEM_DESIGN.md` (D9–D16, mục 2, 4, 5.3, 5.6). **Không nằm trong Sprint 2** cho tới khi chủ dự án duyệt; Sprint 2 chỉ làm chatbot tầng 1 ở client (FAQ + BM25 cục bộ), không cần backend.
+
+| Mã | Việc | Chủ | Điều kiện bắt đầu |
+|---|---|---|---|
+| B0 | Spike 1 ngày: Edge Function import được `src/core`; đăng nhập ẩn danh + Turnstile; độ trễ từ Việt Nam tới Singapore; gọi DeepSeek bằng nhà cung cấp giả. Kết luận B hay chuyển sang A (Workers + Supabase) | coder-1 | Q9 (cho phép tạo project Free) |
+| B1–B3 | `supabase init` + migrations + local stack; schema P0 (`ai_usage_daily`, `ai_reservations`, `app_config`, `faq_misses`) với RLS; RPC hạn mức nguyên tử | coder-1 | B0 đạt |
+| B4 | Edge Function `chat`: kiểm đầu vào, FAQ trước, hạn mức, DeepSeek, kiểm đầu ra | coder-1 | B3 xong, Q3 trả lời |
+| B5 | Client: phiên ẩn danh, giao diện chat, quay về FAQ khi lỗi | coder-2 | hợp đồng API của B4 |
+| B6 | Bộ kiểm thử bảo mật và đồng thời (khóa không lộ, RLS, đặt trước ngân sách) | coder-1 | B4 |
+
+Sau Demo Day (P1): B7 tài khoản thật và lớp học; B8 kho tri thức trong Postgres, ngân hàng đề, nộp và chấm bài. P2: B9 đánh giá pgvector, chỉ khi bộ đánh giá chứng minh cần.
+
 ## Việc đang chờ chủ dự án
 | # | Việc | Chặn |
 |---|---|---|
 | Q2 | Có đưa 57 thí nghiệm dạy học của bản HTML (nội dung chưa rà bản quyền/giáo viên) vào repo công khai khi duyệt PR | PR Sprint 1 |
-| Q3 | Nhà cung cấp chatbot tầng 2; chấp nhận gửi câu hỏi học sinh ra nước ngoài không | M4 tầng 2 |
+| Q3 | Chấp nhận rủi ro dữ liệu của DeepSeek (chính sách 02/2025 ghi lưu tại Trung Quốc đại lục; bản 2026 chưa xác nhận), hay cần nhà cung cấp khác; Gemini không dùng cho học sinh (D15) | B4 |
 | Q4 | Người viết đoạn kiến thức và duyệt Golden Eval (giáo viên) | M4 đánh giá, M9 |
 | Q5 | Nguồn rời của HTML (không chặn; thay bản tách khi có) | |
 | Q7 | Duyệt điều kiện kèm theo của D8 (hoặc sửa) | S2.7 |
 | Q8 | Mở bàn thí nghiệm 3D trên trình duyệt thật và điện thoại; ghi lỗi, FPS cảm nhận | nghiệm thu Sprint 2 |
+| Q9 | Cho phép tạo project Supabase Free để chạy spike B0 (không tốn tiền) | B0 |
+| Q10 | Demo Day 23/01 có cần tài khoản thật không (giả định hiện tại: không, dùng đăng nhập ẩn danh) | B0, B2 |
+| Q11 | Duyệt D9–D16 (phương án B) | toàn bộ backend |
+| Q12 | Pilot khi nào, quy mô, nhà trường có yêu cầu lưu dữ liệu trong nước; ngân sách tiền mặt mỗi tháng và ai giữ tài khoản thanh toán | P1 |
