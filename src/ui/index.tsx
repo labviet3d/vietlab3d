@@ -10,7 +10,7 @@ import type { MetalForm, MetalId } from '../data/metals'
 import { computeReaction } from '../engine'
 import { replayReactionEvent } from '../scene/replay'
 import { playbackSpeed, playbackSpeeds, setPlaybackSpeed } from '../scene/playback'
-import { Catalog, Curriculum, Safety } from './learning'
+import { Curriculum, Safety } from './learning'
 import { readTraining, saveTraining, Training } from './training'
 import './controls.css'
 
@@ -32,7 +32,6 @@ export function Controls({ input, onChange }: { input: ReactionInput; onChange: 
   const [grade, setGrade] = useState(8)
   const [training, setTraining] = useState(readTraining)
   const [speed, setSpeed] = useState(playbackSpeed)
-  const experiment = useRef<HTMLHeadingElement>(null)
   const id = input.experiment ?? 'metal-hcl'
   const nitric = id !== 'metal-hcl'
   const cases = useMemo(() => nitricCases(input), [input])
@@ -69,11 +68,7 @@ export function Controls({ input, onChange }: { input: ReactionInput; onChange: 
           {GRADES.map((number) => <option key={number} value={number}>Lớp {number}</option>)}
         </select>
       </label>
-      <Catalog grade={grade} onOpen={(next) => {
-        selectExperiment(next)
-        experiment.current?.focus()
-      }} />
-      <h1 ref={experiment} tabIndex={-1}>{nitric ? 'Đồng và nitric acid' : 'Kim loại và dung dịch HCl'}</h1>
+      <h1>{nitric ? 'Đồng và nitric acid' : 'Kim loại và dung dịch HCl'}</h1>
       {!nitric && <Safety />}
       <Training key={String(nitric)} virtualOnly={nitric} status={training} onUnlock={(status) => {
         saveTraining(status)
