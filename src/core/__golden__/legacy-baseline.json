@@ -1,0 +1,23 @@
+{
+  "library": 110,
+  "hazard": 53,
+  "teach": 57,
+  "byGrade": [
+    30,
+    42,
+    38
+  ],
+  "byLevel": {
+    "SAFE_DEMO": 18,
+    "SUPERVISED": 52,
+    "VIRTUAL_ONLY": 27,
+    "HIGH_RISK": 13
+  },
+  "equations": 134,
+  "balanced": 127,
+  "skipped": 7,
+  "unbalanced": 0,
+  "sandboxRules": 231,
+  "sandboxSpecies": 98,
+  "sandboxReagents": 52
+}
