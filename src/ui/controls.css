@@ -2,14 +2,22 @@ body {
   margin: 0;
 }
 
-#root {
+.bench {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 18rem;
-  height: 100dvh;
+  height: 80dvh;
 }
 
-/* Canvas is fixed inline by the application entry point. */
-#root > :first-child {
+.bench-toggle {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 5;
+}
+
+/* Canvas is the first child of .bench */
+.bench > :first-child {
   position: relative !important;
   min-height: 0;
 }
