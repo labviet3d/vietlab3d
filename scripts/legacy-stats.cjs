@@ -26,3 +26,20 @@ const out = path.join(__dirname, '..', 'src', 'core', '__golden__', 'legacy-base
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(stats, null, 2) + '\n');
 console.log(stats);
+
+// Vang cho T1.3: ket qua legacy cua check/filter/sort/tree/norm tren thu vien that.
+const codes = (l) => l.map((i) => i.code);
+const filters = [{ grade: 10 }, { grade: 11, level: 3 }, { kind: 'teach' }, { kind: 'hazard', grade: 12 }, { level: 4 },
+  { q: 'dong' }, { q: 'H2SO4 dac' }, { q: 'Cu NO3' }, { q: 'ket tua trang' }, { grade: 10, chapter: lib.find((i) => i.grade === 10).chapter },
+  { category: L.category(lib[0]) }, { q: 'zzzz' }];
+const t = L.tree(lib);
+const golden = {
+  checks: eqs.map((e) => { const c = L.check(L.parseEq(e)); return [e, c.skipped ? 'skipped' : c.ok ? 'ok' : 'bad']; }),
+  parse: eqs.slice(0, 40).map((e) => { const p = L.parseEq(e); return p.type === 'rxn' ? [e, L.eqUni(p), p.lhs.concat(p.rhs).map((x) => x.sp && [x.sp.atoms, x.sp.charge])] : [e, L.eqUni(p)]; }),
+  sort: codes(L.sort(lib.slice().reverse())),
+  filters: filters.map((f) => ({ f, codes: codes(L.filter(lib, f)) })),
+  tree: Object.fromEntries(Object.entries(t).map(([g, cs]) => [g, Object.fromEntries(Object.entries(cs).map(([c, ls]) => [c, Object.fromEntries(Object.entries(ls).map(([l, a]) => [l, codes(a)]))]))])),
+  norm: ['Đồng(II) sunfat', 'H₂SO₄ đặc', 'Fe³⁺ + OH⁻', 'Ca(OH)₂'].map((s) => [s, L.norm(s)]),
+  category: lib.map((i) => L.category(i)),
+};
+fs.writeFileSync(path.join(path.dirname(out), 'library-golden.json'), JSON.stringify(golden) + '\n');
