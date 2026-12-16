@@ -1,20 +1,14 @@
-# coder-1 · S3.13–S3.17 · 2026-12-17
-Nhánh: coder-1/data-group (đã gộp origin/main, không rebase). Chưa push/PR, không đổi cài đặt GitHub.
-## S3.13–S3.15 (từ nhánh coder-1/tests-ci, PR #10, tóm tắt)
-- S3.13: test lưới 384 mô phỏng (chemistry.test.ts, visual.test.ts) vượt testTimeout 5 s khi CPU quá tải (150 tiến trình bận/12 lõi: 3/3 lần lỗi, chậm nhất 11,7 s). Sửa: vite.config.ts testTimeout=hookTimeout=30000; sau sửa 3/3 lần 0 lỗi (chậm nhất 9,7 s). Không nới kiểm tra.
-- S3.14: ci-size-guard.sh repo: reports/ chỉ nhận coder-N[-tên].md, archive/**, *-shots/** (thêm mới không phải .md ≤ 307200 B); PNG chỉ ở public/, docs/, reports/*-shots/; ảnh thêm mới ≤ 512000 B; JS dist ≤ 2.097.152 B.
-- S3.15: chỉ có Node 22.22.3; ma trận giữ nguyên, Node 24 CHƯA thử.
-## S3.16 Nhóm chất cho 110 mục
-- library.json (scripts/classify-groups.cjs, chạy sau export-library.cjs) + LibraryItem (chỉ thêm, tùy chọn): group (nhóm của chất tham gia đầu, không tính nước, phương trình đầu), groups (mọi nhóm chất tham gia), groupBasis 'eq'|'name', groupAmbiguous, groupReviewed. Test schema 110/110.
-- group: Muối 28, Hữu cơ 36, Khí 16, Kim loại 16, Khác 9, Axit 4, Bazơ 1. groups: Muối 40, Hữu cơ 36, Khí 28, Axit 22, Kim loại 18, Bazơ 16, Khác 19.
-- Mơ hồ 71/110 (64 chất tham gia ≥2 nhóm; 7 đoán theo tên vì không có phương trình). Tất cả groupReviewed:false.
-- Khác bản đoán coder-2 (groups.ts, theo từ khóa tên): 46/110 group chính (khác tiêu chí). Không có trường tên thường gọi; không bịa.
-- CHO UI (labviet-design): lọc bộ lọc nhóm bằng `item.groups.includes(nhóm)` (một mục hiện ở mọi nhóm của nó), KHÔNG dùng `item.group` (Zn + HCl thành Kim loại nên Axit chỉ 4 mục). Hiển thị nhãn nhóm thì dùng `group`. Vì groupReviewed:false, nếu hiển thị phải ghi "chờ giáo viên duyệt"; groupAmbiguous có thể dùng để thêm dấu "?".
-- Giới hạn: phân loại bằng công thức, không phải hóa học có thẩm quyền; oxit → Khác; ion → Muối; polymer/cellulose → Hữu cơ.
-## S3.17 Chọn cảnh 3D (node scripts/scene-table.cjs)
-Kiểu bình → số thẻ: tube 69 · beaker 16 · jar 9 · reactor 6 · cell 5 · burner 3 · flask 2; 22 thẻ nhiều bình. Khóa nhiều nhất: lỏng (tube 64), rắn 24, bọt 24, kết tủa 21. Jar toàn mức 3–4.
-Đề xuất 10 thẻ đơn bình mức 1–2: DH10-001, HH12-IIA-012, HH10-TDPU-014, HH10-NLH-012, HH10-NLH-013, DH11-010, DH12-012, HH12-EST-002, DH11-006, DH11-014 (phủ 21/41 cặp kiểu:khóa).
-## Số liệu thật (chạy lại sau gộp)
-tsc --noEmit: 0 dòng lỗi. npm test:  Test Files 28 passed (28); Tests 168 passed (168); vite build: ✓ built in 959ms; size-guard dist: size-guard: đạt | repo: size-guard: đạt
+# coder-1 · S3.18, S3.19 (nhánh coder-1/s3-18, từ origin/main 6a8fdbf) · 2026-12-17
+Nhánh: coder-1/s3-18   Commit: e7d3638 (+ báo cáo). Chưa push/PR. Không đổi vite.config.ts, src/ui, src/scene.
+## S3.18 Phiếu duyệt nhóm chất cho giáo viên
+- `node scripts/review-sheet.cjs gen <ra.csv>`: sinh CSV UTF-8 có BOM (mở bằng Excel) 110 dòng; mơ hồ (71) xếp đầu. Cột: ma, ten, lop, muc_nguy_hiem (nhãn SAFE_DEMO…), nhom_suy_luan, groups, mo_ho, ly_do (từ groupBasis), rồi cột trống gv_dung_sai (đúng/sai), gv_nhom_dung (bắt buộc nếu sai), gv_ten, gv_ngay (YYYY-MM-DD), ghi_chu.
+- `node scripts/review-sheet.cjs apply <vao.csv>`: CHỈ CHẠY TAY (không có trong CI/build/test). Dòng chưa điền bị bỏ qua; dòng điền phải có gv_ten + gv_ngay hợp lệ mới đặt groupReviewed:true; "sai" đổi group (và thêm vào groups). Có dòng lỗi thì không ghi gì (thoát mã 1). Tên/ngày giáo viên chỉ nằm trong phiếu, KHÔNG lưu vào library.json (riêng tư, repo công khai); lưu lại phiếu đã điền ở nơi an toàn nếu cần chứng từ.
+- Test src/data/review-sheet.test.ts (4): BOM + 110 dòng + mơ hồ trước; phiếu trống không đổi gì; CSV mẫu GIẢ (người duyệt "GV-GIẢ", ngày 2000-01-01, không phải giáo viên thật) cho đúng/sai/lỗi thiếu tên/ngày/nhóm/giá trị; tiêu đề sai. Hiện 110/110 vẫn groupReviewed:false: CHƯA có giáo viên nào duyệt.
+## S3.19 Bundle JS (không đổi hành vi, chưa sửa cấu hình)
+- Đo: build có sourcemap vào scratchpad, cộng byte theo nguồn (index JS 1.730.810 B, gzip 450,6 KB; chỉ 1 chunk). Quy được 1.573 KB về nguồn: three 588 KB (37%), react-dom 207 KB (13%), @react-three/fiber 167 KB (11%), three-stdlib 14 KB, drei 8 KB → 3D ≈ 775 KB (≈45%). JSON không có sourcemap nên bị tính nhầm vào bench.tsx (311 KB): đó thực chất là library.json (~243 KB ký tự, ~321 KB byte thô; doc = 66%). Mã legacy (calcBank, questions, grading, util) ≈ 70 KB; chat (tier1+BM25+guard+normalize) ≈ 11 KB; legacy-data.json 19 KB; scenes.json 60 KB; apparatus.json 24 KB. procs.json (442 KB) KHÔNG nằm trong bundle.
+- Đề xuất theo lợi ích: (1) tải trễ Canvas/3D (coder-2/3d-lazy, ≈775 KB, ≈45%); (2) tách `doc` khỏi library.json (66% của 321 KB, ≈210 KB thô; gzip toàn bộ library 48,8 KB → không doc 15,8 KB) và nạp theo mục khi mở phiếu: cần sửa library.ts/tier1/steps (đụng src/ui, nên để sau khi design xong); (3) scenes.json 60 KB chỉ cho cảnh 2D: import động trong scene2d-view (src/scene, của coder-2). Tải trễ chat (11 KB mã) lợi rất ít vì BM25 dùng chung library.json với Thư viện; không đáng. manualChunks không giảm tổng byte (size-guard cộng toàn bộ JS) nên chỉ giúp bộ nhớ đệm; đề xuất vendor:{three, react-dom} chỉ sau khi 3D đã lazy.
+- size-guard: ngưỡng 2.097.152 B giữ nguyên; JS hiện 1.730.810 B (trước và sau đều giống vì không đổi cấu hình).
+## Số liệu thật (chạy lại)
+tsc --noEmit: 0 dòng lỗi. npm test:  Test Files 29 passed (29); Tests 172 passed (172); vite build: dist/assets/index-CsQn_4UL.js 1,730.76 kB │ gzip: 450.59 kB; size-guard dist: size-guard: đạt
 ## Chưa kiểm chứng
-Nhóm chất chưa giáo viên duyệt; cảnh đề xuất chưa dựng 3D; tải giả lập cục bộ, chưa chạy workflow trên GitHub.
+Số byte theo nguồn từ sourcemap (gần đúng, JSON tính gộp); chưa thử tải trễ/manualChunks; phiếu chưa ai điền thật.
