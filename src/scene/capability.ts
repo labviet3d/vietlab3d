@@ -21,4 +21,4 @@ function probe(): Probe {
 }
 
 /** `?3d=1` ép bật (để thử trên máy không GPU, ví dụ Chrome headless); mặc định tự phát hiện. */
-export const canUse3D = () => /[?&]3d=1\b/.test(location.search) || !isWeak(probe())
+export const canUse3D = () => typeof document !== 'undefined' && (/[?&]3d=1\b/.test(location.search) || !isWeak(probe())) // không có DOM (render phía máy chủ/test) → 2D

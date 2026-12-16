@@ -5,6 +5,7 @@ import { drawScene, H, W } from './scene2d-draw'
 import { tagsAt, vesselCount, vesselLabel } from './scene2d'
 import { canUse3D } from './capability'
 import { Scene3D, SCENES_3D } from './scene3d'
+import { SafetyBand } from './safety'
 
 const SCENES = scenes as unknown as Record<string, Scene>
 export const STAGES = ['Trước phản ứng', 'Trong phản ứng', 'Sau phản ứng']
@@ -59,6 +60,7 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   const n = vesselCount(scene)
   return (
     <div className="scene2d">
+      {SCENES_3D.has(code) && <SafetyBand code={code} />}
       <div className="vessels">
         {mode3d ? <Scene3D scene={scene} pRef={pRef} /> : <canvas ref={canvas} width={W} height={H} role="img"
           aria-label={`${Array.from({ length: n }, (_, i) => vesselLabel(scene, i)).join('; ')} — ${STAGES[stage]}`} />}
