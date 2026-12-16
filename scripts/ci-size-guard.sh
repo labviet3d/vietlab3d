@@ -51,14 +51,14 @@ case "$mode" in
       # điều kiện tệp THÊM MỚI <= MAX_REPORT_ASSET_BYTES; tệp đã có trong lịch sử không bị kiểm lại khi chỉ sửa. Mọi tệp khác trong reports/ bị chặn.
       allowed_report=0
       if [[ "$path" == reports/* ]]; then
-        if [[ "$path" =~ ^reports/coder-[0-9]+(-[A-Za-z0-9_-]+)?\.md$ || "$path" == reports/archive/* || "$path" =~ ^reports/[^/]*-shots/ ]]; then
+        if [[ "$path" =~ ^reports/coder-[0-9]+(-[A-Za-z0-9_-]+)?\.md$ || "$path" =~ ^reports/design(-2d)?\.md$ || "$path" == reports/archive/* || "$path" =~ ^reports/[^/]*-shots/ ]]; then
           allowed_report=1
           if [[ "$status" == A* && "$path" != *.md ]]; then
             size=$(git cat-file -s "HEAD:$path")
             [ "$size" -le "$MAX_REPORT_ASSET_BYTES" ] || err "Tệp thêm mới trong reports/ quá lớn ($size byte > $MAX_REPORT_ASSET_BYTES): $path"
           fi
         else
-          err "Không commit $path (reports/ chỉ nhận reports/coder-N[-tên].md, reports/archive/** và reports/*-shots/**)."
+          err "Không commit $path (reports/ chỉ nhận reports/coder-N[-tên].md, reports/design.md, reports/design-2d.md, reports/archive/** và reports/*-shots/**)."
         fi
       fi
       if [[ "$path" == *.png && "$path" != public/* && "$path" != docs/* && "$allowed_report" -eq 0 ]]; then err "Ảnh PNG ngoài public/, docs/ và reports/*-shots/: $path"; fi
