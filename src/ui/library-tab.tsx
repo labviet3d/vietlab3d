@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { GroupName, LibraryItem } from '../contract'
-import raw from '../data/library.json'
 import { filter, LEVELS, tree as buildTree } from '../core/library'
 import type { LibraryFilter } from '../core/library'
 import { KitButton, KitCard, SafetyBanner, SubstanceGroup } from './kit'
@@ -9,10 +8,11 @@ import { GROUPS, GROUP_ORDER, groupOf } from './groups'
 import type { GroupId } from './groups'
 import { Icon } from './icons'
 import { listRecords } from './progress'
+import { getLibraryItems } from './library-data'
 import './library.css'
 
 const KIND_VI = { hazard: 'Hồ sơ nguy hiểm', teach: 'Dạy học' } as const
-const items = raw as LibraryItem[]
+const items = getLibraryItems()
 type Status = 'chuaxem' | 'daxem' | 'hoanthanh'
 const STATUS = { chuaxem: 'Chưa khám phá', daxem: 'Đã xem', hoanthanh: 'Hoàn thành' } as const
 

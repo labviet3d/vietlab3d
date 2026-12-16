@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import type { LibraryItem } from '../contract'
 import { gradeLib, LEVELS, phenOptions, questions } from '../core/library'
 import type { LibQuestion } from '../core/library'
-import raw from '../data/library.json'
 import { Scene2D } from '../scene/scene2d-view'
+import { getLibraryItems } from './library-data'
 import { addRecord } from './progress'
 import { Worksheet } from './worksheet'
 
-const LIB = raw as LibraryItem[]
+const LIB = getLibraryItems()
 export const STEPS = ['Dự đoán', 'Quan sát', 'Giải thích', 'Kết nối', 'Vận dụng'] as const
 
 export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => void }) {

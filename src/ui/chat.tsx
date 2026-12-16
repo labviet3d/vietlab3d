@@ -3,9 +3,9 @@ import { ask, MAX_QUESTION_CHARS } from '../chat'
 import type { ChatReply } from '../chat'
 import type { LibraryItem } from '../contract'
 import { filter, haystack, norm } from '../core/library'
-import raw from '../data/library.json'
+import { getLibraryItems } from './library-data'
 
-const LIB = raw as LibraryItem[]
+const LIB = getLibraryItems()
 const byCode = new Map(LIB.map((i) => [i.code, i]))
 
 interface Msg { q: string; reply: ChatReply; related: LibraryItem[] }
