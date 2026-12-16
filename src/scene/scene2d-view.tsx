@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
 import { drawScene, H, W } from './scene2d-draw'
 import { tagsAt, vesselCount, vesselLabel } from './scene2d'
+import { canUse3D } from './capability'
+import { Scene3D, SCENES_3D } from './scene3d'
+import { SafetyBand } from './safety'
 
 const SCENES = scenes as unknown as Record<string, Scene>
 export const STAGES = ['Trước phản ứng', 'Trong phản ứng', 'Sau phản ứng']
@@ -15,6 +18,10 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   const scene = SCENES[code]
   const [p, setP] = useState(0)
   const [playing, setPlaying] = useState(autoplay)
+  const [mode3d, setMode3d] = useState(false)
+  const can3d = useMemo(() => SCENES_3D.has(code) && canUse3D(), [code])
+  const pRef = useRef(0)
+  pRef.current = p
   const canvas = useRef<HTMLCanvasElement>(null)
   const clock = useRef(performance.now())
   const last = scene ? scene.ph.length - 1 : 0
@@ -53,9 +60,10 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   const n = vesselCount(scene)
   return (
     <div className="scene2d">
+      {SCENES_3D.has(code) && <SafetyBand code={code} />}
       <div className="vessels">
-        <canvas ref={canvas} width={W} height={H} role="img"
-          aria-label={`${Array.from({ length: n }, (_, i) => vesselLabel(scene, i)).join('; ')} — ${STAGES[stage]}`} />
+        {mode3d ? <Scene3D scene={scene} pRef={pRef} /> : <canvas ref={canvas} width={W} height={H} role="img"
+          aria-label={`${Array.from({ length: n }, (_, i) => vesselLabel(scene, i)).join('; ')} — ${STAGES[stage]}`} />}
       </div>
       <label className="timeline">Thời gian: <strong>{STAGES[stage]}</strong>
         <input type="range" min={0} max={last} step={0.01} value={p} onChange={(e) => { setPlaying(false); setP(e.currentTarget.valueAsNumber) }}
@@ -65,6 +73,7 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
         <button type="button" onClick={() => { if (p >= last) setP(0); setPlaying(true) }} disabled={playing}>{p > 0 && p < last ? 'Tiếp tục' : 'Bắt đầu'}</button>
         <button type="button" onClick={() => setPlaying(false)} disabled={!playing}>Tạm dừng</button>
         <button type="button" onClick={() => { setP(0); setPlaying(true) }}>Làm lại</button>
+        {can3d && <button type="button" onClick={() => setMode3d((v) => !v)}>{mode3d ? 'Xem 2D' : 'Xem 3D (thử nghiệm)'}</button>}
       </div>
       <ul className="tags">{tagsAt(scene, stage).map((t) => <li key={t.text}>{t.text}</li>)}</ul>
     </div>

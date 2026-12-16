@@ -95,3 +95,6 @@
 .empty { padding: var(--s5); border: 2px dashed var(--line); border-radius: var(--r2); background: var(--surface); }
 .tree { border-radius: var(--r2); background: var(--surface); }
 @media (prefers-reduced-motion: no-preference) { .card button { transition: background var(--t); } }
+/* Dải cảnh báo an toàn (cảnh 3D): viền đậm màu nguy hiểm + chữ thường, không dựa vào màu nền */
+.safety-band { margin: 0 0 var(--s2); padding: var(--s2) var(--s3); border: 2px solid var(--g-nguyhiem); border-radius: var(--r1); background: var(--surface); color: var(--text); }
+@media print { .safety-band { border-color: #000; background: #fff; color: #000; } }
