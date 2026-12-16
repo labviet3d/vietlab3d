@@ -1,5 +1,6 @@
 // Chuyển từ legacy library.js (phần thuần logic; HTML/câu hỏi chưa chuyển). Test đối chiếu legacy: library.test.ts.
 import type { HazardLevel, LibraryItem } from '../contract'
+import { docOf } from '../data/docs'
 
 export const LEVELS: Record<HazardLevel, { code: string; label: string; name: string; vi: string; cls: string }> = {
  "1": {
@@ -185,14 +186,15 @@ export function norm(s: unknown): string {
     .normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 }
 
-export const category = (it: LibraryItem): string => (it.doc.ident || '').match(/Phân loại:\s*([^.]*)/)?.[1].trim() ?? ''
+export const category = (it: LibraryItem): string => (docOf(it).ident || '').match(/Phân loại:\s*([^.]*)/)?.[1].trim() ?? ''
 export const kindOf = (it: LibraryItem): 'teach' | 'hazard' => (it.kind === 'teach' ? 'teach' : 'hazard')
 
 const hayCache = new WeakMap<LibraryItem, string>()
 export function haystack(it: LibraryItem): string {
   let h = hayCache.get(it)
   if (h === undefined) {
-    h = norm([it.code, it.name, it.chapter, it.lesson, it.hazard, it.phen, it.kw, it.eqs.join(' '), it.doc.chem, it.doc.ident, it.doc.micro].join(' '))
+    const d = docOf(it) // chỉ dùng chem/ident/micro, có sẵn cả ở bản lite
+    h = norm([it.code, it.name, it.chapter, it.lesson, it.hazard, it.phen, it.kw, it.eqs.join(' '), d.chem, d.ident, d.micro].join(' '))
     hayCache.set(it, h)
   }
   return h
@@ -303,11 +305,11 @@ export function questions(it: LibraryItem, list: LibraryItem[]): LibQuestion[] {
   const qs: LibQuestion[] = [], seed = hash(it.code), lv = LEVELS[it.level]
   qs.push({ id: `${it.code}-q1`, type: 'mcq', prompt: `Phản ứng “${it.name}” được xếp vào mức nguy hiểm nào?`,
     options: levelOptions().map((o) => ({ id: String(o.id), text: o.text })), answer: String(it.level),
-    explain: `${lv.name}: ${lv.vi}${it.doc.risk?.[0] ? ` Cơ sở: ${it.doc.risk[0]}` : ''}` })
+    explain: `${lv.name}: ${lv.vi}${docOf(it).risk?.[0] ? ` Cơ sở: ${docOf(it).risk[0]}` : ''}` })
   const po = phenOptions(it, list)
   qs.push({ id: `${it.code}-q2`, type: 'mcq', prompt: `Hiện tượng nào mô tả đúng phản ứng “${it.name}”?`,
     options: po.map((o, i) => ({ id: `o${i}`, text: o.text })), answer: `o${po.map((o) => o.ok).indexOf(true)}`,
-    explain: `${it.doc.macro ? `Vĩ mô: ${it.doc.macro} ` : ''}${it.doc.micro ? `Vi mô: ${it.doc.micro}` : ''}` })
+    explain: `${docOf(it).macro ? `Vĩ mô: ${docOf(it).macro} ` : ''}${docOf(it).micro ? `Vi mô: ${docOf(it).micro}` : ''}` })
   const eq = it.eqs.map(parseEq).find((e): e is Extract<ParsedEq, { type: 'rxn' }> => e.type === 'rxn' && !check(e).skipped && gcdReduced(e))
   if (eq) qs.push({ id: `${it.code}-q3`, type: 'num', prompt: `Tổng hệ số các chất trong phương trình (hệ số nguyên, tối giản): ${eqHtml(eq)}`, html: true, answer: sumCoef(eq),
     explain: `Cộng tất cả hệ số: ${eq.lhs.concat(eq.rhs).map((x) => x.coef).join(' + ')} = ${sumCoef(eq)}.` })

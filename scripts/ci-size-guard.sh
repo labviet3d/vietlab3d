@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Giới hạn kích thước và loại tệp (D22). Ngưỡng là GIẢ ĐỊNH, chỉnh sau 2 tuần đo.
 #   scripts/ci-size-guard.sh dist            : tổng JS trong dist/assets <= MAX_JS_BYTES (chạy sau vite build)
+#   scripts/ci-size-guard.sh initial         : JS TẢI BAN ĐẦU (script + modulepreload trong dist/index.html). CHƯA bật trong CI.
+#       Không đặt MAX_INITIAL_JS_BYTES → chỉ in số đo, luôn đạt. Đặt MAX_INITIAL_JS_BYTES=<byte> → vượt thì lỗi. Ngưỡng tổng không đổi.
 #   scripts/ci-size-guard.sh repo <base-sha> : kiểm tệp thêm/sửa từ <base-sha> đến HEAD
 set -euo pipefail
 MAX_JS_BYTES="${MAX_JS_BYTES:-2097152}"      # 2,0 MiB
@@ -16,6 +18,24 @@ case "$mode" in
     total=$(find dist/assets -type f -name '*.js' -printf '%s\n' | awk '{s+=$1} END {print s+0}')
     echo "JS tổng: $total byte (ngưỡng $MAX_JS_BYTES)"
     [ "$total" -le "$MAX_JS_BYTES" ] || err "Tổng JS $total byte vượt ngưỡng $MAX_JS_BYTES."
+    ;;
+  initial)
+    # Chỉ tính tệp .js được trang tham chiếu khi tải (thẻ <script src> và <link rel=modulepreload>); chunk import() động không tính.
+    html="${DIST_DIR:-dist}/index.html"
+    [ -f "$html" ] || { echo "Không có $html: chạy vite build trước." >&2; exit 2; }
+    files=$(grep -oE '<(script|link)[^>]*>' "$html" | grep -E '<script|modulepreload' | grep -oE '(src|href)="[^"]+\.js"' | sed -E 's/^(src|href)="//; s/"$//' | sort -u)
+    total=0
+    for f in $files; do
+      path="${DIST_DIR:-dist}/${f#/}"
+      [ -f "$path" ] || { err "index.html tham chiếu $f nhưng không có tệp $path."; continue; }
+      size=$(stat -c %s "$path"); total=$((total + size)); echo "  tải ban đầu: $f $size"
+    done
+    if [ -n "${MAX_INITIAL_JS_BYTES:-}" ]; then
+      echo "JS tải ban đầu: $total byte (ngưỡng $MAX_INITIAL_JS_BYTES)"
+      [ "$total" -le "$MAX_INITIAL_JS_BYTES" ] || err "JS tải ban đầu $total byte vượt ngưỡng $MAX_INITIAL_JS_BYTES."
+    else
+      echo "JS tải ban đầu: $total byte (chưa đặt MAX_INITIAL_JS_BYTES: chỉ đo)"
+    fi
     ;;
   repo)
     base="${2:-}"
@@ -48,6 +68,6 @@ case "$mode" in
       fi
     done < <(git diff --name-status -M "$base" HEAD)
     ;;
-  *) echo "Cách dùng: $0 dist | repo <base-sha>" >&2; exit 2 ;;
+  *) echo "Cách dùng: $0 dist | initial | repo <base-sha>" >&2; exit 2 ;;
 esac
 [ "$fail" -eq 0 ] && echo "size-guard: đạt" || { echo "size-guard: KHÔNG đạt" >&2; exit 1; }

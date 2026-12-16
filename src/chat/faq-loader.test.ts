@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { loadTeacherCsv, measureSet, parseCsv, servableFaq, splitOf } from './faq-loader'
-import { answer, registerTeacherFaq } from './tier1'
+import { answer, registerTeacherFaq } from './sync'
 
 const HEAD = 'id,cau_hoi,nhom,nhan,cau_tra_loi_chuan,muc_thi_nghiem,nguoi_duyet,ngay'
 const SAMPLE = `﻿${HEAD}

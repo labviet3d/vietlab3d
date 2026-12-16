@@ -1,5 +1,5 @@
 // Bộ đánh giá tầng 1: 20 câu mẫu. expect: kiểu trả lời mong đợi; code: mã thí nghiệm phải có trong nguồn; id: FAQ mong đợi.
-import { answer, type Reply } from './tier1'
+import { answer, type Reply } from './sync'
 
 export interface EvalCase { group: string; q: string; expect: Reply['kind']; reason?: string; code?: string; id?: string }
 export const CASES: EvalCase[] = [
