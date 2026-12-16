@@ -105,3 +105,10 @@ Số test tự báo: coder-1 95+ (trước khi siết), coder-2 100 (20 file). C
 
 ## CI/CD, ruleset, Dependabot (đề xuất 16/12, chờ duyệt; chi tiết `briefs/ci-cd-design.md`)
 D19 coder mở PR từ tài khoản chủ dự án (ruleset 0 phê duyệt, thay branch protection cũ); D20 demo cục bộ, không triển khai; D21 Dependabot hằng tuần, gom nhóm, không tự merge, đóng băng nâng cấp trước Demo Day; D22 kiểm tra bắt buộc: tsc + test + build, CodeQL + dependency review, secret scanning, size-guard. Chưa áp dụng gì lên GitHub.
+
+## Cập nhật 16/12 (sau khi PR #1-#5 merge vào `main`)
+- Đã merge: tài liệu (#1), lõi + dữ liệu + chatbot tầng 1 (#2), giao diện Sprint 3 (#3, vào nhánh tích hợp), CI (#4), nhánh tích hợp vào `main` (#5). Lưu ý: #3 từng nhắm nhầm base `coder-1/s3-integration` nên phải mở #5 để đưa vào `main`.
+- **GitHub (đã áp dụng, chủ dự án duyệt):** branch protection `main` đổi sang 0 phê duyệt (D19); Dependabot alerts, secret scanning, push protection bật; ruleset `main-ci` (id 29697858): cấm xoá/force-push, PR bắt buộc, bắt buộc `verify`, `size-guard`, `dependency-review`, admin được bypass. CodeQL **chưa** là check bắt buộc (chỉ chạy trên PR vào `main` và hằng tuần; chưa xác nhận đã chạy).
+- **D23** Demo cục bộ có service worker viết tay (không dependency); không đổi `base`, không hỗ trợ `file://`.
+- Đang làm: coder-1 S3.13 (test không ổn định khi tải cao), S3.14 (size-guard cho `reports/`), S3.15 (Node 24 nếu chạy được); coder-2 S3.13 service worker, S3.6 3D sớm (bắt đầu 2 cảnh). Nhánh mới tách từ `main`; research đẩy và mở PR khi xong.
+- Vẫn chờ chủ dự án/người: Q2 (đã xác nhận cho PR #2), Q4 giáo viên, Q7 sandbox, Q8 mở 3D trên trình duyệt/điện thoại thật.
