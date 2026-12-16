@@ -14,6 +14,9 @@ Nhánh: coder-2/s3-ui (trên coder-1/s3-integration 43fab13)   Commit mã: cb147
 - Đề xuất (chưa làm, không thêm dependency): (a) service worker viết tay ~30 dòng cache toàn bộ /assets + index.html ở lần chạy đầu, để dùng sau khi mất mạng; (b) nếu cần mở bằng file:// hoặc USB: đặt `base: './'` (vite.config.ts thuộc coder-1) + đóng gói một tệp (cần dependency, chủ dự án duyệt).
 ## Xem tay thêm
 - 57 cảnh DH: 55 xem đủ, 2 (DH12-020, DH12-022) xem một phần; tổng cộng 110 cảnh đều có ảnh, 108 xem tay (53 đối chiếu legacy + 55 DH). Lỗi nhẹ ghi trong kịch bản demo (không có cảnh trống/hỏng).
+## Lưu ý test không ổn định
+- Khi máy bận (load average ~30, nhiều phiên chạy cùng lúc) `npm test` có lúc báo 1–11 lỗi ở test nặng của coder-1 (lưới 384 mô phỏng, held-out chat, quiz); chạy lại lúc rảnh: 122/122 (4 lần liên tiếp). Chưa xác định nguyên nhân chắc chắn (nghi hết thời gian khi CPU quá tải); không phải do thay đổi vùng 2.
+
 ## Thay đổi hợp đồng
 không
 ## Chưa kiểm chứng
