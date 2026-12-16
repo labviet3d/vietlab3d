@@ -15,6 +15,9 @@ describe.each([['sáng', light], ['tối', dark]] as const)('tương phản them
   it('chữ chính ≥7, chữ phụ ≥4,5 trên nền và thẻ', () => {
     for (const bg of [t.bg, t.surface]) { expect(contrast(t.text, bg)).toBeGreaterThanOrEqual(7); expect(contrast(t['text-2'], bg)).toBeGreaterThanOrEqual(4.5) }
   })
+  it('chữ cảnh ≥4,5 trên nền cảnh và mặt bàn', () => {
+    for (const bg of [t['scene-bg'], t['scene-surface']]) expect(contrast(t['scene-ink'], bg), `scene-ink/${bg}`).toBeGreaterThanOrEqual(4.5)
+  })
   it('màu nhóm chất làm chữ trên nền và thẻ ≥4,5; chữ trên nền đặc ≥4,5', () => {
     for (const g of GROUPS) for (const bg of [t.bg, t.surface]) expect(contrast(t[g], bg), `${g}/${bg}`).toBeGreaterThanOrEqual(4.5)
     for (const g of GROUPS) expect(contrast(t['on-solid'], t[g]), `on-solid/${g}`).toBeGreaterThanOrEqual(4.5)
@@ -23,5 +26,11 @@ describe.each([['sáng', light], ['tối', dark]] as const)('tương phản them
 })
 it('lần đầu dùng theme sáng, không tự theo hệ điều hành', () => {
   expect(light.bg).toBe('#F7F8FA')
+  expect(light['scene-bg']).toBe('#e2edf0')
+  expect(light['scene-surface']).toBeDefined()
+  expect(light['scene-ink']).toBeDefined()
+  expect(dark['scene-bg']).toBeDefined()
+  expect(dark['scene-surface']).toBeDefined()
+  expect(dark['scene-ink']).toBeDefined()
   expect(css).not.toContain('prefers-color-scheme')
 })
