@@ -4,7 +4,8 @@
 #   scripts/ci-size-guard.sh repo <base-sha> : kiểm tệp thêm/sửa từ <base-sha> đến HEAD
 set -euo pipefail
 MAX_JS_BYTES="${MAX_JS_BYTES:-2097152}"      # 2,0 MiB
-MAX_NEW_IMAGE_BYTES="${MAX_NEW_IMAGE_BYTES:-512000}" # 500 KB (ảnh thêm mới)
+MAX_NEW_IMAGE_BYTES="${MAX_NEW_IMAGE_BYTES:-512000}" # 500 KB (ảnh thêm mới, mọi nơi)
+MAX_REPORT_ASSET_BYTES="${MAX_REPORT_ASSET_BYTES:-307200}" # 300 KB (tệp thêm mới trong reports/archive/** và reports/*-shots/**)
 fail=0
 err() { echo "::error::$*"; fail=1; }
 
@@ -26,9 +27,21 @@ case "$mode" in
       [ -n "${path:-}" ] || continue
       [[ "$status" == R* ]] && path="$rest"
       case "$status" in D*) continue ;; esac
-      # reports/ chứa báo cáo bàn giao của coder (AGENTS.md): chỉ cho reports/coder-<số>.md; mọi tệp khác trong reports/ bị chặn.
-      if [[ "$path" == reports/* && ! "$path" =~ ^reports/coder-[0-9]+\.md$ ]]; then err "Không commit $path (reports/ chỉ nhận reports/coder-N.md)."; fi
-      if [[ "$path" == *.png && "$path" != public/* && "$path" != docs/* ]]; then err "Ảnh PNG ngoài public/ và docs/: $path"; fi
+      # reports/: cho reports/coder-<số>[-tên].md, reports/archive/** và reports/*-shots/** (ảnh chụp báo cáo, kể cả PNG) với
+      # điều kiện tệp THÊM MỚI <= MAX_REPORT_ASSET_BYTES; tệp đã có trong lịch sử không bị kiểm lại khi chỉ sửa. Mọi tệp khác trong reports/ bị chặn.
+      allowed_report=0
+      if [[ "$path" == reports/* ]]; then
+        if [[ "$path" =~ ^reports/coder-[0-9]+(-[A-Za-z0-9_-]+)?\.md$ || "$path" == reports/archive/* || "$path" =~ ^reports/[^/]*-shots/ ]]; then
+          allowed_report=1
+          if [[ "$status" == A* && "$path" != *.md ]]; then
+            size=$(git cat-file -s "HEAD:$path")
+            [ "$size" -le "$MAX_REPORT_ASSET_BYTES" ] || err "Tệp thêm mới trong reports/ quá lớn ($size byte > $MAX_REPORT_ASSET_BYTES): $path"
+          fi
+        else
+          err "Không commit $path (reports/ chỉ nhận reports/coder-N[-tên].md, reports/archive/** và reports/*-shots/**)."
+        fi
+      fi
+      if [[ "$path" == *.png && "$path" != public/* && "$path" != docs/* && "$allowed_report" -eq 0 ]]; then err "Ảnh PNG ngoài public/, docs/ và reports/*-shots/: $path"; fi
       if [[ "$status" == A* && "$path" =~ \.(png|jpe?g|gif|webp|avif|bmp)$ ]]; then
         size=$(git cat-file -s "HEAD:$path")
         [ "$size" -le "$MAX_NEW_IMAGE_BYTES" ] || err "Ảnh thêm mới quá lớn ($size byte > $MAX_NEW_IMAGE_BYTES): $path"
