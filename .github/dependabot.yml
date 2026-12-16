@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    groups:
+      minor-patch: { update-types: [minor, patch] } # major không gom: đến thành PR riêng
+    labels: [dependencies]
+    commit-message: { prefix: "deps" }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      actions: { patterns: ["*"] }
+    labels: [dependencies]
+    commit-message: { prefix: "ci" }
