@@ -8,6 +8,7 @@ import { ProgressTab } from './progress-tab'
 import { CalcTab, PracticeTab } from './quiz'
 import { Steps } from './steps'
 import { TeacherTab } from './teacher-tab'
+import './tokens.css'
 import './shell.css'
 
 export const TABS = ['Thư viện', 'Dụng cụ', 'Luyện tập', 'Bài tính', 'Tiến độ', 'Dành cho giáo viên'] as const
