@@ -7,6 +7,8 @@ self.addEventListener('install', (e) => {
     const c = await caches.open(V)
     const html = await (await fetch('/', { cache: 'reload' })).clone().text()
     const urls = ['/', ...(html.match(/\/assets\/[^"')\s]+/g) ?? [])]
+    // phông nhúng nằm trong CSS (url(...)) nên quét thêm các tệp .css
+    for (const css of urls.filter((u) => u.endsWith('.css'))) urls.push(...((await (await fetch(css)).text()).match(/\/assets\/[^"')\s]+/g) ?? []))
     await c.addAll(urls)
     self.skipWaiting()
   })())
