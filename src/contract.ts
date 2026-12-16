@@ -32,6 +32,7 @@ export interface ReactionState {
 export type ComputeReaction = (i: ReactionInput) => ReactionState
 
 // --- Thư viện thí nghiệm (T1.4, H1). Nguồn: src/data/library.json (sinh từ CL.library của bản HTML legacy). ---
+export type GroupName = 'Axit' | 'Bazơ' | 'Kim loại' | 'Muối' | 'Khí' | 'Hữu cơ' | 'Khác'
 export type LibraryKind = 'hazard' | 'teach'
 export type HazardLevel = 1 | 2 | 3 | 4 // 1 SAFE_DEMO, 2 SUPERVISED, 3 VIRTUAL_ONLY, 4 HIGH_RISK
 export type HazardLabel = 'SAFE_DEMO' | 'SUPERVISED' | 'VIRTUAL_ONLY' | 'HIGH_RISK'
@@ -53,6 +54,12 @@ export interface LibraryItem {
   refs: string[]; kw: string; source: string
   kind: LibraryKind // legacy chỉ ghi ở 57 mục 'teach'; file JSON đã điền đủ cho 110 mục
   doc: LibraryDoc
+  // S3.16 (thêm, scripts/classify-groups.cjs): nhóm chất suy từ chất tham gia của phương trình đầu tiên. Chưa giáo viên duyệt.
+  group?: GroupName           // nhóm chính = chất tham gia đầu tiên (không tính nước)
+  groups?: GroupName[]        // mọi nhóm của các chất tham gia (bộ lọc nhiều nhãn); luôn chứa group
+  groupBasis?: 'eq' | 'name' // 'name' = không có phương trình phản ứng, đoán theo tên
+  groupAmbiguous?: boolean    // true: các chất tham gia thuộc ≥2 nhóm, hoặc đoán theo tên
+  groupReviewed?: boolean     // false cho đến khi giáo viên duyệt
 }
 
 // --- Sprint 2 (S2.1): trường trung tính, SONG SONG với nZn/znRemainingFrac (không xóa trường cũ). ---
