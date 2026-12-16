@@ -1,6 +1,6 @@
 import type { ReactionInput, ReactionState } from '../contract'
 import type { HnoCase } from '../data/experiments'
-import { computeReaction } from '../engine'
+import { computeReaction } from './compute'
 
 const cache = new WeakMap<ReactionInput, { id: HnoCase['id']; state: ReactionState }[]>()
 
