@@ -1,6 +1,6 @@
 # Thiết kế lại cảnh thí nghiệm 2D · lô đầu
 
-Nhánh: `design/scenes-2d` · SHA mã: `2fad8c2` · Cơ sở `origin/main` (`74075a7`)
+Nhánh: `design/scenes-2d` · SHA mã: `2fad8c2` · Đã merge `origin/main` tại `a563902` · Cơ sở ban đầu `74075a7`
 
 ## Ranh giới tệp trong `src/scene/`
 - 2D được phép sửa: `scene2d-draw.ts`, `scene2d-view.tsx`, `scene2d.ts`, `scene2d.test.ts`.
@@ -17,9 +17,9 @@ Nhánh: `design/scenes-2d` · SHA mã: `2fad8c2` · Cơ sở `origin/main` (`740
 
 ## Số liệu thật
 - `npm ci`: 106 packages added, 0 vulnerabilities.
-- `npx tsc --noEmit`: đạt.
-- `npm test`: 28 file, 169 test đạt.
-- `npm run build`: đạt; JS 1,730,733 byte (gzip 450.60 kB), size-guard ngưỡng 2,097,152 byte: đạt. So với build trước thay đổi: JS −18 byte, gzip +0.02 kB.
+- `npx tsc --noEmit`: đạt sau merge.
+- `npm test`: sau merge 29 file, 201 test đạt.
+- `npm run build`: đạt; JS tổng 1,735,037 byte, size-guard ngưỡng 2,097,152 byte: đạt. Chunk `scene` 950.61 kB (gzip 253.37 kB), `index` 718.81 kB (gzip 182.61 kB); Vite cảnh báo chunk trên 500 kB.
 - Test hiện có vẽ 110/110 cảnh ở 5 điểm thời gian; không phải duyệt thủ công bằng ảnh.
 
 ## Chấm và chưa kiểm chứng
