@@ -1,16 +1,20 @@
-# coder-1 · S3.16, S3.17 (nhánh coder-1/data-group, từ origin/main e4b5c75) · 2026-12-16
-Nhánh: coder-1/data-group   Commit: 2a5e26c (+ báo cáo). Chưa push/PR.
+# coder-1 · S3.13–S3.17 · 2026-12-17
+Nhánh: coder-1/data-group (đã gộp origin/main, không rebase). Chưa push/PR, không đổi cài đặt GitHub.
+## S3.13–S3.15 (từ nhánh coder-1/tests-ci, PR #10, tóm tắt)
+- S3.13: test lưới 384 mô phỏng (chemistry.test.ts, visual.test.ts) vượt testTimeout 5 s khi CPU quá tải (150 tiến trình bận/12 lõi: 3/3 lần lỗi, chậm nhất 11,7 s). Sửa: vite.config.ts testTimeout=hookTimeout=30000; sau sửa 3/3 lần 0 lỗi (chậm nhất 9,7 s). Không nới kiểm tra.
+- S3.14: ci-size-guard.sh repo: reports/ chỉ nhận coder-N[-tên].md, archive/**, *-shots/** (thêm mới không phải .md ≤ 307200 B); PNG chỉ ở public/, docs/, reports/*-shots/; ảnh thêm mới ≤ 512000 B; JS dist ≤ 2.097.152 B.
+- S3.15: chỉ có Node 22.22.3; ma trận giữ nguyên, Node 24 CHƯA thử.
 ## S3.16 Nhóm chất cho 110 mục
-- Thêm vào src/data/library.json (sinh bởi scripts/classify-groups.cjs, chạy sau export-library.cjs) và kiểu tùy chọn trong LibraryItem: group (nhóm chính = chất tham gia đầu tiên không tính nước, của phương trình phản ứng đầu tiên), groups (mọi nhóm chất tham gia, cho bộ lọc nhiều nhãn), groupBasis 'eq'|'name', groupAmbiguous, groupReviewed. Không đổi trường cũ. Test schema 110/110 (library.test.ts).
-- Chính: Muối 28, Hữu cơ 36, Khí 16, Kim loại 16, Khác 9, Axit 4, Bazơ 1. Theo mọi nhóm của chất tham gia (groups): Muối 40, Hữu cơ 36, Khí 28, Axit 22, Kim loại 18, Bazơ 16, Khác 19. Lưu ý: nhóm chính theo "chất đầu tiên" cho Axit/Bazơ rất ít (Zn + HCl → Kim loại); bộ lọc giao diện nên dùng groups.
-- Mơ hồ (groupAmbiguous): 71/110 (chất tham gia thuộc ≥2 nhóm: 64; đoán theo tên vì không có phương trình phản ứng đọc được: 7). Tất cả groupReviewed:false, cần giáo viên duyệt.
-- Khác coder-2 (groups.ts đoán theo tên, ui-u0): 46/110 mục có group chính khác bản đoán. Phần lớn do khác tiêu chí (coder-2 theo từ khóa trong tên: "acid", "hydroxide", "điện phân" → Axit/Bazơ/Kim loại; tôi theo chất tham gia đầu). Ví dụ Cu + HNO₃: tôi Kim loại, c2 Axit; Điện phân NaCl: Muối vs Kim loại. Danh sách đầy đủ in bởi scripts/classify-groups.cjs.
-- Tên thường gọi: dữ liệu KHÔNG có trường tên thường gọi riêng (name trộn tiếng Việt + IUPAC; doc.chem có "(IUPAC: …)" ở một số mục). Không bịa; muốn có thì cần giáo viên cung cấp.
-- Giới hạn: phân loại bằng công thức trong phương trình (không bằng hóa học có thẩm quyền); oxit xếp "Khác"; ion Fe²⁺… xếp "Muối"; polymer/cellulose xếp "Hữu cơ".
+- library.json (scripts/classify-groups.cjs, chạy sau export-library.cjs) + LibraryItem (chỉ thêm, tùy chọn): group (nhóm của chất tham gia đầu, không tính nước, phương trình đầu), groups (mọi nhóm chất tham gia), groupBasis 'eq'|'name', groupAmbiguous, groupReviewed. Test schema 110/110.
+- group: Muối 28, Hữu cơ 36, Khí 16, Kim loại 16, Khác 9, Axit 4, Bazơ 1. groups: Muối 40, Hữu cơ 36, Khí 28, Axit 22, Kim loại 18, Bazơ 16, Khác 19.
+- Mơ hồ 71/110 (64 chất tham gia ≥2 nhóm; 7 đoán theo tên vì không có phương trình). Tất cả groupReviewed:false.
+- Khác bản đoán coder-2 (groups.ts, theo từ khóa tên): 46/110 group chính (khác tiêu chí). Không có trường tên thường gọi; không bịa.
+- CHO UI (labviet-design): lọc bộ lọc nhóm bằng `item.groups.includes(nhóm)` (một mục hiện ở mọi nhóm của nó), KHÔNG dùng `item.group` (Zn + HCl thành Kim loại nên Axit chỉ 4 mục). Hiển thị nhãn nhóm thì dùng `group`. Vì groupReviewed:false, nếu hiển thị phải ghi "chờ giáo viên duyệt"; groupAmbiguous có thể dùng để thêm dấu "?".
+- Giới hạn: phân loại bằng công thức, không phải hóa học có thẩm quyền; oxit → Khác; ion → Muối; polymer/cellulose → Hữu cơ.
 ## S3.17 Chọn cảnh 3D (node scripts/scene-table.cjs)
-Kiểu bình → số thẻ (khóa trạng thái dùng nhiều nhất): tube 69 (lỏng 64, rắn 24, bọt 24, kết tủa 21, chất 2 17, đèn cồn 11) · beaker 16 (lỏng 15, rắn 9, nhiệt 7, bọt 6) · jar 9 (khí màu 8, nhiệt 5, khói 4) · reactor 6 · cell 5 · burner 3 · flask 2. 22 thẻ nhiều bình (khó dựng 3D hơn). Theo mức: tube mức 1: 13, mức 2: 41; beaker mức 1–2: 10; jar toàn mức 3–4 (không nên làm thao tác).
-Đề xuất 10 thẻ đơn bình mức 1–2 phủ các cặp (kiểu:khóa) phổ biến (21/41 cặp; các cặp còn lại chỉ có ở thẻ mức 3–4): DH10-001 (tube), HH12-IIA-012 (beaker), HH10-TDPU-014 (tube), HH10-NLH-012 (burner), HH10-NLH-013 (tube), DH11-010 (tube), DH12-012 (cell), HH12-EST-002 (beaker), DH11-006 (flask), DH11-014 (beaker). Thêm các tube mức 1 phổ biến (lỏng + bọt/kết tủa) nếu cần đủ 15.
-## Số liệu thật (chạy lại)
-tsc --noEmit: 0 dòng lỗi. npm test:  Test Files 24 passed (24); Tests 124 passed (124); npm run build (vite build): ✓ built in 1.64s;
+Kiểu bình → số thẻ: tube 69 · beaker 16 · jar 9 · reactor 6 · cell 5 · burner 3 · flask 2; 22 thẻ nhiều bình. Khóa nhiều nhất: lỏng (tube 64), rắn 24, bọt 24, kết tủa 21. Jar toàn mức 3–4.
+Đề xuất 10 thẻ đơn bình mức 1–2: DH10-001, HH12-IIA-012, HH10-TDPU-014, HH10-NLH-012, HH10-NLH-013, DH11-010, DH12-012, HH12-EST-002, DH11-006, DH11-014 (phủ 21/41 cặp kiểu:khóa).
+## Số liệu thật (chạy lại sau gộp)
+tsc --noEmit: 0 dòng lỗi. npm test:  Test Files 28 passed (28); Tests 168 passed (168); vite build: ✓ built in 959ms; size-guard dist: size-guard: đạt | repo: size-guard: đạt
 ## Chưa kiểm chứng
-Nhóm chất chưa giáo viên duyệt; đề xuất cảnh dựa trên khóa dữ liệu, chưa thử dựng 3D.
+Nhóm chất chưa giáo viên duyệt; cảnh đề xuất chưa dựng 3D; tải giả lập cục bộ, chưa chạy workflow trên GitHub.

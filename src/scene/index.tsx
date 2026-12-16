@@ -14,7 +14,7 @@ import { HeatedTube } from './tube-clamp'
 import { dropKey, playbackSpeed, reactionKey, showsAlcoholLamp, startPhase, tubeBase } from './playback'
 import { replayReactionEvent } from './replay'
 
-const glassProfile = [
+export const glassProfile = [
   [0, 0.06], [0.17, 0.09], [0.3, 0.21], [0.36, 0.39],
   [0.36, 2.62], [0.39, 2.66], [0.33, 2.66], [0.32, 2.62],
   [0.32, 0.39], [0.27, 0.24], [0.14, 0.13], [0, 0.11],
