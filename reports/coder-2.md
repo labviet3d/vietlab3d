@@ -21,7 +21,7 @@ Nhánh: coder-2/3d-step2 (từ coder-2/sw-3d d393d29 + bb15cab; chưa rebase mai
 | gl,mir,et,fs,st… | 84 | 10 cảnh |
 - Chưa vẽ ở bản nền: sk dạng foam/paper/strip/plate, bình jar/flask/cell/burner/reactor (25 cảnh), tủ hút (bỏ qua, không vẽ). Đề xuất: lô 3 = kết tủa + đục (DH11-007, DH10-016, DH11-011, DH10-002, DH12-020: +22 cảnh với 2 nhóm khóa), lô 4 = đèn (DH10-001…) rồi khí đầu ống.
 ## Số liệu thật
-- (sau lô 4) `tsc`: No errors found · `npm test`: 26 file, 138/138 · `npm run build`: đạt. JS 1.712,8 kB (≤ 2,0 MB; thêm 3D không đổi đáng kể vì three đã có).
+- (sau lô 4) `tsc`: No errors found · `npm test`: 26 file, 141/141 · `npm run build`: đạt. JS 1.712,8 kB (≤ 2,0 MB; thêm 3D không đổi đáng kể vì three đã có).
 - Chrome headless + swiftshader (`?3d=1` ép bật): 5 cảnh lô 2 vào 3D, 3 giai đoạn, 0 lỗi console. Ảnh jpg ≤60 KB: reports/coder-2-shots/s36-<mã>-p1|p2.jpg (lô 3–4: p1).
 - FPS: chưa đo (không GPU thật). Offline/SW: lô này không đổi sw.js; SW của lô 1 đã kiểm (xem commit f6dfc39/d393d29).
 ## Thay đổi hợp đồng
