@@ -28,3 +28,8 @@ Nhánh: `design/experiments-ui` · Commit mã: `fd0da1de4b024f3028e9dd0de5dc75bb
 - Chưa thử với học sinh/giáo viên thật, thiết bị thật hoặc trình đọc màn hình; chưa xác nhận WCAG 2.2 AA toàn diện hay đo tương phản từng cặp. Reviewer là mô phỏng AI.
 - Chưa chạy cổng dependency-review CI trong phiên này. Build còn cảnh báo chunk lớn; ngân sách JS còn 195,134 byte cho các phần tiếp theo.
 - Không có câu hỏi chờ research/chủ dự án cho lô D1.
+
+## Cập nhật tải trễ Bench · 2026-12-17
+- `origin/main` hiện tại chưa chứa commit `0b1f9a4`; đã áp dụng thay đổi vào `shell.tsx` hiện tại, commit `01c49efd8c41beca9995966bb571371c3d2270fe`: Bench dùng `React.lazy` và có `Suspense` fallback “Đang tải 3D…”. Không bỏ Bench.
+- Phân biệt ngân sách: tải trễ tách riêng `bench-BjUdBjtB.js` 57,159 byte và đưa JS entry từ 1,902.45 kB xuống 1,845.95 kB (giảm khoảng 56.5 kB tải ban đầu); tổng JS mà size-guard tính là 1,906,680 byte, tăng 4,662 byte so với lần chạy trước 1,902,018 byte. Lazy loading không giải phóng trần tổng 2 MiB; còn 190,472 byte.
+- Kiểm tra sau thay đổi: `npx tsc --noEmit` đạt; `npm test` 37 file, 179/179 đạt; `npm run build` đạt; `scripts/ci-size-guard.sh dist` đạt (1,906,680 / 2,097,152 byte); `git diff --check` đạt. Vite vẫn cảnh báo chunk lớn hơn 500 kB.
