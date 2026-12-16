@@ -1,0 +1,350 @@
+{
+ "model": "Hợp thức tất định (định luật bảo toàn, hệ số phương trình, khối lượng mol nguyên SGK, V mol khí 24,79 L ở 25 °C). Lượng mặc định/khoảng điều chỉnh là giá trị minh họa cỡ ống nghiệm do tác giả đặt, CHƯA giáo viên duyệt; không đo tốc độ.",
+ "cards": {
+  "DH10-005": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "Zn",
+     "kind": "solid",
+     "mass": {
+      "id": "m_Zn",
+      "label": "Khối lượng kẽm (Zn)",
+      "unit": "g",
+      "min": 0.05,
+      "max": 1.0,
+      "step": 0.05,
+      "default": 0.3
+     }
+    },
+    {
+     "f": "CuSO4",
+     "kind": "solution",
+     "vol": {
+      "id": "V_CuSO4",
+      "label": "Thể tích dung dịch CuSO₄",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+     },
+     "conc": {
+      "id": "C_CuSO4",
+      "label": "Nồng độ CuSO₄",
+      "unit": "M",
+      "min": 0.05,
+      "max": 0.5,
+      "step": 0.05,
+      "default": 0.5
+     }
+    }
+   ],
+   "colored": "CuSO4",
+   "solid": "Zn",
+   "precipitate": "Cu",
+   "precipitateKind": "coating"
+  },
+  "DH12-015": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "Fe",
+     "kind": "solid",
+     "mass": {
+      "id": "m_Fe",
+      "label": "Khối lượng sắt (Fe)",
+      "unit": "g",
+      "min": 0.05,
+      "max": 1.0,
+      "step": 0.05,
+      "default": 0.3
+     }
+    },
+    {
+     "f": "CuSO4",
+     "kind": "solution",
+     "vol": {
+      "id": "V_CuSO4",
+      "label": "Thể tích dung dịch CuSO₄",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+     },
+     "conc": {
+      "id": "C_CuSO4",
+      "label": "Nồng độ CuSO₄",
+      "unit": "M",
+      "min": 0.05,
+      "max": 0.5,
+      "step": 0.05,
+      "default": 0.5
+     }
+    }
+   ],
+   "colored": "CuSO4",
+   "solid": "Fe",
+   "precipitate": "Cu",
+   "precipitateKind": "coating"
+  },
+  "DH10-014": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "CaCO3",
+     "kind": "solid",
+     "mass": {
+      "id": "m_CaCO3",
+      "label": "Khối lượng CaCO₃ (mỗi ống)",
+      "unit": "g",
+      "min": 0.05,
+      "max": 1.0,
+      "step": 0.05,
+      "default": 0.2
+     }
+    },
+    {
+     "f": "HCl",
+     "kind": "solution",
+     "vol": {
+      "id": "V_HCl",
+      "label": "Thể tích dung dịch HCl",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+     },
+     "conc": {
+      "id": "C_HCl",
+      "label": "Nồng độ HCl",
+      "unit": "M",
+      "min": 0.1,
+      "max": 2.0,
+      "step": 0.05,
+      "default": 1.0
+     }
+    }
+   ],
+   "solid": "CaCO3",
+   "gas": "CO2"
+  },
+  "DH11-018": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "CH3COOH",
+     "kind": "solution",
+     "vol": {
+      "id": "V_CH3COOH",
+      "label": "Thể tích dung dịch CH₃COOH",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+     },
+     "conc": {
+      "id": "C_CH3COOH",
+      "label": "Nồng độ CH₃COOH",
+      "unit": "M",
+      "min": 0.1,
+      "max": 2.0,
+      "step": 0.05,
+      "default": 1.0
+     }
+    },
+    {
+     "f": "CaCO3",
+     "kind": "solid",
+     "mass": {
+      "id": "m_CaCO3",
+      "label": "Khối lượng CaCO₃",
+      "unit": "g",
+      "min": 0.05,
+      "max": 1.0,
+      "step": 0.05,
+      "default": 0.2
+     }
+    }
+   ],
+   "solid": "CaCO3",
+   "gas": "CO2"
+  },
+  "DH10-010": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "C6H8O7",
+     "kind": "solution",
+     "vol": {
+      "id": "V_citric",
+      "label": "Thể tích dung dịch citric acid",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 10
+     },
+     "conc": {
+      "id": "C_citric",
+      "label": "Nồng độ citric acid",
+      "unit": "M",
+      "min": 0.1,
+      "max": 1.0,
+      "step": 0.05,
+      "default": 0.5
+     }
+    },
+    {
+     "f": "NaHCO3",
+     "kind": "solid",
+     "mass": {
+      "id": "m_NaHCO3",
+      "label": "Khối lượng NaHCO₃",
+      "unit": "g",
+      "min": 0.2,
+      "max": 3.0,
+      "step": 0.1,
+      "default": 1.0
+     }
+    }
+   ],
+   "solid": "NaHCO3",
+   "gas": "CO2",
+   "endothermic": true
+  },
+  "DH10-015": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "H2O2",
+     "kind": "solution",
+     "vol": {
+      "id": "V_H2O2",
+      "label": "Thể tích dung dịch H₂O₂",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 10
+     },
+     "conc": {
+      "id": "C_H2O2",
+      "label": "Nồng độ H₂O₂",
+      "unit": "M",
+      "min": 0.1,
+      "max": 1.0,
+      "step": 0.05,
+      "default": 0.5
+     }
+    }
+   ],
+   "gas": "O2",
+   "catalyst": "MnO2"
+  },
+  "DH11-019": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "Mg",
+     "kind": "solid",
+     "mass": {
+      "id": "m_Mg",
+      "label": "Khối lượng magnesium (Mg)",
+      "unit": "g",
+      "min": 0.05,
+      "max": 0.3,
+      "step": 0.01,
+      "default": 0.12
+     }
+    },
+    {
+     "f": "CH3COOH",
+     "kind": "solution",
+     "vol": {
+      "id": "V_CH3COOH",
+      "label": "Thể tích dung dịch CH₃COOH",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+     },
+     "conc": {
+      "id": "C_CH3COOH",
+      "label": "Nồng độ CH₃COOH",
+      "unit": "M",
+      "min": 0.1,
+      "max": 2.0,
+      "step": 0.05,
+      "default": 1.0
+     }
+    }
+   ],
+   "solid": "Mg",
+   "gas": "H2"
+  },
+  "DH12-018": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "Ca(OH)2",
+     "kind": "solution",
+     "vol": {
+      "id": "V_limewater",
+      "label": "Thể tích dung dịch nước vôi trong",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 10
+     },
+     "conc": {
+      "id": "C_limewater",
+      "label": "Nồng độ nước vôi trong",
+      "unit": "M",
+      "min": 0.01,
+      "max": 0.02,
+      "step": 0.005,
+      "default": 0.02
+     }
+    },
+    {
+     "f": "CO2",
+     "kind": "gas",
+     "vol": {
+      "id": "V_CO2",
+      "label": "Thể tích khí CO₂ sục vào",
+      "unit": "mL",
+      "min": 0,
+      "max": 12,
+      "step": 0.5,
+      "default": 4.5
+     }
+    }
+   ],
+   "precipitate": "CaCO3",
+   "precipitateKind": "suspension",
+   "then": {
+    "eq": 1,
+    "consume": "CaCO3",
+    "with": "CO2"
+   }
+  }
+ },
+ "unsupported": {
+  "DH10-009": "Hòa tan thu nhiệt: lõi chưa có mô hình nhiệt độ theo lượng chất; không bịa độ giảm nhiệt.",
+  "DH10-013": "Bài so sánh tốc độ theo nhiệt độ (cùng lượng chất); lõi chưa có mô hình tốc độ cho phản ứng này, nên không có đại lượng lượng chất để điều chỉnh.",
+  "DH11-004": "So sánh pH acid mạnh/yếu cùng nồng độ: cần hằng số cân bằng và tính pH, chưa có trong lõi.",
+  "DH11-005": "Môi trường dung dịch muối (thủy phân): cần hằng số cân bằng, chưa có trong lõi.",
+  "DH12-002": "Xà phòng với nước cứng: lượng bọt/cặn không tính tất định được; chưa có mô hình.",
+  "DH12-007": "Tính acid – base của amino acid: cần pH/cân bằng, chưa có trong lõi.",
+  "DH12-008": "Phản ứng biuret: nhận biết định tính, không có phương trình để tính lượng.",
+  "DH12-010": "Tạo polymer dẻo (slime): không có phương trình hợp thức để tính lượng.",
+  "DH12-011": "Pin Zn–Cu: cần suất điện động (Nernst) và nồng độ ion, chưa có trong lõi.",
+  "DH12-020": "Hai ống, Fe(OH)₂ bị oxi hóa trong không khí thành Fe(OH)₃: chưa mô hình hóa bước oxi hóa; không bịa tỉ lệ."
+ }
+}

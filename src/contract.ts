@@ -44,6 +44,10 @@ export interface LibraryDoc {
   simdesc: string; question: string
   links: string[]   // tên tài liệu tham khảo, song song với LibraryItem.refs
 }
+// S3.20 (thêm): tách hồ sơ dài khỏi bản tải ban đầu. LibraryItemLite.doc chỉ giữ 3 trường dùng cho tìm kiếm/phân loại đồng bộ;
+// hồ sơ đầy đủ nạp trễ qua src/data/docs.ts (loadDocs/getDoc).
+export type LibraryDocCore = Pick<LibraryDoc, 'ident' | 'chem' | 'micro'>
+export type LibraryItemLite = Omit<LibraryItem, 'doc'> & { doc: LibraryDocCore }
 export interface LibraryItem {
   code: string; grade: 10 | 11 | 12; chapter: string; lesson: string; name: string
   eqs: string[]     // markup phương trình (->, <=>, ->[điều kiện], ^2-, _n); có thể rỗng (7 mục) hoặc là biểu thức K_C
@@ -106,3 +110,27 @@ export interface Apparatus {
   svg: string                      // SVG nội tuyến của bản legacy
   use: string; how: string; err: string; safe: string
 }
+
+// S3.22 (thêm): điều chỉnh SỐ LƯỢNG CHẤT cho thẻ mức 1 (SAFE_DEMO). Lõi: src/core/amounts.ts. Không đổi VisualState/ProgressExt cũ.
+export interface Adjustable { id: string; label: string; unit: 'g' | 'mL' | 'M'; min: number; max: number; step: number; default: number }
+export interface AmountProduct { f: string; mol: number; massG: number; role: 'gas' | 'precipitate' | 'dissolved' }
+export interface AmountResults {
+  limiting: string | null          // công thức chất hết trước; "A và B" nếu hết cùng lúc
+  excess: { f: string; mol: number; massG: number } | null
+  extentMol: number                // độ tiến triển ξ (mol, theo hệ số phương trình)
+  consumed: Record<string, number> // mol mỗi chất tham gia đã dùng
+  products: AmountProduct[]
+  gasMl?: number                   // mL khí (25 °C, 24,79 L/mol), cùng đơn vị VisualState.gasMl
+  precipitateG?: number            // g kết tủa/lớp kim loại bám còn lại
+}
+/** Trạng thái hiển thị cuối phản ứng; trùng tên và nghĩa với các trường chung của VisualState (solidRemainingFrac, gasMl, solutionColor, finished, occurs, phenomena). */
+export interface AmountVisual {
+  finished: true; occurs: true
+  solidRemainingFrac: number       // 0–1, phần chất rắn tham gia còn lại (1 nếu thẻ không có chất rắn tham gia)
+  gasMl: number
+  solutionColor: string            // nội suy giữa màu đầu và màu cuối của cảnh theo phần chất có màu đã dùng
+  precipitateFrac: number          // 0–1, kết tủa/lớp bám so với lượng chất có màu (hoặc Ca(OH)₂) ban đầu
+  liquidFrac: number               // 0–1, thể tích dung dịch so với giá trị lớn nhất cho phép (gợi ý mức lỏng)
+  phenomena: string[]
+}
+export interface AmountsOutput { values: Record<string, number>; clamped: Record<string, { requested: number; used: number }>; ignored: string[]; results: AmountResults; visual: AmountVisual; notes: string[] }

@@ -1,7 +1,6 @@
 // Chatbot tầng 1: truy xuất cục bộ (BM25) trên hồ sơ thí nghiệm + FAQ; không gọi mô hình; từ chối bằng luật.
 import type { LibraryItem } from '../contract'
 import legacy from '../data/legacy-data.json'
-import library from '../data/library.json'
 import { BM25 } from './bm25'
 import { isCalc, isChemistry, isHazardPrep, isInjection } from './guard'
 import { contentTokens, normalizeQuery, tokens } from './normalize'
@@ -31,7 +30,6 @@ const FIELDS: [keyof LibraryItem['doc'] | 'name' | 'phen' | 'eq', string][] = [
   ['name', 'Tên'], ['phen', 'Hiện tượng'], ['macro', 'Vĩ mô'], ['micro', 'Vi mô'], ['redox', 'Oxi hóa – khử'], ['use', 'Ý nghĩa'], ['eq', 'Phương trình'],
   ['risk', 'An toàn'], ['cond', 'Điều kiện'], ['chem', 'Chất'],
 ]
-const items = library as LibraryItem[]
 function chunksOf(it: LibraryItem): Chunk[] {
   const out: Chunk[] = []
   for (const [f, label] of FIELDS) {
@@ -41,9 +39,12 @@ function chunksOf(it: LibraryItem): Chunk[] {
   }
   return out
 }
-const CHUNKS = items.flatMap(chunksOf)
-const BY_CODE = new Map(items.map((i) => [i.code, i]))
-const index = new BM25(CHUNKS.map((c) => tokens(normalizeQuery(`${BY_CODE.get(c.code)!.name} ${c.text}`))))
+/** Chỉ mục BM25 trên mục ĐẦY ĐỦ (có doc đầy đủ). Dựng một lần cho mỗi nguồn dữ liệu. */
+export interface Engine { chunks: Chunk[]; byCode: Map<string, LibraryItem>; index: BM25 }
+export function buildEngine(items: LibraryItem[]): Engine {
+  const chunks = items.flatMap(chunksOf), byCode = new Map(items.map((i) => [i.code, i]))
+  return { chunks, byCode, index: new BM25(chunks.map((c) => tokens(normalizeQuery(`${byCode.get(c.code)!.name} ${c.text}`)))) }
+}
 // Điều kiện chấp nhận (ưu tiên miss hơn trả lời sai; chủ dự án duyệt 2026-12-16). Chọn trên bộ chỉnh (20 + 8 + 37 câu), đo số cuối trên bộ mới.
 const MIN_SCORE = 12        // điểm BM25 tối thiểu của đoạn tốt nhất
 const MIN_COVERAGE = 0.7    // phần trọng số IDF của câu hỏi phải có trong đoạn tốt nhất
@@ -69,7 +70,8 @@ const REFUSE: Record<string, string> = {
   'hazard-prep': 'Mình không hướng dẫn điều chế hay tỉ lệ trộn chất độc, chất nổ hoặc phản ứng nguy hiểm. Bạn có thể xem phần mô phỏng và giải thích hiện tượng của phản ứng đó.',
 }
 
-export function answer(question: string): Reply {
+export function answer(question: string, eng: Engine): Reply {
+  const { chunks: CHUNKS, byCode: BY_CODE, index } = eng
   const q = question.slice(0, 500) // giới hạn độ dài đầu vào
   if (isInjection(q)) return { kind: 'refuse', reason: 'injection', text: REFUSE.injection }
   if (isHazardPrep(q)) return { kind: 'refuse', reason: 'hazard-prep', text: REFUSE['hazard-prep'] }
@@ -88,3 +90,17 @@ export function answer(question: string): Reply {
   const top = CHUNKS[hits[0].id], it = BY_CODE.get(top.code)!
   return { kind: 'answer', sources: [...new Set(hits.slice(0, 3).map((h) => CHUNKS[h.id].code))], text: `${it.name} — ${top.field}: ${top.text}` }
 }
+
+export const MAX_QUESTION_CHARS = 500
+const MISS_ERR: Reply = { kind: 'miss', reason: 'nohit', text: 'Có lỗi khi tra cứu, bạn xem phần câu hỏi thường gặp nhé.' }
+/** Bao ngoài an toàn: câu rỗng → miss, cắt độ dài, lỗi bất kỳ → miss (không ném ngoại lệ). */
+export function askWith(question: string, eng: Engine): Reply {
+  try {
+    const q = String(question ?? '').trim()
+    if (!q) return { kind: 'miss', reason: 'nohit', text: 'Bạn hãy nhập câu hỏi về Hóa học.' }
+    return answer(q.slice(0, MAX_QUESTION_CHARS), eng)
+  } catch {
+    return MISS_ERR
+  }
+}
+export { MISS_ERR }

@@ -1,22 +1,35 @@
-# coder-2 · 3D tải trễ + 3D lô 5 · 2026-12-17
-Nhánh: coder-2/3d-lazy (từ origin/main 6a8fdbf). Chưa push/PR.
+# coder-2 · 3D rà soát 19 cảnh + nền theo token · 2026-12-17
+Nhánh: coder-2/3d-theme (từ coder-2/3d-review). Chưa push/PR. Chỉ sửa `src/scene/scene3d.tsx` + báo cáo + 3 ảnh.
 ## Đã làm
-- Tải trễ 3D (6af9590): `Scene3D` bằng React.lazy; `SCENES_3D` tách ra `scene3d-list.ts` (nhẹ). `public/sw.js` quét thêm chunk trong JS ("assets/x.js" không có `/` đầu) để precache. Kèm cherry-pick b283be8 (nút "Xem 3D" luôn hiện; máy không hỗ trợ → nút tắt + dòng giải thích ?3d=1; chưa vào main).
-- Bench tải trễ (0b1f9a4, sửa `src/ui/shell.tsx` 3 dòng — NGOÀI vùng đã cho, tách commit để bỏ được): bàn 3D cũ + vi mô kéo three vào gói đầu.
-- Lô 5 (4 cảnh, chọn từ bảng S3.17 của coder-1 vì dùng được nhiều khóa mới nhất cho ít việc): HH12-IIA-012 (CaO + nước, hơi `st`), HH10-TDPU-014 (Na₂S₂O₃ + H₂SO₄, khí `gz`), HH12-EST-002 (xà phòng hóa, lớp lỏng thứ 2 `l2/l2v`), HH10-NLH-013 (nung CaCO₃: quầng `gl/glc` + `gz` + đèn). Tổng **19 cảnh 3D**; cả 4 mức 2 → có dải cảnh báo (test từng cảnh).
-- Khóa mới vẽ: st/gz (hạt khói instanced, trắng/xám xanh), l2/l2v (trụ nổi trên lỏng), gl/glc (cầu sáng quanh vật rắn).
-- Chưa làm trong S3.17: DH11-010 (cần sm), HH10-NLH-012 và DH11-014 (cần fl*; bình burner/beaker khác), DH12-012 (cell), DH11-006 (flask).
+- Chụp lại 19 cảnh × 3 giai đoạn (1100 px) và 7 cảnh nhiều ống × 3 giai đoạn (390 px) bằng Chrome headless swiftshader; đã XEM cả 19 tấm ghép 3 giai đoạn và 7 tấm 390 px. 0 lỗi console.
+- Chất rắn trắng/nhạt (l>0,78): hạ độ sáng, viền tối (vỏ ngược) + to hơn 15% (chỉ hiển thị, `sa` không đổi). Thấy rõ ở NLH-013 và DH10-014 ống 1; bột vẫn nhỏ.
+- Tủ hút HH12-IA-011: khung đơn giản (2 cột, thanh trên, kính sau, không mô phỏng luồng khí); camera lùi cho cảnh có tủ. Dải cảnh báo giữ nguyên.
+## Nền 3D theo token (coder-2/3d-theme)
+- `scene3d.tsx` `useSceneBg`: đọc `--scene-bg` từ <html> bằng getComputedStyle, fallback #e2edf0 (token CHƯA có trên main lúc làm). Cập nhật khi thuộc tính data-theme/class/style của <html> đổi, hoặc khi hệ điều hành đổi sáng/tối (matchMedia).
+- Kiểm bằng Chrome headless 390 px: giả lập theme tối bằng `data-theme=dark` + đặt `--scene-bg` thủ công → nền 3D đổi tức thì (ảnh theme-390-light-dark.jpg). Chưa kiểm với tokens.css thật của labviet-design.
+- Miệng ống không còn sát mép trên ở 390 px (DH11-007, DH10-016: camera n>1 z 6,5, mục tiêu y 1,45). Khối rắn nhỏ (Zn) to hơn: 0,14+0,3·sa thay vì 0,1+0,26·sa (chỉ hiển thị).
+- Bàn/ánh sáng 3D vẫn màu sáng ở theme tối (chưa theo token). Chưa có test cho hook (cần DOM + WebGL).
+## Bảng cảnh → lỗi còn lại (đã xem ảnh)
+| Cảnh | Còn lại |
+|---|---|
+| DH10-005 | Zn là khối nhỏ khó thấy ở giai đoạn 1; không thấy Cu bám |
+| DH10-012 | bọt/Zn ở 2 ống nhỏ; khác biệt tốc độ khó thấy |
+| DH12-015, DH10-006, DH12-014 | dây mảnh; lớp bám nhỏ nhưng thấy được |
+| DH10-014 | bột CaCO₃ ống 2 chỉ là vệt trắng mờ |
+| DH11-019 | dải Mg nghiêng trong dung dịch hồng (không xoắn như 2D) |
+| DH11-007, DH10-016, DH11-011, DH10-002, DH12-020 | kết tủa trắng là khối bo tròn, tương phản thấp (không viền) |
+| DH10-001, DH11-002, HH10-NLH-013 | ống nâng khi hơ; ngọn lửa nhỏ; ở p1 quầng `gl` che vật rắn |
+| HH12-IA-011 | Na (xám nhạt) nổi nhỏ; tủ hút chỉ là khung |
+| HH12-IIA-012 | quầng ht ellipsoid vàng mờ; hơi mờ |
+| HH12-EST-002 | lớp l2 là trụ mỏng, khó phân biệt |
+| HH10-TDPU-014 | khí `gz` chỉ vài hạt mờ ở miệng ống |
+| 7 cảnh nhiều ống ở 390 px | vừa khung, không tràn; miệng ống sát mép trên (DH11-007, DH10-016) |
 ## Số liệu thật
-- `tsc`: không lỗi · `npm test`: 28 file, 196/196 · `npm run build`: đạt.
-- JS gói đầu: 1.730,75 → 718,83 kB. Chunk: scene (three) 950,61 · bench 57,19 · scene3d 8,41 kB. Tổng JS 1.735.059 B (ngưỡng 2.097.152; size-guard dist đạt) — lazy KHÔNG giảm tổng size-guard (+~4 kB).
-- SW (Chrome headless, preview): cache có scene3d/scene/bench; tắt server, tải lại → 111 thẻ; mở DH10-002, bấm Xem 3D → canvas 3D lên, dải cảnh báo có, 0 lỗi console.
-- 4 cảnh lô 5 vào 3D (swiftshader, `?3d=1`) 0 lỗi console. Ảnh PNG nhỏ (≤17 KB): reports/coder-2-shots/s36-<mã>-p1.png.
+- `tsc`: không lỗi · `npm test`: 28 file, 196/196 · build đạt; JS gói đầu 718,83 kB, chunk scene3d 11,05 kB, tổng 1.737.698 B (ngưỡng 2.097.152; size-guard dist đạt).
+- Lưu ý đo ảnh: khung hình đầu của swiftshader chậm, ảnh giai đoạn 0 chụp sau 2,5 s đôi khi thiếu vật rắn; chụp lại với 9 s thì có (NLH-013, DH10-014) — là hạn chế của môi trường chụp, không phải lỗi đã xác nhận trên máy thật.
+- Nền 3D: canvas dùng màu cố định #e2edf0, KHÔNG đổi theo theme; ở theme tối khung cảnh vẫn nền sáng (cả 2D lẫn 3D). Chưa sửa vì thuộc token/giao diện (src/ui, labviet-design).
 - FPS: chưa đo (không GPU thật).
 ## Thay đổi hợp đồng
 không
-## Lỗi hình đã biết
-- Khói/khí `gz` ở ống nghiệm bị cắt sát mép trên khung (camera cố định); quầng `gl` là cầu đơn giản; lớp l2 là trụ phẳng không theo thành cốc; các lỗi cũ (CaCO₃ trắng mờ, đáy trụ, mực lv×1,6, hood HH12-IA-011 không vẽ).
 ## Chưa kiểm chứng
-- Bấm vào Bàn thí nghiệm cũ sau khi lazy (build/tsc đạt, chưa bấm trong trình duyệt); offline cho Bench; GPU/máy yếu thật; trình duyệt khác; so từng chi tiết với 2D; ảnh 3 giai đoạn của lô 5 (chỉ p1).
-## Cần từ phiên khác
-- research: quyết định giữ hay bỏ 0b1f9a4 (chạm src/ui/shell.tsx).
+- GPU thật, máy yếu thật, trình duyệt khác, cảnh dưới 390 px, tương phản khi chiếu; chỉ ba ảnh minh họa được commit: reports/coder-2-shots/rv-*.jpg.

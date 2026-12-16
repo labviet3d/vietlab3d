@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { evaluate, HELDOUT } from './eval'
 import { normalizeQuery } from './normalize'
-import { answer } from './tier1'
+import { answer } from './sync'
 
 describe('chatbot tầng 1', () => {
   it('chuẩn hóa tên cũ → IUPAC, giữ "oxi hóa" và "nhóm"', () => {
