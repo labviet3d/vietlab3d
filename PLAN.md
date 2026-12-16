@@ -112,3 +112,6 @@ D19 coder mở PR từ tài khoản chủ dự án (ruleset 0 phê duyệt, thay
 - **D23** Demo cục bộ có service worker viết tay (không dependency); không đổi `base`, không hỗ trợ `file://`.
 - Đang làm: coder-1 S3.13 (test không ổn định khi tải cao), S3.14 (size-guard cho `reports/`), S3.15 (Node 24 nếu chạy được); coder-2 S3.13 service worker, S3.6 3D sớm (bắt đầu 2 cảnh). Nhánh mới tách từ `main`; research đẩy và mở PR khi xong.
 - Vẫn chờ chủ dự án/người: Q2 (đã xác nhận cho PR #2), Q4 giáo viên, Q7 sandbox, Q8 mở 3D trên trình duyệt/điện thoại thật.
+
+## UI/UX (16/12, chủ dự án duyệt hướng)
+`briefs/ui-ux-design-system.md`: cốt truyện Nhà khám phá nguyên tố; màu dịu; hai theme sáng/tối; ba màn chính. **Mốc: đóng băng giao diện 10/01/2027; nhắc chủ dự án vào ngày đó** (research phải đưa việc này lên đầu khi mở phiên vào hoặc sau 10/01/2027; chưa có cơ chế tự nhắc).
