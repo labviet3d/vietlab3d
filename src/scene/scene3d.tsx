@@ -1,7 +1,7 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
-import { Color, MeshStandardMaterial, Object3D, Vector2 } from 'three'
+import { BackSide, Color, MeshStandardMaterial, Object3D, Vector2 } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../contract'
 import { glassProfile } from './index'
@@ -48,6 +48,7 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
   const solid = useRef<Mesh>(null), solidMat = useRef<MeshStandardMaterial>(null)
   const rod = useRef<Mesh>(null), rodMat = useRef<MeshStandardMaterial>(null)
   const coat = useRef<Mesh>(null), coatMat = useRef<MeshStandardMaterial>(null)
+  const solidEdge = useRef<Mesh>(null), heapEdge = useRef<Mesh>(null)
   const heap = useRef<Mesh>(null), heapMat = useRef<MeshStandardMaterial>(null)
   const precip = useRef<Mesh>(null)
   const layer = useRef<Mesh>(null), layerMat = useRef<MeshStandardMaterial>(null)
@@ -68,13 +69,21 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
     const sk = str(s, 'sk'), sa = Math.min(1, num(s, 'sa')), sp = str(s, 'sp'), on = Boolean(sk) && sa > 0.02
     const col = str(s, 'sc') ?? '#888888'
     tint.set(col); const hsl = { h: 0, s: 0, l: 0 }; tint.getHSL(hsl)
-    const solidCol = hsl.l > 0.85 ? tint.setHSL(hsl.h, Math.min(hsl.s, 0.25), 0.58).getStyle() : col // chất rắn trắng/nhạt: hạ độ sáng để thấy trên nền sáng
-    const size = 0.1 + 0.26 * sa
+    const light = hsl.l > 0.78 // chất rắn trắng/nhạt: hạ độ sáng + viền tối + to hơn 15% (chỉ hiển thị, không đổi nghĩa lượng)
+    const solidCol = light ? tint.setHSL(hsl.h, Math.min(hsl.s, 0.25), 0.58).getStyle() : col // chất rắn trắng/nhạt: hạ độ sáng để thấy trên nền sáng
+    const size = (0.1 + 0.26 * sa) * (light ? 1.15 : 1)
     const lump = on && sk === 'lump', wire = on && sk === 'wire', powder = on && sk === 'powder'
     if (solid.current) {
       solid.current.visible = lump
       solid.current.scale.set(size, size * 0.6, size)
       solid.current.position.set(sp === 'float' ? Math.sin(t * (num(s, 'bb') > 0.3 ? 2.2 : 0.6)) * (num(s, 'bb') > 0.3 ? 0.28 : 0.03) : 0, sp === 'float' ? BOTTOM + h - 0.05 : sp === 'hang' ? 1.0 : BOTTOM + size * 0.55, 0)
+    }
+    if (solidEdge.current && solid.current) {
+      solidEdge.current.visible = lump && light
+      solidEdge.current.scale.copy(solid.current.scale).multiplyScalar(1.12); solidEdge.current.position.copy(solid.current.position)
+    }
+    if (heapEdge.current && heap.current) {
+      heapEdge.current.visible = powder && light
     }
     if (heap.current) { // bột: đống dẹt ở đáy
       heap.current.visible = powder
@@ -88,6 +97,7 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
       rod.current.position.set(hang ? 0 : 0.03, hang ? 1.55 : BOTTOM + h * 0.5, 0)
       rod.current.rotation.z = hang ? 0 : 0.35
     }
+    if (heapEdge.current && heap.current) { heapEdge.current.scale.copy(heap.current.scale).multiplyScalar(1.12); heapEdge.current.position.copy(heap.current.position) }
     const pa = Math.min(1, num(s, 'pa')) // kết tủa lắng ở đáy: pa = lượng, pc = màu
     if (precip.current) {
       const ph = 0.04 + 0.5 * pa
@@ -210,6 +220,14 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial ref={solidMat} emissiveIntensity={0.15} metalness={0.38} roughness={0.37} />
       </mesh>
+      <mesh ref={solidEdge} visible={false}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshBasicMaterial color="#3b4651" side={BackSide} />
+      </mesh>
+      <mesh ref={heapEdge} visible={false}>
+        <sphereGeometry args={[1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshBasicMaterial color="#3b4651" side={BackSide} />
+      </mesh>
       <mesh ref={glow} visible={false} renderOrder={5}>
         <sphereGeometry args={[1, 14, 10]} />
         <meshBasicMaterial ref={glowMat} color="#ffb066" transparent opacity={0.3} depthWrite={false} />
@@ -235,17 +253,30 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
   )
 }
 
+/** Tủ hút đơn giản (đủ nhận ra): hai cột, thanh ngang trên, tấm kính sau. Không mô phỏng luồng khí. */
+function Hood() {
+  const frame = <meshStandardMaterial color="#8d99a3" roughness={0.6} metalness={0.2} />
+  return (
+    <group position={[0, 0, -0.5]}>
+      {[-1.9, 1.9].map((x) => <mesh key={x} position={[x, 1.3, 0]}><boxGeometry args={[0.14, 2.6, 0.5]} />{frame}</mesh>)}
+      <mesh position={[0, 2.6, 0]}><boxGeometry args={[4, 0.28, 0.6]} />{frame}</mesh>
+      <mesh position={[0, 1.3, -0.2]}><boxGeometry args={[3.7, 2.4, 0.03]} /><meshStandardMaterial color="#b9d4df" transparent opacity={0.35} depthWrite={false} /></mesh>
+    </group>
+  )
+}
+
 /** Cảnh 3D của một thí nghiệm; `pRef.current` là tiến trình p (cùng thanh thời gian với cảnh 2D). */
 export function Scene3D({ scene, pRef }: { scene: Scene; pRef: { current: number } }) {
   const n = vesselCount(scene)
   const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
-  const tall = hasLamp || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k !== 'beaker') // ống nghiệm cao: lùi camera để khói/miệng ống không bị cắt
+  const tall = hasLamp || Boolean(scene.hood) || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k !== 'beaker') // ống nghiệm cao: lùi camera để khói/miệng ống không bị cắt
   return (
     <Canvas style={{ width: '100%', height: 340 }} dpr={[1, 1.5]} camera={{ position: [0, tall ? 2.6 : 2.3, tall ? (n > 1 ? 6 : 6.6) : n > 1 ? 5 : 5.2], fov: 40 }}>
       <color attach="background" args={['#e2edf0']} />
       <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
       <directionalLight position={[3, 5, 4]} intensity={2.2} />
       <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 3.6]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
+      {scene.hood && <Hood />}
       {Array.from({ length: n }, (_, i) => <Tube key={i} scene={scene} i={i} x={(i - (n - 1) / 2) * 1.5} pRef={pRef} kind={vesselKind(scene, i) === 'beaker' ? 'beaker' : 'tube'} />)}
       <OrbitControls target={[0, tall ? 1.35 : 0.95, 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} />
     </Canvas>
