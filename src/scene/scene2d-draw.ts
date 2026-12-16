@@ -22,7 +22,7 @@ const mixc = (a: string, b: string, f: number) => { const x = hex(a), y = hex(b)
 const vis = (h: string | undefined, k = 0.35) => (h && h.startsWith('#') && lum(h) > 0.86 ? mixc(h, '#9fb8cc', k) : h && h.startsWith('#') ? h : '#d9eef7')
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
 const BUBS = Array.from({ length: 60 }, (_, i) => ({ x: rnd(i), y: rnd(i + 100), v: 0.6 + rnd(i + 200) * 0.8, r: 2 + rnd(i + 300) * 3 }))
-const FONT = '"Segoe UI", Roboto, system-ui, sans-serif'
+const FONT = '"Noto Sans", system-ui, sans-serif'
 
 function shape(type: string, cx: number): Geo {
   const base = BASE
@@ -333,9 +333,8 @@ function pinOverlay(c: C, cxs: number[], vo: number, t: number) {
 /** Vẽ cả cảnh (mọi bình) tại điểm p của thanh thời gian lên canvas W × H. `t` là giây, chỉ để làm hoạt ảnh bọt, khói, lửa. */
 export function drawScene(c: C, scene: Scene, p: number, t = 0) {
   c.clearRect(0, 0, W, H)
-  c.fillStyle = '#f4f9fb'; c.fillRect(0, 0, W, H)
-  const bg = c.createLinearGradient(0, BENCH, 0, H); bg.addColorStop(0, '#c9a176'); bg.addColorStop(1, '#a37a4d')
-  c.fillStyle = bg; c.fillRect(0, BENCH, W, H - BENCH); c.fillStyle = '#8f6a3f'; c.fillRect(0, BENCH, W, 4); c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(0, BENCH + 4, W, 1.5)
+  c.fillStyle = '#f7f8fa'; c.fillRect(0, 0, W, H)
+  c.fillStyle = '#e3e7eb'; c.fillRect(0, BENCH, W, H - BENCH); c.fillStyle = '#7b8792'; c.fillRect(0, BENCH, W, 3); c.fillStyle = 'rgba(255,255,255,.8)'; c.fillRect(0, BENCH + 3, W, 1)
   const n = vesselCount(scene), spec = scene as unknown as Spec
   const cxs = n === 1 ? [380] : n === 2 ? (spec.pin ? [250, 510] : [240, 520]) : [140, 380, 620]
   const states: VesselState[] = []

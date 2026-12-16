@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
 import { drawScene, H, W } from './scene2d-draw'
-import { tagsAt, vesselCount, vesselLabel } from './scene2d'
+import { sceneMotionTime, tagsAt, vesselCount, vesselLabel } from './scene2d'
 import { canUse3D } from './capability'
 import { Scene3D, SCENES_3D } from './scene3d'
 import { SafetyBand } from './safety'
@@ -30,7 +30,7 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
     if (!scene) return
     let raf = 0
     const draw = (now: number) => {
-      const sec = (now - clock.current) / 1000
+      const sec = sceneMotionTime((now - clock.current) / 1000, window.matchMedia('(prefers-reduced-motion: reduce)').matches)
       const c = canvas.current?.getContext('2d')
       if (c) drawScene(c, scene, p, sec)
       if (playing) raf = requestAnimationFrame(draw)

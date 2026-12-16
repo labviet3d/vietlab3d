@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
 import { drawScene } from './scene2d-draw'
-import { stateAt, stateAtStage, tagsAt, vesselCount } from './scene2d'
+import { sceneMotionTime, stateAt, stateAtStage, tagsAt, vesselCount } from './scene2d'
 
 const all = Object.entries(scenes as unknown as Record<string, Scene>)
 const grad = { addColorStop: () => undefined }
@@ -21,6 +21,10 @@ describe('scene2d', () => {
     expect(stateAt(s, 0.5).ga).toBeCloseTo((0.85 + 0.45) / 2)
     expect(stateAt(s, -3)).toEqual(stateAtStage(s, 0))
     expect(stateAt(s, 99)).toEqual(stateAtStage(s, 2))
+  })
+  it('dừng chuyển động trang trí khi hệ thống yêu cầu giảm chuyển động', () => {
+    expect(sceneMotionTime(4.2, true)).toBe(0)
+    expect(sceneMotionTime(4.2, false)).toBe(4.2)
   })
   it('đủ 110 cảnh, 22 cảnh nhiều bình, nhãn còn hiệu lực theo giai đoạn', () => {
     expect(all).toHaveLength(110)
