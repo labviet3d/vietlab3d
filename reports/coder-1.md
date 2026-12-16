@@ -1,16 +1,14 @@
-# coder-1 · S3.7–S3.9, hợp nhất coder-2/s3-ui · 2026-12-16
-## Hợp nhất coder-2/s3-ui
-Merge cục bộ cb1478e + 0896ba0 vào coder-1/s3-integration, SHA merge 1607f09: không xung đột, không sửa vùng 2. Checkout sạch (worktree tạm): tsc 0 lỗi; test 24 file, 122/122 đạt; build đạt. Chưa service worker, chưa đổi vite base. Chưa push/PR.
-
-Nhánh: coder-1/s3-integration   Commit cuối: 6176c28 (+ báo cáo). Chưa push/PR.
+# coder-1 · CI/CD (nhánh coder-1/ci, từ coder-1/s3-integration) · 2026-12-16
+Nhánh: coder-1/ci   Commit: ba2fbe0 (+ báo cáo). Chưa push, chưa PR, chưa đổi cài đặt GitHub.
 ## Đã làm
-- S3.7 7d9c531: src/core/nitric.ts (computeNitric) + adapter.computeReactionCore điều hướng experiment cu-hno3-* sang đó. Có state.gas, equation, limiting 'Cu'|'HNO3', excess, progressAt (nH2, solidRemainingFrac, solutionColor không màu→xanh lam, brownFrac: NO2 nâu ngay, NO nâu sau khi gặp không khí, phenomena). Không nhận nồng độ/nhiệt độ (cHCl, tempC bị bỏ qua, test); m Cu và V acid bị kẹp vào CU_RANGES; chỉ hiện tượng/sản phẩm. coder-2 có thể gọi computeReactionCore thay engine cho Cu + HNO₃ (src/scene/cases.ts).
-  So legacy: KHÔNG so được mô phỏng vì legacy không có mô hình Cu + HNO₃ (chỉ hồ sơ HH11-NS-008/009). Đã so: 2 phương trình cân bằng nguyên tử + điện tích và cùng chất với hồ sơ; hợp thức theo hệ số; hiện tượng định tính. Vi mô Cu + HNO₃ (src/micro) chưa có, thuộc coder-2.
-- S3.8: src/core/ops-s38.test.ts + vàng ops-s38-golden.json (legacy): hold() vượt max trên 99 quy trình có thao tác liên tục, rò khí trên 3 quy trình (3 s: chưa báo; 9 s và 20 s: báo, lỗi an toàn; giải xong thì không báo), tick 1e6/tạm dừng/tick trước giai đoạn work trên 30 quy trình. KHÔNG phát hiện khác biệt so với legacy. Chưa phủ: leak trên quy trình không thuộc 3 mục có leak (không có), tick nhỏ lặp nhiều.
-- S3.9: src/chat/faq-loader.ts (loadTeacherCsv, parseCsv, splitOf, servableFaq, measureSet) + tier1.registerTeacherFaq. Kiểm: tiêu đề cột, id trống/trùng, nhãn a–d, nhãn b cần đáp án, mã thí nghiệm có trong thư viện, ngày YYYY-MM-DD, thừa cột, đáp án có dấu hiệu điều chế/tỉ lệ chất nguy hiểm bị từ chối. Chia 50/50 theo FNV(id) %2 (không phụ thuộc thứ tự dòng); chỉ nhãn b + đã duyệt (có nguoi_duyet và ngay hợp lệ) + nửa FAQ mới được phục vụ; chặn lần hai ở registerTeacherFaq. Chỉ dùng 5 dòng mẫu trong test (không có dữ liệu thật).
-## Số liệu thật (chạy lại)
-- tsc --noEmit: 0 dòng lỗi. npm test:  Test Files 21 passed (21); Tests 109 passed (109); npm run build: ✓ built in 5.77s;
-## Thay đổi hợp đồng
-progressAt trả thêm kiểu ProgressExt (phenomena, solidRemainingFrac, gasMl, rate, heat — đã có từ S2.1, giờ gắn vào kiểu progressAt). Không đổi trường cũ.
+- .github/workflows/ci.yml (jobs verify, size-guard), codeql.yml (job codeql, PR vào main + thứ Hai hằng tuần), dependency-review.yml (job dependency-review, fail-on-severity high, chặn GPL/AGPL), .github/dependabot.yml (npm + github-actions, hằng tuần, minor/patch gom, major PR riêng), .nvmrc (22.22.3), scripts/ci-size-guard.sh. Tên job khớp tên check bắt buộc trong thiết kế.
+- permissions mặc định contents: read; chỉ job codeql có security-events: write.
+- SHA action tra thật bằng gh api (tag → commit, kiểm lại bằng /commits): checkout v7.0.1 3d3c42e5aac5ba805825da76410c181273ba90b1; setup-node v7.2.0 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce; upload-artifact v7.0.2 cf430e030ddbb5b0abf93d22962f4752f3646cd9; dependency-review-action v5.0.1 bbc44d14a204704ccc493733616cd1e93a0321ec; codeql-action v4.39.7 536ab0cf61cdc964bbc218ac93b5274e7c297b2c. Không có TODO.
+## Node
+engines trong node_modules: vite 8.4.0 ^20.19||>=22.12; vitest 5.1.2 ^22.12||^24||>=26; typescript 7.0.2 >=16.20; giao nhau: 22.12+, 24, 26+. CHỈ đã chạy thật trên 22.22.3 (máy này): tsc 0 lỗi, test 24 file 122/122, vite build đạt. Node 24/26 chưa chạy thử (không có sẵn).
+## Chạy thử cục bộ (checkout sạch, npm ci từ lockfile: 0 lỗ hổng)
+tsc --noEmit sạch; npm test 122/122; vite build đạt, JS tổng 1.706.318 byte (1,63 MiB; ngưỡng giả định 2.097.152); ci-size-guard.sh dist đạt; thử ngưỡng 1000 → báo lỗi, exit 1. Chế độ repo: thử âm tính (PNG ngoài public/, ảnh 600 KB thêm mới, reports/notes.md) bị chặn, reports/coder-1.md và public/*.png đúng quy tắc; base SHA toàn số 0 rơi về HEAD~1. YAML của 4 tệp hợp lệ (PyYAML). actionlint không có trên máy: chưa chạy (cần tải công cụ ngoài, chưa hỏi).
+## PHÁT HIỆN QUAN TRỌNG
+Chạy size-guard repo với base = merge-base với main trên nhánh hiện tại thì KHÔNG đạt: reports/ đang có tệp ngoài reports/coder-N.md (reports/archive/*, coder-2-demo.md, coder-2-shots/*.png, metrics.json). PR đầu tiên sẽ đỏ. Cần chủ dự án/research quyết: (a) coder-2 bỏ ảnh/tệp phụ khỏi git (hoặc chuyển ra ngoài repo), (b) nới quy tắc cho reports/archive/** và reports/*-shots/, hoặc (c) chỉ chặn tệp MỚI thêm lớn. Tôi giữ đúng quy tắc trong thiết kế và chưa nới.
 ## Chưa kiểm chứng
-Hiện tượng/màu Cu + HNO₃ chưa được giáo viên duyệt; hằng số thời gian/độ mau chỉ định tính. FAQ giáo viên khớp bằng Jaccard ≥ 0,6 (chưa đo với dữ liệu thật). Chưa thử trong trình duyệt.
+Chưa chạy trên GitHub thật (CodeQL, dependency-review, cache setup-node, build-mode: none, deny-licenses cần dependency graph bật). Ngưỡng size là giả định. size-guard chỉ kiểm tệp thêm/sửa, không quét lịch sử.
