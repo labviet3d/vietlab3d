@@ -39,3 +39,10 @@ Nhánh: `design/experiments-ui` · Commit mã: `fd0da1de4b024f3028e9dd0de5dc75bb
 - Tạo `src/ui/library-data.ts` với một hàm đọc `getLibraryItems()`; Library, chat và khung 5 bước lấy dữ liệu qua đây. Hiện hàm vẫn đọc `library.json` đầy đủ vì PR #17 chưa vào `main`; đây là điểm thay nguồn sang `library-lite.json` khi có hợp đồng mới. Test fixtures vẫn có thể nhập JSON trực tiếp.
 - Chưa nối `askAsync`, `loadDocs`/`docOf` hoặc sửa `src/scene/safety.tsx`: chờ PR #17 vào `main`; `safety.tsx` thuộc research theo phân công.
 - Kiểm tra sau adapter: `npx tsc --noEmit` đạt; `npm test` 37 file, 179/179 đạt; build đạt; size guard 1,906,687 / 2,097,152 byte (còn 190,465 byte); `git diff --check` đạt. Tải trễ Bench vẫn giữ nguyên; tổng JS không giảm vì adapter hiện trỏ dữ liệu cũ.
+
+## D1 cập nhật sau PR #17 · 2026-12-17
+- Gộp `origin/main` (commit `2be2cc8`, gồm PR #17 doc-split và lazy Bench); `shell.tsx` còn React.lazy/Suspense cho Bench.
+- Adapter UI nay đọc `library-lite.json`; chat gọi `await askAsync()` qua `src/chat/lazy`; khung 5 bước chờ `loadDocs()` rồi dùng `docOf()` cho nội dung và câu hỏi; worksheet cũng dùng `docOf()`. Không sửa `src/scene/safety.tsx`.
+- Chưa commit phần cập nhật UI này vì build vượt ngân sách mới. `npx tsc --noEmit`: đạt. `npm test`: 40 file, 217/217 đạt. `npm run build`: đạt, nhưng size guard **không đạt**: 2,256,240 / 2,097,152 byte (vượt 159,088 byte). Vite cảnh báo chunk >500 kB và `[INEFFECTIVE_DYNAMIC_IMPORT]` cho `library-lite.json` vì UI cần nhập tĩnh thư viện nhẹ, chat cũng yêu cầu dynamic import cùng file.
+- Đo đối chứng bằng worktree sạch `origin/main` (`2be2cc8`): 1,738,545 byte, size guard đạt. Nhánh thiết kế hiện lớn hơn baseline main 517,695 byte. Vite ghi entry 1,032.65 kB; chunks khác gồm library-docs 201.43 kB, scene 949.84 kB, bench 57.19 kB, scene3d 11.55 kB và showcase 3.56 kB. Lazy loading giảm entry ban đầu nhưng size guard cộng tổng JS.
+- D2 chưa bắt đầu. **HỎI research/chủ dự án:** giới hạn mới 1,95 MB thấp hơn build nhánh hiện tại; xin hướng giảm tổng JS hoặc điều chỉnh phần việc/ngưỡng. Không commit code hay bắt đầu màn tiếp theo trước khi có đường đạt ngưỡng.
