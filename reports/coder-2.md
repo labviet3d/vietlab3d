@@ -17,6 +17,16 @@ Nhánh: coder-2/s3-ui (trên coder-1/s3-integration 43fab13)   Commit mã: cb147
 ## Lưu ý test không ổn định
 - Khi máy bận (load average ~30, nhiều phiên chạy cùng lúc) `npm test` có lúc báo 1–11 lỗi ở test nặng của coder-1 (lưới 384 mô phỏng, held-out chat, quiz); chạy lại lúc rảnh: 122/122 (4 lần liên tiếp). Chưa xác định nguyên nhân chắc chắn (nghi hết thời gian khi CPU quá tải); không phải do thay đổi vùng 2.
 
+## S3.13 Service worker (nhánh coder-2/sw-3d, tách từ origin/main 1bff382)
+- `public/sw.js` (~35 dòng, không dependency) + đăng ký trong `src/main.tsx` chỉ khi production. Cache `/` và các `/assets/*` lúc cài; trang ưu tiên mạng, tài nguyên cache trước. Tên cache = tên tệp entry có băm (`?v=`), bản build mới → cache mới, cache cũ bị xoá khi activate (đã thử: build đổi → chỉ còn 1 cache mới).
+- Kiểm Chrome headless (vite preview, hồ sơ sạch): tải lần đầu → SW active → tắt hẳn server → tải lại: 111 thẻ, cả 6 tab có nội dung, mở thẻ được, 0 lỗi. Lỗi đã sửa: `Vary` làm cache.match trượt → `ignoreVary`.
+- Giới hạn: chỉ cùng origin `/`; lần mở đầu cần có mạng; chưa thử trình duyệt khác/Safari/HTTP không phải localhost (SW cần HTTPS hoặc localhost); không đổi `base` nên không mở bằng file://.
+
+## S3.6 bước 1: 3D cho 2 cảnh (DH10-005 Zn + CuSO₄, DH10-012 Zn + HCl hai nồng độ)
+- `src/scene/scene3d.tsx` (`Scene3D`, whitelist `SCENES_3D`): ống nghiệm dùng lại `glassProfile` của Lab, dung dịch/vật rắn/bọt khí đọc từ scenes.json qua `stateAt`, cùng thanh thời gian với 2D (nút "Xem 3D (thử nghiệm)" / "Xem 2D"; mặc định 2D). Mới hỗ trợ ống nghiệm và khóa lq/lv/sk/sc/sa/sp/bb/bc; ck/cc, đèn, khí chưa vẽ.
+- Máy yếu → 2D (`src/scene/capability.ts`, 4 test): ≤2 nhân CPU, hoặc ≤2 GB RAM (nếu trình duyệt báo), hoặc không có WebGL, hoặc WebGL phần mềm (SwiftShader/llvmpipe). `?3d=1` ép bật để thử trên Chrome headless.
+- Ảnh: `reports/coder-2-shots/s36-DH10-005-p0.png`, `s36-DH10-005-p2.png`, `s36-DH10-012-p1.png` (swiftshader). Chrome headless: 2 cảnh vào 3D được, 3 giai đoạn, 0 lỗi console. FPS chưa đo (không có GPU thật). Mực dung dịch 3D = lv×1,6 (khác 2D để dễ nhìn).
+
 ## Thay đổi hợp đồng
 không
 ## Chưa kiểm chứng
