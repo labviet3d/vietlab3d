@@ -18,3 +18,14 @@ Kiểu bình → số thẻ: tube 69 · beaker 16 · jar 9 · reactor 6 · cell 
 tsc --noEmit: 0 dòng lỗi. npm test:  Test Files 28 passed (28); Tests 168 passed (168); vite build: ✓ built in 959ms; size-guard dist: size-guard: đạt | repo: size-guard: đạt
 ## Chưa kiểm chứng
 Nhóm chất chưa giáo viên duyệt; cảnh đề xuất chưa dựng 3D; tải giả lập cục bộ, chưa chạy workflow trên GitHub.
+
+# coder-1 · S3.20 Tách doc khỏi library.json (nhánh coder-1/doc-split, từ origin/main 1305eaa) · 2026-12-17
+Commit: 79ff1f8 (+ báo cáo). Chưa push/PR. Không đụng src/ui, src/scene.
+- scripts/split-library.cjs (chạy sau classify-groups) sinh src/data/library-lite.json (141 KB, gzip 25,0 KB; doc chỉ giữ ident/chem/micro cho tìm kiếm/phân loại đồng bộ) và library-docs.json (205 KB, gzip 36,1 KB; hồ sơ đầy đủ theo mã). library.json (321 KB, gzip 49,0 KB) VẪN là nguồn gốc, không đổi; test: lite + docs ghép lại = library.json cho 110 mục.
+- API src/data/docs.ts: loadDocs() (chunk tải trễ), getDoc(code) bất đồng bộ, docSync(code) (undefined tới khi nạp), docOf(item) đồng bộ cho mục đầy đủ lẫn lite (không bịa: trường chưa nạp để rỗng), withDocs(lite). core/library.ts dùng docOf nên chạy với cả hai loại mục. Hợp đồng THÊM: LibraryDocCore, LibraryItemLite.
+- Chatbot: tier1.ts không còn import library.json (buildEngine, answer(q, engine)); sync.ts giữ đường đồng bộ cũ (ask); lazy.ts có askAsync/loadChat dựng chỉ mục từ lite + docs. Test: askAsync = ask cho 28 câu eval + 110 doc.question + câu rỗng/injection/hazard; số đo không đổi: fresh 73 câu: 10 đúng, 0 sai; dev 37: 4 đúng, 0 sai.
+- Đo JS ban đầu (bản thăm dò trong scratchpad, một điểm vào dùng core/library + chat, minify): TRƯỚC (library.json + ask) 327.401 B, gzip 59,3 KB; SAU (library-lite + askAsync, lite import tĩnh như Thư viện sẽ làm) 169.134 B, gzip 34,7 KB, kèm chunk tải trễ library-docs 201.433 B (gzip 36,0 KB). Giảm ≈158 KB thô (−48%), ≈24,6 KB gzip ở JS ban đầu. Bản dựng THẬT HIỆN KHÔNG ĐỔI: JS 1.731,11 kB (trước 1.730,76; +0,35 kB mã mới) vì giao diện còn import library.json đầy đủ.
+- CÒN PHẢI ĐỔI Ở GIAO DIỆN: src/ui/chat.tsx:2 (ask → askAsync từ '../chat/lazy'; dòng 47 ask(q) → await askAsync(q)), :6 import library.json → library-lite.json (haystack dòng 33 đã chạy với lite); src/ui/library-tab.tsx:3 và src/ui/steps.tsx:5 đổi sang library-lite.json; src/ui/steps.tsx:69 và :78 (item.doc) và src/ui/worksheet.tsx:22 (item.doc.question) cần hồ sơ đầy đủ: docOf(item) sau await loadDocs(), hoặc getDoc(code); src/ui/steps.tsx:88 questions(item, LIB) cần docs đã nạp (explain dùng risk/macro/micro); src/scene/safety.tsx:2 chỉ đọc mức: đổi sang library-lite.json. Khi hết import library.json ở src/ui và src/scene, bản dựng thật bỏ ≈180 KB thô khỏi JS ban đầu.
+- Số thật: tsc 0 dòng lỗi; npm test 30 file, 174/174; vite build đạt; size-guard dist đạt.
+## Chưa kiểm chứng
+Số "sau" là bản thăm dò, chưa phải bản dựng thật của app; chưa thử trình duyệt (tải trễ docs, trạng thái chờ trong UI).
