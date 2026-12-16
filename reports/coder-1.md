@@ -4,7 +4,7 @@ Commit code: 767d83e (+ báo cáo). Chưa push/PR. Mục cũ nén; chi tiết tr
 - S3.19/S3.20: JS 1,73 MB do three+fiber+react-dom ≈45%, library.json ≈18%. Tách doc: library-lite.json + library-docs.json (tải trễ), src/data/docs.ts (loadDocs/getDoc/docSync/docOf), chat askAsync (src/chat/lazy.ts) kết quả = ask (10/73 đúng, 0 sai). UI chưa chuyển nên bản dựng thật chưa giảm.
 - S3.20b size-guard: `initial` (JS tải ban đầu, chưa bật CI, selftest 6/6); allowlist reports/design.md + design-2d.md (selftest 9/9).
 - S3.22: src/core/amounts.ts: adjustables/amountSupport/computeWith cho thẻ mức 1; mức ≥2 → null kèm lý do; kẹp [min,max]; NaN → mặc định.
-## S3.23 Thanh trượt cho 10 thẻ còn lại: 17/18 thẻ mức 1 có thanh trượt (mức ≥2: 0 thẻ; 92 thẻ khóa)
+## S3.23 Thanh trượt cho 10 thẻ còn lại: 17/18 thẻ mức 1 có thanh trượt (thẻ mức ≥2: 0 có thanh trượt; 93 thẻ khóa = 92 mức ≥2 + DH12-010)
 | Thẻ | Trước chưa tính vì | Nay |
 | DH10-009 NH₄NO₃ tan | chưa có mô hình nhiệt | CÓ: khối lượng + thể tích nước → [NH₄⁺]=[NO₃⁻] (V dung dịch ≈ V nước). Thu nhiệt chỉ ghi chú, KHÔNG tính ΔT |
 | DH10-013 nhiệt độ | tưởng chỉ có tốc độ | CÓ: cùng lượng chất với DH10-010; nhiệt độ chỉ đổi tốc độ (không mô hình) |
