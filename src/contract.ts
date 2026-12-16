@@ -44,6 +44,10 @@ export interface LibraryDoc {
   simdesc: string; question: string
   links: string[]   // tên tài liệu tham khảo, song song với LibraryItem.refs
 }
+// S3.20 (thêm): tách hồ sơ dài khỏi bản tải ban đầu. LibraryItemLite.doc chỉ giữ 3 trường dùng cho tìm kiếm/phân loại đồng bộ;
+// hồ sơ đầy đủ nạp trễ qua src/data/docs.ts (loadDocs/getDoc).
+export type LibraryDocCore = Pick<LibraryDoc, 'ident' | 'chem' | 'micro'>
+export type LibraryItemLite = Omit<LibraryItem, 'doc'> & { doc: LibraryDocCore }
 export interface LibraryItem {
   code: string; grade: 10 | 11 | 12; chapter: string; lesson: string; name: string
   eqs: string[]     // markup phương trình (->, <=>, ->[điều kiện], ^2-, _n); có thể rỗng (7 mục) hoặc là biểu thức K_C
