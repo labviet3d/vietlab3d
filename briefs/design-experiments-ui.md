@@ -14,9 +14,9 @@ Thiết kế lại frontend của phần thí nghiệm (Thư viện, khung 5 bư
 - Không backend, dịch vụ trả phí hay CDN. Thêm phụ thuộc npm phải được `dependency-review` cho qua và giấy phép tương thích (MIT/Apache/ISC/OFL); ghi giấy phép từng gói vào báo cáo.
 
 ## 3. Công nghệ (đề xuất của research, chưa chốt: thử và đo trước khi cam kết)
-- Phần hành vi truy cập được (hộp thoại, tab, menu, tooltip, nút chuyển): primitive headless như Radix UI hoặc React Aria. Tự lo bàn phím, focus, `aria-*`.
+- Chủ dự án đã chọn **React Aria** (Adobe; gói `react-aria-components` hoặc `react-aria` + `react-stately`) cho hành vi truy cập được (tab, hộp thoại, menu, tooltip, thanh trượt, chuyển đổi). Chỉ nhập từng linh kiện cần dùng để cây gói gọn; đo mức tăng JS. Kiểm giấy phép (Apache-2.0) và tương thích React 19 và Vite 8 trước khi cam kết.
 - Kiểu dáng: Tailwind CSS (CSS, chỉ giữ lớp dùng) ánh xạ vào token của `tokens.css`, hoặc CSS Modules nếu Tailwind khó tích hợp với Vite 8 (chưa ai kiểm). Chọn một, nêu lý do và số đo.
-- shadcn/ui: dùng như mã nguồn chép vào repo (`src/ui/kit/`), không phải phụ thuộc; được sửa tự do. DaisyUI: KHÔNG khuyến nghị, vì giao diện mặc định rất dễ nhận ra là "mẫu" và theme dựa trên lớp lớn khó khớp với token đã duyệt. Nếu vẫn muốn thử thì phải có lý do và số đo.
+- shadcn/ui là mẫu dựa trên Radix nên KHÔNG trộn với React Aria; chỉ tham khảo ý tưởng bố cục, tự viết linh kiện trên React Aria. DaisyUI: KHÔNG khuyến nghị, vì giao diện mặc định rất dễ nhận ra là "mẫu" và theme dựa trên lớp lớn khó khớp với token đã duyệt. Nếu vẫn muốn thử thì phải có lý do và số đo.
 - Mỗi linh kiện: một thư mục `src/ui/kit/<tên>/` (mã, kiểu, test, mô tả trạng thái: mặc định, hover, focus, tắt, lỗi, đang tải), không phụ thuộc dữ liệu hóa học (nhận props thuần). Màn hình nghiệp vụ ghép các linh kiện.
 - Có trang xem linh kiện đơn giản (một route dev hoặc Vitest + ảnh chụp) để duyệt từng linh kiện; không thêm Storybook nếu chưa đo lợi/hại về dung lượng và thời gian cài.
 
