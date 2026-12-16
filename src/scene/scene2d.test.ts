@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
-import { drawScene } from './scene2d-draw'
+import { SceneGraphic } from './scene2d-draw'
 import { sceneMotionTime, stateAt, stateAtStage, tagsAt, vesselCount } from './scene2d'
 
 const all = Object.entries(scenes as unknown as Record<string, Scene>)
-const grad = { addColorStop: () => undefined }
-const fns: Record<string, unknown> = { createLinearGradient: () => grad, createRadialGradient: () => grad, measureText: () => ({ width: 10 }) }
-const ctx = new Proxy({}, { get: (_t, k) => fns[k as string] ?? (() => undefined), set: () => true }) as unknown as CanvasRenderingContext2D
 
 describe('scene2d', () => {
   it('cộng dồn các giai đoạn (legacy chỉ ghi phần đổi)', () => {
@@ -32,7 +31,12 @@ describe('scene2d', () => {
     const s = all[0][1]
     expect(tagsAt(s, 0).map((t) => t.text)).toEqual(['Cl₂: khí vàng lục'])
   })
-  it('vẽ cả 110 cảnh ở mọi giai đoạn không ném lỗi', () => {
-    for (const [code, s] of all) for (const p of [0, 0.5, 1, 1.5, 2]) expect(() => drawScene(ctx, s, p, p), code).not.toThrow()
+  it('kết xuất SVG cho cả 110 cảnh ở mọi giai đoạn', () => {
+    for (const [code, s] of all) for (const p of [0, 0.5, 1, 1.5, 2]) {
+      const markup = renderToStaticMarkup(createElement(SceneGraphic, { scene: s, code, progress: p, time: p, ariaLabel: `${code} — mô phỏng` }))
+      expect(markup, code).toContain('<svg')
+      expect(markup, code).toContain('viewBox="0 0 760 370"')
+      expect(markup, code).toContain('var(--text-2)')
+    }
   })
 })

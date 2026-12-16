@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
-import { drawScene, H, W } from './scene2d-draw'
+import { SceneGraphic } from './scene2d-draw'
 import { sceneMotionTime, tagsAt, vesselCount, vesselLabel } from './scene2d'
 import { canUse3D } from './capability'
 import { SCENES_3D } from './scene3d-list'
@@ -26,28 +26,16 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   const can3d = useMemo(() => has3d && canUse3D(), [code])
   const pRef = useRef(0)
   pRef.current = p
-  const canvas = useRef<HTMLCanvasElement>(null)
   const clock = useRef(performance.now())
+  const [time, setTime] = useState(0)
   const last = scene ? scene.ph.length - 1 : 0
 
-  useEffect(() => { // vẽ lại mỗi khi p đổi; khi đang chạy, hoạt ảnh bọt/khói dùng đồng hồ riêng
-    if (!scene) return
-    let raf = 0
-    const draw = (now: number) => {
-      const sec = sceneMotionTime((now - clock.current) / 1000, window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      const c = canvas.current?.getContext('2d')
-      if (c) drawScene(c, scene, p, sec)
-      if (playing) raf = requestAnimationFrame(draw)
-    }
-    raf = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(raf)
-  }, [scene, p, playing])
-
-  useEffect(() => { // tiến trình p chạy từ vị trí hiện tại tới cuối
+  useEffect(() => { // hoạt ảnh trang trí và tiến trình mô phỏng dùng cùng một nhịp
     if (!playing || !scene) return
     let raf = 0, prev = performance.now()
     const tick = (now: number) => {
       const dt = (now - prev) / 1000; prev = now
+      setTime(sceneMotionTime((now - clock.current) / 1000, window.matchMedia('(prefers-reduced-motion: reduce)').matches))
       setP((v) => {
         const n = Math.min(last, v + (dt * last) / SECONDS)
         if (n >= last) setPlaying(false)
@@ -63,11 +51,11 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   const stage = Math.min(last, Math.round(p))
   const n = vesselCount(scene)
   return (
-    <div className="scene2d">
+    <div className="scene2d" style={{ paddingBottom: '4rem' }}>
       {SCENES_3D.has(code) && <SafetyBand code={code} />}
       <div className="vessels">
-        {mode3d ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Scene3D scene={scene} pRef={pRef} /></Suspense> : <canvas ref={canvas} width={W} height={H} role="img"
-          aria-label={`${Array.from({ length: n }, (_, i) => vesselLabel(scene, i)).join('; ')} — ${STAGES[stage]}`} />}
+        {mode3d ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Scene3D scene={scene} pRef={pRef} /></Suspense> : <SceneGraphic scene={scene} code={code} progress={p} time={time}
+          ariaLabel={`${Array.from({ length: n }, (_, i) => vesselLabel(scene, i)).join('; ')} — ${STAGES[stage]}`} />}
       </div>
       <label className="timeline">Thời gian: <strong>{STAGES[stage]}</strong>
         <input type="range" min={0} max={last} step={0.01} value={p} onChange={(e) => { setPlaying(false); setP(e.currentTarget.valueAsNumber) }}
