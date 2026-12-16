@@ -46,3 +46,9 @@ Nhánh: `design/experiments-ui` · Commit mã: `fd0da1de4b024f3028e9dd0de5dc75bb
 - Chưa commit phần cập nhật UI này vì build vượt ngân sách mới. `npx tsc --noEmit`: đạt. `npm test`: 40 file, 217/217 đạt. `npm run build`: đạt, nhưng size guard **không đạt**: 2,256,240 / 2,097,152 byte (vượt 159,088 byte). Vite cảnh báo chunk >500 kB và `[INEFFECTIVE_DYNAMIC_IMPORT]` cho `library-lite.json` vì UI cần nhập tĩnh thư viện nhẹ, chat cũng yêu cầu dynamic import cùng file.
 - Đo đối chứng bằng worktree sạch `origin/main` (`2be2cc8`): 1,738,545 byte, size guard đạt. Nhánh thiết kế hiện lớn hơn baseline main 517,695 byte. Vite ghi entry 1,032.65 kB; chunks khác gồm library-docs 201.43 kB, scene 949.84 kB, bench 57.19 kB, scene3d 11.55 kB và showcase 3.56 kB. Lazy loading giảm entry ban đầu nhưng size guard cộng tổng JS.
 - D2 chưa bắt đầu. **HỎI research/chủ dự án:** giới hạn mới 1,95 MB thấp hơn build nhánh hiện tại; xin hướng giảm tổng JS hoặc điều chỉnh phần việc/ngưỡng. Không commit code hay bắt đầu màn tiếp theo trước khi có đường đạt ngưỡng.
+
+## Hợp đồng token cảnh · 2026-12-17
+- Commit: `5897d28f1c1544bb989fc469a300bf973efdd8d6`.
+- Thêm `--scene-bg`, `--scene-surface`, `--scene-ink` cho sáng/tối trong `tokens.css`; nền cảnh sáng giữ `#e2edf0`. Không đổi tên token.
+- `tokens.test.ts`: kiểm tra chữ cảnh đạt tương phản ≥4,5:1 trên cả nền và mặt bàn ở hai theme. Tỷ lệ đo: sáng 12,37:1 / 14,16:1; tối 14,05:1 / 11,39:1.
+- `npm test -- src/ui/tokens.test.ts`: 1 file, 9/9 đạt; `git diff --check`: đạt. CSS không đổi JS; build gần nhất trước token vẫn 2.256.240 byte và size guard chưa đạt. Chưa kiểm tra thay token trên cảnh thật; phần tích hợp canvas do phiên design-2D/coder-2 đảm nhiệm.
