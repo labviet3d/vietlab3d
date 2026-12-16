@@ -102,3 +102,6 @@ Hạn nội bộ: S3.0 xong 17/12; S3.1–S3.2 xong 19/12; S3.3 xong 31/12.
 Số test tự báo: coder-1 95+ (trước khi siết), coder-2 100 (20 file). Chưa ai push/PR.
 
 **D18** Chatbot tầng 1 ưu tiên "chưa đủ thông tin" hơn trả lời sai; tỉ lệ trúng chỉ là mục tiêu cho tới khi có bộ câu hỏi thật. Câu khái niệm phải có FAQ do giáo viên viết/duyệt (xem `briefs/q4-teacher-question-set.md`).
+
+## CI/CD, ruleset, Dependabot (đề xuất 16/12, chờ duyệt; chi tiết `briefs/ci-cd-design.md`)
+D19 coder mở PR từ tài khoản chủ dự án (ruleset 0 phê duyệt, thay branch protection cũ); D20 demo cục bộ, không triển khai; D21 Dependabot hằng tuần, gom nhóm, không tự merge, đóng băng nâng cấp trước Demo Day; D22 kiểm tra bắt buộc: tsc + test + build, CodeQL + dependency review, secret scanning, size-guard. Chưa áp dụng gì lên GitHub.
