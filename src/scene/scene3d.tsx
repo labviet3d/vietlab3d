@@ -1,6 +1,6 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { BackSide, Color, MeshStandardMaterial, Object3D, Vector2 } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../contract'
@@ -17,6 +17,21 @@ const MAX_BUBBLES = 28
 const MAX_PUFFS = 14
 const beakerProfile = [[0, 0.06], [0.45, 0.07], [0.54, 0.14], [0.56, 0.24], [0.56, 1.5], [0.61, 1.56], [0.52, 1.56], [0.5, 1.5], [0.5, 0.26], [0.43, 0.17], [0, 0.13]].map(([r, y]) => new Vector2(r, y))
 /** Hình học từng kiểu bình: đáy trong, chiều cao trong, bán kính trong, bán kính khối kết tủa. */
+const BG_FALLBACK = '#e2edf0'
+/** Màu nền cảnh: đọc token `--scene-bg` từ <html> (chưa có token thì dùng màu cũ); cập nhật khi đổi theme (thuộc tính/class/style của <html>) hoặc đổi cài đặt sáng/tối của hệ điều hành. */
+function useSceneBg() {
+  const read = () => (typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue('--scene-bg').trim()) || BG_FALLBACK
+  const [bg, setBg] = useState(read)
+  useEffect(() => {
+    const update = () => setBg(read())
+    const mo = new MutationObserver(update)
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] })
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    mq.addEventListener('change', update)
+    return () => { mo.disconnect(); mq.removeEventListener('change', update) }
+  }, [])
+  return bg
+}
 const SPEC = {
   tube: { profile: glassProfile, B: 0.15, IN: 2.47, R: 0.31, PR: 0.27 },
   beaker: { profile: beakerProfile, B: 0.15, IN: 1.35, R: 0.5, PR: 0.46 },
@@ -71,7 +86,7 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
     tint.set(col); const hsl = { h: 0, s: 0, l: 0 }; tint.getHSL(hsl)
     const light = hsl.l > 0.78 // chất rắn trắng/nhạt: hạ độ sáng + viền tối + to hơn 15% (chỉ hiển thị, không đổi nghĩa lượng)
     const solidCol = light ? tint.setHSL(hsl.h, Math.min(hsl.s, 0.25), 0.58).getStyle() : col // chất rắn trắng/nhạt: hạ độ sáng để thấy trên nền sáng
-    const size = (0.1 + 0.26 * sa) * (light ? 1.15 : 1)
+    const size = (0.14 + 0.3 * sa) * (light ? 1.15 : 1)
     const lump = on && sk === 'lump', wire = on && sk === 'wire', powder = on && sk === 'powder'
     if (solid.current) {
       solid.current.visible = lump
@@ -267,18 +282,19 @@ function Hood() {
 
 /** Cảnh 3D của một thí nghiệm; `pRef.current` là tiến trình p (cùng thanh thời gian với cảnh 2D). */
 export function Scene3D({ scene, pRef }: { scene: Scene; pRef: { current: number } }) {
+  const bg = useSceneBg()
   const n = vesselCount(scene)
   const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
   const tall = hasLamp || Boolean(scene.hood) || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k !== 'beaker') // ống nghiệm cao: lùi camera để khói/miệng ống không bị cắt
   return (
-    <Canvas style={{ width: '100%', height: 340 }} dpr={[1, 1.5]} camera={{ position: [0, tall ? 2.6 : 2.3, tall ? (n > 1 ? 6 : 6.6) : n > 1 ? 5 : 5.2], fov: 40 }}>
-      <color attach="background" args={['#e2edf0']} />
+    <Canvas style={{ width: '100%', height: 340 }} dpr={[1, 1.5]} camera={{ position: [0, tall ? 2.75 : 2.3, tall ? (n > 1 ? 6.5 : 6.6) : n > 1 ? 5 : 5.2], fov: 40 }}>
+      <color attach="background" args={[bg]} />
       <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
       <directionalLight position={[3, 5, 4]} intensity={2.2} />
       <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 3.6]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
       {scene.hood && <Hood />}
       {Array.from({ length: n }, (_, i) => <Tube key={i} scene={scene} i={i} x={(i - (n - 1) / 2) * 1.5} pRef={pRef} kind={vesselKind(scene, i) === 'beaker' ? 'beaker' : 'tube'} />)}
-      <OrbitControls target={[0, tall ? 1.35 : 0.95, 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} />
+      <OrbitControls target={[0, tall ? 1.45 : 0.95, 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} />
     </Canvas>
   )
 }
