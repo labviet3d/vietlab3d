@@ -1,32 +1,31 @@
-# Thiết kế lại cảnh thí nghiệm 2D · lô đầu
+# Thiết kế lại cảnh thí nghiệm 2D · lô 1
 
-Nhánh: `design/scenes-2d` · SHA mã: `2fad8c2` · Đã merge `origin/main` tại `a563902` · Cơ sở ban đầu `74075a7`
+Nhánh: `design/scenes-2d` · SHA mã: `e2bd267b2d7b2923eeb49118d6e88bda4fec889b` · đã merge `origin/main` tại `a563902` (bao gồm #14, #15, #18) · kiểm kê gốc `74075a7`
 
-## Ranh giới tệp trong `src/scene/`
+## Ranh giới trong `src/scene/`
 - 2D được phép sửa: `scene2d-draw.ts`, `scene2d-view.tsx`, `scene2d.ts`, `scene2d.test.ts`.
 - 3D khóa: `scene3d.tsx`, `scene3d.test.tsx`, `capability.ts`, `capability.test.ts`.
-- An toàn khóa: `safety.tsx`; giữ nguyên hiển thị cảnh báo nguy hiểm.
-- Dùng chung/chưa phân ranh giới, không sửa: `index.tsx`, `compute.ts`, `cases.ts`, `cases.test.ts`, `playback.ts`, `playback.test.ts`, `replay.ts`, `grains.ts`, `grains.test.ts`, `alcohol-lamp.tsx`, `tube-clamp.tsx`.
-- Ngoài phạm vi: `src/core`, `src/data`, `src/chat`, `public/sw.js`, `package.json`/lockfile, `src/ui`, hợp đồng cảnh.
+- An toàn khóa: `safety.tsx`; giữ nguyên hiển thị cảnh báo an toàn.
+- Tệp dùng chung không sửa: `index.tsx`, `compute.ts`, `cases.ts`, `playback.ts`, `replay.ts`, `grains.ts`, `alcohol-lamp.tsx`, `tube-clamp.tsx`.
+- Ngoài phạm vi/không sửa: `src/core`, `src/data`, `src/chat`, `public/sw.js`, `package.json`/lockfile, `src/ui`, hợp đồng cảnh, mã 3D.
 
-## Lựa chọn và thay đổi
-- Giữ Canvas 2D sẵn có: vẽ đủ 110 cảnh, không thêm dependency/JS hay giấy phép; SVG sẽ đòi viết lại renderer và chưa có lợi ích đủ lớn cho lô này. Giới hạn: bitmap 760×340 không sắc nét như SVG khi phóng/in.
-- Nền gỗ nâu có gradient đổi thành bề mặt lab xám trung tính; nhãn dùng Noto Sans đã nhúng; tắt chuyển động trang trí theo `prefers-reduced-motion` (có unit test).
-- Không đổi hình học, trạng thái hóa học, nhãn nguy hiểm, dữ liệu/hợp đồng cảnh. Thay đổi nền và font áp dụng chung cho 110/110 cảnh.
-- Cảnh đại diện đã chọn để duyệt trực quan: `HH10-HAL-001` (bình khí), `HH10-HAL-006` (cốc), `HH10-HAL-007` (ống nghiệm), `HH10-HAL-010` (bình cầu), `HH10-NLH-012` (đèn cồn), `HH11-CBHH-001` (bình phản ứng), `HH12-DP-008` (pin điện hóa), `HH11-CBHH-002` (2 ống nghiệm), `DH10-004` (3 cốc), `HH10-HAL-003` (tủ hút).
+## Đo hiện trạng và lựa chọn
+- Trước đổi: renderer Canvas 346 dòng / 27,427 byte, 18 hàm vẽ, 43 màu hex cứng; `scene2d.ts` 52/2,739 byte; `scene2d-view.tsx` 86/4,562 byte.
+- Chọn SVG React + token CSS sẵn có cho nền/kết cấu; giữ màu dung dịch/chất từ VisualState. Không thêm gói. SVG co giãn sắc nét, đổi theme theo token.
+- Renderer sau đổi: 311 dòng / 26,775 byte, 19 khai báo hàm/hàm xuất, 0 màu hex cứng. Đo cô lập bằng Rolldown: minified 18,356 byte / gzip 6,205, so với Canvas 18,157 / 6,396 (raw +199, gzip −191). Đây không phải phép đo riêng chunk production.
+- Giữ điều khiển, cảnh báo an toàn, dữ liệu/hợp đồng, 3D lazy-load và hỗ trợ `prefers-reduced-motion`; bổ sung SVG title/desc và nhãn chữ cho bóng đèn dẫn điện. Không đổi API.
+
+## Lô cảnh và ảnh
+- 10 cảnh đại diện: `HH10-HAL-001` (bình khí), `HH10-HAL-006` (cốc), `HH10-HAL-007` (ống nghiệm), `HH10-HAL-010` (bình cầu), `HH10-NLH-012` (đèn cồn), `HH11-CBHH-001` (bình phản ứng), `HH12-DP-008` (pin điện hóa), `HH11-CBHH-002` (hai ống nghiệm), `DH10-004` (ba cốc), `HH10-HAL-003` (tủ hút).
+- Chụp đủ 40 trang riêng biệt: 2 theme × 390/1280 px × 10 cảnh; Playwright Chromium, không có lỗi pageerror. Bốn contact sheet trong `reports/design-2d-shots/round2-{light,dark}-{390,1280}.jpg`, mỗi file <82 KB (giới hạn 300 KB). Ảnh từng trang ở `/tmp/vietlab2d-captures/`.
+- Chấm ảnh: vòng đầu nhầm montage thành bố cục trang; bỏ qua nhận xét đó. Vòng độc lập trên ảnh riêng ghi chữ nhỏ ở mobile, cảnh báo tủ hút chồng viền, bóng đèn chỉ phân biệt bằng màu. Đã tăng cỡ và đặt nền nhãn cảnh báo; thêm nhãn “Sáng/Tắt”. Ảnh cập nhật xác nhận hai chỉnh sửa hiển thị rõ ở 390 px. Ảnh tĩnh không xác minh được thao tác/focus bàn phím.
 
 ## Số liệu thật
 - `npm ci`: 106 packages added, 0 vulnerabilities.
-- `npx tsc --noEmit`: đạt sau merge.
-- `npm test`: sau merge 29 file, 201 test đạt.
-- `npm run build`: đạt; JS tổng 1,735,037 byte, size-guard ngưỡng 2,097,152 byte: đạt. Chunk `scene` 950.61 kB (gzip 253.37 kB), `index` 718.81 kB (gzip 182.61 kB); Vite cảnh báo chunk trên 500 kB.
-- Test hiện có vẽ 110/110 cảnh ở 5 điểm thời gian; không phải duyệt thủ công bằng ảnh.
+- `npx tsc --noEmit`: đạt; `npm test`: 29 file, 201 test đạt.
+- `npm run build`: đạt; tổng JS 1,735,273 byte, tăng 236 byte so với Canvas 1,735,037; size guard `dist` ngưỡng 2,097,152 byte: đạt. Chunk scene 950.61 kB gzip 253.36 kB; index 719.04 kB gzip 182.29 kB. Vite còn cảnh báo chunk >500 kB (đã có ở nền trước đổi).
 
-## Chấm và chưa kiểm chứng
-- Ảnh 2 theme × 390/1280 px chưa chụp: worktree không có Chromium/Firefox hay Playwright/Puppeteer; do đó chưa có vòng chấm ảnh AI độc lập, chưa so ảnh trước/sau hoặc HTML legacy. Không trình bày đây là kiểm thử người dùng.
-- Chưa kiểm tra tương phản trên màn thật/máy chiếu, chất rắn trắng/dung dịch không màu trong mọi cảnh, máy yếu, offline trên thiết bị.
-- Chưa đo lợi ích SVG hay hiệu năng Canvas thực tế; không thêm thư viện hoạt ảnh.
-
-## HỎI
-- Quy tắc `scripts/ci-size-guard.sh repo` trên nhánh này hiện chỉ cho phép `reports/coder-N.md`, `reports/archive/**` và `reports/*-shots/**`; nó sẽ chặn tệp báo cáo bắt buộc `reports/design-2d.md`. Cần research/coder-1 nới allowlist hoặc hướng dẫn cách giữ báo cáo mà không sửa file ngoài vùng.
-- Muốn hoàn tất lô ảnh/chấm khó tính cần môi trường có trình duyệt headless; xin research cho biết runner/browser chuẩn của dự án nếu có.
+## Chưa kiểm chứng / HỎI
+- Chưa thử thiết bị thật/máy chiếu, focus bàn phím, reduced-motion trên trình duyệt thật, máy yếu/offline, mọi màu chất rắn/dung dịch.
+- Chưa kiểm thử người dùng; vòng ảnh không thay thế việc quan sát học sinh thao tác.
+- `scripts/ci-size-guard.sh repo` không allowlist `reports/design-2d.md`, dù brief yêu cầu báo cáo này; chưa sửa script ngoài vùng. Xin research/coder-1 cập nhật allowlist hoặc hướng dẫn lưu báo cáo.
