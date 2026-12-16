@@ -115,3 +115,14 @@ D19 coder mở PR từ tài khoản chủ dự án (ruleset 0 phê duyệt, thay
 
 ## UI/UX (16/12, chủ dự án duyệt hướng)
 `briefs/ui-ux-design-system.md`: cốt truyện Nhà khám phá nguyên tố; màu dịu; hai theme sáng/tối; ba màn chính. **Mốc: đóng băng giao diện 10/01/2027; nhắc chủ dự án vào ngày đó** (research phải đưa việc này lên đầu khi mở phiên vào hoặc sau 10/01/2027; chưa có cơ chế tự nhắc).
+
+## Cập nhật 17/12 (PR #1–#15 đã merge vào `main`, main = 1305eaa)
+- **Đã vào main:** CI/CD, service worker, 15 cảnh 3D (thử nghiệm, mặc định 2D, nút "Xem 3D" luôn hiện, dải cảnh báo an toàn theo mức), U0–U1 (token sáng/tối, phông nhúng, Hải đồ), trường nhóm chất cho 110 thẻ (`groups`; **chưa giáo viên duyệt**, 71/110 mơ hồ), brief thiết kế. Số đều do coder tự báo; FPS 3D chưa đo; chủ dự án mới xem được cảnh 2D, chưa xem đủ 15 cảnh 3D.
+- **Ba phiên thiết kế/triển khai giao diện song song** (cần giữ ranh giới, gộp `main` thường xuyên):
+  - `labviet-design` (Codex, `src/ui`, `src/ui/kit`): React Aria Components 1.23.0 (Apache-2.0; thêm `package.json`/lockfile theo ngoại lệ). D0 xong (nút, tab, nhãn nhóm chất, dải an toàn, trang xem `/?kit`): kit +111 KB JS. Theo `briefs/design-experiments-ui.md` mục 8: theme **sáng là chính** + công tắc sáng/tối nhớ lựa chọn; được đổi bố cục nhiều; chấm khó tính sau mỗi màn. Tiếp D1 Thư viện, D2 khung 5 bước.
+  - `labviet-design-2D` (Codex, `scene2d*` trong `src/scene`; brief `briefs/design-2d-scenes.md`): làm lại hình 2D cho 110 thẻ, SVG theo token; ngân sách JS +≤30 KB.
+  - `coder-2` (3D): tải trễ 3D (nhánh `coder-2/3d-lazy`) để giải phóng ngân sách JS, rồi lô 5 cảnh 3D từ bảng S3.17.
+  - `coder-1`: S3.18 phiếu duyệt CSV cho giáo viên (nhóm chất), S3.19 phân tích bundle.
+- **Ngân sách JS:** trần 2,0 MB (`size-guard`); nhánh `labviet-design` đang 1,83 MB. Không nâng trần nếu chưa hỏi chủ dự án.
+- **Liên lạc với phiên Codex:** research gửi bằng `codex queue --thread <UUID>`; Codex báo bằng `reports/design.md` / `reports/design-2d.md`; chưa xác nhận phiên Codex tự đọc hàng đợi khi rảnh (có thể cần chủ dự án gõ một dòng).
+- **Còn chờ chủ dự án/bên ngoài:** Q4 (câu hỏi và FAQ giáo viên), Q7 (điều kiện sandbox D8), Q8 (xem 3D thật trên trình duyệt/máy thật, đo FPS), giáo viên duyệt nhóm chất, định nghĩa "Hoàn thành" (đang tạm), thử nghiệm với 3–5 học sinh + 1 giáo viên, nhắc đóng băng giao diện 10/01/2027.

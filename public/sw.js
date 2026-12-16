@@ -7,8 +7,11 @@ self.addEventListener('install', (e) => {
     const c = await caches.open(V)
     const html = await (await fetch('/', { cache: 'reload' })).clone().text()
     const urls = ['/', ...(html.match(/\/assets\/[^"')\s]+/g) ?? [])]
-    // phông nhúng nằm trong CSS (url(...)) nên quét thêm các tệp .css
-    for (const css of urls.filter((u) => u.endsWith('.css'))) urls.push(...((await (await fetch(css)).text()).match(/\/assets\/[^"')\s]+/g) ?? []))
+    // phông nhúng nằm trong CSS (url(...)), chunk tải trễ (3D) nằm trong JS ("assets/x.js"): quét tiếp các tệp đã gặp tới khi hết tệp mới
+    for (let i = 0; i < urls.length; i++) {
+      if (!/\.(css|js)$/.test(urls[i])) continue
+      for (const m of (await (await fetch(urls[i])).text()).match(/\/?assets\/[^"')\s]+/g) ?? []) { const u = m.startsWith('/') ? m : '/' + m; if (!urls.includes(u)) urls.push(u) }
+    }
     await c.addAll(urls)
     self.skipWaiting()
   })())
