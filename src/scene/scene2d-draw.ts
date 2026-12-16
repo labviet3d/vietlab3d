@@ -61,7 +61,7 @@ function vesselSolid(s: VesselState, g: Geo, type: string, time: number): ReactN
   if (sk === 'wire') {
     if (sp === 'mid') return [svg('path', { key: sk, d: `M-12 ${g.top + 58} l24 10 -24 10 24 10 -24 10 24 10 -24 10 24 10`, fill: 'none', stroke: sc, strokeWidth: 3 })]
     const top = sp === 'hang' ? g.top + 4 : g.top - 4
-    return [svg('path', { key: sk, d: `M0 ${g.top - 15} V${top + 130}`, fill: 'none', stroke: 'var(--text-2)', strokeWidth: 1.4 }), svg('path', { key: 'wire', d: `M0 ${top} V${top + 130}`, fill: 'none', stroke: sc, strokeWidth: 6, strokeLinecap: 'round' })]
+    return [svg('path', { key: 'wire-core', d: `M0 ${g.top - 15} V${top + 130}`, fill: 'none', stroke: 'var(--text-2)', strokeWidth: 1.4 }), svg('path', { key: 'wire', d: `M0 ${top} V${top + 130}`, fill: 'none', stroke: sc, strokeWidth: 6, strokeLinecap: 'round' })]
   }
   if (sk === 'plate' || sk === 'strip') {
     const w = sk === 'strip' ? 12 : type === 'tube' ? 10 : 16, x = sk === 'strip' ? 11 : 0, top = g.top + 8, h = (sk === 'strip' ? 44 : 40) + amount * (sk === 'strip' ? 30 : 100)
