@@ -1,28 +1,30 @@
-# labviet-design · D0 · 2026-12-17
-Nhánh: design/experiments-ui   SHA mã: ea3c766f880c2d7115baecb3d5b02444c0fd08a3
+# labviet-design · D1 Thư viện · 2026-12-17
+Nhánh: `design/experiments-ui` · Commit mã: `fd0da1de4b024f3028e9dd0de5dc75bb4beeebf9` · Đã merge `origin/main` (1305eaa) trước khi làm.
 
-## Việc đã làm
-- Merge origin/main (3249afb) vào nền origin/coder-2/ui-u0; U0–U1 được giữ nguyên.
-- Thêm React Aria Components 1.23.0 (Apache-2.0); peer range chấp nhận React 19, npm i không báo peer warning. `npm ls` xác nhận React/React DOM 19.3.1 và Vite 8.4.2.
-- Kit có nút (React Aria Button), tabs (React Aria Tabs), nhãn nhóm chất và dải an toàn hiện cố định từ level 2; mỗi linh kiện có test và README trạng thái.
-- Thêm trang xem ở `/?kit`, dùng token hiện có; có trạng thái hover/focus/disabled/error/loading để xem.
-- Chỉ thay package.json để thêm đúng dependency và package-lock.json để khóa cây phụ thuộc; không đổi script, dependency hiện có hay vùng 1 khác.
+## Đã làm
+- D0 tiếp: bộ kit React Aria đầy đủ các linh kiện được giao, mỗi linh kiện có trạng thái và test; showcase tại `/?kit`.
+- Theme: trước lần đầu tự theo cài đặt hệ điều hành và thiếu công tắc; nay mặc định sáng, có công tắc sáng/tối lưu trong localStorage.
+- Thư viện trước: cây chương/bài chiếm cột riêng và các bộ lọc cùng hiện; sau: tìm kiếm và nhóm chất làm lối vào chính, lọc nâng cao/cây chương thu gọn, kết quả dạng thẻ đáp ứng; nút Bàn thí nghiệm giữ lối sang màn dụng cụ.
+- Nhóm trước suy từ một nhóm chính; nay hiện nhóm theo dữ liệu, lọc với `item.groups.includes(...)`; `groupReviewed:false` ghi “chờ giáo viên duyệt”. Cảnh báo đặt trước metadata/thao tác; nhóm an toàn 2+ có dải cảnh báo.
+- Thêm ảnh: `reports/d1-shots/` — hai theme × 390/768/1280 px, ảnh đầu trang và kết quả (12 ảnh).
+- Không sửa vùng khác; dependency chỉ là React Aria Components đã được duyệt. Research chấp nhận giấy phép 0BSD của `tslib`; cổng dependency-review CI vẫn là kiểm tra cuối.
+
+## Vòng phản biện (mô phỏng AI bằng ảnh, không phải thử người thật)
+| Vòng | Phát hiện | Xử lý |
+|---|---|---|
+| 1 | Cao: kết quả xuống thấp trên mobile; trung bình: hướng dẫn/nhãn chờ duyệt khó thấy; Hỏi đáp che danh sách | Thu gọn bộ lọc phụ, rút gọn đầu trang, chuyển Hỏi đáp khỏi lớp phủ trên Thư viện, tăng nhấn trạng thái chờ duyệt; đưa cảnh báo lên trước metadata. |
+| 2 | Cao: ảnh có vẻ cắt hàng bộ lọc/tab; trung bình: hướng dẫn chưa cụ thể, nhãn chờ duyệt và cảnh báo cần nổi hơn | Đo trình duyệt: trang rộng đúng 390 px; hàng nhóm cuộn riêng 787 px trong vùng 358 px, không tràn trang; tab cũng có vùng cuộn ngang. Làm rõ hướng dẫn thành “Tìm theo tên, hoặc chọn nhóm chất.”; tăng viền/chữ trạng thái và giữ cảnh báo trước metadata. Hai nhận xét về vị trí cảnh báo/nhãn đã được xử lý. |
+| 3 | Không còn lỗi hình ảnh mức cao/trung bình ở hai theme và ba kích thước | Đạt theo reviewer mô phỏng. |
 
 ## Số liệu thật
-- `npm ci`: thêm 118 package, audit 119 package, 0 lỗ hổng.
-- `npx tsc --noEmit`: đạt.
-- `npm test`: 32 file, 171/171 test đạt.
-- `npm run build`: đạt; Vite 8.4.2, 1.951 modules; JS 1,832,831 byte (gzip 483.99 kB).
-- Baseline cùng SHA và dependency nhưng trước khi kit được import: 1,719,020 byte; kit tăng 113,811 byte (~111.1 KiB), dưới ngưỡng 150 KB. Tổng vẫn dưới 2 MiB.
-- `scripts/ci-size-guard.sh dist`: `JS tổng: 1832831 byte (ngưỡng 2097152)`; `size-guard: đạt`.
-- Giấy phép trong cây mới: Apache-2.0 (React Aria và các gói `@internationalized/*`, `@react-types/shared`, `@swc/helpers`), MIT (`aria-hidden`, `client-only`, `clsx`), 0BSD (`tslib`).
-- Commit mã: ea3c766 `Add React Aria UI kit foundation`.
+- `npx tsc --noEmit`: đạt (không có đầu ra).
+- `npm test`: 37 file, 179/179 test đạt.
+- `npm run build`: đạt, Vite 8.4.2; bundle JS tổng 1,902,018 byte (gzip entry 502.71 kB); Vite cảnh báo chunk trên 500 kB.
+- `scripts/ci-size-guard.sh dist`: đạt, 1,902,018 / 2,097,152 byte; còn 195,134 byte. So với baseline `origin/main` 1,730,751 byte đã đo cùng đợt: +171,267 byte. So với lần build D0 trước 1,902,643 byte: -625 byte.
+- Browser smoke ở 390 px: theme lần đầu sáng; chuyển tối lưu `cq-theme=dark` và còn sau reload; lọc Axit ra 22/110 thí nghiệm, có 19 dải cảnh báo; chiều rộng tài liệu 390 px. Nút/ô nhập chính và chip nhóm cao 44 px; focus bàn phím hiện viền 3 px.
+- `git diff --check`: đạt. Không push/PR.
 
-## Chưa kiểm chứng
-- Chưa kiểm tra bằng trình đọc màn hình, trình duyệt khác, thiết bị thật hoặc người dùng thật; chưa chụp ảnh các kích thước/theme.
-- Build có cảnh báo chunk JS vượt 500 kB; tổng JS vẫn đạt size-guard 2 MiB.
-- `tslib` transitive mang giấy phép 0BSD, không nằm trong danh sách ví dụ MIT/Apache/ISC/OFL của brief.
-
-## HỎI
-- coder-1/research: xác nhận 0BSD của `tslib` được chấp nhận trong dependency review theo chính sách giấy phép của dự án.
-- Không cần đổi hợp đồng dữ liệu. Chờ phản hồi về license trước lô D1 nếu dependency review yêu cầu thay đổi.
+## Chưa kiểm chứng / HỎI
+- Chưa thử với học sinh/giáo viên thật, thiết bị thật hoặc trình đọc màn hình; chưa xác nhận WCAG 2.2 AA toàn diện hay đo tương phản từng cặp. Reviewer là mô phỏng AI.
+- Chưa chạy cổng dependency-review CI trong phiên này. Build còn cảnh báo chunk lớn; ngân sách JS còn 195,134 byte cho các phần tiếp theo.
+- Không có câu hỏi chờ research/chủ dự án cho lô D1.
