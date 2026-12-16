@@ -27,7 +27,7 @@ export interface ReactionState {
     nH2: number; znRemainingFrac: number // nH2 = mol of the main gas for ANY experiment (name kept for compatibility)
     solutionColor?: string                // changes over time (Cu(NO₃)₂: colourless -> blue); absent = use state.solutionColor
     brownFrac?: number                    // 0-1: share of gas visibly brown (NO2 from the start; NO only after meeting air at the tube mouth)
-  }
+  } & ProgressExt
 }
 export type ComputeReaction = (i: ReactionInput) => ReactionState
 
