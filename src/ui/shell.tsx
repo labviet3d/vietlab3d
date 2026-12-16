@@ -8,6 +8,7 @@ import { ProgressTab } from './progress-tab'
 import { CalcTab, PracticeTab } from './quiz'
 import { Steps } from './steps'
 import { TeacherTab } from './teacher-tab'
+import { KitShowcase } from './kit/showcase'
 import './tokens.css'
 import './shell.css'
 
@@ -22,6 +23,7 @@ const BENCH_ITEMS: Record<string, Partial<ReactionInput>> = {
 }
 
 export function Shell() {
+  if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('kit')) return <KitShowcase />
   const [tab, setTab] = useState(0)
   const [open, setOpen] = useState<Open>(null)
   const [present, setPresent] = useState(false)

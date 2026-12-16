@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { LibraryItem } from '../contract'
 import raw from '../data/library.json'
 import { Shell, TABS } from './shell'
@@ -16,6 +16,17 @@ describe('Shell', () => {
     expect(html).toContain('aria-selected="true"')
     expect(html).toContain('110 / 110 thí nghiệm')
     expect(html).toContain('Bàn thí nghiệm 3D')
+  })
+
+  it('mở trang xem kit bằng ?kit', () => {
+    vi.stubGlobal('window', { location: { search: '?kit' } })
+    try {
+      const html = renderToStaticMarkup(<Shell />)
+      expect(html).toContain('Linh kiện phòng thí nghiệm')
+      expect(html).toContain('Chỉ quan sát mô phỏng. Không tự tiến hành thí nghiệm này.')
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
 
