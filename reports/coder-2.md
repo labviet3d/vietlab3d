@@ -1,9 +1,14 @@
-# coder-2 · 3D rà soát 19 cảnh · 2026-12-17
-Nhánh: coder-2/3d-review (từ coder-2/3d-fix). Chưa push/PR. Chỉ sửa `src/scene/scene3d.tsx` + báo cáo + 3 ảnh.
+# coder-2 · 3D rà soát 19 cảnh + nền theo token · 2026-12-17
+Nhánh: coder-2/3d-theme (từ coder-2/3d-review). Chưa push/PR. Chỉ sửa `src/scene/scene3d.tsx` + báo cáo + 3 ảnh.
 ## Đã làm
 - Chụp lại 19 cảnh × 3 giai đoạn (1100 px) và 7 cảnh nhiều ống × 3 giai đoạn (390 px) bằng Chrome headless swiftshader; đã XEM cả 19 tấm ghép 3 giai đoạn và 7 tấm 390 px. 0 lỗi console.
 - Chất rắn trắng/nhạt (l>0,78): hạ độ sáng, viền tối (vỏ ngược) + to hơn 15% (chỉ hiển thị, `sa` không đổi). Thấy rõ ở NLH-013 và DH10-014 ống 1; bột vẫn nhỏ.
 - Tủ hút HH12-IA-011: khung đơn giản (2 cột, thanh trên, kính sau, không mô phỏng luồng khí); camera lùi cho cảnh có tủ. Dải cảnh báo giữ nguyên.
+## Nền 3D theo token (coder-2/3d-theme)
+- `scene3d.tsx` `useSceneBg`: đọc `--scene-bg` từ <html> bằng getComputedStyle, fallback #e2edf0 (token CHƯA có trên main lúc làm). Cập nhật khi thuộc tính data-theme/class/style của <html> đổi, hoặc khi hệ điều hành đổi sáng/tối (matchMedia).
+- Kiểm bằng Chrome headless 390 px: giả lập theme tối bằng `data-theme=dark` + đặt `--scene-bg` thủ công → nền 3D đổi tức thì (ảnh theme-390-light-dark.jpg). Chưa kiểm với tokens.css thật của labviet-design.
+- Miệng ống không còn sát mép trên ở 390 px (DH11-007, DH10-016: camera n>1 z 6,5, mục tiêu y 1,45). Khối rắn nhỏ (Zn) to hơn: 0,14+0,3·sa thay vì 0,1+0,26·sa (chỉ hiển thị).
+- Bàn/ánh sáng 3D vẫn màu sáng ở theme tối (chưa theo token). Chưa có test cho hook (cần DOM + WebGL).
 ## Bảng cảnh → lỗi còn lại (đã xem ảnh)
 | Cảnh | Còn lại |
 |---|---|
