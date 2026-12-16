@@ -1,8 +1,8 @@
 import { expect, it, vi } from 'vitest'
-import { computeReaction } from '../engine'
+import { computeReactionCore as computeReaction } from '../core/adapter'
 import { nitricCases } from './cases'
 
-vi.mock('../engine', { spy: true })
+vi.mock('../core/adapter', { spy: true })
 
 it('computes independent dilute and concentrated states from the same settings and shares them across consumers', () => {
   const input = { experiment: 'cu-hno3-conc', compare: true, cHCl: 1, vHCl: 12, mZn: 1.5, tempC: 25 } as const
