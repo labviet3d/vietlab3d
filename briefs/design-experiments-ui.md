@@ -9,7 +9,7 @@ Thiết kế lại frontend của phần thí nghiệm (Thư viện, khung 5 bư
 - Làm trên nhánh và worktree riêng (ví dụ `design/experiments-ui`, `../vietlab3d-design`). Không push, không mở PR (research mở PR). Commit không có dòng Co-Authored-By. Báo cáo ngắn ở `reports/design.md` (số thật, chưa kiểm chứng rõ ràng, ảnh chụp để ngoài git hoặc ≤ 300 KB mỗi tệp).
 - Vùng ghi: `src/ui/**` (kèm `src/ui/kit/` cho linh kiện dùng chung) và CSS/token của giao diện. KHÔNG sửa `src/core`, `src/data`, `src/chat`, `src/scene`, `src/micro`, `public/sw.js`. Cần đổi chỗ khác thì hỏi research. `coder-2` đang làm 3D trong `src/scene`; `src/ui/` từ nay do `labviet-design` giữ, `coder-2` chỉ sửa khi cần nối cảnh 3D. Tránh xung đột: rebase thường xuyên lên `main`.
 - Nền: PR #11 (U0–U1: `tokens.css` sáng/tối, phông Be Vietnam Pro + Noto Sans nhúng, bộ biểu tượng SVG, Thư viện kiểu Hải đồ) là điểm xuất phát. Không làm lại từ đầu; nếu muốn đổi quyết định thiết kế đã duyệt, báo research kèm lý do.
-- Quyết định đã chốt: chỉ 2 theme (sáng, tối theo `prefers-color-scheme`); màu dịu, màu chỉ là tín hiệu phụ (mỗi nhóm có biểu tượng và nhãn chữ); chạy offline (phông nhúng, không CDN); tiếng Việt, danh pháp IUPAC; dải cảnh báo an toàn cố định cho thẻ có mức ≥ 2 (không được làm mất); chạy tốt trên máy yếu và máy chiếu; đóng băng tính năng giao diện 10/01/2027.
+- Quyết định đã chốt: chỉ 2 theme, **sáng là chính (mặc định)**, có công tắc sáng/tối rõ ràng trên giao diện, nhớ lựa chọn của người dùng (lưu cục bộ), lần đầu chưa chọn thì mặc định sáng (không tự theo hệ thống; cập nhật 17/12 theo chủ dự án); màu dịu, màu chỉ là tín hiệu phụ (mỗi nhóm có biểu tượng và nhãn chữ); chạy offline (phông nhúng, không CDN); tiếng Việt, danh pháp IUPAC; dải cảnh báo an toàn cố định cho thẻ có mức ≥ 2 (không được làm mất); chạy tốt trên máy yếu và máy chiếu; đóng băng tính năng giao diện 10/01/2027.
 - Ngân sách: JS sau build ≤ 2,0 MB (hiện khoảng 1,71 MB, `size-guard` chặn). Thêm thư viện phải đo lại mức tăng.
 - Không backend, dịch vụ trả phí hay CDN. Thêm phụ thuộc npm phải được `dependency-review` cho qua và giấy phép tương thích (MIT/Apache/ISC/OFL); ghi giấy phép từng gói vào báo cáo.
 
@@ -35,3 +35,6 @@ D0 linh kiện nền (nút, tab, thẻ, nhãn nhóm chất, dải cảnh báo, h
 
 ## 7. Chưa kiểm chứng / mở
 Tailwind/Radix với Vite 8 và React 19 chưa thử; mức tăng JS chưa đo; trường nhóm chất chờ coder-1; thử nghiệm người thật chưa có; chưa có kiểm tra bằng trình đọc màn hình hoặc người mù màu thật.
+
+## 8. Cập nhật 17/12 theo chủ dự án (giao diện chính bên ngoài)
+Không cần giữ bố cục cũ. Được thay đổi nhiều phần (điều hướng, tab, trang chủ/Thư viện, khung quanh các màn) miễn là đẹp, dễ dùng, hiện đại, dễ tiếp cận (WCAG 2.2 AA là mức tối thiểu cần tự kiểm). Theme sáng là chính, có công tắc sáng/tối. Vẫn giữ: ràng buộc an toàn (dải cảnh báo), offline, ngân sách JS, quy trình chấm khó tính ở mục 5, không bịa dữ liệu. Ảnh chụp cần cả hai theme. Việc đổi mạnh bố cục cần ghi trước/sau trong báo cáo để chủ dự án duyệt.
