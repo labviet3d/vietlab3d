@@ -8,13 +8,14 @@ import { glassProfile } from './index'
 import { stateAt, vesselCount } from './scene2d'
 
 /** Khóa trạng thái và kiểu vật rắn mà bản 3D vẽ được; một cảnh chỉ được vào SCENES_3D khi MỌI khóa/kiểu của nó nằm trong đây (có test kiểm). */
-export const KEYS_3D = new Set(['lq', 'lv', 'sk', 'sc', 'sa', 'sp', 'bb', 'bc', 'ta', 'tc', 'ck', 'cc'])
+export const KEYS_3D = new Set(['lq', 'lv', 'sk', 'sc', 'sa', 'sp', 'bb', 'bc', 'ta', 'tc', 'ck', 'cc', 'pc', 'pa'])
 export const SOLIDS_3D = new Set(['lump', 'wire', 'powder'])
 export const KINDS_3D = new Set(['tube'])
 /** Cảnh được dựng 3D (mở rộng theo lô, xem reports/coder-2.md). Cảnh khác luôn dùng 2D. */
 export const SCENES_3D = new Set([
   'DH10-005', 'DH10-012', // lô 1
   'DH12-015', 'DH10-006', 'DH10-014', 'DH11-019', 'DH12-014', // lô 2
+  'DH11-007', 'DH10-016', 'DH11-011', 'DH10-002', 'DH12-020', // lô 3 (kết tủa)
 ])
 
 const BOTTOM = 0.15, INNER = 2.47, R = 0.31, MAX_BUBBLES = 28
@@ -27,6 +28,7 @@ function Tube({ scene, i, x, pRef }: { scene: Scene; i: number; x: number; pRef:
   const rod = useRef<Mesh>(null), rodMat = useRef<MeshStandardMaterial>(null)
   const coat = useRef<Mesh>(null), coatMat = useRef<MeshStandardMaterial>(null)
   const heap = useRef<Mesh>(null), heapMat = useRef<MeshStandardMaterial>(null)
+  const precip = useRef<Mesh>(null), precipMat = useRef<MeshStandardMaterial>(null)
   const tint = useMemo(() => new Color(), [])
   const bubbles = useRef<InstancedMesh>(null), bubbleMat = useRef<MeshStandardMaterial>(null)
   const dummy = useMemo(() => new Object3D(), [])
@@ -61,6 +63,13 @@ function Tube({ scene, i, x, pRef }: { scene: Scene; i: number; x: number; pRef:
       rod.current.position.set(hang ? 0 : 0.03, hang ? 1.55 : BOTTOM + h * 0.5, 0)
       rod.current.rotation.z = hang ? 0 : 0.35
     }
+    const pa = Math.min(1, num(s, 'pa')) // kết tủa lắng ở đáy: pa = lượng, pc = màu
+    if (precip.current) {
+      const ph = 0.04 + 0.5 * pa
+      precip.current.visible = pa > 0.02 && h > 0.05
+      precip.current.scale.set(1, ph, 1); precip.current.position.set(0, BOTTOM + ph / 2, 0)
+    }
+    precipMat.current?.color.set(str(s, 'pc') ?? '#cccccc')
     const ck = Math.min(1, num(s, 'ck'))
     if (coat.current) { // lớp kim loại/ chất bám trên dây (ck = mức, cc = màu)
       coat.current.visible = wire && ck > 0.02 && sp !== 'mid'
@@ -94,6 +103,10 @@ function Tube({ scene, i, x, pRef }: { scene: Scene; i: number; x: number; pRef:
       <mesh ref={liquid} renderOrder={2}>
         <cylinderGeometry args={[R, R, 1, 32]} />
         <meshStandardMaterial ref={liquidMat} transparent opacity={0.55} depthWrite={false} />
+      </mesh>
+      <mesh ref={precip} visible={false}>
+        <cylinderGeometry args={[0.27, 0.27, 1, 24]} />
+        <meshStandardMaterial ref={precipMat} roughness={0.95} />
       </mesh>
       <mesh ref={rod} visible={false}>
         <cylinderGeometry args={[0.04, 0.04, 1, 10]} />
