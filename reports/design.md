@@ -33,3 +33,9 @@ Nhánh: `design/experiments-ui` · Commit mã: `fd0da1de4b024f3028e9dd0de5dc75bb
 - `origin/main` hiện tại chưa chứa commit `0b1f9a4`; đã áp dụng thay đổi vào `shell.tsx` hiện tại, commit `01c49efd8c41beca9995966bb571371c3d2270fe`: Bench dùng `React.lazy` và có `Suspense` fallback “Đang tải 3D…”. Không bỏ Bench.
 - Phân biệt ngân sách: tải trễ tách riêng `bench-BjUdBjtB.js` 57,159 byte và đưa JS entry từ 1,902.45 kB xuống 1,845.95 kB (giảm khoảng 56.5 kB tải ban đầu); tổng JS mà size-guard tính là 1,906,680 byte, tăng 4,662 byte so với lần chạy trước 1,902,018 byte. Lazy loading không giải phóng trần tổng 2 MiB; còn 190,472 byte.
 - Kiểm tra sau thay đổi: `npx tsc --noEmit` đạt; `npm test` 37 file, 179/179 đạt; `npm run build` đạt; `scripts/ci-size-guard.sh dist` đạt (1,906,680 / 2,097,152 byte); `git diff --check` đạt. Vite vẫn cảnh báo chunk lớn hơn 500 kB.
+
+## Chuẩn bị tách dữ liệu · 2026-12-17
+- Commit adapter: `e14e8763b9d5f9311d2a2db1f9b1557cea9d9e32`.
+- Tạo `src/ui/library-data.ts` với một hàm đọc `getLibraryItems()`; Library, chat và khung 5 bước lấy dữ liệu qua đây. Hiện hàm vẫn đọc `library.json` đầy đủ vì PR #17 chưa vào `main`; đây là điểm thay nguồn sang `library-lite.json` khi có hợp đồng mới. Test fixtures vẫn có thể nhập JSON trực tiếp.
+- Chưa nối `askAsync`, `loadDocs`/`docOf` hoặc sửa `src/scene/safety.tsx`: chờ PR #17 vào `main`; `safety.tsx` thuộc research theo phân công.
+- Kiểm tra sau adapter: `npx tsc --noEmit` đạt; `npm test` 37 file, 179/179 đạt; build đạt; size guard 1,906,687 / 2,097,152 byte (còn 190,465 byte); `git diff --check` đạt. Tải trễ Bench vẫn giữ nguyên; tổng JS không giảm vì adapter hiện trỏ dữ liệu cũ.
