@@ -34,3 +34,16 @@ describe('cảnh báo an toàn trên mọi cảnh 3D', () => {
   })
   it('mức 3 (VIRTUAL_ONLY) ghi CHỈ MÔ PHỎNG', () => expect(renderToStaticMarkup(<Scene2D code="HH12-IA-011" />)).toContain('CHỈ MÔ PHỎNG'))
 })
+
+describe('nút Xem 3D không bị ẩn', () => {
+  it.each([...SCENES_3D])('%s: luôn có nút; khi máy không hỗ trợ (không có DOM) nút tắt kèm dòng giải thích', (code) => {
+    const html = renderToStaticMarkup(<Scene2D code={code} />)
+    expect(html).toContain('Xem 3D (thử nghiệm)')
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Xem 3D/)
+    expect(html).toContain('?3d=1')
+  })
+  it('cảnh không có 3D thì không có nút', () => {
+    const other = Object.keys(SC).find((c) => !SCENES_3D.has(c))!
+    expect(renderToStaticMarkup(<Scene2D code={other} />)).not.toContain('Xem 3D')
+  })
+})
