@@ -20,12 +20,12 @@ describe('Shell', () => {
 })
 
 describe('Steps', () => {
-  it('5 bước; chỉ bước Dự đoán mở khi chưa khóa; nút khóa tắt khi chưa chọn', () => {
+  it('5 bước, 4 phương án dự đoán thật theo thẻ; chỉ bước Dự đoán mở khi chưa khóa', () => {
     const html = renderToStaticMarkup(<Steps item={ITEM} />)
     expect(STEPS).toHaveLength(5)
     expect(html.match(/<button[^>]*disabled=""[^>]*>\d\./g)).toHaveLength(4)
     expect(html).toContain('Khóa dự đoán')
-    expect(html).toContain('dữ liệu mẫu')
+    expect(html.match(/name="predict"/g)).toHaveLength(4)
   })
 })
 
@@ -36,5 +36,13 @@ describe('Worksheet', () => {
     expect(html).toContain(ITEM.code)
     expect(html.match(/<h3>/g)).toHaveLength(4)
     expect(ITEM.level >= 3).toBe(html.includes('CHỈ MÔ PHỎNG'))
+  })
+})
+
+describe('Cu + HNO₃ trong Thư viện', () => {
+  it('hai mục NS-008/009 tồn tại để mở bàn 3D', () => {
+    const codes = (raw as LibraryItem[]).map((i) => i.code)
+    expect(codes).toContain('HH11-NS-008')
+    expect(codes).toContain('HH11-NS-009')
   })
 })

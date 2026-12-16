@@ -1,21 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import type { LibraryItem } from '../contract'
+import type { LibraryItem, ReactionInput } from '../contract'
 import { Bench } from './bench'
+import { ChatPanel } from './chat'
 import { LibraryTab } from './library-tab'
 import { ProgressTab } from './progress-tab'
+import { CalcTab, PracticeTab } from './quiz'
 import { Steps } from './steps'
 import { TeacherTab } from './teacher-tab'
 import './shell.css'
 
 export const TABS = ['Thư viện', 'Dụng cụ', 'Luyện tập', 'Bài tính', 'Tiến độ', 'Dành cho giáo viên'] as const
 
-type Open = { kind: 'steps'; item: LibraryItem } | { kind: 'bench' } | null
+type Open = { kind: 'steps'; item: LibraryItem } | { kind: 'bench'; initial?: Partial<ReactionInput> } | null
+
+// Mục thư viện có mô phỏng 3D riêng (engine Cu + HNO₃). Còn lại dùng khung 5 bước.
+const BENCH_ITEMS: Record<string, Partial<ReactionInput>> = {
+  'HH11-NS-008': { experiment: 'cu-hno3-conc', metal: 'Cu', vHCl: 10, mZn: 1 },
+  'HH11-NS-009': { experiment: 'cu-hno3-dilute', metal: 'Cu', vHCl: 10, mZn: 1 },
+}
 
 export function Shell() {
   const [tab, setTab] = useState(0)
   const [open, setOpen] = useState<Open>(null)
   const [present, setPresent] = useState(false)
+  const openItem = (i: LibraryItem) => { setTab(0); setOpen({ kind: 'steps', item: i }) }
   const refs = useRef<(HTMLButtonElement | null)[]>([])
 
   function onKey(e: KeyboardEvent, i: number) {
@@ -45,16 +54,20 @@ export function Shell() {
         ))}
       </div>
       <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        {tab === 4 ? <ProgressTab />
+        {tab === 2 ? <PracticeTab />
+          : tab === 3 ? <CalcTab />
+          : tab === 4 ? <ProgressTab />
           : tab === 5 ? <TeacherTab onPresent={() => setPresent(true)} />
           : tab !== 0 ? <p className="soon" role="status">“{TABS[tab]}” đang chuyển từ bản phát thảo.</p>
           : open ? (
             <>
               <button type="button" className="back" onClick={() => setOpen(null)}>← Về thư viện</button>
-              {open.kind === 'bench' ? <Bench /> : <Steps key={open.item.code} item={open.item} />}
+              {open.kind === 'bench' ? <Bench initial={open.initial} /> : <Steps key={open.item.code} item={open.item}
+                  onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}
             </>
-          ) : <LibraryTab onOpen={(i: LibraryItem) => setOpen({ kind: 'steps', item: i })} onOpenBench={() => setOpen({ kind: 'bench' })} />}
+          ) : <LibraryTab onOpen={openItem} onOpenBench={() => setOpen({ kind: 'bench' })} />}
       </main>
+      <ChatPanel onOpenItem={openItem} onOpenLibrary={() => { setTab(0); setOpen(null) }} />
     </div>
   )
 }
