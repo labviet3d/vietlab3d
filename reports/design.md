@@ -52,3 +52,4 @@ Nhánh: `design/experiments-ui` · Commit mã: `fd0da1de4b024f3028e9dd0de5dc75bb
 - Thêm `--scene-bg`, `--scene-surface`, `--scene-ink` cho sáng/tối trong `tokens.css`; nền cảnh sáng giữ `#e2edf0`. Không đổi tên token.
 - `tokens.test.ts`: kiểm tra chữ cảnh đạt tương phản ≥4,5:1 trên cả nền và mặt bàn ở hai theme. Tỷ lệ đo: sáng 12,37:1 / 14,16:1; tối 14,05:1 / 11,39:1.
 - `npm test -- src/ui/tokens.test.ts`: 1 file, 9/9 đạt; `git diff --check`: đạt. CSS không đổi JS; build gần nhất trước token vẫn 2.256.240 byte và size guard chưa đạt. Chưa kiểm tra thay token trên cảnh thật; phần tích hợp canvas do phiên design-2D/coder-2 đảm nhiệm.
+- Trình duyệt tại lần kiểm tra: `~/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome` và `chromium_headless_shell-1259`; xác nhận bằng `ls ~/.cache/ms-playwright` (cũng có `chromium-1259`). Phiên bản có thể đổi; kiểm tra lại trước mỗi lần chụp.
