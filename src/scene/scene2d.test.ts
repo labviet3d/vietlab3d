@@ -1,0 +1,34 @@
+import { describe, expect, it } from 'vitest'
+import type { Scene } from '../contract'
+import scenes from '../data/scenes.json'
+import { drawScene } from './scene2d-draw'
+import { stateAt, stateAtStage, tagsAt, vesselCount } from './scene2d'
+
+const all = Object.entries(scenes as unknown as Record<string, Scene>)
+const grad = { addColorStop: () => undefined }
+const fns: Record<string, unknown> = { createLinearGradient: () => grad, createRadialGradient: () => grad, measureText: () => ({ width: 10 }) }
+const ctx = new Proxy({}, { get: (_t, k) => fns[k as string] ?? (() => undefined), set: () => true }) as unknown as CanvasRenderingContext2D
+
+describe('scene2d', () => {
+  it('cộng dồn các giai đoạn (legacy chỉ ghi phần đổi)', () => {
+    const s = scenes['HH10-HAL-001' as keyof typeof scenes] as unknown as Scene
+    expect(stateAtStage(s, 0).ga).toBe(0.85)
+    expect(stateAtStage(s, 1)).toMatchObject({ ga: 0.45, gc: '#c9d44a', lq: '#e8efb8' })
+    expect(stateAtStage(s, 2).lv).toBe(0.26)
+  })
+  it('nội suy số giữa hai giai đoạn và kẹp ngoài khoảng', () => {
+    const s = scenes['HH10-HAL-001' as keyof typeof scenes] as unknown as Scene
+    expect(stateAt(s, 0.5).ga).toBeCloseTo((0.85 + 0.45) / 2)
+    expect(stateAt(s, -3)).toEqual(stateAtStage(s, 0))
+    expect(stateAt(s, 99)).toEqual(stateAtStage(s, 2))
+  })
+  it('đủ 110 cảnh, 22 cảnh nhiều bình, nhãn còn hiệu lực theo giai đoạn', () => {
+    expect(all).toHaveLength(110)
+    expect(all.filter(([, s]) => vesselCount(s) > 1)).toHaveLength(22)
+    const s = all[0][1]
+    expect(tagsAt(s, 0).map((t) => t.text)).toEqual(['Cl₂: khí vàng lục'])
+  })
+  it('vẽ cả 110 cảnh ở mọi giai đoạn không ném lỗi', () => {
+    for (const [code, s] of all) for (const p of [0, 0.5, 1, 1.5, 2]) expect(() => drawScene(ctx, s, p, p), code).not.toThrow()
+  })
+})

@@ -5,6 +5,7 @@ export interface ReactionInput {
   experiment?: ExperimentId // default 'metal-hcl'. For cu-hno3-*: metal is Cu, acid kind/strength is FIXED by the id (no free mixing),
                             // cHCl and tempC are ignored, mZn = Cu mass (g), vHCl = acid volume (mL).
   compare?: boolean         // true + a cu-hno3-* id: render the dilute and the concentrated case side by side, same Cu mass and acid volume.
+  acid?: 'HCl' | 'H2SO4' // Sprint 2: mặc định 'HCl'; chỉ adapter lõi (src/core/adapter.ts) đọc
   metal?: MetalId // default 'Zn'. Cu = no reaction with dilute HCl (teaching case).
   form?: MetalForm // default 'granule'. Finer form = larger surface area = faster (qualitative).
   cHCl: number  // mol/L, 0.1-3
@@ -26,6 +27,75 @@ export interface ReactionState {
     nH2: number; znRemainingFrac: number // nH2 = mol of the main gas for ANY experiment (name kept for compatibility)
     solutionColor?: string                // changes over time (Cu(NO₃)₂: colourless -> blue); absent = use state.solutionColor
     brownFrac?: number                    // 0-1: share of gas visibly brown (NO2 from the start; NO only after meeting air at the tube mouth)
-  }
+  } & ProgressExt
 }
 export type ComputeReaction = (i: ReactionInput) => ReactionState
+
+// --- Thư viện thí nghiệm (T1.4, H1). Nguồn: src/data/library.json (sinh từ CL.library của bản HTML legacy). ---
+export type LibraryKind = 'hazard' | 'teach'
+export type HazardLevel = 1 | 2 | 3 | 4 // 1 SAFE_DEMO, 2 SUPERVISED, 3 VIRTUAL_ONLY, 4 HIGH_RISK
+export type HazardLabel = 'SAFE_DEMO' | 'SUPERVISED' | 'VIRTUAL_ONLY' | 'HIGH_RISK'
+export interface LibraryDoc {
+  ident: string; chem: string; cond: string; before: string; during: string; afterx: string
+  macro: string; micro: string; symbol: string; redox: string; use: string
+  risk: string[]    // mảng chuỗi "Nhãn: nội dung"
+  tools: string     // CHUỖI (không phải mảng), dụng cụ cách nhau bằng dấu phẩy
+  simdesc: string; question: string
+  links: string[]   // tên tài liệu tham khảo, song song với LibraryItem.refs
+}
+export interface LibraryItem {
+  code: string; grade: 10 | 11 | 12; chapter: string; lesson: string; name: string
+  eqs: string[]     // markup phương trình (->, <=>, ->[điều kiện], ^2-, _n); có thể rỗng (7 mục) hoặc là biểu thức K_C
+  hazard: string; phen: string
+  level: HazardLevel; label: HazardLabel
+  ghs: string       // gợi ý, đối chiếu SDS
+  videos: string[]  // thường rỗng (99/110)
+  refs: string[]; kw: string; source: string
+  kind: LibraryKind // legacy chỉ ghi ở 57 mục 'teach'; file JSON đã điền đủ cho 110 mục
+  doc: LibraryDoc
+}
+
+// --- Sprint 2 (S2.1): trường trung tính, SONG SONG với nZn/znRemainingFrac (không xóa trường cũ). ---
+// ReactionInput.acid  : 'HCl' | 'H2SO4' (mặc định 'HCl'); metal có thêm 'Ca' | 'Al' khi dùng lõi (adapter src/core/adapter.ts).
+// ReactionState.progressAt(t) trả thêm: solidRemainingFrac (= znRemainingFrac), gasMl, rate (mol/s), heat, flags, phenomena.
+// ReactionState trả thêm: limitedBy, duration (giây mô phỏng thật), timeScale.
+export interface ReactionStateExt {
+  limitedBy?: 'metal' | 'acid' | 'both' | 'none' | 'coating'
+  duration?: number; timeScale?: number
+}
+export interface ProgressExt {
+  solidRemainingFrac?: number; gasMl?: number; rate?: number; heat?: number; phenomena?: string[]
+}
+
+// --- Sprint 2 (S2.3, H4): cảnh, quy trình thao tác ảo, dụng cụ. Nguồn: src/data/{scenes,procs,apparatus}.json (110/110/33). ---
+/** Một giai đoạn cảnh (trước – trong – sau). Khóa dùng chung của bản legacy: lq màu lỏng, lv mức lỏng, gc/ga màu/độ đậm khí, sk/sc/sa/sp rắn, bb bọt, lamp đèn… Mọi khóa tùy chọn. */
+export type ScenePhase = Record<string, unknown> // cảnh nhiều bình (v là mảng): mỗi giai đoạn khóa '0','1','2' → ScenePhase của từng bình
+export interface Scene {
+  v: string | string[]             // kiểu cảnh: 'tube' | 'jar' | 'beaker' | 'flask' | 'burner' | 'reactor' | 'cell'; MẢNG khi cảnh có nhiều bình (22/110)
+  lab: string | string[]           // cùng độ dài với v
+  ph: ScenePhase[]                 // 3 giai đoạn (một số mục có ít hơn)
+  tags: [string, number, number, string][] // [nhãn, từ giai đoạn, đến giai đoạn, vị trí]
+  hood?: boolean; rc?: unknown; rl?: unknown; burette?: unknown; pin?: unknown
+}
+export interface ProcChem {
+  id: string; name: string; f: string // f: 'l' | 's' | 'g' | …
+  c?: string; hz: string; waste?: string
+  x?: boolean; msg?: string; safety?: boolean // x: chất gây nhiễu/không dùng
+}
+export interface ProcStep {
+  op: 'pour' | 'drop' | 'shake' | 'observe' | 'open' | 'ignite' | 'close' | 'spoon' | 'heat' | 'auto' | 'join' | 'bubble' | 'place' | 'power'
+  id: string; short: string; text: string; hint: string
+  set: Record<string, unknown>
+  chem?: string; v?: number; amt?: number | number[]; qual?: string; n?: number; warn?: string; early?: unknown; q?: unknown
+  [k: string]: unknown
+}
+export interface Proc {
+  chems: ProcChem[]; steps: ProcStep[]
+  need: [string, ...unknown[]][]   // dụng cụ cần: [id dụng cụ, …]
+  trap: unknown; rules: unknown; base?: unknown
+}
+export interface Apparatus {
+  id: string; vi: string; intl: string
+  svg: string                      // SVG nội tuyến của bản legacy
+  use: string; how: string; err: string; safe: string
+}

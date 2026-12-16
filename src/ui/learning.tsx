@@ -1,6 +1,3 @@
-import { useRef, useState } from 'react'
-import type { ExperimentId } from '../contract'
-import { byGrade, chaptersOf } from '../data/catalog'
 import { COMPETENCIES, CURRICULUM, QUALITIES } from '../data/curriculum'
 import { SAFETY_METAL_HCL } from '../data/safety'
 import type { HazardLevel } from '../data/safety'
@@ -11,7 +8,6 @@ const hazardLabels: Record<HazardLevel, string> = {
   VIRTUAL_ONLY: 'Chỉ mô phỏng',
   HIGH_RISK: 'Rất nguy hiểm',
 }
-const simulationLabels = { available: 'Có mô phỏng', planned: 'Sắp có', 'info-only': 'Chỉ thông tin' }
 
 export function Safety() {
   const { level, ppe, hazards, firstAid, whyVirtual } = SAFETY_METAL_HCL
@@ -36,54 +32,6 @@ export function Safety() {
         <ul>{whyVirtual.map((item) => <li key={item}>{item}</li>)}</ul>
       </details>
     </>
-  )
-}
-
-const catalogExperiment: Partial<Record<string, ExperimentId>> = {
-  'metal-hcl': 'metal-hcl',
-  'hb-22': 'cu-hno3-conc',
-  'hb-23': 'cu-hno3-dilute',
-}
-
-export function Catalog({ grade, onOpen }: { grade: number; onOpen: (experiment: ExperimentId) => void }) {
-  const [query, setQuery] = useState('')
-  const details = useRef<HTMLDetailsElement>(null)
-  const all = byGrade(grade)
-  const search = (value: string) => value.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')
-  const visible = all.filter((entry) => search(entry.name).includes(search(query.trim())))
-
-  return (
-    <details ref={details}>
-      <summary>Kho thí nghiệm</summary>
-      <label className="lab-choice">Tìm theo tên
-        <input type="search" value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
-      </label>
-      {all.length === 0 && <p>Chưa có dữ liệu lớp này</p>}
-      {all.length > 0 && visible.length === 0 && <p>Không tìm thấy thí nghiệm.</p>}
-      {chaptersOf(grade).map((chapter) => {
-        const entries = visible.filter((entry) => entry.chapter === chapter)
-        return entries.length > 0 && (
-          <section key={chapter}>
-            <h3>{chapter}</h3>
-            {entries.map((entry) => {
-              const experiment = catalogExperiment[entry.id]
-              return (
-                <article className="lab-catalog-card" key={entry.id}>
-                  <h4>{entry.name}</h4>
-                  <p>{entry.equation}</p>
-                  <p>{hazardLabels[entry.level]} · {simulationLabels[entry.simulation]}</p>
-                  <p>{entry.phenomenon}</p>
-                  {entry.simulation === 'available' && experiment && <button type="button" onClick={() => {
-                    if (details.current) details.current.open = false
-                    onOpen(experiment)
-                  }}>Mở mô phỏng</button>}
-                </article>
-              )
-            })}
-          </section>
-        )
-      })}
-    </details>
   )
 }
 
