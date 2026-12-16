@@ -48,3 +48,45 @@ out.cleanup = codes.slice(0, 5).map((c) => js(OC.cleanupQ(CL.procs[c])));
 fs.writeFileSync(path.join(__dirname, '..', 'src', 'core', '__golden__', 'ops-golden.json'), JSON.stringify(out) + '\n');
 const fin = out.guided.filter(([, r]) => r.finished).length;
 console.log('guided finished', fin, '/', codes.length, 'self finished', out.self.filter(([, r]) => r.finished).length, '/ 40');
+
+// S3.8: hold() vuot max, ro khi (leak), tick dai/tam dung.
+const CONTOPS = { pour: 1, bubble: 1, heat: 1 };
+function prepared(code, mode) {
+  const core = OC.create(CL.procs[code], CL.scenes[code], { mode: mode || 'guided' });
+  CL.procs[code].need.forEach((n) => core.pick(n[0], n[1])); core.confirmApparatus();
+  return core;
+}
+function untilStep(core, id) { // chay loi giai chuan toi truoc buoc id
+  for (const a of core.solution()) { if (a.id === id || a.answer === id || (a.cont && core.current() && core.current().id === id) || (core.current() && core.current().id === id)) return a; drive(core, [a]); }
+  return null;
+}
+const s38 = { over: [], leak: [], tick: [] };
+for (const c of codes) {
+  const st = CL.procs[c].steps.find((s) => CONTOPS[s.op]);
+  if (!st) continue;
+  const core = prepared(c); const a = untilStep(core, st.id);
+  const stp = core.step(st.id);
+  const r = [js(core.hold({ op: st.op, chem: st.chem || null, v: st.v || 0 }, stp.max + 1)), stp.done, stp.over, stp.acc, js(core.result().errors), core.log.length];
+  s38.over.push([c, st.id, r]);
+}
+for (const c of ['HH10-NLH-012', 'HH11-HC-015', 'DH12-017']) {
+  for (const waitS of [3, 9, 20]) {
+    const core = prepared(c); const s1 = CL.procs[c].steps[0];
+    const r0 = js(core.act({ op: s1.op, chem: s1.chem || null, v: s1.v || 0, n: s1.n ? s1.n[0] : 1 }));
+    core.tick(waitS); core.tick(0.5);
+    s38.leak.push([c, waitS, r0, js(core.lastLeak || null), js(core.result().errors), core.step(s1.id).leakFlag || false]);
+  }
+  // da mo i lua kip thoi gian thi khong ro
+  const core = prepared(c); const acts = core.solution(); drive(core, acts.slice(0, 2)); core.tick(30);
+  s38.leak.push([c, 'solved', js(core.lastLeak || null), js(core.result().errors)]);
+}
+for (const c of codes.slice(0, 30)) {
+  const core = prepared(c);
+  core.tick(1e6); const t1 = [core.elapsed, core.phase, core.steps().filter((s) => s.done).length];
+  core.pause(true); core.tick(100); const t2 = [core.elapsed, core.paused];
+  core.pause(false); core.tick(1e6); const t3 = [core.elapsed, core.phase, core.steps().filter((s) => s.done).length, core.finished()];
+  const pre = OC.create(CL.procs[c], CL.scenes[c], { mode: 'guided' }); pre.tick(50);
+  s38.tick.push([c, t1, t2, t3, pre.elapsed]);
+}
+fs.writeFileSync(path.join(__dirname, '..', 'src', 'core', '__golden__', 'ops-s38-golden.json'), JSON.stringify(s38) + '\n');
+console.log('s38', s38.over.length, s38.leak.length, s38.tick.length, 'leak flagged', s38.leak.filter((x) => x[3]).length);
