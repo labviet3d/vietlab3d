@@ -12,3 +12,6 @@ Nhánh: coder-1/s3-18   Commit: e7d3638 (+ báo cáo). Chưa push/PR. Không đ�
 tsc --noEmit: 0 dòng lỗi. npm test:  Test Files 29 passed (29); Tests 172 passed (172); vite build: dist/assets/index-CsQn_4UL.js 1,730.76 kB │ gzip: 450.59 kB; size-guard dist: size-guard: đạt
 ## Chưa kiểm chứng
 Số byte theo nguồn từ sourcemap (gần đúng, JSON tính gộp); chưa thử tải trễ/manualChunks; phiếu chưa ai điền thật.
+
+## S3.21 size-guard: reports/design.md và reports/design-2d.md (nhánh coder-1/sg-design, từ origin/main bde5de0)
+Allowlist reports/ thêm ĐÚNG HAI tên (regex ^reports/design(-2d)?\.md$), chọn thay vì mẫu design*.md để design-3.md, design.txt, thư mục con vẫn bị chặn (không mở rộng ngầm). Mọi luật khác giữ nguyên. Tự kiểm: bash scripts/ci-size-guard.repo.selftest.sh (repo git tạm) 9/9: dương design.md, design-2d.md, coder-1.md; âm design-3.md, design.txt, design-2d.md.bak, reports/sub/design.md, notes.md, PNG lạc. Số thật: tsc 0 dòng lỗi; npm test  Test Files 29 passed (29); Tests 200 passed (200); build đạt; size-guard dist: size-guard: đạt; repo so origin/main: đạt.
