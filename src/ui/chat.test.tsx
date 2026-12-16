@@ -24,6 +24,10 @@ d('chat UI', () => {
     const r = ask(q)
     if (r.kind === 'answer') expect(relatedItems(q, r).length).toBeGreaterThan(0)
   })
+  it('câu FAQ cũng có thí nghiệm liên quan (khớp từng phần)', () => {
+    const q = 'Đồng có tan trong HCl không'
+    expect(relatedItems(q, ask(q)).length).toBeGreaterThan(0)
+  })
   it('dựng được khung (đóng) mà không lỗi', () => {
     expect(renderToStaticMarkup(<ChatPanel onOpenItem={() => {}} onOpenLibrary={() => {}} />)).toContain('Hỏi đáp')
   })

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { ask, MAX_QUESTION_CHARS } from '../chat'
 import type { ChatReply } from '../chat'
 import type { LibraryItem } from '../contract'
-import { filter } from '../core/library'
+import { filter, haystack, norm } from '../core/library'
 import raw from '../data/library.json'
 
 const LIB = raw as LibraryItem[]
@@ -25,7 +25,12 @@ export function describe(r: ChatReply): { label: string; text: string } {
 
 export function relatedItems(question: string, r: ChatReply): LibraryItem[] {
   const fromSources = r.kind === 'answer' ? r.sources.map((c) => byCode.get(c)).filter((x): x is LibraryItem => !!x) : []
-  return (fromSources.length ? fromSources : filter(LIB, { q: question }).slice(0, 3))
+  if (fromSources.length) return fromSources
+  const all = filter(LIB, { q: question })
+  if (all.length) return all.slice(0, 3)
+  // không mục nào chứa mọi từ: xếp theo số từ (≥3 ký tự) trùng, cần ≥2 từ
+  const words = [...new Set(norm(question).split(/\s+/).filter((w) => w.length >= 3))]
+  return LIB.map((it) => ({ it, n: words.filter((w) => haystack(it).includes(w)).length })).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 3).map((x) => x.it)
 }
 
 /** Khung hỏi đáp tầng 1: chạy hoàn toàn trên máy (không mạng, không máy chủ). */
