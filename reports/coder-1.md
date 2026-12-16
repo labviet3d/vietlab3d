@@ -1,4 +1,7 @@
-# coder-1 · S3.7, S3.8, S3.9 · 2026-12-16
+# coder-1 · S3.7–S3.9, hợp nhất coder-2/s3-ui · 2026-12-16
+## Hợp nhất coder-2/s3-ui
+Merge cục bộ cb1478e + 0896ba0 vào coder-1/s3-integration, SHA merge 1607f09: không xung đột, không sửa vùng 2. Checkout sạch (worktree tạm): tsc 0 lỗi; test 24 file, 122/122 đạt; build đạt. Chưa service worker, chưa đổi vite base. Chưa push/PR.
+
 Nhánh: coder-1/s3-integration   Commit cuối: 6176c28 (+ báo cáo). Chưa push/PR.
 ## Đã làm
 - S3.7 7d9c531: src/core/nitric.ts (computeNitric) + adapter.computeReactionCore điều hướng experiment cu-hno3-* sang đó. Có state.gas, equation, limiting 'Cu'|'HNO3', excess, progressAt (nH2, solidRemainingFrac, solutionColor không màu→xanh lam, brownFrac: NO2 nâu ngay, NO nâu sau khi gặp không khí, phenomena). Không nhận nồng độ/nhiệt độ (cHCl, tempC bị bỏ qua, test); m Cu và V acid bị kẹp vào CU_RANGES; chỉ hiện tượng/sản phẩm. coder-2 có thể gọi computeReactionCore thay engine cho Cu + HNO₃ (src/scene/cases.ts).
