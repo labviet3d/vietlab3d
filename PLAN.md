@@ -88,3 +88,17 @@ Mục tiêu: một bản demo chạy được trên trình duyệt thật, đủ
 | S3.5 | Chatbot tầng 1 nối giao diện chat client (FAQ + BM25, quay về FAQ khi lỗi); bộ đánh giá held-out ≥30 câu do người khác viết | coder-1 rồi coder-2 | số đo held-out, không chỉnh ngưỡng trên bộ đo |
 | S3.6 | 3D cho ~10 cảnh ống nghiệm/cốc, tái dùng bộ vẽ Lab; đo FPS thật nếu có GPU | coder-2 (từ 01/01) | số đo hoặc ghi rõ "chưa đo" |
 Hạn nội bộ: S3.0 xong 17/12; S3.1–S3.2 xong 19/12; S3.3 xong 31/12.
+
+### Tiến độ Sprint 3 (16/12, số do coder tự báo, research chưa chạy lại)
+| Mã | Trạng thái |
+|---|---|
+| S3.0 hợp nhất | Xong (`coder-1/s3-integration`, không xung đột). |
+| S3.1 | Xong cho kim loại + HCl; Cu + HNO3 vẫn dùng engine cũ (lõi chưa có nhánh HNO3), `src/engine` chưa bỏ. |
+| S3.2 | Xong: dự đoán theo thẻ, tab Luyện tập (11 dạng), Bài tính (12 dạng). |
+| S3.3 | Bản đầu: cảnh 2D cho 110/110 thẻ, ~30/44 khóa trạng thái; chưa đối chiếu bộ vẽ legacy; đang làm tiếp. |
+| S3.4 | Xong: ops-core khớp legacy 110/110 quy trình. |
+| S3.5 | `ask()` xong. Siết ngưỡng theo **D18** (chủ dự án duyệt 16/12: ưu tiên từ chối hơn trả lời sai): bộ FRESH 73 câu: trúng 14%, sai 0, miss 85%; bộ đã bị nhìn khi sửa nên không hoàn toàn khách quan. Mục tiêu 70% chưa đạt; cần nội dung từ giáo viên (Q4). |
+| S3.6 | Chưa (từ 01/01). |
+Số test tự báo: coder-1 95+ (trước khi siết), coder-2 100 (20 file). Chưa ai push/PR.
+
+**D18** Chatbot tầng 1 ưu tiên "chưa đủ thông tin" hơn trả lời sai; tỉ lệ trúng chỉ là mục tiêu cho tới khi có bộ câu hỏi thật. Câu khái niệm phải có FAQ do giáo viên viết/duyệt (xem `briefs/q4-teacher-question-set.md`).
