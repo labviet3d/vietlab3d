@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { LibraryItem } from '../contract'
+import library from '../data/library.json'
+import { Scene2D } from './scene2d-view'
 import { KEYS_3D, KINDS_3D, SCENES_3D, SOLIDS_3D } from './scene3d'
 
 const SC = scenes as unknown as Record<string, Scene>
@@ -16,4 +20,17 @@ describe('SCENES_3D chỉ chứa cảnh mà bản 3D vẽ đủ', () => {
       if (k === 'sk') expect(SOLIDS_3D.has(v as string), `vật rắn ${String(v)}`).toBe(true)
     }
   })
+})
+
+describe('cảnh báo an toàn trên mọi cảnh 3D', () => {
+  const level = (code: string) => (library as LibraryItem[]).find((x) => x.code === code)!.level
+  it.each([...SCENES_3D])('%s: mức ≥2 luôn hiện dải cảnh báo có mức nguy hiểm; mức 1 không cần', (code) => {
+    const html = renderToStaticMarkup(<Scene2D code={code} />)
+    if (level(code) >= 2) {
+      expect(html).toContain('class="safety-band"')
+      expect(html).toContain('không thử ngoài đời')
+      expect(html).toContain(`Mức ${level(code)}`)
+    } else expect(html).not.toContain('safety-band')
+  })
+  it('mức 3 (VIRTUAL_ONLY) ghi CHỈ MÔ PHỎNG', () => expect(renderToStaticMarkup(<Scene2D code="HH12-IA-011" />)).toContain('CHỈ MÔ PHỎNG'))
 })

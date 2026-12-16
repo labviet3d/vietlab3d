@@ -66,3 +66,6 @@
 .chat-q { font-weight: 700; margin: 0; }
 .chat textarea { width: 100%; box-sizing: border-box; }
 .present .chat { display: none; }
+
+.safety-band { margin: 0 0 0.5rem; padding: 0.5rem 0.75rem; border: 2px solid #ae452b; background: #fff0e7; color: #742718; }
+@media print { .safety-band { border-color: #000; background: #fff; color: #000; } }
