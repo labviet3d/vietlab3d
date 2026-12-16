@@ -11,13 +11,7 @@ import { stateAt, vesselCount, vesselKind } from './scene2d'
 export const KEYS_3D = new Set(['lq', 'lv', 'sk', 'sc', 'sa', 'sp', 'bb', 'bc', 'ta', 'tc', 'ck', 'cc', 'pc', 'pa', 'lamp', 'ht'])
 export const SOLIDS_3D = new Set(['lump', 'wire', 'powder'])
 export const KINDS_3D = new Set(['tube', 'beaker'])
-/** Cảnh được dựng 3D (mở rộng theo lô, xem reports/coder-2.md). Cảnh khác luôn dùng 2D. */
-export const SCENES_3D = new Set([
-  'DH10-005', 'DH10-012', // lô 1
-  'DH12-015', 'DH10-006', 'DH10-014', 'DH11-019', 'DH12-014', // lô 2
-  'DH11-007', 'DH10-016', 'DH11-011', 'DH10-002', 'DH12-020', // lô 3 (kết tủa)
-  'DH10-001', 'HH12-IA-011', 'DH11-002', // lô 4 (đèn cồn, nhiệt; HH12-IA-011 có tủ hút — không vẽ)
-])
+export { SCENES_3D } from './scene3d-list'
 
 const MAX_BUBBLES = 28
 const beakerProfile = [[0, 0.06], [0.45, 0.07], [0.54, 0.14], [0.56, 0.24], [0.56, 1.5], [0.61, 1.56], [0.52, 1.56], [0.5, 1.5], [0.5, 0.26], [0.43, 0.17], [0, 0.13]].map(([r, y]) => new Vector2(r, y))
