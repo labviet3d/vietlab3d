@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import type { LibraryItem, ReactionInput } from '../contract'
 import { Bench } from './bench'
@@ -8,9 +8,11 @@ import { ProgressTab } from './progress-tab'
 import { CalcTab, PracticeTab } from './quiz'
 import { Steps } from './steps'
 import { TeacherTab } from './teacher-tab'
-import { KitShowcase } from './kit/showcase'
+import { ThemeSwitch } from './kit/theme-switch'
+const KitShowcase = lazy(() => import('./kit/showcase').then((m) => ({ default: m.KitShowcase })))
 import './tokens.css'
 import './shell.css'
+import './kit/kit.css'
 
 export const TABS = ['Thư viện', 'Dụng cụ', 'Luyện tập', 'Bài tính', 'Tiến độ', 'Dành cho giáo viên'] as const
 
@@ -23,7 +25,7 @@ const BENCH_ITEMS: Record<string, Partial<ReactionInput>> = {
 }
 
 export function Shell() {
-  if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('kit')) return <KitShowcase />
+  const showKit = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('kit')
   const [tab, setTab] = useState(0)
   const [open, setOpen] = useState<Open>(null)
   const [present, setPresent] = useState(false)
@@ -45,11 +47,13 @@ export function Shell() {
     return () => window.removeEventListener('keydown', esc)
   }, [present])
 
+  if (showKit) return <Suspense fallback={<p role="status">Đang mở bộ linh kiện…</p>}><KitShowcase /></Suspense>
+
   return (
-    <div className={present ? 'shell present' : 'shell'}>
+    <div className={`${present ? 'shell present' : 'shell'} ${tab === 0 && !open ? 'library-shell' : ''}`}>
       <header><h1>ChemQuest 3D</h1><p>Phòng thí nghiệm Hóa học ảo · lớp 10–12</p>
         <button type="button" aria-pressed={present} onClick={() => setPresent(!present)}>
-          {present ? 'Thoát trình chiếu (Esc)' : 'Chế độ trình chiếu'}</button></header>
+          {present ? 'Thoát trình chiếu (Esc)' : 'Chế độ trình chiếu'}</button><ThemeSwitch /></header>
       <div role="tablist" aria-label="Chức năng" className="tabs">
         {TABS.map((t, i) => (
           <button key={t} role="tab" id={`tab-${i}`} aria-selected={tab === i} aria-controls="panel" tabIndex={tab === i ? 0 : -1}

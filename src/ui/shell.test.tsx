@@ -15,15 +15,15 @@ describe('Shell', () => {
     expect(html.match(/role="tab"/g)).toHaveLength(6)
     expect(html).toContain('aria-selected="true"')
     expect(html).toContain('110 / 110 thí nghiệm')
-    expect(html).toContain('Bàn thí nghiệm 3D')
+    expect(html).toContain('Bàn thí nghiệm')
+    expect(html).toContain('chờ giáo viên duyệt')
   })
 
   it('mở trang xem kit bằng ?kit', () => {
     vi.stubGlobal('window', { location: { search: '?kit' } })
     try {
       const html = renderToStaticMarkup(<Shell />)
-      expect(html).toContain('Linh kiện phòng thí nghiệm')
-      expect(html).toContain('Chỉ quan sát mô phỏng. Không tự tiến hành thí nghiệm này.')
+      expect(html).toContain('Đang mở bộ linh kiện')
     } finally {
       vi.unstubAllGlobals()
     }

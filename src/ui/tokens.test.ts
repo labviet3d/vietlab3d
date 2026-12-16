@@ -9,7 +9,6 @@ const L = (h: string) => { const n = parseInt(h.slice(1), 16); return 0.2126 * l
 export const contrast = (a: string, b: string) => { const [x, y] = [L(a), L(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
 
 const light = vars(block(':root {')), dark = vars(block(":root[data-theme='dark'] {"))
-const media = vars(block(':root:not([data-theme=\'light\']) {'))
 const GROUPS = ['g-axit', 'g-baso', 'g-kimloai', 'g-muoi', 'g-khi', 'g-huuco', 'g-nguyhiem']
 
 describe.each([['sáng', light], ['tối', dark]] as const)('tương phản theme %s (WCAG, tính từ tokens.css)', (_n, t) => {
@@ -22,4 +21,7 @@ describe.each([['sáng', light], ['tối', dark]] as const)('tương phản them
   })
   it('accent và viền focus nhìn thấy được (≥3)', () => { expect(contrast(t.accent, t.surface)).toBeGreaterThanOrEqual(3); expect(contrast(t.focus, t.bg)).toBeGreaterThanOrEqual(3) })
 })
-it('theme tối theo hệ điều hành trùng theme tối chọn tay', () => { expect(media).toEqual(dark) })
+it('lần đầu dùng theme sáng, không tự theo hệ điều hành', () => {
+  expect(light.bg).toBe('#F7F8FA')
+  expect(css).not.toContain('prefers-color-scheme')
+})

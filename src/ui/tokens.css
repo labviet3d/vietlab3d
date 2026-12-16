@@ -1,4 +1,4 @@
-/* U0 — token thiết kế (briefs/ui-ux-design-system.md). Hai theme: sáng (mặc định) và tối; `data-theme` trên <html> ghi đè hệ điều hành. */
+/* U0 — hai theme; sáng mặc định, công tắc giao diện lưu lựa chọn vào localStorage. */
 @font-face { font-family: 'Be Vietnam Pro'; font-weight: 600; font-style: normal; font-display: swap; src: url('./fonts/BeVietnamPro-SemiBold.woff2') format('woff2'); }
 @font-face { font-family: 'Be Vietnam Pro'; font-weight: 700; font-style: normal; font-display: swap; src: url('./fonts/BeVietnamPro-Bold.woff2') format('woff2'); }
 @font-face { font-family: 'Noto Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url('./fonts/NotoSans-Regular.woff2') format('woff2'); }
@@ -22,14 +22,5 @@
   --line: #2E3744; --accent: #8AA7E8; --on-solid: #12161C; --focus: #E08A5E;
   --g-axit: #E08A5E; --g-baso: #8AA7E8; --g-kimloai: #A3B0BE; --g-muoi: #5FC2B8; --g-khi: #B79CE8; --g-huuco: #7FC08F; --g-nguyhiem: #F08A84;
   --shadow1: 0 1px 2px rgb(0 0 0 / .4); --shadow2: 0 4px 14px rgb(0 0 0 / .5);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #12161C; --surface: #1B212A; --text: #E6EAF0; --text-2: #A9B4C2;
-    --line: #2E3744; --accent: #8AA7E8; --on-solid: #12161C; --focus: #E08A5E;
-    --g-axit: #E08A5E; --g-baso: #8AA7E8; --g-kimloai: #A3B0BE; --g-muoi: #5FC2B8; --g-khi: #B79CE8; --g-huuco: #7FC08F; --g-nguyhiem: #F08A84;
-    --shadow1: 0 1px 2px rgb(0 0 0 / .4); --shadow2: 0 4px 14px rgb(0 0 0 / .5);
-  }
 }
 @media (prefers-reduced-motion: reduce) { :root { --t: 0ms; } }
