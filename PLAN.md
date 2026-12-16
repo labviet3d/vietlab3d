@@ -1,33 +1,107 @@
-# PLAN — ChemQuest 3D (cập nhật 2026-12-01)
+# PLAN: kế hoạch ngắn hạn theo module
 
-Leader: Claude `3d-laboratory-d0`. Coder: `coder-1` (vùng `src/engine/**`, `src/micro/**`), `coder-2` (vùng `src/scene/**`, `src/ui/**`). Leader giữ `src/contract.ts`, `src/data/**`, `src/main.tsx`, cấu hình, `scripts/`, `briefs/`. Quy tắc vùng ghi và báo cáo ở `AGENTS.md`.
+Chỉ `labviet-research` sửa file này. Coder không sửa; báo kết quả ở `reports/coder-N.md`. Kế hoạch tổng thể: `SYSTEM_DESIGN.md`. Quy ước: `AGENTS.md`.
 
-## Đã xong (đã tự kiểm tra: tsc sạch, 22 test đạt)
-- Demo Zn + 2HCl: engine, cảnh 3D, giao diện, nút Làm lại, tốc độ nhìn được (vòng 1–3).
-- Dữ liệu leader: kim loại (Mg, Zn, Fe, Cu) và hệ số dạng; an toàn; giáo trình (3 năng lực, 3 phẩm chất); danh mục 54 mục (53 hồ sơ nhập từ docx + 1 mục nhóm) có phân lớp.
+## Sprint 1 (15/12): XONG theo báo cáo coder, chưa hợp nhất nhánh
 
-## Quyết định của chủ dự án (2026-12-01)
-1. Làm xong Zn + HCl trước, rồi mới mở rộng thí nghiệm.
-2. Thí nghiệm kế tiếp: Cu + HNO₃ (lớp 11, mức VIRTUAL_ONLY, đặc và loãng).
-3. Nhập 53 hồ sơ docx làm danh mục; chỉ mô phỏng thí nghiệm đã chọn, còn lại là thẻ thông tin.
-4. Lớp 8–9: chưa có tài liệu; để trống, chỉ lớp 10–12 (và ví dụ Zn + HCl ở lớp 8).
+| Việc | Kết quả (số do coder tự báo) |
+|---|---|
+| coder-1 T1.1–T1.6 | scripts tách/đo legacy; `src/data/library.json` (110 mục, 53+57); `src/core/{library,reactions,simulation,substance}.ts`; `Substance` + luật `MetalAcid`, thêm Al/H₂SO₄ chỉ bằng dữ liệu. tsc sạch, 66/66 test, build đạt. Hồi quy: 12 cặp phản ứng, 432 hợp thức, 384 lần chạy khớp legacy (1e-9). |
+| coder-2 T2.1, T2.2, T2.4, T2.3 (một phần) | khung 6 tab, khung 5 bước, tab Thư viện đọc 110 mục với bộ lọc tạm. tsc sạch, 60/60 test, build đạt. Chỉ kiểm headless. |
 
-## Lộ trình
-| Giai đoạn | Nội dung | Người làm | Trạng thái |
+Đã sửa: số "134/134 cân bằng" của research là **sai**; đúng là 134 phương trình = 127 cân bằng + 7 bỏ qua (2 hằng số K_C, 5 polymer/hệ số n) + 0 sai.
+
+**Việc nhánh (chủ dự án làm, một lần):** coder-1 đã làm trong thư mục gốc trên nhánh `coder-2/s1-shell`; `coder-1/s1-core` còn trống; coder-2 ở `coder-2/s1-shell-ui` (cherry-pick 2 commit của coder-1). Lệnh sửa ở tin nhắn research. Sau đó: PR coder-1 trước, coder-2 rebase lên `coder-1/s1-core` rồi PR.
+
+## Quyết định mới (2026-12-15)
+- **D7** Mô hình hóa học chuẩn của `src/core` là **bản HTML** (khối lượng mol nguyên theo SGK: Fe 56, Cu 64, Zn 65…; tốc độ tuyệt đối; thêm Ca, Al, H₂SO₄ loãng, thời gian cảm ứng Al). Nén thời gian hoạt ảnh nằm ở lớp hiển thị (`progressAt`), không nằm trong lõi.
+- **D8** Phòng thí nghiệm tự do **được giữ**, mục đích cho học sinh khám phá tự do nhất có thể (chủ dự án quyết). Rủi ro còn đó: mâu thuẫn quy định "không cho trộn tự do" của tài liệu hồ sơ nguy hiểm. Điều kiện kèm theo (research đề xuất, chủ dự án chưa duyệt): chỉ kết quả định tính, không có lượng thao tác thật; không hiển thị quy trình điều chế/tổng hợp; mọi kết quả ghi "mô phỏng"; bộ chất và các chất độc (SO₂, H₂S, Pb²⁺, Ba²⁺…) do giáo viên duyệt trước khi công bố; ghi rõ trong báo cáo hồ sơ thi.
+
+## Sprint 2: 16–26/12/2026
+
+Brief: `briefs/s2-coder-1.md`, `briefs/s2-coder-2.md`. Nhánh mới từ `main` sau khi PR Sprint 1 được duyệt (hoặc từ nhánh Sprint 1 nếu chưa merge).
+
+### Coder-1 · M1, M2, M4 (vùng 1)
+| Mã | Việc | Xong khi |
+|---|---|---|
+| S2.1 | Hợp nhất mô hình theo D7: `src/core` là chuẩn; adapter để `src/engine` cũ vẫn phục vụ cảnh kim loại + HCl; `VisualState` và `progressAt` trong `core` (nén thời gian là tham số); đổi `znRemainingFrac/nZn` thành trung tính qua trường **thêm**, giữ trường cũ | test cũ + mới đạt; báo cáo mô tả ánh xạ |
+| S2.2 | Chuyển `grading`, `questions`, `calc-bank`, `L.questions/phenOptions` (12 + 12 dạng) sang `src/core` | hồi quy so với legacy; **H3 (hạn 22/12)**: API cho coder-2 |
+| S2.3 | `scenes.json`, `procs.json`, `apparatus.json` + kiểu `Scene`, `Proc`, `Apparatus` | **H4 (hạn 24/12)**; test schema 110/110 |
+| S2.4 | Chuyển `ops-core` (logic thao tác ảo) | hồi quy so với legacy |
+| S2.5 | Phân loại 110 thí nghiệm theo họ phản ứng (bảng đếm) để quyết luật tổng quát nào đáng viết | bảng trong báo cáo |
+| S2.6 | Chatbot tầng 1: truy xuất cục bộ (BM25) trên `doc` + FAQ, bảng tên cũ → IUPAC, bộ chạy đánh giá với 20 câu mẫu | số đo tầng 1 trên 20 câu |
+| (nếu còn) S2.7 | `sandbox` lõi theo D8 và điều kiện kèm theo | hồi quy so với legacy |
+
+### Coder-2 · M5, M6 (vùng 2)
+| Mã | Việc | Xong khi |
+|---|---|---|
+| S2.a | Rebase lên `coder-1/s1-core`; thay bộ lọc tạm bằng `src/core/library.ts`; xóa Catalog 53 mục cũ (`ui/learning.tsx`) khi Thư viện mới thay thế | test đạt |
+| S2.b | Tab Tiến độ (IndexedDB), tab Giáo viên, phiếu học tập in (CSS in), chế độ trình chiếu | chạy được |
+| S2.c | Tab Luyện tập và Bài tính, bước 1 Dự đoán và bước 3–5 của khung 5 bước (sau H3) | đọc API core |
+| S2.d | **Bản đề xuất** cách vẽ cảnh cho 110 thí nghiệm từ `scenes.json` (dùng lại bộ vẽ 2D legacy, hay viết bằng react-three-fiber, hay lai), kèm ước lượng công và rủi ro hiệu năng; **chưa viết mã cảnh mới** | ≤1 trang trong báo cáo, research chốt với chủ dự án |
+
+### Bàn giao
+H3 (22/12) questions/grading API; H4 (24/12) scenes/procs/apparatus. Coder-2 làm S2.a, S2.b, S2.d trước, không chờ.
+
+### Cổng nghiệm thu Sprint 2
+1. tsc, test, build đạt; số thật trong báo cáo. 2. Hai nhánh hợp nhất thử với nhau (coder-2 chạy test trên đầu nhánh coder-1). 3. Thư viện 110 mục dùng API core. 4. Bảng phân loại họ phản ứng. 5. Số đo tầng 1 trên 20 câu. 6. Bàn thí nghiệm 3D được chủ dự án mở thử trên trình duyệt thật (việc của người).
+
+## Backend: phương án B Supabase-native (đề xuất, chờ duyệt)
+Chi tiết ở `SYSTEM_DESIGN.md` (D9–D16, mục 2, 4, 5.3, 5.6). **Không nằm trong Sprint 2** cho tới khi chủ dự án duyệt; Sprint 2 chỉ làm chatbot tầng 1 ở client (FAQ + BM25 cục bộ), không cần backend.
+
+| Mã | Việc | Chủ | Điều kiện bắt đầu |
 |---|---|---|---|
-| 4 | Nhiều kim loại (Mg, Zn, Fe, Cu), động học theo thời gian; chọn kim loại, hiện tượng | coder-1 (engine), coder-2 (UI) | brief sẵn, chưa chạy |
-| 5 | Theme sáng, kẽm hạt rơi từ miệng ống | coder-2 | brief sẵn, chưa chạy |
-| 6 | Dạng kim loại (diện tích bề mặt), cảnh báo, luyện kỹ năng, "vì sao mô phỏng", kho theo lớp, mức vi mô | coder-1, coder-2 | brief sẵn, chưa chạy |
-| Xem demo | Chủ dự án mở demo, ghi lỗi nhìn thấy | chủ dự án | vòng 6 đã xong, chờ bạn xem |
-| 7 | Cu + HNO₃ (đặc/loãng, chỉ mô phỏng): engine khí NO/NO₂, dung dịch đổi màu, khí hóa nâu, so sánh song song, vi mô, cảnh báo | coder-1 (engine, vi mô), coder-2 (UI, cảnh) | brief sẵn, chưa chạy (`briefs/round7-*.md`) |
+| B0 | Spike 1 ngày: Edge Function import được `src/core`; đăng nhập ẩn danh + Turnstile; độ trễ từ Việt Nam tới Singapore; gọi DeepSeek bằng nhà cung cấp giả. Kết luận B hay chuyển sang A (Workers + Supabase) | coder-1 | Q9 (cho phép tạo project Free) |
+| B1–B3 | `supabase init` + migrations + local stack; schema P0 (`ai_usage_daily`, `ai_reservations`, `app_config`, `faq_misses`) với RLS; RPC hạn mức nguyên tử | coder-1 | B0 đạt |
+| B4 | Edge Function `chat`: kiểm đầu vào, FAQ trước, hạn mức, DeepSeek, kiểm đầu ra | coder-1 | B3 xong, Q3 trả lời |
+| B5 | Client: phiên ẩn danh, giao diện chat, quay về FAQ khi lỗi | coder-2 | hợp đồng API của B4 |
+| B6 | Bộ kiểm thử bảo mật và đồng thời (khóa không lộ, RLS, đặt trước ngân sách) | coder-1 | B4 |
 
-## Việc cần người thật (không giao cho coder)
-- Giáo viên Hóa đối chiếu: chương/bài, mức nguy hiểm (`reviewed:false` toàn bộ), nội dung luyện kỹ năng, lời cảnh báo.
-- Tài liệu lớp 8–9.
-- Xem demo bằng mắt trên trình duyệt thật (cả hai coder đều không mở được trình duyệt).
-- Thử với học sinh để có số liệu thực; mô hình tốc độ hiện chỉ định tính, không dùng làm số đo.
+Sau Demo Day (P1): B7 tài khoản thật và lớp học; B8 kho tri thức trong Postgres, ngân hàng đề, nộp và chấm bài. P2: B9 đánh giá pgvector, chỉ khi bộ đánh giá chứng minh cần.
 
-## Rủi ro đã biết
-- Hai coder lệch hợp đồng: leader chạy tsc/test/build sau mỗi vòng.
-- Mô phỏng chất độc/nguy hiểm: chỉ ở mức định tính, không số liệu thao tác; không cho trộn tự do (xem docx §1.1).
-- Repo tham khảo `Chemistry-lab-01` không có giấy phép: chỉ lấy ý tưởng, không chép code.
+## Việc đang chờ chủ dự án
+| # | Việc | Chặn |
+|---|---|---|
+| Q2 | Có đưa 57 thí nghiệm dạy học của bản HTML (nội dung chưa rà bản quyền/giáo viên) vào repo công khai khi duyệt PR | PR Sprint 1 |
+| Q3 | Chấp nhận rủi ro dữ liệu của DeepSeek (chính sách 02/2025 ghi lưu tại Trung Quốc đại lục; bản 2026 chưa xác nhận), hay cần nhà cung cấp khác; Gemini không dùng cho học sinh (D15) | B4 |
+| Q4 | Người viết đoạn kiến thức và duyệt Golden Eval (giáo viên) | M4 đánh giá, M9 |
+| Q5 | Nguồn rời của HTML (không chặn; thay bản tách khi có) | |
+| Q7 | Duyệt điều kiện kèm theo của D8 (hoặc sửa) | S2.7 |
+| Q8 | Mở bàn thí nghiệm 3D trên trình duyệt thật và điện thoại; ghi lỗi, FPS cảm nhận | nghiệm thu Sprint 2 |
+| Q9 | Cho phép tạo project Supabase Free để chạy spike B0 (không tốn tiền) | B0 |
+| Q10 | Demo Day 23/01 có cần tài khoản thật không (giả định hiện tại: không, dùng đăng nhập ẩn danh) | B0, B2 |
+| Q11 | Duyệt D9–D16 (phương án B) | toàn bộ backend |
+| Q12 | Pilot khi nào, quy mô, nhà trường có yêu cầu lưu dữ liệu trong nước; ngân sách tiền mặt mỗi tháng và ai giữ tài khoản thanh toán | P1 |
+
+## Sprint 3: 16–31/12/2026 (chủ dự án duyệt kế hoạch ngày 16/12)
+Mục tiêu: một bản demo chạy được trên trình duyệt thật, đủ 110 thí nghiệm có cảnh (2D), khoảng 10 cảnh 3D, mọi thứ dùng `src/core`. Brief: `briefs/s3-coder-1.md`, `briefs/s3-coder-2.md`.
+**D17 (chủ dự án chọn qua "tiến hành như kế hoạch")**: S2.d phương án lai: 2D cho cả 110, 3D cho ~10 cảnh phổ biến, máy yếu rơi về 2D. Chưa có FPS đo thật nên 3D là cam kết có điều kiện.
+**Cổng chưa duyệt, không làm:** S2.7 sandbox (Q7), đưa 57 mục dạy học vào repo công khai (Q2), mọi backend (Q9, Q11).
+
+| Mã | Việc | Chủ | Xong khi |
+|---|---|---|---|
+| S3.0 | Hợp nhất cục bộ `coder-2/s2-ui` vào nhánh mới `coder-1/s3-integration` (không push), chạy tsc/test/build | coder-1 | số thật; coder-2 rebase lên nhánh này |
+| S3.1 | Nối `computeReactionCore` + `VisualState` vào giao diện; bỏ phụ thuộc `src/engine` cũ ở đường chính; mở lại Cu + HNO₃ ở Thư viện | coder-2 (sau S3.0) | test + chạy được |
+| S3.2 | Luyện tập, Bài tính, bước 1 Dự đoán theo từng thẻ (API H3) | coder-2 | không còn câu mẫu Zn+HCl cố định |
+| S3.3 | Bộ vẽ 2D cho 110 thí nghiệm theo `scenes.json` (ưu tiên 22 cảnh nhiều bình sau) | coder-2 | ảnh chụp 110 cảnh, không lỗi console |
+| S3.4 | `ops-core` (thao tác ảo) | coder-1 | hồi quy so với legacy |
+| S3.5 | Chatbot tầng 1 nối giao diện chat client (FAQ + BM25, quay về FAQ khi lỗi); bộ đánh giá held-out ≥30 câu do người khác viết | coder-1 rồi coder-2 | số đo held-out, không chỉnh ngưỡng trên bộ đo |
+| S3.6 | 3D cho ~10 cảnh ống nghiệm/cốc, tái dùng bộ vẽ Lab; đo FPS thật nếu có GPU | coder-2 (từ 01/01) | số đo hoặc ghi rõ "chưa đo" |
+Hạn nội bộ: S3.0 xong 17/12; S3.1–S3.2 xong 19/12; S3.3 xong 31/12.
+
+### Tiến độ Sprint 3 (16/12, số do coder tự báo, research chưa chạy lại)
+| Mã | Trạng thái |
+|---|---|
+| S3.0 hợp nhất | Xong (`coder-1/s3-integration`, không xung đột). |
+| S3.1 | Xong cho kim loại + HCl; Cu + HNO3 vẫn dùng engine cũ (lõi chưa có nhánh HNO3), `src/engine` chưa bỏ. |
+| S3.2 | Xong: dự đoán theo thẻ, tab Luyện tập (11 dạng), Bài tính (12 dạng). |
+| S3.3 | Bản đầu: cảnh 2D cho 110/110 thẻ, ~30/44 khóa trạng thái; chưa đối chiếu bộ vẽ legacy; đang làm tiếp. |
+| S3.4 | Xong: ops-core khớp legacy 110/110 quy trình. |
+| S3.5 | `ask()` xong. Siết ngưỡng theo **D18** (chủ dự án duyệt 16/12: ưu tiên từ chối hơn trả lời sai): bộ FRESH 73 câu: trúng 14%, sai 0, miss 85%; bộ đã bị nhìn khi sửa nên không hoàn toàn khách quan. Mục tiêu 70% chưa đạt; cần nội dung từ giáo viên (Q4). |
+| S3.6 | Chưa (từ 01/01). |
+Số test tự báo: coder-1 95+ (trước khi siết), coder-2 100 (20 file). Chưa ai push/PR.
+
+**D18** Chatbot tầng 1 ưu tiên "chưa đủ thông tin" hơn trả lời sai; tỉ lệ trúng chỉ là mục tiêu cho tới khi có bộ câu hỏi thật. Câu khái niệm phải có FAQ do giáo viên viết/duyệt (xem `briefs/q4-teacher-question-set.md`).
+
+## CI/CD, ruleset, Dependabot (đề xuất 16/12, chờ duyệt; chi tiết `briefs/ci-cd-design.md`)
+D19 coder mở PR từ tài khoản chủ dự án (ruleset 0 phê duyệt, thay branch protection cũ); D20 demo cục bộ, không triển khai; D21 Dependabot hằng tuần, gom nhóm, không tự merge, đóng băng nâng cấp trước Demo Day; D22 kiểm tra bắt buộc: tsc + test + build, CodeQL + dependency review, secret scanning, size-guard. Chưa áp dụng gì lên GitHub.

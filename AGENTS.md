@@ -1,46 +1,73 @@
-# Repository Guidelines
+# AGENTS.md: quy ước làm việc nhiều phiên (đọc trước khi làm)
 
-## Project Structure
+Repo: https://github.com/labviet3d/vietlab3d (công khai, nhánh `main` bị khóa: cần chủ dự án duyệt PR).
 
-ChemQuest 3D is a planned Vietnamese web-based chemistry lab for grades 8–12. This checkout contains design documents. Application source, automated tests, and runtime assets are pending scaffolding.
+## Ba phiên và vai trò
 
-- `docs/đề tài .md` is the main specification. See §2 for architecture and data flows and §3.1 for the MVP. Work through P0 before P1.
-- `docs/thí nghiệm nguy hiểm 10,11,12.docx` contains proposed experiment profiles. Have a teacher review curriculum references and hazard classifications before using them in the simulator.
-- `CLAUDE.md` summarizes design decisions and project scope. Treat the `Zone.Identifier` entry in `docs/` as download metadata.
+| Phiên | Vai trò | Được ghi vào | Không được |
+|---|---|---|---|
+| `labviet-research` | Nghiên cứu, hỏi ý kiến chủ dự án, lập kế hoạch | `PLAN.md`, `SYSTEM_DESIGN.md`, `CLAUDE.md`, `AGENTS.md`, `briefs/`, `README.md` | **Không đọc mã.** Chỉ đọc `reports/coder-*.md` để nắm kết quả. Không sửa mã. |
+| `coder-1` | Lõi, dữ liệu, chatbot, hạ tầng | vùng 1 (bảng dưới), `reports/coder-1.md` | Không sửa vùng 2. Không sửa các file kế hoạch. |
+| `coder-2` | Giao diện, cảnh 2D/3D, vi mô, offline | vùng 2, `reports/coder-2.md` | Không sửa vùng 1. Không sửa các file kế hoạch. |
 
-## Development and Testing
+Chủ dự án là người quyết định cuối cùng và là người duyệt mọi PR.
 
-The project is at the design stage, so build, run, lint, and test commands are pending. Use `rg -n '^#{1,4} ' 'docs/đề tài .md'` to locate specification sections. For documentation changes, check links, section references, and any edited Mermaid diagrams. When scaffolding the application, document the local run and test commands, formatting rules, and test naming conventions adopted by the project.
+## Vùng ghi (không chồng nhau)
 
-Prioritize automated checks for deterministic simulation outputs, microscope layer transitions, and rubric scoring. Report measured MVP results separately from projections.
-
-## Implementation Conventions
-
-Keep student-facing text in Vietnamese and follow the IUPAC nomenclature used in the GDPT 2018 curriculum. Use the deterministic chemistry engine and verified data for simulation results and structure data. Keep the microscope’s macro, lattice, and atomic views in separate scenes. Preserve the simulator’s limits on hazardous content, including free mixing and procedural details for toxic or explosive substances. Check the specification before adopting a proposed stack option.
-
-## Commits and Pull Requests
-
-Git history is unavailable in this checkout. Use short, descriptive commit subjects and keep each change focused. In a pull request, summarize the change, cite the relevant specification section or issue, and report what you verified. Include screenshots or a short recording for visible changes to the lab or microscope.
-
-## Multi-agent Roles (leader: Claude session `3d-laboratory-d0`)
-
-Work is split by directory so sessions never edit the same file. Write only inside your zone; ask the leader to change anything else (`src/contract.ts`, `src/main.tsx`, `package.json`, configs, `PLAN.md`). No `git`, no new dependencies without leader approval.
-
-| Session | Zone | Task file |
+| Vùng | Đường dẫn | Chủ |
 |---|---|---|
-| `coder-1` | `src/engine/**`, `reports/coder-1.md` | `briefs/round2-coder-1.md` |
-| `coder-2` | `src/scene/**`, `src/ui/**`, `reports/coder-2.md` | `briefs/round2-coder-2.md` |
+| 1 | `src/core/**`, `src/data/**`, `src/chat/**`, `src/engine/**` (cũ, đang gộp vào `core`), `src/contract.ts`, `supabase/**`, `scripts/**`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `legacy/**` | coder-1 |
+| 2 | `src/ui/**`, `src/scene/**`, `src/micro/**`, `src/main.tsx`, `index.html`, `public/**` | coder-2 |
 
-Finish by writing your report file (files changed, commands run with real results, what you could not verify). The user relays it to the leader.
+- `src/contract.ts` là hợp đồng giữa hai vùng. **coder-1 giữ nó.** Chỉ được **thêm** (không đổi tên, không xóa kiểu đang có) trong cùng một sprint. Mọi thay đổi phải ghi trong báo cáo, mục "Thay đổi hợp đồng".
+- coder-2 chỉ **đọc** `src/contract.ts` và `src/core`/`src/data`. Cần đổi hợp đồng thì ghi vào báo cáo mục "Cần từ coder-1".
+- Thêm dependency: chỉ coder-1 sửa `package.json`. coder-2 ghi tên gói cần vào báo cáo mục "Cần dependency".
+- **Backend Supabase (phương án B, đề xuất; xem `SYSTEM_DESIGN.md` mục 2 và B0–B9):** `supabase/**` (migrations, RLS, RPC, Edge Functions) thuộc coder-1. Chỉ làm khi chủ dự án đã duyệt D9–D11 và gán việc trong brief. Không tạo project Supabase hay tài nguyên đám mây, không đẩy migration lên môi trường thật, không dùng API trả phí, không đặt khóa (`service_role`, DeepSeek) vào repo hay bundle giao diện; mọi khóa nằm ở secrets của Supabase hoặc `.env` cục bộ ngoài git. Spike B0 cần chủ dự án cho phép tạo project Free.
+- coder-2 chỉ viết phần client của backend (`supabase-js`, phiên ẩn danh, giao diện chat) sau khi coder-1 công bố hợp đồng API trong `src/contract.ts`. Kiểm tra: client không bao giờ chứa khóa bí mật.
+- Gặp file ngoài vùng của mình cần sửa: dừng, ghi vào báo cáo, không sửa.
 
-Round 3: `coder-1` follows `briefs/round3-coder-1.md`. `coder-2` has no task this round.
+## Git
 
-Round 4: `coder-1` follows `briefs/round4-coder-1.md`; `coder-2` follows `briefs/round4-coder-2.md`. Leader added `src/data/metals.ts` and widened `src/contract.ts` (additive). The reference repo (single `index.html`, no licence) is for ideas only: do not copy its code.
+- Mỗi coder làm trong **git worktree riêng** để hai nhánh không giẫm lên nhau:
+  ```bash
+  cd ~/Project/Learning-AI-engineer/3D-laboratory
+  git worktree add ../vietlab3d-coder-1 -b coder-1/<tên-nhiệm-vụ> research/plan-1
+  git worktree add ../vietlab3d-coder-2 -b coder-2/<tên-nhiệm-vụ> research/plan-1
+  cd ../vietlab3d-coder-1 && npm ci     # (hoặc coder-2)
+  ```
+  Cơ sở là nhánh `research/plan-1` (chứa kế hoạch) cho đến khi PR kế hoạch được merge vào `main`; sau đó tạo nhánh mới từ `main`.
+- Chỉ commit vào nhánh của mình (`coder-1/...`, `coder-2/...`). **Không push vào `main`, không merge, không tự mở PR.** Chủ dự án mở và duyệt PR.
+- Commit: tiêu đề ngắn, một thay đổi một commit, **không có dòng Co-Authored-By hay dòng ghi công công cụ**.
+- Các file kế hoạch (`PLAN.md`, `SYSTEM_DESIGN.md`, `briefs/`, `CLAUDE.md`) nằm ở thư mục gốc `~/Project/Learning-AI-engineer/3D-laboratory`. Bản trong worktree chỉ là ảnh chụp lúc tạo nhánh; **bản mới nhất ở thư mục gốc** (đường dẫn tuyệt đối), đọc ở đó và đừng sửa.
 
-Round 5: `coder-2` follows `briefs/round5-coder-2.md` after round 4 (lighter theme, granular metal dropped into the tube).
+## Báo cáo (research chỉ đọc cái này)
 
-Round 6 (after 4 and 5): `coder-1` -> `briefs/round6-coder-1.md` (zones `src/engine/**` and `src/micro/**`); `coder-2` -> `briefs/round6-coder-2.md`. Leader added `src/data/{safety,curriculum}.ts`, `form?` in the contract, `src/micro` stub, and a lab/micro view switch in `src/main.tsx`. Order: 4, then 5 (coder-2 only), then 6.
+Cuối mỗi nhiệm vụ, ghi đè `reports/coder-N.md` (tối đa 40 dòng) theo khuôn:
 
-Round 7 (after 6): `coder-1` -> `briefs/round7-coder-1.md`; `coder-2` -> `briefs/round7-coder-2.md` (Cu + HNO3, VIRTUAL_ONLY: no free mixing, no acid concentration shown). Leader widened `src/contract.ts` (additive) and added `src/data/experiments.ts`. Leader flips the two catalog rows to 'available' after verifying round 7.
+```
+# coder-N · <nhiệm vụ> · <ngày>
+Nhánh: <tên>   Commit cuối: <hash>
+## Đã làm        (mỗi nhiệm vụ T-x.y: xong / một phần / chưa, một dòng)
+## Số liệu thật  (dán đầu ra thật: tsc, npm test: số đạt/tổng, npm run build; số liệu đối chiếu legacy)
+## Thay đổi hợp đồng   (kiểu thêm/đổi trong src/contract.ts; hoặc "không")
+## File đã thêm/sửa/xóa (nhóm theo thư mục, không liệt kê từng dòng)
+## Chưa kiểm chứng    (điều chưa chạy, chưa thử trên thiết bị)
+## Cần từ phiên khác / từ chủ dự án   (câu hỏi, dependency, quyết định)
+```
 
-Round 6b (before 7): `coder-2` -> `briefs/round6b-coder-2.md` (grains drop only when metal mass/metal/form change; other sliders keep grains at the bottom).
+Không viết "đã chạy" nếu chưa chạy. Số liệu phải là đầu ra thật.
+
+## Quy ước kỹ thuật
+
+- Giao diện bằng **tiếng Việt**, danh pháp IUPAC theo GDPT 2018.
+- **AI không tạo kết quả hóa học.** Số mol, chất dư, thể tích khí, màu, hiện tượng do mã tất định tính. Chatbot chỉ diễn giải.
+- Không đưa lượng, tỉ lệ trộn hay quy trình điều chế cho chất độc hoặc nổ. Không cho nhập chất tự do ở thí nghiệm VIRTUAL_ONLY/HIGH_RISK.
+- Cảnh vĩ mô và cảnh vi mô không dùng chung tọa độ. Bọt khí, hạt dùng `InstancedMesh`.
+- Mô hình tốc độ phản ứng chỉ **định tính**; không trình bày như số đo.
+- Mọi logic mới có test (Vitest). Lệnh: `npm test`, `npx tsc --noEmit`, `npm run build`.
+- Thư mục `docs/` và `report/` không nằm trong git (tài liệu thiết kế, hồ sơ thi, bản HTML tham chiếu).
+- `briefs/archive/` là bản giao việc cũ (Codex, vòng 1–7), chỉ để tham khảo.
+
+## Nguồn tham chiếu (legacy)
+
+Bản HTML phát thảo `docs/chemistry-lab-standalone (3).html` là **tham chiếu hành vi**: 110 thí nghiệm, logic thuần JS. Hướng đã chọn: chuyển dần sang React + TypeScript trong repo này (hướng B). Mã tách từ HTML nằm ở `legacy/` (không commit) và chỉ để đối chiếu. Số liệu cơ sở cần khớp: 110 thí nghiệm, 134 phương trình (127 cân bằng, 7 bỏ qua, 0 sai), 231 luật phòng tự do, 98 loại hạt, 52 hóa chất.
