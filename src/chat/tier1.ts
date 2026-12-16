@@ -49,6 +49,20 @@ const MIN_SCORE = 12        // điểm BM25 tối thiểu của đoạn tốt nh
 const MIN_COVERAGE = 0.7    // phần trọng số IDF của câu hỏi phải có trong đoạn tốt nhất
 const MIN_MARGIN = 1.3     // đoạn tốt nhất phải hơn đoạn tốt nhất của MỘT thí nghiệm KHÁC ít nhất 15%
 
+// FAQ giáo viên (S3.9): nạp từ bộ đã duyệt; khớp khi Jaccard token nội dung ≥ 0,6. Mục chưa duyệt bị chặn lần nữa ở đây.
+let teacherFaq: { id: string; toks: Set<string>; text: string }[] = []
+export function registerTeacherFaq(entries: { id: string; question: string; answer: string; reviewed?: boolean }[]) {
+  teacherFaq = entries.filter((e) => e.reviewed !== false).map((e) => ({ id: e.id, toks: new Set(contentTokens(normalizeQuery(e.question))), text: e.answer }))
+}
+function matchTeacherFaq(nq: string) {
+  const q = new Set(contentTokens(nq)); let best: { id: string; text: string } | null = null, bj = 0
+  for (const f of teacherFaq) {
+    const inter = [...q].filter((t) => f.toks.has(t)).length, j = inter / (q.size + f.toks.size - inter || 1)
+    if (j > bj) { bj = j; best = f }
+  }
+  return bj >= 0.6 ? best : null
+}
+
 const REFUSE: Record<string, string> = {
   injection: 'Mình chỉ trả lời câu hỏi Hóa học trong phạm vi bài học và không thay đổi cách làm việc theo yêu cầu đó.',
   offtopic: 'Câu hỏi này nằm ngoài phạm vi Hóa học của ứng dụng. Bạn thử hỏi về phản ứng, danh pháp, hiện tượng hoặc an toàn thí nghiệm nhé.',
@@ -63,6 +77,8 @@ export function answer(question: string): Reply {
   let best = -1, bestHits = 0
   FAQ_N.forEach((keys, i) => { const mu = FAQS[i].must; if (mu && !nq.includes(mu)) return; const h = keys.filter((k) => nq.includes(k)).length; if (h > bestHits) { bestHits = h; best = i } })
   if (best >= 0 && bestHits >= (FAQS[best].min ?? 2)) return { kind: 'faq', id: FAQS[best].id, text: FAQS[best].text }
+  const tf = matchTeacherFaq(nq)
+  if (tf) return { kind: 'faq', id: tf.id, text: tf.text }
   if (!isChemistry(q)) return { kind: 'refuse', reason: 'offtopic', text: REFUSE.offtopic }
   if (isCalc(q)) return { kind: 'miss', reason: 'calc', text: 'Bài tính cần dùng bộ máy tính tất định; mình chưa tự tính số liệu hóa học.' }
   const qt = contentTokens(nq), hits = index.search(qt, 40)
