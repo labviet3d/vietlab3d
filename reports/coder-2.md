@@ -1,5 +1,5 @@
-# coder-2 · 3D tải trễ + 3D lô 5 · 2026-12-17
-Nhánh: coder-2/3d-lazy (từ origin/main 6a8fdbf). Chưa push/PR.
+# coder-2 · 3D tải trễ + lô 5 + sửa lỗi hình · 2026-12-17
+Nhánh: coder-2/3d-lazy (PR #18), coder-2/3d-fix (từ 3d-lazy). Chưa push/PR.
 ## Đã làm
 - Tải trễ 3D (6af9590): `Scene3D` bằng React.lazy; `SCENES_3D` tách ra `scene3d-list.ts` (nhẹ). `public/sw.js` quét thêm chunk trong JS ("assets/x.js" không có `/` đầu) để precache. Kèm cherry-pick b283be8 (nút "Xem 3D" luôn hiện; máy không hỗ trợ → nút tắt + dòng giải thích ?3d=1; chưa vào main).
 - Bench tải trễ (0b1f9a4, sửa `src/ui/shell.tsx` 3 dòng — NGOÀI vùng đã cho, tách commit để bỏ được): bàn 3D cũ + vi mô kéo three vào gói đầu.
@@ -12,6 +12,13 @@ Nhánh: coder-2/3d-lazy (từ origin/main 6a8fdbf). Chưa push/PR.
 - SW (Chrome headless, preview): cache có scene3d/scene/bench; tắt server, tải lại → 111 thẻ; mở DH10-002, bấm Xem 3D → canvas 3D lên, dải cảnh báo có, 0 lỗi console.
 - 4 cảnh lô 5 vào 3D (swiftshader, `?3d=1`) 0 lỗi console. Ảnh PNG nhỏ (≤17 KB): reports/coder-2-shots/s36-<mã>-p1.png.
 - FPS: chưa đo (không GPU thật).
+## Sửa lỗi hình (coder-2/3d-fix, chỉ scene3d.tsx)
+- Mực dung dịch/lớp l2 = lv/l2v × chiều cao trong (cùng nghĩa với 2D; trước đây lv×1,6 nên 3D cao hơn 2D).
+- Đáy tròn cho ống nghiệm: nửa elipsoid (dung dịch, kết tủa) + trụ phía trên; cốc đáy phẳng giữ nguyên.
+- Chất rắn trắng: hạ độ sáng còn l=0,58 + phát sáng nhẹ; vẫn là khối nhỏ, tương phản thấp (xem ảnh fix-DH10-014-p1.png).
+- Camera ống nghiệm lùi (z 6–6,6, mục tiêu y 1,35): khói không còn bị cắt. Đèn cồn chỉ hiện khi hơ (trước đây đè lên đáy ống nên che vật rắn); thêm cột gỗ + kẹp nâng cùng ống.
+- Bàn thí nghiệm cũ sau lazy (Chrome headless, swiftshader): mở được, chuyển sang vi mô được, tắt server + tải lại vẫn mở được, 0 lỗi console.
+- FPS: chưa đo (không GPU thật; swiftshader không đại diện).
 ## Thay đổi hợp đồng
 không
 ## Lỗi hình đã biết
