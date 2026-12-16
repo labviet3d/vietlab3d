@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import type { LibraryItem, ReactionInput } from '../contract'
 import { Bench } from './bench'
+import { ChatPanel } from './chat'
 import { LibraryTab } from './library-tab'
 import { ProgressTab } from './progress-tab'
 import { CalcTab, PracticeTab } from './quiz'
@@ -23,6 +24,7 @@ export function Shell() {
   const [tab, setTab] = useState(0)
   const [open, setOpen] = useState<Open>(null)
   const [present, setPresent] = useState(false)
+  const openItem = (i: LibraryItem) => { setTab(0); setOpen({ kind: 'steps', item: i }) }
   const refs = useRef<(HTMLButtonElement | null)[]>([])
 
   function onKey(e: KeyboardEvent, i: number) {
@@ -63,8 +65,9 @@ export function Shell() {
               {open.kind === 'bench' ? <Bench initial={open.initial} /> : <Steps key={open.item.code} item={open.item}
                   onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}
             </>
-          ) : <LibraryTab onOpen={(i: LibraryItem) => setOpen({ kind: 'steps', item: i })} onOpenBench={() => setOpen({ kind: 'bench' })} />}
+          ) : <LibraryTab onOpen={openItem} onOpenBench={() => setOpen({ kind: 'bench' })} />}
       </main>
+      <ChatPanel onOpenItem={openItem} onOpenLibrary={() => { setTab(0); setOpen(null) }} />
     </div>
   )
 }
