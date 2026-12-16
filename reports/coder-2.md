@@ -5,7 +5,7 @@ Nhánh: coder-2/3d-lazy (từ origin/main 6a8fdbf). Chưa push/PR.
 - Bench tải trễ (0b1f9a4, sửa `src/ui/shell.tsx` 3 dòng — NGOÀI vùng đã cho, tách commit để bỏ được): bàn 3D cũ + vi mô kéo three vào gói đầu.
 - Lô 5 (4 cảnh, chọn từ bảng S3.17 của coder-1 vì dùng được nhiều khóa mới nhất cho ít việc): HH12-IIA-012 (CaO + nước, hơi `st`), HH10-TDPU-014 (Na₂S₂O₃ + H₂SO₄, khí `gz`), HH12-EST-002 (xà phòng hóa, lớp lỏng thứ 2 `l2/l2v`), HH10-NLH-013 (nung CaCO₃: quầng `gl/glc` + `gz` + đèn). Tổng **19 cảnh 3D**; cả 4 mức 2 → có dải cảnh báo (test từng cảnh).
 - Khóa mới vẽ: st/gz (hạt khói instanced, trắng/xám xanh), l2/l2v (trụ nổi trên lỏng), gl/glc (cầu sáng quanh vật rắn).
-- Chưa làm trong S3.17: DH11-010 (cần sm), HH10-NLH-012 và DH11-014 (cần fl*; bình burner/beaker khác), DH12-012 (cell), DH11-006 (flask), HH10-NLH-013 xong.
+- Chưa làm trong S3.17: DH11-010 (cần sm), HH10-NLH-012 và DH11-014 (cần fl*; bình burner/beaker khác), DH12-012 (cell), DH11-006 (flask).
 ## Số liệu thật
 - `tsc`: không lỗi · `npm test`: 28 file, 196/196 · `npm run build`: đạt.
 - JS gói đầu: 1.730,75 → 718,83 kB. Chunk: scene (three) 950,61 · bench 57,19 · scene3d 8,41 kB. Tổng JS 1.735.059 B (ngưỡng 2.097.152; size-guard dist đạt) — lazy KHÔNG giảm tổng size-guard (+~4 kB).
