@@ -1,7 +1,9 @@
-# coder-2 · S3.6 bước 2 (3D, lô 2) · 2026-12-16
+# coder-2 · S3.6 bước 2 (3D, lô 2–4) · 2026-12-16
 Nhánh: coder-2/3d-step2 (từ coder-2/sw-3d d393d29 + bb15cab; chưa rebase main vì #8 chưa merge)
 ## Đã làm
-- Lô 2 (7 cảnh 3D tổng cộng: lô 1 DH10-005, DH10-012; lô 2 DH12-015, DH10-006, DH10-014, DH11-019, DH12-014). Thêm vào `scene3d.tsx`: lớp bám trên dây (ck/cc: đồng bám đinh Fe, bạc bám dây Cu), độ đục (ta/tc), bột (đống dẹt), dây/dải kim loại treo hoặc nằm giữa dung dịch; chất rắn trắng bị hạ độ sáng để thấy trên nền sáng. Mặc định vẫn 2D + nút "Xem 3D (thử nghiệm)"; máy yếu → 2D (tiêu chí ở capability.ts: ≤2 nhân, ≤2 GB RAM, không WebGL, WebGL phần mềm).
+- Lô 3 (b6f484c, kết tủa): DH11-007, DH10-016, DH11-011, DH10-002, DH12-020 — kết tủa lắng ở đáy (pc/pa) + độ đục.
+- Lô 4 (đèn cồn/nhiệt/cốc): DH10-001 (Mg + nước nóng), HH12-IA-011 (Na + nước, **tủ hút không vẽ**), DH11-002 (nước có gas + quỳ). Thêm: đèn cồn + ngọn lửa, ống nâng lên khi hơ (lamp), quầng nhiệt (ht), cốc beaker, vật rắn nổi trên mặt nước. Tổng **15 cảnh 3D**.
+- Lô 2 (7 cảnh 3D tính đến đó: lô 1 DH10-005, DH10-012; lô 2 DH12-015, DH10-006, DH10-014, DH11-019, DH12-014). Thêm vào `scene3d.tsx`: lớp bám trên dây (ck/cc: đồng bám đinh Fe, bạc bám dây Cu), độ đục (ta/tc), bột (đống dẹt), dây/dải kim loại treo hoặc nằm giữa dung dịch; chất rắn trắng bị hạ độ sáng để thấy trên nền sáng. Mặc định vẫn 2D + nút "Xem 3D (thử nghiệm)"; máy yếu → 2D (tiêu chí ở capability.ts: ≤2 nhân, ≤2 GB RAM, không WebGL, WebGL phần mềm).
 - Test `scene3d.test.ts`: mỗi cảnh trong SCENES_3D chỉ dùng kiểu bình/khóa trạng thái/kiểu vật rắn mà bản 3D vẽ được (chống nhận cảnh vẽ thiếu).
 ## Bảng đếm (nguồn: scenes.json, 85/110 cảnh chỉ gồm ống nghiệm/cốc; số = tổng cảnh mở khóa được cộng dồn, tính cả 7 cảnh đã làm)
 | Thêm vẽ | Tổng | Cảnh mới mở khóa |
@@ -19,11 +21,13 @@ Nhánh: coder-2/3d-step2 (từ coder-2/sw-3d d393d29 + bb15cab; chưa rebase mai
 | gl,mir,et,fs,st… | 84 | 10 cảnh |
 - Chưa vẽ ở bản nền: sk dạng foam/paper/strip/plate, bình jar/flask/cell/burner/reactor (25 cảnh), tủ hút (bỏ qua, không vẽ). Đề xuất: lô 3 = kết tủa + đục (DH11-007, DH10-016, DH11-011, DH10-002, DH12-020: +22 cảnh với 2 nhóm khóa), lô 4 = đèn (DH10-001…) rồi khí đầu ống.
 ## Số liệu thật
-- `tsc`: No errors found · `npm test`: 26 file, 133/133 · `npm run build`: đạt. JS 1.710,3 kB (≤ 2,0 MB; thêm 3D không đổi đáng kể vì three đã có).
-- Chrome headless + swiftshader (`?3d=1` ép bật): 5 cảnh lô 2 vào 3D, 3 giai đoạn, 0 lỗi console. Ảnh jpg ≤60 KB: reports/coder-2-shots/s36-<mã>-p2.jpg (+ s36-DH10-014-p1.jpg).
+- (sau lô 4) `tsc`: No errors found · `npm test`: 26 file, 138/138 · `npm run build`: đạt. JS 1.712,8 kB (≤ 2,0 MB; thêm 3D không đổi đáng kể vì three đã có).
+- Chrome headless + swiftshader (`?3d=1` ép bật): 5 cảnh lô 2 vào 3D, 3 giai đoạn, 0 lỗi console. Ảnh jpg ≤60 KB: reports/coder-2-shots/s36-<mã>-p1|p2.jpg (lô 3–4: p1).
 - FPS: chưa đo (không GPU thật). Offline/SW: lô này không đổi sw.js; SW của lô 1 đã kiểm (xem commit f6dfc39/d393d29).
 ## Thay đổi hợp đồng
 không
+## Lỗi hình đã biết (xếp việc sửa sau)
+- CaCO₃/chất rắn trắng mờ (cục ống 1 DH10-014); đáy dung dịch/kết tủa là hình trụ nên không ôm đáy tròn của ống; mực dung dịch = lv×1,6 khác 2D; Mg "nằm giữa" là thanh nghiêng; tủ hút (HH12-IA-011) không vẽ; đèn cồn đặt ngay dưới ống (không có kẹp gỗ); quầng nhiệt ht chỉ là ellipsoid ấm mờ; ống nâng lên 0,4 đơn vị khi lamp>0; camera cố định theo OrbitControls, chưa kiểm cảnh 3 ống ở màn nhỏ.
 ## Chưa kiểm chứng
 - Chất rắn trắng/nhạt (CaCO₃) ít tương phản trong 3D (đã hạ độ sáng; cục CaCO₃ ống 1 DH10-014 vẫn mờ). Dung dịch dùng hình trụ (đáy không tròn); mực = lv×1,6 khác 2D; dây Mg "nằm giữa" chỉ là thanh nghiêng, không phải dải xoắn như 2D. Chưa đối chiếu từng cảnh với 2D/legacy bằng mắt sát từng chi tiết; chưa thử GPU thật, máy yếu thật, trình duyệt khác.
 ## Cần từ phiên khác / chủ dự án
