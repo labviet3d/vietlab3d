@@ -17,6 +17,11 @@ Nhánh: coder-2/s3-ui (trên coder-1/s3-integration 43fab13)   Commit mã: cb147
 ## Lưu ý test không ổn định
 - Khi máy bận (load average ~30, nhiều phiên chạy cùng lúc) `npm test` có lúc báo 1–11 lỗi ở test nặng của coder-1 (lưới 384 mô phỏng, held-out chat, quiz); chạy lại lúc rảnh: 122/122 (4 lần liên tiếp). Chưa xác định nguyên nhân chắc chắn (nghi hết thời gian khi CPU quá tải); không phải do thay đổi vùng 2.
 
+## S3.13 Service worker (nhánh coder-2/sw-3d, tách từ origin/main 1bff382)
+- `public/sw.js` (~35 dòng, không dependency) + đăng ký trong `src/main.tsx` chỉ khi production. Cache `/` và các `/assets/*` lúc cài; trang ưu tiên mạng, tài nguyên cache trước. Tên cache = tên tệp entry có băm (`?v=`), bản build mới → cache mới, cache cũ bị xoá khi activate (đã thử: build đổi → chỉ còn 1 cache mới).
+- Kiểm Chrome headless (vite preview, hồ sơ sạch): tải lần đầu → SW active → tắt hẳn server → tải lại: 111 thẻ, cả 6 tab có nội dung, mở thẻ được, 0 lỗi. Lỗi đã sửa: `Vary` làm cache.match trượt → `ignoreVary`.
+- Giới hạn: chỉ cùng origin `/`; lần mở đầu cần có mạng; chưa thử trình duyệt khác/Safari/HTTP không phải localhost (SW cần HTTPS hoặc localhost); không đổi `base` nên không mở bằng file://.
+
 ## Thay đổi hợp đồng
 không
 ## Chưa kiểm chứng
