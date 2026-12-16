@@ -11,11 +11,12 @@ const byCode = new Map(LIB.map((i) => [i.code, i]))
 interface Msg { q: string; reply: ChatReply; related: LibraryItem[] }
 
 /** Phần hiển thị của một câu trả lời; luôn có đường vào thư viện. */
+const plain = (t: string) => t.replace(/<br\s*\/?>/g, ' ').replace(/<\/?(sub|sup|b|i)>/g, '').replace(/&nbsp;/g, ' ') // văn bản FAQ lấy từ legacy có thẻ HTML đơn giản
 export function describe(r: ChatReply): { label: string; text: string } {
   switch (r.kind) {
-    case 'answer': return { label: 'Trả lời từ bài học', text: r.text }
-    case 'faq': return { label: 'Câu hỏi thường gặp', text: r.text }
-    case 'refuse': return { label: 'Mình không hỗ trợ câu này', text: r.text }
+    case 'answer': return { label: 'Trả lời từ bài học', text: plain(r.text) }
+    case 'faq': return { label: 'Câu hỏi thường gặp', text: plain(r.text) }
+    case 'refuse': return { label: 'Mình không hỗ trợ câu này', text: plain(r.text) }
     case 'miss': return { label: 'Chưa đủ thông tin', text: r.reason === 'calc'
       ? 'Mình không tự tính số liệu hóa học. Hãy dùng tab Bài tính, hoặc hỏi giáo viên.'
       : 'Trong nội dung bài học chưa có đủ thông tin để trả lời chắc chắn. Bạn hãy hỏi giáo viên nhé.' }

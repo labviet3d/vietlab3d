@@ -10,6 +10,11 @@ d('chat UI', () => {
     for (const q of qs) { const r = ask(q); kinds.add(r.kind); const x = describe(r); expect(x.label).not.toBe(''); expect(x.text).not.toBe('') }
     expect(kinds.size).toBeGreaterThanOrEqual(3)
   })
+  it('bỏ thẻ HTML trong văn bản FAQ', () => {
+    const r = ask('Đồng có tan trong HCl không')
+    expect(r.kind).toBe('faq')
+    expect(describe(r).text).not.toMatch(/<\/?(sub|sup|b|br)/)
+  })
   it('miss: nói chưa đủ thông tin và gợi ý hỏi giáo viên', () => {
     const x = describe({ kind: 'miss', reason: 'nohit', text: '' })
     expect(x.label).toBe('Chưa đủ thông tin'); expect(x.text).toContain('giáo viên')
