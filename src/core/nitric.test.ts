@@ -46,7 +46,7 @@ describe('S3.7 Cu + HNO₃ (định tính, VIRTUAL_ONLY)', () => {
     for (let t = 0; t <= 30; t += 1) { const v = conc.progressAt(t); expect(v.nH2).toBeGreaterThanOrEqual(prev); prev = v.nH2 }
     expect(conc.progressAt(100).nH2).toBeCloseTo(conc.nH2Max, 12)
     expect(dil.progressAt(0).phenomena).toEqual([])
-    expect(dil.progressAt(25).phenomena.join(' ')).toMatch(/hóa nâu/)
+    expect(dil.progressAt(25).phenomena?.join(' ')).toMatch(/hóa nâu/)
   })
   it('adapter chung điều hướng sang lõi Cu + HNO₃; HCl vẫn đi đường kim loại', () => {
     expect(computeReactionCore({ ...base, experiment: 'cu-hno3-conc' }).gas?.formula).toBe('NO2')
