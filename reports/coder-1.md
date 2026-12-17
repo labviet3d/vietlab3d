@@ -27,3 +27,6 @@ Thí nghiệm: nhỏ 6–10 giọt dung dịch borax vào cốc PVA, khuấy: du
 tsc --noEmit 0 dòng lỗi; npm test 33 file, 232/232; vite build đạt; size-guard dist (JS tổng 1.738.561 B) và repo đạt.
 ## Chưa kiểm chứng
 Khoảng/mặc định do coder đặt, hằng số chưa đối chiếu SGK, mọi mô hình định tính/1 bước (bỏ hoạt độ), chưa giáo viên duyệt (lời chủ dự án chưa có văn bản); chưa thử cảnh 2D/3D thật; amounts.ts chưa được UI import.
+
+## S3.27 Bản nháp bước CI "initial" (nhánh coder-1/ci-initial-draft, từ origin/main 91114a8)
+.github/workflows-draft/ci-initial.patch (git apply --check đạt) + README.md: thêm vào job verify bước `scripts/ci-size-guard.sh initial` với MAX_INITIAL_JS_BYTES lấy từ biến Actions `vars.MAX_INITIAL_JS_BYTES`; chưa đặt/trống → chỉ IN số đo (đã thử: 719.195 B, đạt), đặt 700000 → lỗi (đã thử). Kèm bước check-no-full-library.sh dạng chú thích (script ở coder-1/lite-only). KHÔNG bật (GitHub chỉ chạy .github/workflows/); ngưỡng tổng 2.097.152 và bước dist không đổi; đặt biến là cài đặt GitHub do chủ dự án làm. Bật = `git apply` patch + đặt biến.
