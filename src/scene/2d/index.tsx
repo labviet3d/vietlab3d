@@ -5,11 +5,12 @@ import type { Scene } from '../../contract'
 import scenes from '../../data/scenes.json'
 import type { SceneProps } from '../contract'
 import { phaseAt } from '../phase'
-import { vesselCount, vesselKind, vesselLabel } from '../scene2d'
+import { tagsAt, vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Contents, isColourlessGas } from './contents'
 import { AlcoholLamp, ClampStand, overlays, Rack, Tripod } from './effects'
 import { geoOf } from './geometry'
 import { clamp, num } from './palette'
+import type { Phase } from './palette'
 import { Burner, CellParts, HoodFrame, Pin, Reactor } from './special'
 import './scene2d.css'
 
@@ -50,12 +51,21 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const xs = Array.from({ length: n }, (_, i) => (n === 1 ? VW / 2 : cell * (i + 0.5)))
   const notes = (state as { phenomena?: string[] } | undefined)?.phenomena // thẻ so sánh pH: lõi trả mỗi ống một dòng 'nhãn: pH ≈ x'
   const phOf = (i: number) => (n > 1 && notes && notes.length === n ? notes[i].match(/pH\s*≈\s*([\d.,]+)/)?.[1] : undefined)
-  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.56))), ...(phOf(i) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : [])])
+  const turbid = (i: number) => { // trạng thái đục/trong lấy từ khóa ta của dữ liệu (không chỉ dựa vào vân)
+    const ta = num(phaseAt(scene, progress, i, state), 'ta'), peak = scene.ph.some((p) => [p].flat().some((q) => q && (q as Phase).ta !== undefined && Number((q as Phase).ta) > 0.15))
+    const pa = num(phaseAt(scene, progress, i, state), 'pa')
+    return ta > 0.15 ? ['đục'] : peak && ta < 0.05 && pa < 0.05 ? ['trong'] : []
+  }
+  const stage = Math.min(scene.ph.length - 1, Math.round(progress * (scene.ph.length - 1)))
+  const tags = tagsAt(scene, stage).map((t) => t.text)
+  const perVessel = (i: number) => tags.flatMap((t) => { const m = t.match(/^(?:Ống|Cốc|Bình)\s*(\d+)\s*:\s*(.+)$/); return m && Number(m[1]) === i + 1 ? [m[2]] : [] }) // nhãn riêng từng bình lấy từ dữ liệu
+  const solo = n === 1 ? tags.filter((t) => !/^(?:Ống|Cốc|Bình)\s*\d/.test(t)).slice(0, 1) : [] // một bình: ghi hiện tượng đang diễn ra ngay trong khung
+  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.64))), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...turbid(i), ...perVessel(i).flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3), ...(i === 0 ? solo.flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3) : [])])
   const VH = Math.max(500, Math.ceil(BENCH + font * 1.15 * Math.max(...capLines.map((l) => l.length)) + font + 30)) // chiều cao nới theo số dòng nhãn
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? 215 : conduct ? 215 : 292 // tủ hút chiếm dải trên cùng
+    const room = scene.hood ? 215 : conduct ? 215 : scene.pin ? 190 : 292 // tủ hút chiếm dải trên cùng
     const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     const lines = capLines[i]
@@ -88,7 +98,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
             {overlays(s, g)}
           </g>
         </g>
-        {lines.length > 0 && <rect x={-Math.max(...lines.map((l) => l.length)) * font * 0.29 - 10} y={5} width={Math.max(...lines.map((l) => l.length)) * font * 0.58 + 20} height={lines.length * font * 1.15 + 14} rx={6} fill="var(--sc-bg)" fillOpacity={0.88} />}
+        {lines.length > 0 && <rect x={-Math.max(...lines.map((l) => l.length)) * font * 0.32 - 10} y={5} width={Math.max(...lines.map((l) => l.length)) * font * 0.64 + 20} height={lines.length * font * 1.15 + 14} rx={6} fill="var(--sc-bg)" fillOpacity={0.88} />}
         {lines.map((t, j) => <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}>{t}</text>)}
       </g>
     )
@@ -105,7 +115,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={96} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} /></g>}
-      {/sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - 158} y={10} width={150} height={34} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - 83} y={33} textAnchor="middle" fontSize={22} fontWeight={700}>minh họa</text></g>}
+      {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - 158} y={10} width={150} height={34} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - 83} y={33} textAnchor="middle" fontSize={22} fontWeight={700}>minh họa</text></g>}
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={-(BENCH - 44)} /></g>}
     </svg>
   )

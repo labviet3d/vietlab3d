@@ -14,6 +14,6 @@ it.skipIf(!dir)('dump', () => {
   const all = Object.keys(scenes as object)
   for (const p of [0.5, 1]) {
     const cells = all.map((c, n) => `<figure><figcaption>${c}</figcaption>${renderToStaticMarkup(createElement(Scene2D, { itemId: c, progress: p, size: { width: 380, height: 260 }, reducedMotion: true })).replaceAll('_R_0_', `f${n}_`)}</figure>`).join('')
-    writeFileSync(`${dir}/all-p${p * 10}.html`, `<meta charset=utf8><style>${css} body{margin:0;background:var(--bg);font-family:sans-serif} main{display:grid;grid-template-columns:repeat(4,380px);gap:6px;width:1560px} figure{margin:0} figcaption{font:12px monospace;color:var(--text)} svg{width:380px;height:auto}</style><main>${cells}</main>`)
+    writeFileSync(`${dir}/all-p${p * 10}.html`, `<meta charset=utf8><style>${css} body{margin:0;background:var(--bg);font-family:sans-serif} main{display:grid;grid-template-columns:repeat(4,380px);gap:6px;width:1560px} figure{margin:0;height:330px;overflow:hidden} figcaption{font:12px monospace;color:var(--text)} svg{width:380px;height:auto}</style><main>${cells}</main>`)
   }
 })

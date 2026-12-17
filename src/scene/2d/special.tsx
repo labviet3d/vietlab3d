@@ -19,7 +19,7 @@ export function Reactor({ s, g, colors, labels }: { s: Phase; g: Geo; colors: st
       <g className="sc-stroke" strokeWidth={9} fill="none"><path d="M-165 -120 H-205 M165 -50 H205" /></g>
       <text x={-185} y={-132} textAnchor="middle" fontSize={22} fontWeight={700}>vào</text>
       <text x={185} y={-62} textAnchor="middle" fontSize={22} fontWeight={700}>ra</text>
-      <g>{labels.map((l, i) => l && <g key={i} transform={`translate(${-200 + labels.slice(0, i).reduce((a, b) => a + 54 + b.length * 16, 0)} -188)`}><circle r={12} fill={colors[i] ?? '#888888'} stroke="var(--sc-ink)" strokeWidth={2} /><text x={20} y={9} fontSize={30} fontWeight={700}>{l}</text></g>)}</g>
+      <g transform={`translate(-200 0) scale(${Math.min(1, 420 / Math.max(1, labels.reduce((a, b) => a + 54 + b.length * 16, 0)))}) translate(200 0)`}>{labels.map((l, i) => l && <g key={i} transform={`translate(${-200 + labels.slice(0, i).reduce((a, b) => a + 54 + b.length * 16, 0)} -188)`}><circle r={12} fill={colors[i] ?? '#888888'} stroke="var(--sc-ink)" strokeWidth={2} /><text x={20} y={9} fontSize={30} fontWeight={700}>{l}</text></g>)}</g>
     </g>
   )
 }
@@ -37,8 +37,8 @@ export function CellParts({ s, g }: { s: Phase; g: Geo }) {
       {e && bubbles(num(s, 'b1'), 78, str(s, 'b1c') ?? '#ffffff')}
       {e && bubbles(num(s, 'b2'), -78, str(s, 'b2c') ?? '#ffffff')}
       {num(s, 'mb') > 0.5 && <path d="M0 -168 V-6" className="sc-stroke" strokeWidth={4} strokeDasharray="10 8" />}
-      <g className="sc-stroke" fill="none" strokeWidth={3}><path d="M-78 -210 V-250 H-30 M78 -210 V-250 H30" /><rect x={-30} y={-272} width={60} height={44} rx={4} fill="var(--sc-glass)" /></g>
-      <text x={0} y={-244} textAnchor="middle" fontSize={16} fontWeight={700}>Nguồn</text>
+      <g className="sc-stroke" fill="none" strokeWidth={3}><path d="M-78 -210 V-258 H-52 M78 -210 V-258 H52" /><rect x={-52} y={-286} width={104} height={56} rx={6} fill="var(--sc-glass)" /></g>
+      <text x={0} y={-250} textAnchor="middle" fontSize={30} fontWeight={700}>Nguồn</text>
       <text x={-78} y={-218} textAnchor="middle" fontSize={26} fontWeight={700}>−</text>
       <text x={78} y={-218} textAnchor="middle" fontSize={26} fontWeight={700}>+</text>
     </g>
@@ -62,12 +62,12 @@ export function Pin({ xs, voltage }: { xs: number[]; voltage: number }) {
   const [a, b] = xs, mid = (a + b) / 2
   return (
     <g className="sc-stroke" fill="none" strokeWidth={5}>
-      <path d={`M${a + 30} -150 V-230 H${b - 30} V-150`} strokeWidth={9} />
-      <path d={`M${a + 30} -150 V-230 H${b - 30} V-150`} strokeWidth={4} style={{ stroke: 'var(--sc-glass)' }} />
+      <path d={`M${a + 30} -110 V-235 H${b - 30} V-110`} strokeWidth={9} />
+      <path d={`M${a + 30} -110 V-235 H${b - 30} V-110`} strokeWidth={4} style={{ stroke: 'var(--sc-glass)' }} />
       <circle cx={mid} cy={-320} r={46} fill="var(--sc-glass)" strokeWidth={3.5} />
-      <path d={`M${a} -170 V-320 H${mid - 46} M${b} -170 V-320 H${mid + 46}`} strokeWidth={3} />
+      <path d={`M${a} -190 V-320 H${mid - 46} M${b} -190 V-320 H${mid + 46}`} strokeWidth={3} />
       <text x={mid} y={-310} textAnchor="middle" fontSize={32} fontWeight={700} stroke="none">{voltage > 0.05 ? voltage.toFixed(2) : '0'} V</text>
-      <text x={mid} y={-224 - 16} textAnchor="middle" fontSize={30} stroke="none">Cầu muối</text>
+      <text x={mid} y={-248} textAnchor="middle" fontSize={30} stroke="none">Cầu muối</text>
     </g>
   )
 }

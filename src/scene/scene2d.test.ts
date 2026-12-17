@@ -41,7 +41,7 @@ describe('scene2d', () => {
   })
   it('thẻ nhiều ống có phenomena pH → chú giải pH ngay trong khung SVG', () => {
     const st = { phenomena: ['HCl 0,1 M: pH ≈ 1.00.', 'CH3COOH: pH ≈ 2.88.', 'Nước: pH ≈ 7.00.'] } as never
-    const m = renderToStaticMarkup(createElement(Scene2D, { itemId: 'DH11-004', progress: 1, state: st, size: { width: 390, height: 300 }, reducedMotion: true }))
+    const m = renderToStaticMarkup(createElement(Scene2D, { itemId: 'DH10-016', progress: 1, state: st, size: { width: 390, height: 300 }, reducedMotion: true }))
     expect(m).toContain('pH ≈ 1.00')
     expect(m).toContain('pH ≈ 7.00')
   })

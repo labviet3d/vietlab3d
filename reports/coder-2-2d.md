@@ -1,32 +1,24 @@
-# coder-2 — Scene2D mới (`src/scene/2d/`)
-SHA `design/scenes-2d`: xem `git log` (lô 1 = 7c80312, lô 2 = 6e3b774, lô 3 = 42f8275, lô 4 = cuối). Không push. FPS: chưa đo.
+# coder-2 — báo cáo cuối vai 2D (`src/scene/2d/`)
+Nhánh `design/scenes-2d`, SHA cuối: xem dòng cuối. Không push. FPS: chưa đo.
 
 ## Đã làm
-SVG theo `SceneComponent`, tham số hóa từ `scenes.json` cho cả 110 cảnh; trạng thái qua `phaseAt` (`src/scene/phase.ts`, dùng chung với 3D); hỗ trợ AmountVisual, reducedMotion. Màu theo `--scene-*` (dự phòng nếu chưa có). Nét ≥2,5 px, nhãn tự scale ≥17 px theo bề rộng thật, nhãn có nền. Đã xóa bộ vẽ kế thừa `scene2d-draw.ts`.
-Kiểm: tsc sạch; 293 test đạt (test mới dựng 110 cảnh × 5 mức); build, size-guard đạt (tổng JS ≈1,75 MB, entry ≈723 kB; 2D nằm trong chunk `scene`).
+SVG theo `SceneComponent`, tham số hóa từ `scenes.json` (110 cảnh), trạng thái qua `phaseAt` (`src/scene/phase.ts`, dùng chung 3D), hỗ trợ AmountVisual, reducedMotion. Nét ≥2,5 px, nhãn tự scale theo bề rộng thật, khung hẹp cho 1–2 bình. Không màu: vân chéo (dung dịch), chấm (rắn/kết tủa trắng), khung nét đứt (khí), nhãn "đục/trong" (từ khóa `ta`), "khí không màu"; pH vẽ trong SVG từ `state.phenomena`. Đã xóa bộ vẽ kế thừa.
 
-## Nhóm cảnh → số cảnh → đã xem ảnh (lưới 110 cảnh ở `reports/coder-2-2d-shots/luoi-110-canh-*.jpg`, thấy đủ sau lần chụp cuối)
-| Nhóm | Số | Ghi chú/lỗi còn lại |
-|---|---|---|
-| ống đơn | 34 | ổn; khí không màu chỉ có hạt chấm |
-| nhiều ống | 19 | nhãn 3 cột sát nhau ở 390 px |
-| cốc/bình cầu/jar | 15 | ổn |
-| đèn cồn | 9 | đèn nhỏ; ngọn lửa chỉ ở giai đoạn đun |
-| tủ hút | 18 | bọt/hơi bay chạm nhãn "Tủ hút" (chưa sửa) |
-| reactor | 6 | chú giải đã sửa chồng chữ |
-| điện phân/pin | 6 | ổn |
-| burner | 3 | trạng thái cuối không lửa (đúng dữ liệu) |
+## Nhóm cảnh (số cảnh) → đã xem ảnh → lỗi còn lại
+| Nhóm | Số | Đã xem | Lỗi còn lại |
+|---|---|---|---|
+| ống đơn | 34 | lưới đủ | HH10-HAL-004/005/008 gần trống (dữ liệu thiếu ga/gc); nhiều cảnh chỉ khác nhau nhờ nhãn |
+| nhiều ống | 19 | lưới đủ + stage | chỉ dựa màu: DH11-001/003/005/007, DH12-007/020 |
+| cốc/bình cầu/jar | 15 | lưới đủ | chất rắn xám giống nhau (không biết kim loại gì) |
+| đèn cồn | 9 | lưới đủ | đèn nhỏ, lửa chỉ ở giai đoạn đun |
+| tủ hút | 18 | lưới + 1 stage | khung đỏ vẫn nổi, chồng hơi/bóng ở HAL-006/008, NS-012/014 |
+| reactor | 6 | lưới đủ | chú giải dài (POL-006…) đã co theo bề rộng, chưa chấm lại |
+| điện phân/pin | 6 | lưới + stage (DH12-011) | "Nguồn" chữ nhỏ ở 390 px |
+| burner | 3 | lưới | cuối kịch bản không lửa (đúng dữ liệu) |
+Lưới 110 ô: subagent vòng 4 xem đủ 7 tấm; riêng tôi chỉ tự xem trọn vẹn các tấm đầu và giữa, chưa xem lại từng ô sau lô cuối. Stage thật: sáng 390 + 1280 cho DH12-018, DH10-010, DH11-005, DH12-002, DH11-018/019, DH12-015, DH10-015, DH11-004, HH10-HAL-008; tối 390 (đúng data-theme=dark) cho 11 thẻ: DH10-009/010/013, DH11-005, DH12-002/007/008/011/018/020, HH10-HAL-008.
+Số thẻ chỉnh tay riêng (xem và sửa theo từng thẻ): ~14 (DH10-005/009/010/013/014/015, DH11-004/005/018/019, DH12-002/011/015/018). Cả 20–30 thẻ mức 1 theo yêu cầu: CHƯA đủ.
 
-## Trước/sau (main cũ canvas vs mới), 390 px và ~1100 px, sáng/tối: `truoc-sau-390.jpg`, `truoc-sau-1100.jpg` (4 thẻ). Bản cũ nhỏ, chữ ~8 px; bản mới vật lớn gấp ~2.
-## Chấm khó tính — subagent độc lập, MÔ PHỎNG AI (không phải người dùng thật); cả 3 vòng do chính coder-2 chạy (ngữ cảnh mới, chỉ đưa ảnh + vai)
-- Vòng 1: xem ảnh 390 px sáng/tối của 4 thẻ + lưới 5 tấm (thực tế chỉ ~64/110 cảnh do ảnh bị cắt). 6 lỗi cao → sửa 5 (nước nhạt, rắn trắng, khí nhạt, chữ bóng đèn, nhãn).
-- Vòng 2: 5 thẻ sáng/tối + lưới (vẫn ~64/110, lưới lỗi). Sau đó tôi chụp lại đủ 110 cảnh và tự xem. Sửa: khối rắn/bột, nhãn có nền, chú giải reactor.
-- Vòng 3: 6 thẻ tối 390 + lưới 8 tấm; người chấm ghép được ~95/110 cảnh, không thấy từ DH11-012 trở đi; không mở r4 và ảnh 1280. Lỗi còn lại (KHÔNG giấu):
-  - cao: khí/dung dịch/rắn không màu vẫn khó nhận (HH10-HAL-003..006/008, HH11-NS-008/009, HC-016/018/020); chú giải reactor nhỏ (đã tăng cỡ sau vòng này, chưa chấm lại); chỉ dựa vào màu (DH11-004/005/007/008 — coder-1 đã thêm chú giải dưới hình, chưa trong khung); nhãn 3 ống ~13–15 px ở 390.
-  - trung bình: tủ hút chiếm ~1/5 khung; hai bóng khí trắng không chú thích; kết tủa luôn là "gò xám" cho mọi chất; cảnh "sơ đồ" vẽ như thật.
-  - thấp: giá đỡ đen tranh chú ý với chất; nhiều cảnh cùng khuôn.
-Lưới có hàng cao thay đổi nên cắt ngang ô; vòng sau cần chụp từng ô.
-## Lô 5–6 (sau vòng 3, đã gộp integration/ui-v2)
-Không màu: vân chéo cho dung dịch, chấm cho rắn/kết tủa trắng, khung nét đứt + "khí không màu" cho khí; pH vẽ trong SVG (lấy từ state.phenomena); nhãn "minh họa" cho cảnh sơ đồ; pin/nhiệt kế chữ to. Ảnh trong stage thật: `stage-390-*.jpg`, `stage-1280-sang.jpg` (sáng 390 + 1280: DH12-018, DH10-010, DH11-005, DH12-002; tối 390: DH10-010, DH12-011, DH11-005, HH10-HAL-008 và DH10-013, DH12-007/008/020). Đã xem hết ảnh này. Vòng chấm 4 chưa chạy.
-## Chưa làm
-Chỉnh tay đủ 20–30 cảnh mức 1 (đã xem riêng DH10-005/014/015, DH11-004/018/019, DH12-015); kết tủa theo màu từng chất; hai bóng khí trắng; ảnh trước/sau 1280 thật (chỉ có "sau"); chấm vòng 4 không làm (quá 3 vòng theo brief).
+## Chấm khó tính — subagent do chính coder-2 chạy, ngữ cảnh mới; MÔ PHỎNG AI, không phải người dùng thật
+V1 (~64/110 cảnh, lưới lỗi), V2 (~64/110), V3 (~95/110), V4 (110/110 lưới sáng + 12 ô tối ghép trong 3 ảnh, ảnh điện thoại nhỏ). Đã sửa lỗi cao qua các vòng (nước nhạt, rắn trắng, chữ bóng đèn/nhiệt kế, nhãn, pH, đục/trong). Lỗi V4 còn lại: HH10-HAL-002/004/005/008 không nhận ra chất; DH11-014, DH12-001/006/018 ống giống nhau; DH12-004 dải xám lạ; nhãn 3 ống lẹm ô (đã nới sau V4, chưa chấm lại); "minh họa" chồng nhãn Tủ hút (đã bỏ ở cảnh tủ hút); chỉ dựa màu (xem bảng); bọt trắng dùng cho cả khí lẫn kết tủa; chữ "Nguồn" nhỏ; theme tối: ống DH12 lòng trắng hồng nhạt chìm.
+## CHƯA kiểm
+FPS/hiệu năng; theme tối của đa số lưới (chỉ 12 thẻ); 1280 px thật chỉ ở 6 thẻ; không có trước/sau 1280; offline/SW với chunk 2D (đã đạt ở 3D, chưa chạy lại cho Scene2D); trình duyệt thật (chỉ headless Chromium); người dùng thật (chủ dự án sắp xếp); vòng chấm 5 sau các sửa cuối.
