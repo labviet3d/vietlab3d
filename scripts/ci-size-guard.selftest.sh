@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tự kiểm chế độ `initial` của ci-size-guard.sh bằng dist giả trong thư mục tạm. Chạy tay: bash scripts/ci-size-guard.selftest.sh
+# Tự kiểm chế độ `initial` và `dist` (trần tổng mặc định 2.500.000 B) của ci-size-guard.sh bằng dist giả trong thư mục tạm. Chạy tay: bash scripts/ci-size-guard.selftest.sh
 set -u
 G="$(cd "$(dirname "$0")" && pwd)/ci-size-guard.sh"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/assets"; head -c 1000 /dev/zero > "$T/assets/index-a.js"; head -c 300 /dev/zero > "$T/assets/vendor-b.js"; head -c 5000 /dev/zero > "$T/assets/lazy-c.js"
@@ -17,4 +17,12 @@ t 1 "âm: ngưỡng 1299 bị chặn" env MAX_INITIAL_JS_BYTES=1299 bash "$G" in
 sed -i 's#vendor-b.js#thieu.js#' "$T/index.html"
 t 1 "âm: index.html trỏ tới tệp không có" bash "$G" initial
 t 2 "âm: không có index.html" env DIST_DIR="$T/none" bash "$G" initial
+# trần tổng mặc định 2.500.000: đúng bằng → đạt; hơn 1 byte → lỗi; MAX_JS_BYTES ghi đè được
+D2=$(mktemp -d); mkdir -p "$D2/assets"; head -c 2500000 /dev/zero > "$D2/assets/a.js"
+t 0 "dist dương: tổng đúng 2.500.000 B" env DIST_DIR="$D2" bash "$G" dist
+head -c 1 /dev/zero > "$D2/assets/b.js"
+t 1 "dist âm: tổng 2.500.001 B" env DIST_DIR="$D2" bash "$G" dist
+t 0 "dist: MAX_JS_BYTES ghi đè (3.000.000)" env DIST_DIR="$D2" MAX_JS_BYTES=3000000 bash "$G" dist
+t 2 "dist âm: không có dist/assets" env DIST_DIR="$D2/none" bash "$G" dist
+rm -rf "$D2"
 echo "đạt $ok, lỗi $bad"; [ "$bad" -eq 0 ]
