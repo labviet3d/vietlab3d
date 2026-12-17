@@ -4,7 +4,7 @@ import { adjustables, amountSupport, computeWith } from '../core/amounts'
 import { docOf, loadDocs } from '../data/docs'
 import { gradeLib, LEVELS, phenOptions, questions } from '../core/library'
 import type { LibQuestion } from '../core/library'
-import { Scene2D } from '../scene/scene2d-view'
+import { ExperimentStage } from './experiment-stage'
 import { getLibraryItems } from './library-data'
 import { QuantityPanel } from './quantity-panel'
 import { addRecord } from './progress'
@@ -89,7 +89,7 @@ function Observe({ item, predicted, correctText, onBench, supported, reason, par
         <button type="button" aria-pressed={mobileView === 'amounts'} onClick={() => setMobileView('amounts')}>Lượng chất</button>
       </nav>
       <div className="experiment-observe__scene" data-active={mobileView === 'scene'}>
-        <Scene2D key={item.code} code={item.code} />
+        <ExperimentStage key={item.code} item={item} state={output?.visual} />
         {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
         <p><strong>Hiện tượng:</strong> {item.phen}</p>
         {predicted !== null && <p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : `Dự đoán của em chưa khớp. Hiện tượng đúng: ${correctText}`}</p>}

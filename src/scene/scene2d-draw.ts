@@ -331,7 +331,9 @@ function pinOverlay(c: C, cxs: number[], vo: number, t: number) {
 }
 
 /** Vẽ cả cảnh (mọi bình) tại điểm p của thanh thời gian lên canvas W × H. `t` là giây, chỉ để làm hoạt ảnh bọt, khói, lửa. */
-export function drawScene(c: C, scene: Scene, p: number, t = 0) {
+/** Vẽ cảnh theo trạng thái từng bình do người gọi cung cấp (ví dụ phaseAt có ghi đè từ lõi). */
+export function drawScene(c: C, scene: Scene, p: number, t = 0) { drawSceneWith(c, scene, (i) => stateAt(scene, p, i), t) }
+export function drawSceneWith(c: C, scene: Scene, stateOf: (i: number) => VesselState, t = 0) {
   c.clearRect(0, 0, W, H)
   c.fillStyle = '#f4f9fb'; c.fillRect(0, 0, W, H)
   const bg = c.createLinearGradient(0, BENCH, 0, H); bg.addColorStop(0, '#c9a176'); bg.addColorStop(1, '#a37a4d')
@@ -340,7 +342,7 @@ export function drawScene(c: C, scene: Scene, p: number, t = 0) {
   const cxs = n === 1 ? [380] : n === 2 ? (spec.pin ? [250, 510] : [240, 520]) : [140, 380, 620]
   const states: VesselState[] = []
   for (let i = 0; i < n; i++) {
-    states.push(stateAt(scene, p, i))
+    states.push(stateOf(i))
     vessel(c, vesselKind(scene, i), states[i], cxs[i], t, spec, vesselLabel(scene, i))
   }
   if (spec.pin) pinOverlay(c, cxs, num(states[0], 'vo'), t)
