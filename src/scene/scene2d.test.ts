@@ -39,6 +39,12 @@ describe('scene2d', () => {
       for (let i = 0; i < vesselCount(s); i++) expect(markup, `${code} nhãn bình ${i}`).toContain(String(vesselLabel(s, i)).split(' ')[0])
     }
   })
+  it('thẻ nhiều ống có phenomena pH → chú giải pH ngay trong khung SVG', () => {
+    const st = { phenomena: ['HCl 0,1 M: pH ≈ 1.00.', 'CH3COOH: pH ≈ 2.88.', 'Nước: pH ≈ 7.00.'] } as never
+    const m = renderToStaticMarkup(createElement(Scene2D, { itemId: 'DH11-004', progress: 1, state: st, size: { width: 390, height: 300 }, reducedMotion: true }))
+    expect(m).toContain('pH ≈ 1.00')
+    expect(m).toContain('pH ≈ 7.00')
+  })
   it('reducedMotion: lớp static; không có cảnh → null', () => {
     expect(renderToStaticMarkup(createElement(Scene2D, { itemId: all[0][0], progress: 0.5, size: { width: 700, height: 340 }, reducedMotion: true }))).toContain('sc2 static')
     expect(renderToStaticMarkup(createElement(Scene2D, { itemId: 'KHONG-CO', progress: 0, size: { width: 700, height: 340 }, reducedMotion: false }))).toBe('')
