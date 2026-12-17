@@ -84,3 +84,4 @@
 @media print { .safety-band { border-color: #000; background: #fff; color: #000; } }
 
 @media (max-width: 600px) { .stepper { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .stepper button { white-space: nowrap; } }
+@media (max-width: 800px) { .shell main { padding-bottom: 5rem; } .chat-toggle { padding: 0 var(--s3); } }

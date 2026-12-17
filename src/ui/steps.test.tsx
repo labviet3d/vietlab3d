@@ -10,3 +10,15 @@ describe('Steps · quan sát', () => {
     expect(html).not.toContain('Dự đoán của em khớp')
   })
 })
+
+import { Observe } from './steps'
+describe('Observe · dự đoán', () => {
+  const item = getLibraryItems()[0]
+  const html = (predicted: boolean | null) => renderToStaticMarkup(<Observe item={item} predicted={predicted} supported={false} reason="" parameters={[]} output={null as never} onAmountChange={() => {}} onAmountReset={() => {}} />)
+  it('chưa dự đoán: lời mời; đã dự đoán: báo khớp hoặc chưa khớp', () => {
+    expect(html(null)).toContain('dự đoán trước ở bước 1')
+    expect(html(null)).not.toContain('khớp')
+    expect(html(true)).toContain('Dự đoán của em khớp')
+    expect(html(false)).toContain('chưa khớp')
+  })
+})

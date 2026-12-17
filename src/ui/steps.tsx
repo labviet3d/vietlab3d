@@ -88,7 +88,7 @@ function useWide() {
   return wide
 }
 
-function Observe({ item, predicted, onBench, supported, reason, parameters, output, onAmountChange, onAmountReset }: {
+export function Observe({ item, predicted, onBench, supported, reason, parameters, output, onAmountChange, onAmountReset }: {
   item: LibraryItem; predicted: boolean | null; correctText?: string; onBench?: () => void
   supported: boolean; reason: string; parameters: ReturnType<typeof adjustables>; output: ReturnType<typeof computeWith>
   onAmountChange: (id: string, value: number) => void; onAmountReset: () => void
