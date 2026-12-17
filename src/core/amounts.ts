@@ -133,8 +133,8 @@ export function computeWith(it: LibraryItem, values: Record<string, number> = {}
   }
   const ph = visual.phenomena
   if (results.gasMl) ph.push(`Sủi bọt khí ${gas!.f}: khoảng ${results.gasMl.toFixed(1)} mL (25 °C).`)
-  if (sol) ph.push(visual.solidRemainingFrac < 0.005 ? `${sol.f} tan/phản ứng hết.` : `${sol.f} còn dư ${(visual.solidRemainingFrac * 100).toFixed(0)}%.`)
-  if (col) ph.push(frac(col) > 0.995 ? `${col} hết: dung dịch mất màu của ${col}.` : `Màu dung dịch nhạt đi ${(frac(col) * 100).toFixed(0)}% so với ban đầu.`)
+  if (sol) ph.push(visual.solidRemainingFrac < 0.005 ? `${sol.f} đã phản ứng hết.` : `${sol.f} còn thừa ${(visual.solidRemainingFrac * 100).toFixed(0)}% so với ban đầu.`)
+  if (col) ph.push(frac(col) > 0.995 ? `${col} đã hết nên dung dịch mất màu của ${col}; phản ứng dừng.` : `Màu dung dịch nhạt đi ${(frac(col) * 100).toFixed(0)}% so với ban đầu.`)
   if (c.then && pre) ph.push(pre.mol < 1e-9 ? 'Nước vôi trong lại trong suốt (kết tủa đã tan do CO₂ dư).' : visual.precipitateFrac > 0.995 ? 'Vẩn đục cực đại (CaCO₃).' : 'Có vẩn đục CaCO₃.')
   const notes = [
     `Phương trình: ${it.eqs[c.eq]}. Lượng tính tất định từ hệ số phương trình và khối lượng mol nguyên SGK; không đo tốc độ.`,

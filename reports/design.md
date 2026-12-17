@@ -84,3 +84,16 @@ Chưa làm: câu tự nhiên cho 'Zn còn dư 46%…' (chữ do lõi sinh), nút
 Sửa: mã enum thô (SAFE_DEMO…) không còn trong chữ hiển thị (lõi amounts.ts + steps.tsx; test quét 110 thẻ); dải cảnh báo mức 2/3/4 khác nhau bằng biểu tượng (giám sát/khóa/cấm) + kiểu viền (liền/đôi/dày) + màu; mục Lượng chất bị khóa nói rõ '🔒 … chỉ xem mô phỏng nên không đổi được lượng chất'; nút Bắt đầu và thanh thời gian ngay dưới cảnh (Xem 2D/3D xuống dưới); 'Hiện tượng' chỉ hiện sau khi đã dự đoán; dải 5 bước có mờ dần mép phải; chip ghi chú pha bỏ (chú giải nay nằm trong SVG của coder-2, tránh lặp).
 Chưa: tên bài 3 dòng ở 390, nền cảnh nâu tối, cá tính Hải đồ, câu kết quả tự nhiên ở lõi (research đã duyệt, làm sau), dữ liệu cảnh thiếu HAL-004/005, DH11-005/007/008.
 Ảnh: reports/stage-shots/ (24 ảnh: mức 1 DH10-014, 2 HAL-011, 3 HAL-001, 4 HAL-005).
+
+## Lô I6 · 2026-12-17
+- Bỏ emoji khỏi giao diện (🔒, ✔ → icon SVG khoa/hoanthanh/mui có sẵn trong src/ui/icons.tsx; mũi tên chữ ← → ▸ không phải emoji nhưng ▸▾ đã thay bằng icon). Test quét `\p{Extended_Pictographic}` trên markup khung 5 bước + Stage của 110 thẻ; chưa quét các màn khác.
+- Câu kết quả ở lõi (chỉ diễn đạt, số/logic không đổi, không golden nào phải sửa): '… còn dư 46%.' → '… còn thừa 46% so với ban đầu.'; 'X tan/phản ứng hết.' → 'X đã phản ứng hết.'; 'X hết: dung dịch mất màu của X.' → 'X đã hết nên dung dịch mất màu của X; phản ứng dừng.' Chưa dùng tên chất: dữ liệu không có bảng tên chất theo công thức (chỉ có nhãn thanh trượt kiểu 'Khối lượng kẽm (Zn)'); thêm tên cần bảng có nguồn (danh pháp IUPAC theo thẻ) và duyệt, không tự dịch.
+- Dữ liệu cảnh thiếu (scenes.json), chỉ kiểm, không sửa dữ liệu:
+| Thẻ | Hiện có | Thiếu | Sửa được? |
+|---|---|---|---|
+| HH10-HAL-004 | pha 0 có gc/ga (Cl2 vàng lục 0,85), tag 'Na: mềm…' | pha 1-2 không lặp gc (renderer phải giữ màu khí từ pha trước) | không phải thiếu dữ liệu: là quy ước 'giữ giá trị trước'; coder-2 xác nhận renderer |
+| HH10-HAL-005 | pha 0 gc/ga; tag nổ/HCl | tương tự; không có khóa tên khí ngoài nhãn 'H₂ + Cl₂' | như trên; ảnh Stage hiện bình xanh vàng đúng |
+| DH11-005 | màu 3 ống + tag màu/loại (base, acid yếu, trung tính) | không có giá trị pH trong hồ sơ nguồn | KHÔNG: không bịa pH; chú giải bằng tên màu là đúng với nguồn |
+| DH11-007 | màu kết tủa từng ống | không có pH (không phải thẻ pH) | không cần |
+| DH11-008 | tag 'Khí NH₃ thoát ra (mùi khai)' | tên khí đã có trong tag | đủ; SVG chỉ cần dùng tag |
+Tên khí cụ thể: chỉ có trong chữ tag/nhãn hiện có; không có trường riêng; thêm trường 'khí' có nguồn cần hồ sơ gốc đối chiếu.
