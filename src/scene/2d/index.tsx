@@ -14,14 +14,14 @@ import { Burner, CellParts, HoodFrame, Pin, Reactor } from './special'
 import './scene2d.css'
 
 const SCENES = scenes as unknown as Record<string, Scene & { rc?: string[]; rl?: string[]; pin?: boolean }>
-const VW = 760, VH = 500, BENCH = 380
+const VW_MAX = 760, BENCH = 380
 
 function wrap(text: string, max: number): string[] {
   const words = text.split(' '), lines: string[] = []
   let cur = ''
   for (const w of words) { if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w } else cur = (cur + ' ' + w).trim() }
   if (cur) lines.push(cur)
-  return lines.slice(0, 3)
+  return lines
 }
 
 /** Cảnh 2D của một thí nghiệm. Không có cảnh cho itemId → null (giao diện tự xử lý). */
@@ -40,19 +40,23 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   }, [scene])
   if (!scene) return null
   const n = vesselCount(scene)
+  const wide = Boolean(scene.pin) || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k === 'reactor' || k === 'cell')
+  const VW = wide ? VW_MAX : n === 1 ? 460 : n === 2 ? 620 : VW_MAX // một-hai bình: khung hẹp để vật to hơn trên điện thoại
   const k = (w > 0 ? w : size.width > 0 ? size.width : 700) / VW
-  const font = clamp(17 / k, 22, 40)
+  const font = clamp(17 / k, 22, 56)
   const cell = n === 1 ? VW : VW / n
+  const conduct = JSON.stringify(scene.ph).includes('"el"')
   const heated = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
   const xs = Array.from({ length: n }, (_, i) => (n === 1 ? VW / 2 : cell * (i + 0.5)))
+  const capLines = Array.from({ length: n }, (_, i) => wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.56))))
+  const VH = Math.max(500, Math.ceil(BENCH + font * 1.15 * Math.max(...capLines.map((l) => l.length)) + font + 30)) // chiều cao nới theo số dòng nhãn
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? 232 : 292 // tủ hút chiếm dải trên cùng
+    const room = scene.hood ? 200 : conduct ? 215 : 292 // tủ hút chiếm dải trên cùng
     const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
-    const label = vesselLabel(scene, i)
-    const lines = wrap(label, Math.floor((cell - 24) / (font * 0.56)))
+    const lines = capLines[i]
     const body = kind === 'reactor' ? (
       <Reactor s={s} g={g} colors={scene.rc ?? ['#5b7fd6', '#9aa4ad', '#2e9d62']} labels={scene.rl ?? []} />
     ) : kind === 'burner' ? <Burner s={s} /> : null
@@ -82,6 +86,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
             {overlays(s, g)}
           </g>
         </g>
+        {lines.length > 0 && <rect x={-Math.max(...lines.map((l) => l.length)) * font * 0.29 - 10} y={5} width={Math.max(...lines.map((l) => l.length)) * font * 0.58 + 20} height={lines.length * font * 1.15 + 14} rx={6} fill="var(--sc-bg)" fillOpacity={0.88} />}
         {lines.map((t, j) => <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}>{t}</text>)}
       </g>
     )
@@ -92,7 +97,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect width={VW} height={VH} fill="var(--sc-bg)" />
       <rect y={BENCH} width={VW} height={VH - BENCH} fill="var(--sc-bench)" />
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
-      {nodes}
+      {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={78} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} /></g>}
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={-(BENCH - 24)} /></g>}
     </svg>

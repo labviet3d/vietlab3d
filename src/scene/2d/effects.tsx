@@ -42,21 +42,21 @@ export function Thermometer({ g, tp }: { g: Geo; tp: number }) {
       <rect x={x - 5} y={top} width={10} height={h} rx={5} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={2.5} />
       <rect x={x - 2.5} y={bot - h * f} width={5} height={h * f} fill="#d9342b" />
       <circle cx={x} cy={bot + 4} r={8} fill="#d9342b" stroke="var(--sc-ink)" strokeWidth={2.5} />
-      <rect x={x + 12} y={top - 4} width={76} height={26} rx={4} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={2} />
-      <text x={x + 50} y={top + 15} textAnchor="middle" fontSize={19} fontWeight={700}>{Math.round(tp)} °C</text>
+      <rect x={x - 100} y={g.it + 6} width={90} height={34} rx={4} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} />
+      <text x={x - 55} y={g.it + 31} textAnchor="middle" fontSize={24} fontWeight={700}>{Math.round(tp)} °C</text>
     </g>
   )
 }
 
 export function Bulb({ g, glow }: { g: Geo; glow: number }) { // thử dẫn điện: hai điện cực nhúng vào dung dịch, dây nối tới bóng đèn
-  const y = g.it - 70
+  const y = g.it - 80
   return (
     <g className="sc-stroke" fill="none" strokeWidth={3}>
       <path d={`M-18 ${g.it - 16} V${g.ib - 32} M18 ${g.it - 16} V${g.ib - 32}`} strokeWidth={6} />
-      <path d={`M-18 ${g.it - 16} V${y + 10} H-14 M18 ${g.it - 16} V${y + 10} H14`} />
-      <circle cx={0} cy={y} r={20} fill={glow > 0.02 ? '#ffd54a' : 'var(--sc-glass)'} />
-      {glow > 0.02 && <path d={`M-30 ${y} h-9 M30 ${y} h9 M-22 ${y - 22} l-6 -6 M22 ${y - 22} l6 -6`} strokeWidth={3} style={{ stroke: '#c58a00' }} />}
-      <text x={0} y={y + 5} textAnchor="middle" fontSize={14} fontWeight={700} stroke="none">{glow > 0.02 ? 'Sáng' : 'Tắt'}</text>
+      <path d={`M-18 ${g.it - 16} V${y + 28} H-10 M18 ${g.it - 16} V${y + 28} H10`} />
+      <circle cx={0} cy={y} r={28} fill={glow > 0.02 ? '#ffd54a' : 'var(--sc-glass)'} />
+      {glow > 0.02 && <path d={`M-38 ${y} h-10 M38 ${y} h10 M-28 ${y - 28} l-7 -7 M28 ${y - 28} l7 -7`} strokeWidth={3} style={{ stroke: '#c58a00' }} />}
+      <text x={0} y={y + 7} textAnchor="middle" fontSize={20} fontWeight={700} stroke="none">{glow > 0.02 ? 'Sáng' : 'Tắt'}</text>
     </g>
   )
 }
@@ -77,9 +77,9 @@ export function ClampStand({ g, lift = 0 }: { g: Geo; lift?: number }) { // giá
   const y = g.it + (g.ib - g.it) * 0.28 - lift
   return (
     <g className="sc-stroke" strokeWidth={4} fill="none">
-      <path d="M62 0 V-300" strokeWidth={7} />
-      <path d="M40 0 H84" strokeWidth={8} />
-      <path d={`M62 ${y} H${g.hw + 6}`} strokeWidth={6} />
+      <path d="M66 0 V-250" strokeWidth={7} />
+      <path d="M44 0 H88" strokeWidth={8} />
+      <path d={`M66 ${y} H${g.hw + 6}`} strokeWidth={6} />
       <path d={`M${-g.hw - 8} ${y - 8} H${g.hw + 8} M${-g.hw - 8} ${y + 8} H${g.hw + 8}`} strokeWidth={5} />
     </g>
   )

@@ -34,7 +34,7 @@ describe('scene2d', () => {
   it('kết xuất SVG (bộ vẽ mới src/scene/2d) cho cả 110 cảnh ở mọi mức tiến trình, có nhãn từng bình', () => {
     for (const [code, s] of all) for (const p of [0, 0.25, 0.5, 0.75, 1]) {
       const markup = renderToStaticMarkup(createElement(Scene2D, { itemId: code, progress: p, size: { width: 390, height: 300 }, reducedMotion: false }))
-      expect(markup, code).toContain('viewBox="0 0 760 500"')
+      expect(markup, code).toMatch(/viewBox="0 0 (460|620|760) \d+"/)
       expect(markup, code).toContain('class="sc2"')
       for (let i = 0; i < vesselCount(s); i++) expect(markup, `${code} nhãn bình ${i}`).toContain(String(vesselLabel(s, i)).split(' ')[0])
     }
