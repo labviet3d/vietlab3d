@@ -120,7 +120,7 @@
   "group": "Khí",
   "groups": [
    "Khí",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -412,7 +412,7 @@
   "group": "Khác",
   "groups": [
    "Khác",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -468,7 +468,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -526,7 +526,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -586,7 +586,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -814,7 +814,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -1154,7 +1154,7 @@
   "group": "Khí",
   "groups": [
    "Khí",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -1266,7 +1266,7 @@
   "group": "Kim loại",
   "groups": [
    "Kim loại",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -1322,7 +1322,7 @@
   "group": "Kim loại",
   "groups": [
    "Kim loại",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -1548,7 +1548,7 @@
   "group": "Kim loại",
   "groups": [
    "Kim loại",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -1941,7 +1941,7 @@
   "group": "Hữu cơ",
   "groups": [
    "Hữu cơ",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -2109,7 +2109,7 @@
   "group": "Hữu cơ",
   "groups": [
    "Hữu cơ",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -2223,7 +2223,7 @@
   "group": "Hữu cơ",
   "groups": [
    "Hữu cơ",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -2279,7 +2279,7 @@
   "group": "Hữu cơ",
   "groups": [
    "Hữu cơ",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -2839,7 +2839,7 @@
   "group": "Khác",
   "groups": [
    "Khác",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -2896,7 +2896,7 @@
   "groups": [
    "Muối",
    "Khác",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -3114,7 +3114,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -3368,7 +3368,7 @@
   "groups": [
    "Muối",
    "Khác",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -3421,7 +3421,7 @@
   "groups": [
    "Muối",
    "Khác",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -3571,10 +3571,10 @@
     "Nội dung do người soạn bổ sung theo kiến thức phổ thông; cần đối chiếu SGK bản in và quy định phòng thí nghiệm của trường."
    ]
   },
-  "group": "Axit",
+  "group": "Acid",
   "groups": [
-   "Axit",
-   "Bazơ"
+   "Acid",
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -3626,7 +3626,7 @@
   "group": "Kim loại",
   "groups": [
    "Kim loại",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -3727,7 +3727,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -3982,9 +3982,9 @@
     "Nội dung do người soạn bổ sung theo kiến thức phổ thông; cần đối chiếu SGK bản in và quy định phòng thí nghiệm của trường."
    ]
   },
-  "group": "Axit",
+  "group": "Acid",
   "groups": [
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": false,
@@ -4035,9 +4035,9 @@
     "Nội dung do người soạn bổ sung theo kiến thức phổ thông; cần đối chiếu SGK bản in và quy định phòng thí nghiệm của trường."
    ]
   },
-  "group": "Axit",
+  "group": "Acid",
   "groups": [
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": false,
@@ -4140,10 +4140,10 @@
     "Nội dung do người soạn bổ sung theo kiến thức phổ thông; cần đối chiếu SGK bản in và quy định phòng thí nghiệm của trường."
    ]
   },
-  "group": "Axit",
+  "group": "Acid",
   "groups": [
-   "Axit",
-   "Bazơ"
+   "Acid",
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -4198,7 +4198,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -4250,7 +4250,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -4661,7 +4661,7 @@
   "group": "Hữu cơ",
   "groups": [
    "Hữu cơ",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -4714,7 +4714,7 @@
   "group": "Hữu cơ",
   "groups": [
    "Hữu cơ",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -4869,7 +4869,7 @@
   "group": "Hữu cơ",
   "groups": [
    "Hữu cơ",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -4972,7 +4972,7 @@
   "group": "Hữu cơ",
   "groups": [
    "Hữu cơ",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -5175,7 +5175,7 @@
   "group": "Hữu cơ",
   "groups": [
    "Hữu cơ",
-   "Axit"
+   "Acid"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -5622,7 +5622,7 @@
   "group": "Kim loại",
   "groups": [
    "Kim loại",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -5721,9 +5721,9 @@
     "Nội dung do người soạn bổ sung theo kiến thức phổ thông; cần đối chiếu SGK bản in và quy định phòng thí nghiệm của trường."
    ]
   },
-  "group": "Bazơ",
+  "group": "Base",
   "groups": [
-   "Bazơ",
+   "Base",
    "Khí"
   ],
   "groupBasis": "eq",
@@ -5830,7 +5830,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,
@@ -5883,7 +5883,7 @@
   "group": "Muối",
   "groups": [
    "Muối",
-   "Bazơ"
+   "Base"
   ],
   "groupBasis": "eq",
   "groupAmbiguous": true,

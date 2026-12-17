@@ -296,6 +296,20 @@ export function phenOptions(it: LibraryItem, list: LibraryItem[]): { text: strin
   return shuffle([{ text: right, ok: true }, ...pool.map((x) => ({ text: firstSentence(x.phen), ok: false }))], seed + 1)
 }
 
+const reactants = (it: LibraryItem) => new Set((it.eqs[0] ?? '').split(/->|→/)[0].split('+').map((x) => x.trim().replace(/^\d+\s*/, '')).filter((f) => f && f !== 'H2O' && f !== 'H+'))
+/** Bước "Dự đoán": 1 đúng + 3 nhiễu ưu tiên cùng nhóm/lớp (gần chủ đề hơn). Loại thẻ có cùng chất phản ứng (hiện tượng có thể cũng đúng) và thẻ có hiện tượng trùng đáp án đúng. Khác phenOptions (legacy, golden) nên bước Vận dụng không đổi. */
+export function phenChoices(it: LibraryItem, list: LibraryItem[]): { text: string; ok: boolean }[] {
+  const right = firstSentence(it.phen), seed = hash(it.code), mine = reactants(it)
+  const tier = (x: LibraryItem) => (x.group === it.group ? 0 : 2) + (x.grade === it.grade ? 0 : 1)
+  const cands = list.filter((x) => x.code !== it.code && firstSentence(x.phen) !== right && ![...reactants(x)].some((f) => mine.has(f)))
+  const seen = new Set<string>(), pool: LibraryItem[] = []
+  for (const x of [0, 1, 2, 3].flatMap((t) => shuffle(cands.filter((c) => tier(c) === t), seed + t))) {
+    const text = firstSentence(x.phen); if (!seen.has(text)) { seen.add(text); pool.push(x) } if (pool.length === 3) break
+  }
+  const clean = (t: string) => t.replace(/[;.]\s*$/, '')
+  return shuffle([{ text: clean(right), ok: true }, ...pool.map((x) => ({ text: clean(firstSentence(x.phen)), ok: false }))], seed + 1)
+}
+
 export interface LibQuestion {
   id: string; type: 'mcq' | 'num'; prompt: string; html?: boolean; explain: string
   options?: { id: string; text: string }[]; answer: string | number

@@ -17,7 +17,7 @@ describe('nhóm chất từ dữ liệu đã phân loại', () => {
   })
 
   it('lọc đúng mọi nhóm trong groups, kể cả một mục có nhiều nhóm', () => {
-    const acid = items.find((i) => i.groups?.includes('Axit') && i.groups.includes('Kim loại'))!
+    const acid = items.find((i) => i.groups?.includes('Acid') && i.groups.includes('Kim loại'))!
     expect(acid).toBeDefined()
     expect(belongsToGroup(acid, 'axit')).toBe(true)
     expect(belongsToGroup(acid, 'kimloai')).toBe(true)

@@ -76,7 +76,8 @@
   .shell__header-actions > button { display: none; }
   .shell__header-actions button { min-height: 44px; white-space: nowrap; }
   .shell__header-actions * { white-space: nowrap; }
-  .tabs [role='tab'] { white-space: nowrap; font-size: .9rem; min-height: 44px; padding: 0 var(--s3); }
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  .tabs [role='tab'] { min-width: 0; white-space: normal; font-size: .9rem; min-height: 44px; padding: 0 var(--s2); text-align: center; }
 }
 
 /* Dải cảnh báo an toàn (cảnh 3D): viền đậm màu nguy hiểm + chữ thường, không dựa vào màu nền */
@@ -85,4 +86,4 @@
 
 @media (max-width: 600px) { .stepper { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .stepper button { white-space: nowrap; } }
 @media (max-width: 800px) { .shell main { padding-bottom: 5rem; } .chat-toggle { padding: 0 var(--s3); } }
-@media (max-width: 600px) { .stepper { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: var(--s4); } }
+@media (max-width: 600px) { .stepper {  } }

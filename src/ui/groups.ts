@@ -3,8 +3,8 @@ import type { IconName } from './icons'
 
 export type GroupId = 'axit' | 'baso' | 'kimloai' | 'khi' | 'muoi' | 'huuco' | 'khac'
 export const GROUPS: Record<GroupId, { label: GroupName; icon: IconName; color: string }> = {
-  axit: { label: 'Axit', icon: 'axit', color: 'var(--g-axit)' },
-  baso: { label: 'Bazơ', icon: 'baso', color: 'var(--g-baso)' },
+  axit: { label: 'Acid', icon: 'axit', color: 'var(--g-axit)' },
+  baso: { label: 'Base', icon: 'baso', color: 'var(--g-baso)' },
   kimloai: { label: 'Kim loại', icon: 'kimloai', color: 'var(--g-kimloai)' },
   khi: { label: 'Khí', icon: 'khi', color: 'var(--g-khi)' },
   muoi: { label: 'Muối', icon: 'muoi', color: 'var(--g-muoi)' },
