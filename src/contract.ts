@@ -112,7 +112,7 @@ export interface Apparatus {
 }
 
 // S3.22 (thêm): điều chỉnh SỐ LƯỢNG CHẤT cho thẻ mức 1 (SAFE_DEMO). Lõi: src/core/amounts.ts. Không đổi VisualState/ProgressExt cũ.
-export interface Adjustable { id: string; label: string; unit: 'g' | 'mL' | 'M'; min: number; max: number; step: number; default: number }
+export interface Adjustable { id: string; label: string; unit: 'g' | 'mL' | 'M' | 'mức'; min: number; max: number; step: number; default: number; reviewed?: boolean /* S3.24: true khi giáo viên đã duyệt (nạp từ phiếu) */ }
 export interface AmountProduct { f: string; mol: number; massG: number; role: 'gas' | 'precipitate' | 'dissolved' }
 export interface AmountResults {
   limiting: string | null          // công thức chất hết trước; "A và B" nếu hết cùng lúc
@@ -122,6 +122,9 @@ export interface AmountResults {
   products: AmountProduct[]
   gasMl?: number                   // mL khí (25 °C, 24,79 L/mol), cùng đơn vị VisualState.gasMl
   precipitateG?: number            // g kết tủa/lớp kim loại bám còn lại
+  concentrations?: Record<string, number> // S3.23: mol/L của chất tan sau khi hòa tan (thể tích dung dịch ≈ thể tích nước)
+  ph?: { f: string; label: string; ph: number }[] // S3.23: pH từng dung dịch (thẻ so sánh pH)
+  emfV?: number                    // S3.23: suất điện động pin (V, 25 °C, phương trình Nernst, bỏ qua hệ số hoạt độ)
 }
 /** Trạng thái hiển thị cuối phản ứng; trùng tên và nghĩa với các trường chung của VisualState (solidRemainingFrac, gasMl, solutionColor, finished, occurs, phenomena). */
 export interface AmountVisual {
@@ -132,5 +135,7 @@ export interface AmountVisual {
   precipitateFrac: number          // 0–1, kết tủa/lớp bám so với lượng chất có màu (hoặc Ca(OH)₂) ban đầu
   liquidFrac: number               // 0–1, thể tích dung dịch so với giá trị lớn nhất cho phép (gợi ý mức lỏng)
   phenomena: string[]
+  consistency?: number             // S3.25: 0–1 độ đặc/độ dẻo ĐỊNH TÍNH (chỉ thẻ thang "mức" như DH12-010), không phải đại lượng đo
+  tubes?: { label: string; solutionColor: string }[] // S3.23: thẻ nhiều ống (so sánh pH): màu chỉ thị vạn năng quy ước theo từng ống
 }
 export interface AmountsOutput { values: Record<string, number>; clamped: Record<string, { requested: number; used: number }>; ignored: string[]; results: AmountResults; visual: AmountVisual; notes: string[] }

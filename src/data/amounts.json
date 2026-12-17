@@ -12,7 +12,7 @@
       "label": "Khối lượng kẽm (Zn)",
       "unit": "g",
       "min": 0.05,
-      "max": 1.0,
+      "max": 1,
       "step": 0.05,
       "default": 0.3
      }
@@ -56,7 +56,7 @@
       "label": "Khối lượng sắt (Fe)",
       "unit": "g",
       "min": 0.05,
-      "max": 1.0,
+      "max": 1,
       "step": 0.05,
       "default": 0.3
      }
@@ -100,7 +100,7 @@
       "label": "Khối lượng CaCO₃ (mỗi ống)",
       "unit": "g",
       "min": 0.05,
-      "max": 1.0,
+      "max": 1,
       "step": 0.05,
       "default": 0.2
      }
@@ -122,9 +122,9 @@
       "label": "Nồng độ HCl",
       "unit": "M",
       "min": 0.1,
-      "max": 2.0,
+      "max": 2,
       "step": 0.05,
-      "default": 1.0
+      "default": 1
      }
     }
    ],
@@ -151,9 +151,9 @@
       "label": "Nồng độ CH₃COOH",
       "unit": "M",
       "min": 0.1,
-      "max": 2.0,
+      "max": 2,
       "step": 0.05,
-      "default": 1.0
+      "default": 1
      }
     },
     {
@@ -164,7 +164,7 @@
       "label": "Khối lượng CaCO₃",
       "unit": "g",
       "min": 0.05,
-      "max": 1.0,
+      "max": 1,
       "step": 0.05,
       "default": 0.2
      }
@@ -193,7 +193,7 @@
       "label": "Nồng độ citric acid",
       "unit": "M",
       "min": 0.1,
-      "max": 1.0,
+      "max": 1,
       "step": 0.05,
       "default": 0.5
      }
@@ -206,9 +206,9 @@
       "label": "Khối lượng NaHCO₃",
       "unit": "g",
       "min": 0.2,
-      "max": 3.0,
+      "max": 3,
       "step": 0.1,
-      "default": 1.0
+      "default": 1
      }
     }
    ],
@@ -236,7 +236,7 @@
       "label": "Nồng độ H₂O₂",
       "unit": "M",
       "min": 0.1,
-      "max": 1.0,
+      "max": 1,
       "step": 0.05,
       "default": 0.5
      }
@@ -278,9 +278,9 @@
       "label": "Nồng độ CH₃COOH",
       "unit": "M",
       "min": 0.1,
-      "max": 2.0,
+      "max": 2,
       "step": 0.05,
-      "default": 1.0
+      "default": 1
      }
     }
    ],
@@ -332,19 +332,384 @@
     "eq": 1,
     "consume": "CaCO3",
     "with": "CO2"
-   }
+   },
+   "basis": "Ca(OH)2"
+  },
+  "DH10-013": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "C6H8O7",
+     "kind": "solution",
+     "vol": {
+      "id": "V_citric",
+      "label": "Thể tích dung dịch citric acid",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 10
+     },
+     "conc": {
+      "id": "C_citric",
+      "label": "Nồng độ citric acid",
+      "unit": "M",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+     }
+    },
+    {
+     "f": "NaHCO3",
+     "kind": "solid",
+     "mass": {
+      "id": "m_NaHCO3",
+      "label": "Khối lượng NaHCO₃",
+      "unit": "g",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+     }
+    }
+   ],
+   "solid": "NaHCO3",
+   "gas": "CO2",
+   "endothermic": true,
+   "rateNote": "Hai cốc (nước lạnh ~10 °C và ấm ~45 °C) dùng CÙNG lượng chất nên lượng CO₂ như nhau; nhiệt độ chỉ làm sủi nhanh/chậm khác nhau (tốc độ không được mô hình)."
+  },
+  "DH10-009": {
+   "eq": 0,
+   "model": "stoich",
+   "inputs": [
+    {
+     "f": "NH4NO3",
+     "kind": "solid",
+     "mass": {
+      "id": "m_NH4NO3",
+      "label": "Khối lượng NH₄NO₃",
+      "unit": "g",
+      "min": 0.5,
+      "max": 8,
+      "step": 0.5,
+      "default": 2
+     }
+    },
+    {
+     "f": "H2O",
+     "kind": "solvent",
+     "vol": {
+      "id": "V_water",
+      "label": "Thể tích nước",
+      "unit": "mL",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 20
+     }
+    }
+   ],
+   "solid": "NH4NO3",
+   "endothermic": true,
+   "dissolve": true
+  },
+  "DH12-002": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "C17H35COONa",
+     "kind": "solid",
+     "mass": {
+      "id": "m_soap",
+      "label": "Khối lượng xà phòng (sodium stearate)",
+      "unit": "g",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.3
+     }
+    },
+    {
+     "f": "CaCl2",
+     "kind": "solution",
+     "vol": {
+      "id": "V_CaCl2",
+      "label": "Thể tích dung dịch CaCl₂ (nước cứng)",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+     },
+     "conc": {
+      "id": "C_CaCl2",
+      "label": "Nồng độ CaCl₂ (nước cứng)",
+      "unit": "M",
+      "min": 0.01,
+      "max": 0.2,
+      "step": 0.05,
+      "default": 0.05
+     }
+    }
+   ],
+   "precipitate": "(C17H35COO)2Ca",
+   "precipitateKind": "suspension",
+   "basis": "CaCl2",
+   "foam": true
+  },
+  "DH12-007": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "NH2CH2COOH",
+     "kind": "solid",
+     "mass": {
+      "id": "m_glycine",
+      "label": "Khối lượng glycine",
+      "unit": "g",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.2
+     }
+    },
+    {
+     "f": "HCl",
+     "kind": "solution",
+     "vol": {
+      "id": "V_HCl",
+      "label": "Thể tích dung dịch HCl",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+     },
+     "conc": {
+      "id": "C_HCl",
+      "label": "Nồng độ HCl",
+      "unit": "M",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+     }
+    }
+   ],
+   "solid": "NH2CH2COOH",
+   "note": "Chỉ phản ứng glycine + HCl (phương trình 1) có thanh trượt; pH của ba dung dịch amino acid không được tính."
+  },
+  "DH12-020": {
+   "eq": 0,
+   "inputs": [
+    {
+     "f": "FeSO4",
+     "kind": "solution",
+     "vol": {
+      "id": "V_FeSO4",
+      "label": "Thể tích dung dịch FeSO₄ (pha mới)",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+     },
+     "conc": {
+      "id": "C_FeSO4",
+      "label": "Nồng độ FeSO₄ (pha mới)",
+      "unit": "M",
+      "min": 0.05,
+      "max": 0.5,
+      "step": 0.05,
+      "default": 0.1
+     }
+    },
+    {
+     "f": "NaOH",
+     "kind": "solution",
+     "vol": {
+      "id": "V_NaOH",
+      "label": "Thể tích dung dịch NaOH",
+      "unit": "mL",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+     },
+     "conc": {
+      "id": "C_NaOH",
+      "label": "Nồng độ NaOH",
+      "unit": "M",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+     }
+    }
+   ],
+   "colored": "FeSO4",
+   "precipitate": "Fe(OH)2",
+   "precipitateKind": "suspension",
+   "note": "Chỉ ống 1 (Fe²⁺ + NaOH). Fe(OH)₂ hóa nâu dần trong không khí (phương trình 2) nhưng tốc độ/mức oxi hóa không được mô hình; ống 2 (Fe³⁺) chưa có thanh trượt."
+  },
+  "DH11-004": {
+   "model": "ph",
+   "conc": {
+    "id": "C_acid",
+    "label": "Nồng độ acid (cùng cho cả hai ống)",
+    "unit": "M",
+    "min": 0.01,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.1
+   },
+   "species": [
+    {
+     "f": "HCl",
+     "label": "HCl (acid mạnh)",
+     "type": "strong-acid"
+    },
+    {
+     "f": "CH3COOH",
+     "label": "CH₃COOH (acid yếu)",
+     "type": "weak",
+     "K": "Ka_CH3COOH"
+    },
+    {
+     "f": "H2O",
+     "label": "Nước cất",
+     "type": "neutral"
+    }
+   ]
+  },
+  "DH11-005": {
+   "model": "ph",
+   "conc": {
+    "id": "C_salt",
+    "label": "Nồng độ muối (cùng cho cả ba ống)",
+    "unit": "M",
+    "min": 0.01,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.1
+   },
+   "species": [
+    {
+     "f": "Na2CO3",
+     "label": "Na₂CO₃",
+     "type": "weak-base",
+     "K": "Kb_CO3"
+    },
+    {
+     "f": "NH4Cl",
+     "label": "NH₄Cl",
+     "type": "weak-acid",
+     "K": "Ka_NH4"
+    },
+    {
+     "f": "NaCl",
+     "label": "NaCl",
+     "type": "neutral"
+    }
+   ]
+  },
+  "DH12-011": {
+   "model": "emf",
+   "params": [
+    {
+     "id": "C_Zn",
+     "label": "Nồng độ Zn²⁺ (ZnSO₄)",
+     "unit": "M",
+     "min": 0.01,
+     "max": 1,
+     "step": 0.01,
+     "default": 1
+    },
+    {
+     "id": "C_Cu",
+     "label": "Nồng độ Cu²⁺ (CuSO₄)",
+     "unit": "M",
+     "min": 0.01,
+     "max": 1,
+     "step": 0.01,
+     "default": 1
+    }
+   ]
+  },
+  "DH12-008": {
+   "model": "qual",
+   "params": [
+    {
+     "id": "level",
+     "label": "Mức protein (định tính, không có đơn vị vật lý)",
+     "unit": "mức",
+     "min": 0,
+     "max": 1,
+     "step": 0.1,
+     "default": 0.5
+    }
+   ],
+   "note": "ĐỊNH TÍNH: không có phương trình định lượng; thanh trượt chỉ đổi độ đậm của màu tím biuret từ nhạt đến đậm, không phải nồng độ thật."
+  },
+  "DH12-010": {
+   "model": "qual",
+   "params": [
+    {
+     "id": "level",
+     "label": "Lượng borax thêm (định tính, KHÔNG phải nồng độ hay thể tích)",
+     "unit": "mức",
+     "min": 0,
+     "max": 1,
+     "step": 0.1,
+     "default": 0.8
+    }
+   ],
+   "stages": [
+    "before",
+    "during",
+    "afterx"
+   ],
+   "note": "ĐỊNH TÍNH: thanh trượt chỉ nội suy giữa ba giai đoạn có sẵn của thí nghiệm (dung dịch PVA → đặc dần → khối dẻo) và dùng đúng lời mô tả trong hồ sơ; không phải số mol, nồng độ hay độ cứng thật. Mức liên kết ngang thật còn phụ thuộc pH, nồng độ và loại PVA nên không tính được tất định."
   }
  },
- "unsupported": {
-  "DH10-009": "Hòa tan thu nhiệt: lõi chưa có mô hình nhiệt độ theo lượng chất; không bịa độ giảm nhiệt.",
-  "DH10-013": "Bài so sánh tốc độ theo nhiệt độ (cùng lượng chất); lõi chưa có mô hình tốc độ cho phản ứng này, nên không có đại lượng lượng chất để điều chỉnh.",
-  "DH11-004": "So sánh pH acid mạnh/yếu cùng nồng độ: cần hằng số cân bằng và tính pH, chưa có trong lõi.",
-  "DH11-005": "Môi trường dung dịch muối (thủy phân): cần hằng số cân bằng, chưa có trong lõi.",
-  "DH12-002": "Xà phòng với nước cứng: lượng bọt/cặn không tính tất định được; chưa có mô hình.",
-  "DH12-007": "Tính acid – base của amino acid: cần pH/cân bằng, chưa có trong lõi.",
-  "DH12-008": "Phản ứng biuret: nhận biết định tính, không có phương trình để tính lượng.",
-  "DH12-010": "Tạo polymer dẻo (slime): không có phương trình hợp thức để tính lượng.",
-  "DH12-011": "Pin Zn–Cu: cần suất điện động (Nernst) và nồng độ ion, chưa có trong lõi.",
-  "DH12-020": "Hai ống, Fe(OH)₂ bị oxi hóa trong không khí thành Fe(OH)₃: chưa mô hình hóa bước oxi hóa; không bịa tỉ lệ."
+ "unsupported": {},
+ "constants": {
+  "Ka_CH3COOH": {
+   "value": 1.8e-05,
+   "unit": "",
+   "label": "Hằng số phân li acid của CH₃COOH (25 °C)",
+   "source": "hằng số tham khảo phổ biến; CHƯA đối chiếu SGK GDPT 2018, cần giáo viên xác nhận"
+  },
+  "Kb_CO3": {
+   "value": 0.00021,
+   "unit": "",
+   "label": "Hằng số base của CO₃²⁻ = Kw/Ka2(H₂CO₃) với Ka2 = 4,7×10⁻¹¹",
+   "source": "suy từ hằng số tham khảo (Kw = 1×10⁻¹⁴); CHƯA đối chiếu SGK, cần giáo viên xác nhận"
+  },
+  "Ka_NH4": {
+   "value": 5.6e-10,
+   "unit": "",
+   "label": "Hằng số acid của NH₄⁺ = Kw/Kb(NH₃) với Kb(NH₃) = 1,8×10⁻⁵",
+   "source": "suy từ hằng số tham khảo; CHƯA đối chiếu SGK, cần giáo viên xác nhận"
+  },
+  "E0_Zn": {
+   "value": -0.76,
+   "unit": "V",
+   "label": "Thế điện cực chuẩn Zn²⁺/Zn",
+   "source": "giá trị tham khảo phổ biến (25 °C); CHƯA đối chiếu SGK, cần giáo viên xác nhận"
+  },
+  "E0_Cu": {
+   "value": 0.34,
+   "unit": "V",
+   "label": "Thế điện cực chuẩn Cu²⁺/Cu",
+   "source": "giá trị tham khảo phổ biến (25 °C); CHƯA đối chiếu SGK, cần giáo viên xác nhận"
+  },
+  "NERNST": {
+   "value": 0.0592,
+   "unit": "V",
+   "label": "Hệ số Nernst RT·ln10/F ở 25 °C",
+   "source": "hằng số vật lý tính được (R, T=298,15 K, F); bỏ qua hệ số hoạt độ"
+  }
  }
 }

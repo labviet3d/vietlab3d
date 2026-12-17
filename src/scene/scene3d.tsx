@@ -14,7 +14,13 @@ export const KINDS_3D = new Set(['tube', 'beaker'])
 export { SCENES_3D } from './scene3d-list'
 
 const MAX_BUBBLES = 28
-const MAX_PUFFS = 14
+const MAX_PUFFS = 24
+const scratch = new Color()
+/** Màu nhạt (trắng, kem) khó thấy trên nền sáng: hạ độ sáng xuống tối đa `maxL`, giữ sắc độ. Chỉ để hiển thị. */
+function readable(col: string, maxL: number) {
+  const h = { h: 0, s: 0, l: 0 }; scratch.set(col).getHSL(h)
+  return h.l > maxL ? scratch.setHSL(h.h, Math.min(h.s, 0.35), maxL).getStyle() : col
+}
 const beakerProfile = [[0, 0.06], [0.45, 0.07], [0.54, 0.14], [0.56, 0.24], [0.56, 1.5], [0.61, 1.56], [0.52, 1.56], [0.5, 1.5], [0.5, 0.26], [0.43, 0.17], [0, 0.13]].map(([r, y]) => new Vector2(r, y))
 /** Hình học từng kiểu bình: đáy trong, chiều cao trong, bán kính trong, bán kính khối kết tủa. */
 const BG_FALLBACK = '#e2edf0'
@@ -70,7 +76,7 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
   const glow2 = useRef<Mesh>(null), glow2Mat = useRef<MeshBasicMaterial>(null)
   const puffs = useRef<InstancedMesh>(null), puffMat = useRef<MeshBasicMaterial>(null)
   const tint = useMemo(() => new Color(), [])
-  const bubbles = useRef<InstancedMesh>(null), bubbleMat = useRef<MeshStandardMaterial>(null)
+  const bubbleRing = useRef<InstancedMesh>(null), bubbles = useRef<InstancedMesh>(null), bubbleMat = useRef<MeshStandardMaterial>(null)
   const dummy = useMemo(() => new Object3D(), [])
 
   useFrame(({ clock }, delta) => {
@@ -94,15 +100,15 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
       solid.current.position.set(sp === 'float' ? Math.sin(t * (num(s, 'bb') > 0.3 ? 2.2 : 0.6)) * (num(s, 'bb') > 0.3 ? 0.28 : 0.03) : 0, sp === 'float' ? BOTTOM + h - 0.05 : sp === 'hang' ? 1.0 : BOTTOM + size * 0.55, 0)
     }
     if (solidEdge.current && solid.current) {
-      solidEdge.current.visible = lump && light
-      solidEdge.current.scale.copy(solid.current.scale).multiplyScalar(1.12); solidEdge.current.position.copy(solid.current.position)
+      solidEdge.current.visible = lump
+      solidEdge.current.scale.copy(solid.current.scale).multiplyScalar(1.2); solidEdge.current.position.copy(solid.current.position)
     }
     if (heapEdge.current && heap.current) {
-      heapEdge.current.visible = powder && light
+      heapEdge.current.visible = powder
     }
     if (heap.current) { // bột: đống dẹt ở đáy
       heap.current.visible = powder
-      heap.current.scale.set(0.08 + 0.22 * sa, 0.05 + 0.14 * sa, 0.08 + 0.22 * sa)
+      heap.current.scale.set(0.12 + 0.28 * sa, 0.07 + 0.18 * sa, 0.12 + 0.28 * sa)
       heap.current.position.set(0, BOTTOM + 0.02, 0)
     }
     if (rod.current) { // dây/dải kim loại: treo từ miệng ống hoặc nằm giữa dung dịch
@@ -112,14 +118,14 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
       rod.current.position.set(hang ? 0 : 0.03, hang ? 1.55 : BOTTOM + h * 0.5, 0)
       rod.current.rotation.z = hang ? 0 : 0.35
     }
-    if (heapEdge.current && heap.current) { heapEdge.current.scale.copy(heap.current.scale).multiplyScalar(1.12); heapEdge.current.position.copy(heap.current.position) }
+    if (heapEdge.current && heap.current) { heapEdge.current.scale.copy(heap.current.scale).multiplyScalar(1.2); heapEdge.current.position.copy(heap.current.position) }
     const pa = Math.min(1, num(s, 'pa')) // kết tủa lắng ở đáy: pa = lượng, pc = màu
     if (precip.current) {
       const ph = 0.04 + 0.5 * pa
       fill(precipCap.current, precip.current, kind, pa > 0.02 && h > 0.05 ? BOTTOM + ph : 0, PR, BOTTOM)
       if (precipCap.current) precipCap.current.visible = precipCap.current.visible && pa > 0.02 && h > 0.05
     }
-    precipMaterial.color.set(str(s, 'pc') ?? '#cccccc')
+    precipMaterial.color.set(readable(str(s, 'pc') ?? '#cccccc', 0.72))
     const ck = Math.min(1, num(s, 'ck'))
     if (coat.current) { // lớp kim loại/ chất bám trên dây (ck = mức, cc = màu)
       coat.current.visible = wire && ck > 0.02 && sp !== 'mid'
@@ -129,21 +135,23 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
     for (const m of [solidMat.current, rodMat.current, heapMat.current]) { m?.color.set(solidCol); m?.emissive.set(solidCol) } // phát sáng nhẹ để chất rắn trắng không bị tối trong dung dịch
     coatMat.current?.color.set(str(s, 'cc') ?? '#b5651d')
     if (coatMat.current) coatMat.current.opacity = 0.35 + 0.65 * ck
-    const bb = num(s, 'bb'), m = bubbles.current
+    const bb = num(s, 'bb'), m = bubbles.current, ring = bubbleRing.current // vòng tối quanh bọt để thấy trên dung dịch nhạt
     if (m) {
       m.count = Math.ceil(Math.min(1, bb) * MAX_BUBBLES)
+      if (ring) ring.count = m.count
       for (let k = 0; k < m.count; k++) {
         const rise = (k * 0.618 + t * (0.25 + bb * 0.6)) % 1, a = k * 2.4 + rise * 2, r = 0.04 + (k % 5) * 0.045
         dummy.position.set(Math.cos(a) * r, BOTTOM + 0.05 + rise * Math.max(0.05, h - 0.1), Math.sin(a) * r)
-        dummy.scale.setScalar(0.018 + (k % 4) * 0.004)
+        dummy.scale.setScalar(0.032 + (k % 4) * 0.006)
         dummy.updateMatrix(); m.setMatrixAt(k, dummy.matrix)
+        if (ring) { dummy.scale.multiplyScalar(1.45); dummy.updateMatrix(); ring.setMatrixAt(k, dummy.matrix) }
       }
-      if (m.count > 0) m.instanceMatrix.needsUpdate = true
+      if (m.count > 0) { m.instanceMatrix.needsUpdate = true; if (ring) ring.instanceMatrix.needsUpdate = true }
     }
     bubbleMat.current?.color.set(str(s, 'bc') ?? '#ffffff')
     const l2 = str(s, 'l2'), l2h = l2 ? Math.min(0.97 - num(s, 'lv'), num(s, 'l2v')) * INNER : 0 // lớp lỏng thứ hai nổi phía trên (dầu/mỡ/xà phòng)
     if (layer.current) { layer.current.visible = l2h > 0.01; layer.current.scale.y = Math.max(0.001, l2h); layer.current.position.y = BOTTOM + h + l2h / 2 }
-    layerMat.current?.color.set(l2 ?? '#f1e6a8')
+    layerMat.current?.color.set(readable(l2 ?? '#f1e6a8', 0.7))
     const gl = Math.min(1, num(s, 'gl')) // quầng sáng/nóng quanh chất rắn (nung): glc = màu
     if (glow2.current && glow2Mat.current) {
       glow2.current.visible = gl > 0.02 && on
@@ -152,14 +160,14 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
     }
     const st = Math.min(1, num(s, 'st')), gz = Math.min(1, num(s, 'gz')), pf = Math.max(st, gz), pm = puffs.current // hơi nước (st, trắng) hoặc khí (gz, xám xanh) bay lên khỏi miệng
     if (pm) {
-      pm.count = pf > 0.02 ? Math.ceil(pf * MAX_PUFFS) : 0
+      pm.count = pf > 0.02 ? Math.max(8, Math.ceil(pf * MAX_PUFFS)) : 0
       for (let k = 0; k < pm.count; k++) {
         const f = (k * 0.382 + t * 0.18) % 1, a = k * 2.4
         dummy.position.set(Math.cos(a) * R * 0.5 * f, BOTTOM + INNER * (kind === 'tube' ? 0.92 : 0.9) + f * (kind === 'tube' ? 0.4 : 0.9), Math.sin(a) * R * 0.5 * f)
-        dummy.scale.setScalar(0.07 + f * 0.1); dummy.updateMatrix(); pm.setMatrixAt(k, dummy.matrix)
+        dummy.scale.setScalar(0.09 + f * 0.14); dummy.updateMatrix(); pm.setMatrixAt(k, dummy.matrix)
       }
       if (pm.count > 0) pm.instanceMatrix.needsUpdate = true
-      if (puffMat.current) { puffMat.current.color.set(st >= gz ? '#ffffff' : '#8a9aa8'); puffMat.current.opacity = 0.18 + 0.3 * pf }
+      if (puffMat.current) { puffMat.current.color.set(st >= gz ? '#ffffff' : '#6f808f'); puffMat.current.opacity = 0.3 + 0.35 * pf }
     }
     const lamp = Math.min(1, num(s, 'lamp')), ht = Math.min(1, num(s, 'ht'))
     rise.current += ((kind === 'tube' ? lamp * 0.4 : 0) - rise.current) * (1 - Math.exp(-6 * delta)) // ống nghiệm nâng lên khi hơ lửa
@@ -249,7 +257,7 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
       </mesh>
       <mesh ref={layer} visible={false} renderOrder={2}>
         <cylinderGeometry args={[R, R, 1, 32]} />
-        <meshStandardMaterial ref={layerMat} transparent opacity={0.7} depthWrite={false} />
+        <meshStandardMaterial ref={layerMat} transparent opacity={0.9} depthWrite={false} />
       </mesh>
       <mesh ref={glow2} visible={false} renderOrder={5}>
         <sphereGeometry args={[1, 14, 10]} />
@@ -258,6 +266,10 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
       <instancedMesh ref={puffs} args={[undefined, undefined, MAX_PUFFS]} count={0} frustumCulled={false} renderOrder={5}>
         <sphereGeometry args={[1, 8, 6]} />
         <meshBasicMaterial ref={puffMat} transparent opacity={0.3} depthWrite={false} />
+      </instancedMesh>
+      <instancedMesh ref={bubbleRing} args={[undefined, undefined, MAX_BUBBLES]} count={0} frustumCulled={false}>
+        <sphereGeometry args={[1, 8, 6]} />
+        <meshBasicMaterial color="#3b4651" side={BackSide} transparent opacity={0.7} depthWrite={false} />
       </instancedMesh>
       <instancedMesh ref={bubbles} args={[undefined, undefined, MAX_BUBBLES]} count={0} frustumCulled={false}>
         <sphereGeometry args={[1, 8, 6]} />
