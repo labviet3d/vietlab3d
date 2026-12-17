@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 import type { LibraryItem, ReactionInput } from '../contract'
 const Bench = lazy(() => import('./bench').then((m) => ({ default: m.Bench })))
 import { ChatPanel } from './chat'
@@ -7,6 +7,8 @@ import { LibraryTab } from './library-tab'
 import { ProgressTab } from './progress-tab'
 import { CalcTab, PracticeTab } from './quiz'
 import { getLibraryItems } from './library-data'
+import { canUse3D } from '../scene/registry'
+import { ApparatusTab } from './apparatus-tab'
 import { Steps } from './steps'
 import { TeacherTab } from './teacher-tab'
 import { ThemeSwitch } from './kit/theme-switch'
@@ -23,6 +25,25 @@ type Open = { kind: 'steps'; item: LibraryItem } | { kind: 'bench'; initial?: Pa
 const BENCH_ITEMS: Record<string, Partial<ReactionInput>> = {
   'HH11-NS-008': { experiment: 'cu-hno3-conc', metal: 'Cu', vHCl: 10, mZn: 1 },
   'HH11-NS-009': { experiment: 'cu-hno3-dilute', metal: 'Cu', vHCl: 10, mZn: 1 },
+}
+
+/** Cùng quy tắc với Stage: máy yếu không tự tải 3D nặng; em tự bấm 'Thử bật 3D' (?3d=1 vẫn ép bật). */
+function BenchGate({ children }: { children: ReactNode }) {
+  const [force, setForce] = useState(false)
+  if (canUse3D() || force) return <>{children}</>
+  return <div role="status"><p>Máy này được coi là máy yếu nên bàn thí nghiệm 3D đang tắt cho nhẹ. Em có thể xem thí nghiệm ở khung 5 bước (2D).</p>
+    <button type="button" onClick={() => setForce(true)}>Thử bật 3D</button></div>
+}
+
+/** Bàn thí nghiệm 3D cũ ném lỗi khi máy không tạo được WebGL: không để cả ứng dụng trắng trang. */
+class BenchGuard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    return this.state.failed
+      ? <p role="alert">Máy này không dựng được cảnh 3D (thiếu WebGL). Em xem thí nghiệm ở khung 5 bước (2D) nhé.</p>
+      : this.props.children
+  }
 }
 
 export function Shell() {
@@ -71,7 +92,8 @@ export function Shell() {
         ))}
       </nav>
       <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="shell__main">
-        {tab === 2 ? <PracticeTab />
+        {tab === 1 ? <ApparatusTab />
+          : tab === 2 ? <PracticeTab />
           : tab === 3 ? <CalcTab />
           : tab === 4 ? <ProgressTab />
           : tab === 5 ? <TeacherTab onPresent={() => setPresent(true)} />
@@ -79,7 +101,7 @@ export function Shell() {
           : open ? (
             <>
               <button type="button" className="back" onClick={() => setOpen(null)}>← Về thư viện</button>
-              {open.kind === 'bench' ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Bench initial={open.initial} /></Suspense> : <Steps key={open.item.code} item={open.item}
+              {open.kind === 'bench' ? <BenchGate><BenchGuard><Suspense fallback={<p role="status">Đang tải 3D…</p>}><Bench initial={open.initial} /></Suspense></BenchGuard></BenchGate> : <Steps key={open.item.code} item={open.item}
                   onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}
             </>
           ) : <LibraryTab onOpen={openItem} onOpenBench={() => setOpen({ kind: 'bench' })} />}

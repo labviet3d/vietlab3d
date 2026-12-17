@@ -69,3 +69,11 @@ describe('withSubscripts', () => {
     expect(withSubscripts('C6H8O7')).toBe('C₆H₈O₇')
   })
 })
+
+import { withName } from './index'
+describe('withName', () => {
+  it('kèm tên IUPAC của thẻ khi có, chỉ công thức khi không', () => {
+    expect(withName('CuSO4')).toBe('CuSO₄ (copper(II) sulfate)')
+    expect(withName('Zn')).toBe('Zn')
+  })
+})

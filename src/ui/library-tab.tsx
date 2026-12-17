@@ -49,6 +49,7 @@ function ItemCard({ item, status, onOpen }: { item: LibraryItem; status: Status;
       </SafetyBanner>}
       <div className="experiment-card__labels">
         <SubstanceGroup group={mainGroup} />
+        {(item.groups?.length ?? 0) > 1 && <span className="group-also">Cũng thuộc: {item.groups!.filter((g) => g !== GROUPS[mainGroup].label).join(', ')}</span>}
         {item.groupReviewed === false && <span className="group-review">chờ giáo viên duyệt</span>}
       </div>
       <div className="experiment-card__meta">
@@ -66,7 +67,7 @@ export function LibraryTab({ onOpen, onOpenBench }: { onOpen: (item: LibraryItem
   const status = useStatus()
   const set = (patch: Partial<LibraryFilter>) => setF((p) => ({ ...p, ...patch }))
   const shown = useMemo(() => filter(items, f).filter((i) => !group || (i.groups ?? []).includes(GROUPS[group].label as GroupName)), [f, group])
-  const byGroup = useMemo(() => GROUP_ORDER.map((id) => ({ id, list: shown.filter((i) => (i.groups ?? []).includes(GROUPS[id].label as GroupName)) })).filter((x) => x.list.length), [shown])
+  const byGroup = useMemo(() => GROUP_ORDER.map((id) => ({ id, list: shown.filter((i) => groupOf(i) === id) })).filter((x) => x.list.length), [shown])
   const tree = useMemo(() => buildTree(filter(items, { ...f, chapter: undefined, lesson: undefined })), [f])
   const num = (v: string) => (v ? Number(v) : undefined)
   const reset = () => { setF({ q: '' }); setGroup(null) }

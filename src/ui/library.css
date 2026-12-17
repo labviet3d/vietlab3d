@@ -75,3 +75,4 @@
   .experiment-card .kit-card { padding: var(--s3); }
 }
 @media print { .library-filters, .library-groups, .curriculum-filter, .narr, .library-bench, .experiment-card__open { display: none !important; } .cards { grid-template-columns: 1fr; } }
+.group-also { color: var(--text-2); font-size: .82rem; }
