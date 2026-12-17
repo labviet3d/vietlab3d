@@ -55,7 +55,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     const ta = num(phaseAt(scene, progress, i, state), 'ta'), peak = scene.ph.some((p) => [p].flat().some((q) => q && (q as Phase).ta !== undefined && Number((q as Phase).ta) > 0.15))
     return ta > 0.15 ? ['dung dịch đục'] : peak && ta < 0.05 ? ['dung dịch trong'] : []
   }
-  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.56))), ...(phOf(i) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...turbid(i)])
+  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.64))), ...(phOf(i) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...turbid(i)])
   const VH = Math.max(500, Math.ceil(BENCH + font * 1.15 * Math.max(...capLines.map((l) => l.length)) + font + 30)) // chiều cao nới theo số dòng nhãn
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
@@ -93,7 +93,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
             {overlays(s, g)}
           </g>
         </g>
-        {lines.length > 0 && <rect x={-Math.max(...lines.map((l) => l.length)) * font * 0.29 - 10} y={5} width={Math.max(...lines.map((l) => l.length)) * font * 0.58 + 20} height={lines.length * font * 1.15 + 14} rx={6} fill="var(--sc-bg)" fillOpacity={0.88} />}
+        {lines.length > 0 && <rect x={-Math.max(...lines.map((l) => l.length)) * font * 0.32 - 10} y={5} width={Math.max(...lines.map((l) => l.length)) * font * 0.64 + 20} height={lines.length * font * 1.15 + 14} rx={6} fill="var(--sc-bg)" fillOpacity={0.88} />}
         {lines.map((t, j) => <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}>{t}</text>)}
       </g>
     )
@@ -110,7 +110,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={96} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} /></g>}
-      {/sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - 158} y={10} width={150} height={34} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - 83} y={33} textAnchor="middle" fontSize={22} fontWeight={700}>minh họa</text></g>}
+      {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - 158} y={10} width={150} height={34} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - 83} y={33} textAnchor="middle" fontSize={22} fontWeight={700}>minh họa</text></g>}
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={-(BENCH - 44)} /></g>}
     </svg>
   )

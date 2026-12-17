@@ -19,7 +19,7 @@ export function Reactor({ s, g, colors, labels }: { s: Phase; g: Geo; colors: st
       <g className="sc-stroke" strokeWidth={9} fill="none"><path d="M-165 -120 H-205 M165 -50 H205" /></g>
       <text x={-185} y={-132} textAnchor="middle" fontSize={22} fontWeight={700}>vào</text>
       <text x={185} y={-62} textAnchor="middle" fontSize={22} fontWeight={700}>ra</text>
-      <g>{labels.map((l, i) => l && <g key={i} transform={`translate(${-200 + labels.slice(0, i).reduce((a, b) => a + 54 + b.length * 16, 0)} -188)`}><circle r={12} fill={colors[i] ?? '#888888'} stroke="var(--sc-ink)" strokeWidth={2} /><text x={20} y={9} fontSize={30} fontWeight={700}>{l}</text></g>)}</g>
+      <g transform={`translate(-200 0) scale(${Math.min(1, 420 / Math.max(1, labels.reduce((a, b) => a + 54 + b.length * 16, 0)))}) translate(200 0)`}>{labels.map((l, i) => l && <g key={i} transform={`translate(${-200 + labels.slice(0, i).reduce((a, b) => a + 54 + b.length * 16, 0)} -188)`}><circle r={12} fill={colors[i] ?? '#888888'} stroke="var(--sc-ink)" strokeWidth={2} /><text x={20} y={9} fontSize={30} fontWeight={700}>{l}</text></g>)}</g>
     </g>
   )
 }
