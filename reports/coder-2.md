@@ -1,9 +1,13 @@
-# coder-2 · 3D rà soát 19 cảnh + nền theo token · 2026-12-17
-Nhánh: coder-2/3d-theme (từ coder-2/3d-review). Chưa push/PR. Chỉ sửa `src/scene/scene3d.tsx` + báo cáo + 3 ảnh.
+# coder-2 · 3D hiển thị hạt/bọt (3d-visibility) · 2026-12-17
+Nhánh: coder-2/3d-visibility (từ origin/main + cherry-pick 9676b66). Chưa push/PR. Chỉ sửa `src/scene/scene3d.tsx` + báo cáo + 3 ảnh.
 ## Đã làm
 - Chụp lại 19 cảnh × 3 giai đoạn (1100 px) và 7 cảnh nhiều ống × 3 giai đoạn (390 px) bằng Chrome headless swiftshader; đã XEM cả 19 tấm ghép 3 giai đoạn và 7 tấm 390 px. 0 lỗi console.
 - Chất rắn trắng/nhạt (l>0,78): hạ độ sáng, viền tối (vỏ ngược) + to hơn 15% (chỉ hiển thị, `sa` không đổi). Thấy rõ ở NLH-013 và DH10-014 ống 1; bột vẫn nhỏ.
 - Tủ hút HH12-IA-011: khung đơn giản (2 cột, thanh trên, kính sau, không mô phỏng luồng khí); camera lùi cho cảnh có tủ. Dải cảnh báo giữ nguyên.
+## Hiển thị hạt/bọt (3d-visibility)
+- Mọi vật rắn dạng cục/bột có viền tối (1,2×); bột to hơn (0,12+0,28·sa); bọt to hơn (×1,8) và có vòng tối; kết tủa và lớp l2 nhạt bị hạ độ sáng (tối đa l=0,72 / 0,7), l2 đặc hơn; khí gz nhiều hạt hơn (tối thiểu 8), to và đậm hơn. Chỉ hiển thị, không đổi lượng.
+- Đã XEM ảnh trước/sau (DH10-012, DH10-014, TDPU-014, EST-002, DH11-007, DH10-016; 1100 px) và nền sáng/tối của DH10-012, DH10-014 (tối đặt tay --scene-bg #1b2530). Cải thiện rõ: Zn/CaCO₃ dạng cục và bọt (DH10-012/014), khí TDPU-014. Cải thiện ít: kết tủa trắng (AgCl, Mg(OH)₂ chỉ xám hơn), lớp l2 EST-002 vẫn khó phân biệt.
+- Ảnh: reports/coder-2-shots/vis-*.jpg.
 ## Nền 3D theo token (coder-2/3d-theme)
 - `scene3d.tsx` `useSceneBg`: đọc `--scene-bg` từ <html> bằng getComputedStyle, fallback #e2edf0 (token CHƯA có trên main lúc làm). Cập nhật khi thuộc tính data-theme/class/style của <html> đổi, hoặc khi hệ điều hành đổi sáng/tối (matchMedia).
 - Kiểm bằng Chrome headless 390 px: giả lập theme tối bằng `data-theme=dark` + đặt `--scene-bg` thủ công → nền 3D đổi tức thì (ảnh theme-390-light-dark.jpg). Chưa kiểm với tokens.css thật của labviet-design.
