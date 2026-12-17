@@ -3,8 +3,8 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
-import { SceneGraphic } from './scene2d-draw'
-import { sceneMotionTime, stateAt, stateAtStage, tagsAt, vesselCount } from './scene2d'
+import Scene2D from './2d'
+import { sceneMotionTime, stateAt, stateAtStage, tagsAt, vesselCount, vesselLabel } from './scene2d'
 
 const all = Object.entries(scenes as unknown as Record<string, Scene>)
 
@@ -31,12 +31,16 @@ describe('scene2d', () => {
     const s = all[0][1]
     expect(tagsAt(s, 0).map((t) => t.text)).toEqual(['Cl₂: khí vàng lục'])
   })
-  it('kết xuất SVG cho cả 110 cảnh ở mọi giai đoạn', () => {
-    for (const [code, s] of all) for (const p of [0, 0.5, 1, 1.5, 2]) {
-      const markup = renderToStaticMarkup(createElement(SceneGraphic, { scene: s, code, progress: p, time: p, ariaLabel: `${code} — mô phỏng` }))
-      expect(markup, code).toContain('<svg')
-      expect(markup, code).toContain('viewBox="0 0 760 370"')
-      expect(markup, code).toContain('var(--text-2)')
+  it('kết xuất SVG (bộ vẽ mới src/scene/2d) cho cả 110 cảnh ở mọi mức tiến trình, có nhãn từng bình', () => {
+    for (const [code, s] of all) for (const p of [0, 0.25, 0.5, 0.75, 1]) {
+      const markup = renderToStaticMarkup(createElement(Scene2D, { itemId: code, progress: p, size: { width: 390, height: 300 }, reducedMotion: false }))
+      expect(markup, code).toContain('viewBox="0 0 760 500"')
+      expect(markup, code).toContain('class="sc2"')
+      for (let i = 0; i < vesselCount(s); i++) expect(markup, `${code} nhãn bình ${i}`).toContain(String(vesselLabel(s, i)).split(' ')[0])
     }
+  })
+  it('reducedMotion: lớp static; không có cảnh → null', () => {
+    expect(renderToStaticMarkup(createElement(Scene2D, { itemId: all[0][0], progress: 0.5, size: { width: 700, height: 340 }, reducedMotion: true }))).toContain('sc2 static')
+    expect(renderToStaticMarkup(createElement(Scene2D, { itemId: 'KHONG-CO', progress: 0, size: { width: 700, height: 340 }, reducedMotion: false }))).toBe('')
   })
 })

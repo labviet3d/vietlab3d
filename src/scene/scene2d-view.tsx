@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
-import { SceneGraphic } from './scene2d-draw'
-import { sceneMotionTime, tagsAt, vesselCount, vesselLabel } from './scene2d'
+import Scene2DSvg from './2d'
+import { tagsAt, vesselCount, vesselLabel } from './scene2d'
 import { canUse3D } from './capability'
 import { load3D } from './registry'
 import { SCENES_3D } from './scene3d-list'
@@ -28,7 +28,7 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   const pRef = useRef(0)
   pRef.current = p
   const clock = useRef(performance.now())
-  const [time, setTime] = useState(0)
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const last = scene ? scene.ph.length - 1 : 0
 
   useEffect(() => { // hoạt ảnh trang trí và tiến trình mô phỏng dùng cùng một nhịp
@@ -36,7 +36,6 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
     let raf = 0, prev = performance.now()
     const tick = (now: number) => {
       const dt = (now - prev) / 1000; prev = now
-      setTime(sceneMotionTime((now - clock.current) / 1000, window.matchMedia('(prefers-reduced-motion: reduce)').matches))
       setP((v) => {
         const n = Math.min(last, v + (dt * last) / SECONDS)
         if (n >= last) setPlaying(false)
@@ -55,8 +54,7 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
     <div className="scene2d" style={{ paddingBottom: '4rem' }}>
       {SCENES_3D.has(code) && <SafetyBand code={code} />}
       <div className="vessels">
-        {mode3d ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Scene3D itemId={code} progress={last ? Math.min(1, Math.max(0, p / last)) : 0} size={{ width: 700, height: 340 }} reducedMotion={false} /></Suspense> : <SceneGraphic scene={scene} code={code} progress={p} time={time}
-          ariaLabel={`${Array.from({ length: n }, (_, i) => vesselLabel(scene, i)).join('; ')} — ${STAGES[stage]}`} />}
+        {mode3d ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Scene3D itemId={code} progress={last ? Math.min(1, Math.max(0, p / last)) : 0} size={{ width: 700, height: 340 }} reducedMotion={false} /></Suspense> : <Scene2DSvg itemId={code} progress={last ? Math.min(1, Math.max(0, p / last)) : 0} size={{ width: 700, height: 340 }} reducedMotion={reduced} />}
       </div>
       <label className="timeline">Thời gian: <strong>{STAGES[stage]}</strong>
         <input type="range" min={0} max={last} step={0.01} value={p} onChange={(e) => { setPlaying(false); setP(e.currentTarget.valueAsNumber) }}
