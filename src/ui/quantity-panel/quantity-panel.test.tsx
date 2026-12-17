@@ -71,9 +71,10 @@ describe('withSubscripts', () => {
 })
 
 import { withName } from './index'
+import names from '../../data/substance-names.json'
 describe('withName', () => {
   it('kèm tên IUPAC của thẻ khi có, chỉ công thức khi không', () => {
-    expect(withName('CuSO4')).toBe('CuSO₄ (copper(II) sulfate)')
-    expect(withName('Zn')).toBe('Zn')
+    expect(withName('CuSO4', names)).toBe('CuSO₄ (copper(II) sulfate)')
+    expect(withName('Zn', names)).toBe('Zn')
   })
 })

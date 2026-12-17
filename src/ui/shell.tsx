@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import type { LibraryItem, ReactionInput } from '../contract'
+const ApparatusTab = lazy(() => import('./apparatus-tab').then((m) => ({ default: m.ApparatusTab })))
 const Bench = lazy(() => import('./bench').then((m) => ({ default: m.Bench })))
 import { ChatPanel } from './chat'
 import { LibraryTab } from './library-tab'
@@ -8,7 +9,6 @@ import { ProgressTab } from './progress-tab'
 import { CalcTab, PracticeTab } from './quiz'
 import { getLibraryItems } from './library-data'
 import { canUse3D } from '../scene/registry'
-import { ApparatusTab } from './apparatus-tab'
 import { Steps } from './steps'
 import { TeacherTab } from './teacher-tab'
 import { ThemeSwitch } from './kit/theme-switch'
@@ -92,7 +92,7 @@ export function Shell() {
         ))}
       </nav>
       <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="shell__main">
-        {tab === 1 ? <ApparatusTab />
+        {tab === 1 ? <Suspense fallback={<p role="status">Đang tải…</p>}><ApparatusTab /></Suspense>
           : tab === 2 ? <PracticeTab />
           : tab === 3 ? <CalcTab />
           : tab === 4 ? <ProgressTab />
