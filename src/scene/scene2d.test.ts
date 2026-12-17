@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
 import Scene2D from './2d'
+import { ApparatusDrawing } from './2d/apparatus'
 import { sceneMotionTime, stateAt, stateAtStage, tagsAt, vesselCount, vesselLabel } from './scene2d'
 
 const all = Object.entries(scenes as unknown as Record<string, Scene>)
@@ -44,6 +45,9 @@ describe('scene2d', () => {
     const m = renderToStaticMarkup(createElement(Scene2D, { itemId: 'DH10-016', progress: 1, state: st, size: { width: 390, height: 300 }, reducedMotion: true }))
     expect(m).toContain('pH ≈ 1.00')
     expect(m).toContain('pH ≈ 7.00')
+  })
+  it('ApparatusDrawing vẽ được mọi kiểu dụng cụ', () => {
+    for (const k of ['tube', 'beaker', 'flask', 'jar', 'cell', 'burner', 'lamp', 'tripod', 'rack', 'thermometer'] as const) expect(renderToStaticMarkup(createElement(ApparatusDrawing, { kind: k }))).toContain('<svg')
   })
   it('reducedMotion: lớp static; không có cảnh → null', () => {
     expect(renderToStaticMarkup(createElement(Scene2D, { itemId: all[0][0], progress: 0.5, size: { width: 700, height: 340 }, reducedMotion: true }))).toContain('sc2 static')
