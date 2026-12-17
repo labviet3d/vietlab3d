@@ -13,7 +13,7 @@ export const darken = (c: string, pct: number) => `color-mix(in srgb, ${c} ${100
 /** Màu dung dịch hiển thị: nhạt → pha với màu nước của chủ đề để nhìn thấy; có màu thì giữ. */
 export function liquidFill(c?: string) {
   if (!isHex(c)) return 'var(--sc-water)'
-  return isPale(c) ? `color-mix(in srgb, ${c} 30%, var(--sc-water))` : c
+  return isPale(c) ? `color-mix(in srgb, ${c} var(--sc-mix, 30%), var(--sc-water))` : c
 }
 export function solidFill(c?: string) {
   if (!isHex(c)) return 'var(--sc-pale-solid)'

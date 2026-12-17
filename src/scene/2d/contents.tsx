@@ -12,7 +12,7 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   const span = g.ib - g.it
   const hasLq = Boolean(str(s, 'lq')) && num(s, 'lv') > 0.005
   const surf = g.ib - clamp(num(s, 'lv'), 0, 1) * span
-  const l2h = str(s, 'l2') ? clamp(num(s, 'l2v'), 0, 1) * span : 0
+  const l2h = str(s, 'l2') && num(s, 'l2v') > 0.005 ? Math.max(30, clamp(num(s, 'l2v'), 0, 1) * span) : 0 // lớp trên luôn đủ dày để thấy
   const l2top = (hasLq ? surf : g.ib) - l2h
   const fill = liquidFill(str(s, 'lq'))
   const out: ReactNode[] = []
@@ -46,7 +46,7 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
     const top = hasLq ? surf : g.it, n = Math.ceil(bb * 18), travel = g.ib - top - 14
-    for (let i = 0; i < n; i++) out.push(<circle key={`b${i}`} className="a-rise" cx={(rnd(i + 40) - 0.5) * g.hw * 1.5} cy={g.ib - 10} r={4 + rnd(i + 7) * 4} fill={str(s, 'bc') ?? '#ffffff'} fillOpacity={0.9} stroke="var(--sc-ink)" strokeWidth={2} style={{ ['--rise' as string]: `${-travel}px`, ['--dur' as string]: `${2.2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }} />)
+    for (let i = 0; i < n; i++) out.push(<circle key={`b${i}`} className="a-rise" cx={(rnd(i + 40) - 0.5) * g.hw * 1.5} cy={g.ib - 10} r={4 + rnd(i + 7) * 4} fill={str(s, 'bc') ?? '#ffffff'} fillOpacity={0.22} stroke={str(s, 'bc') && !isPale(str(s, 'bc')) ? str(s, 'bc') : '#ffffff'} strokeWidth={3} style={{ ['--rise' as string]: `${-travel}px`, ['--dur' as string]: `${2.2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }} />)
   }
   if (num(s, 'gl') > 0.02) out.push(<circle key="gl" cx={0} cy={g.ib - 22} r={26 + num(s, 'gl') * 26} fill={str(s, 'glc') ?? 'var(--sc-hot)'} fillOpacity={0.45 * num(s, 'gl')} />)
   if (num(s, 'fs') > 0.02) for (let i = 0; i < 10; i++) out.push(<circle key={`fs${i}`} cx={(rnd(i + 60) - 0.5) * g.hw * 1.7} cy={(hasLq ? surf : g.it + 20) + 4 - rnd(i + 2) * 22 * num(s, 'fs')} r={6 + rnd(i) * 5} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={2} fillOpacity={0.9} />)
