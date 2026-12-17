@@ -28,7 +28,7 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
     out.push(<path key="lqedge" d={`M${-g.hw} ${surf} H${g.hw}`} className="sc-stroke" strokeWidth={4} />)
     out.push(<path key="surf" d={`M${-g.hw} ${surf} q${g.hw / 2} -4 ${g.hw} 0 t${g.hw} 0`} className="sc-stroke" fill="none" strokeWidth={SW} strokeOpacity={0.7} />)
     if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75)} />)
-    if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 26); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.6, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<polygon key={`ts${i}`} points={`${cx},${cy - 4.5} ${cx + 4.5},${cy} ${cx},${cy + 4.5} ${cx - 4.5},${cy}`} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={1.8} />) }
+    if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 26); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.6, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<polygon key={`ts${i}`} points={`${cx},${cy - 6} ${cx + 6},${cy} ${cx},${cy + 6} ${cx - 6},${cy}`} fill="var(--sc-ink)" fillOpacity={0.8} stroke="var(--sc-ink)" strokeWidth={1.8} />) }
   }
   if (l2h > 2) {
     out.push(<rect key="l2" x={-g.w} y={l2top} width={g.w * 2} height={l2h} fill={isPale(str(s, 'l2')) ? darken(liquidFill(str(s, 'l2')), 28) : liquidFill(str(s, 'l2'))} />)
@@ -38,10 +38,10 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   // kết tủa: đống ở đáy + hạt đang lắng
   const pa = clamp(num(s, 'pa'), 0, 1)
   if (pa > 0.01) {
-    const pf = isPale(str(s, 'pc')) ? darken(solidFill(str(s, 'pc')), 35) : solidFill(str(s, 'pc')), ph = 8 + pa * 46
+    const pf = isPale(str(s, 'pc')) ? darken(solidFill(str(s, 'pc')), 62) : darken(solidFill(str(s, 'pc')), 25), ph = 8 + pa * 46
     out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeWidth={SW} />)
     if (isPale(str(s, 'pc'))) out.push(<path key="preh" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={`url(#${pat}d)`} />)
-    if (hasLq) for (let i = 0; i < 5; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.4, cy = surf + 12; out.push(<polygon key={`pd${i}`} className="a-fall" points={`${cx},${cy - 5.5} ${cx + 5.5},${cy} ${cx},${cy + 5.5} ${cx - 5.5},${cy}`} fill={pf} stroke="var(--sc-ink)" strokeWidth={1.8} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.9}s`, ['--dur' as string]: '4.5s' }} />) }
+    if (hasLq) for (let i = 0; i < 5; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.4, cy = surf + 12; out.push(<polygon key={`pd${i}`} className="a-fall" points={`${cx},${cy - 7} ${cx + 7},${cy} ${cx},${cy + 7} ${cx - 7},${cy}`} fill={pf} stroke="var(--sc-ink)" strokeWidth={1.8} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.9}s`, ['--dur' as string]: '4.5s' }} />) }
   }
   out.push(...solids(s, g, surf, hasLq, pat))
   const bb = clamp(num(s, 'bb'), 0, 1)
@@ -51,7 +51,8 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   }
   if (num(s, 'gl') > 0.02) out.push(<circle key="gl" cx={0} cy={g.ib - 22} r={26 + num(s, 'gl') * 26} fill={str(s, 'glc') ?? 'var(--sc-hot)'} fillOpacity={0.45 * num(s, 'gl')} />)
   if (num(s, 'fs') > 0.02) for (let i = 0; i < 10; i++) out.push(<circle key={`fs${i}`} cx={(rnd(i + 60) - 0.5) * g.hw * 1.7} cy={(hasLq ? surf : g.it + 20) + 4 - rnd(i + 2) * 22 * num(s, 'fs')} r={6 + rnd(i) * 5} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={2} fillOpacity={0.9} />)
-  if (num(s, 'mir') > 0.02) out.push(<g key="mir" fill="none" strokeLinecap="round" opacity={clamp(num(s, 'mir') + 0.25, 0.4, 1)}><path d={`M${-g.hw + 4} ${g.ib - 110} V${g.ib - 10} M${g.hw - 4} ${g.ib - 110} V${g.ib - 10}`} stroke="var(--sc-ink)" strokeWidth={13} /><path d={`M${-g.hw + 4} ${g.ib - 110} V${g.ib - 10} M${g.hw - 4} ${g.ib - 110} V${g.ib - 10}`} stroke="#eef2f6" strokeWidth={7} /><path d={`M${-g.hw + 2} ${g.ib - 95} v20 M${g.hw - 6} ${g.ib - 95} v20`} stroke="#ffffff" strokeWidth={2.5} /></g>)
+  if (num(s, 'mir') > 0.02) { const r = g.hw - 5, y0 = g.ib - 120, d = g.kind === 'tube' ? `M${-r} ${y0} V${g.ib - 38} A${r} ${r} 0 0 0 ${r} ${g.ib - 38} V${y0}` : `M${-r} ${y0} V${g.ib - 12} H${r} V${y0}`
+    out.push(<g key="mir" fill="none" strokeLinecap="round" opacity={clamp(num(s, 'mir') + 0.25, 0.4, 1)}><path d={d} stroke="var(--sc-ink)" strokeWidth={12} /><path d={d} stroke="#eef2f6" strokeWidth={7} strokeDasharray="22 7" /></g>) }
   if (num(s, 'et') > 0.02) out.push(<path key="et" d={`M${-g.hw + 4} ${g.it + 40} l9 4 M${g.hw - 4} ${g.it + 54} l-9 4 M${-g.hw + 4} ${g.it + 80} l9 4`} className="sc-stroke" strokeWidth={2} strokeOpacity={num(s, 'et')} />)
   return <g clipPath={`url(#${id})`}>{out}</g>
 }

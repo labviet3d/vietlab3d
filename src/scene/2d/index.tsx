@@ -62,12 +62,12 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const solo = n === 1 ? tags.filter((t) => !/^(?:Ống|Cốc|Bình)\s*\d/.test(t)).slice(0, 1) : [] // một bình: ghi hiện tượng đang diễn ra ngay trong khung
   const rcols = scene.rc ?? ['#5b7fd6', '#9aa4ad', '#2e9d62']
   const legend = (i: number) => (vesselKind(scene, i) === 'reactor' ? (scene.rl ?? []).flatMap((l, j) => (l ? [`●${j} ${l}`] : [])) : [])
-  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.64))), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...legend(i), ...turbid(i), ...perVessel(i).flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3), ...(i === 0 ? solo.flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3) : [])])
+  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.64))), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...legend(i), ...turbid(i).filter((w) => !tags.some((t) => t.toLowerCase().includes(w))), ...perVessel(i).flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3), ...(i === 0 ? solo.flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3) : [])])
   const VH = Math.max(500, Math.ceil(BENCH + font * 1.15 * Math.max(...capLines.map((l) => l.length)) + font + 30)) // chiều cao nới theo số dòng nhãn
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? 200 : conduct ? 215 : scene.pin ? 190 : 292 // tủ hút chiếm dải trên cùng
+    const room = scene.hood ? 200 : conduct ? 215 : scene.pin ? 190 : heated ? 255 : 292 // tủ hút chiếm dải trên cùng
     const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     const lines = capLines[i]
