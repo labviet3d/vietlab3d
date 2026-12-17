@@ -18,7 +18,13 @@ Kiểm: tsc sạch; 293 test đạt (test mới dựng 110 cảnh × 5 mức); b
 | burner | 3 | trạng thái cuối không lửa (đúng dữ liệu) |
 
 ## Trước/sau (main cũ canvas vs mới), 390 px và ~1100 px, sáng/tối: `truoc-sau-390.jpg`, `truoc-sau-1100.jpg` (4 thẻ). Bản cũ nhỏ, chữ ~8 px; bản mới vật lớn gấp ~2.
-## Chấm khó tính (subagent độc lập, MÔ PHỎNG AI, không phải người dùng thật)
-Vòng 1: 6 lỗi cao (nước nhạt chìm nền, Zn+CuSO4, rắn trắng, chữ bóng đèn 8 px, khí nhạt, chỉ dựa màu) → sửa 1–5. Vòng 2 (thấy 64/110 cảnh do ảnh bị cắt, sau đó chụp lại đủ): còn khí không màu chỉ là hạt chấm, nhãn 3 ống ~14 px, tủ hút đè bọt, chỉ dựa vào màu (DH11-001/003/004/005 — cần chú giải ở dữ liệu/UI), đèn cồn nhỏ. Chưa chạy vòng 3 sau các sửa cuối.
+## Chấm khó tính — subagent độc lập, MÔ PHỎNG AI (không phải người dùng thật); cả 3 vòng do chính coder-2 chạy (ngữ cảnh mới, chỉ đưa ảnh + vai)
+- Vòng 1: xem ảnh 390 px sáng/tối của 4 thẻ + lưới 5 tấm (thực tế chỉ ~64/110 cảnh do ảnh bị cắt). 6 lỗi cao → sửa 5 (nước nhạt, rắn trắng, khí nhạt, chữ bóng đèn, nhãn).
+- Vòng 2: 5 thẻ sáng/tối + lưới (vẫn ~64/110, lưới lỗi). Sau đó tôi chụp lại đủ 110 cảnh và tự xem. Sửa: khối rắn/bột, nhãn có nền, chú giải reactor.
+- Vòng 3: 6 thẻ tối 390 + lưới 8 tấm; người chấm ghép được ~95/110 cảnh, không thấy từ DH11-012 trở đi; không mở r4 và ảnh 1280. Lỗi còn lại (KHÔNG giấu):
+  - cao: khí/dung dịch/rắn không màu vẫn khó nhận (HH10-HAL-003..006/008, HH11-NS-008/009, HC-016/018/020); chú giải reactor nhỏ (đã tăng cỡ sau vòng này, chưa chấm lại); chỉ dựa vào màu (DH11-004/005/007/008 — coder-1 đã thêm chú giải dưới hình, chưa trong khung); nhãn 3 ống ~13–15 px ở 390.
+  - trung bình: tủ hút chiếm ~1/5 khung; hai bóng khí trắng không chú thích; kết tủa luôn là "gò xám" cho mọi chất; cảnh "sơ đồ" vẽ như thật.
+  - thấp: giá đỡ đen tranh chú ý với chất; nhiều cảnh cùng khuôn.
+Lưới có hàng cao thay đổi nên cắt ngang ô; vòng sau cần chụp từng ô.
 ## Chưa làm
-Chỉnh tay 20–30 cảnh mức 1; chữ nhãn 3 ống; bọt trong tủ hút; chú giải màu; kiểm trước/sau 1280 px thật (dùng 1100); `?3d=1` hiện dòng "Máy không hỗ trợ 3D" ở UI (coder-1).
+Chỉnh tay đủ 20–30 cảnh mức 1 (đã xem riêng DH10-005/014/015, DH11-004/018/019, DH12-015); kết tủa theo màu từng chất; hai bóng khí trắng; ảnh trước/sau 1280 thật (chỉ có "sau"); chấm vòng 4 không làm (quá 3 vòng theo brief).
