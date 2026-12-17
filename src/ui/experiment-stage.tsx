@@ -14,6 +14,13 @@ const Scene3D = lazy<SceneComponent>(load3D)
 const SECONDS = 12 // thời gian chạy hết một lượt (hoạt ảnh, không phải thời gian thật)
 const RATIO = 340 / 760 // khung cảnh 2D hiện tại (W×H)
 
+/** Khối an toàn dùng cho MỌI bước: mức >=2 là dải cảnh báo đúng mức; mức 1 là nhãn xanh dịu (không phải cảnh báo). */
+export function SafetyBlock({ level }: { level: 1 | 2 | 3 | 4 }) {
+  if (level >= 2) return <SafetyBanner level={level} title={`Cảnh báo an toàn · ${LEVELS[level].name}`}>{safetyLine(level)}</SafetyBanner>
+  return <div className="xstage__safe"><strong><Icon name="hoanthanh" size={18} /> Mức 1 · An toàn minh họa.</strong> Chỉ làm thật ở trường khi có giáo viên hướng dẫn.
+    <details className="xstage__why3d"><summary>Vì sao?</summary>Mức này do tác giả đề xuất, chờ giáo viên duyệt.</details></div>
+}
+
 export const safetyLine = (level: number) =>
   level >= 3 ? 'CHỈ MÔ PHỎNG: không thử ngoài đời.' : 'Chỉ xem qua mô phỏng, không thử ngoài đời; làm thật chỉ khi có giáo viên giám sát.'
 
@@ -67,9 +74,7 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
 
   return (
     <section className="xstage" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
-      <SafetyBanner level={item.level} title={`Cảnh báo an toàn · ${LEVELS[item.level].name}`}>{safetyLine(item.level)}</SafetyBanner>
-      {item.level === 1 && <p className="xstage__safe"><strong><Icon name="hoanthanh" size={18} /> Mức 1 · An toàn minh họa.</strong> Chỉ làm thật ở trường khi có giáo viên hướng dẫn.
-        <details className="xstage__why3d"><summary>Vì sao?</summary>Mức này do tác giả đề xuất, chờ giáo viên duyệt.</details></p>}
+      <SafetyBlock level={item.level} />
       <div className="xstage__modes" role="group" aria-label="Kiểu xem cảnh">
         <button type="button" aria-pressed={mode === '2d'} onClick={() => { setMode('2d'); setLoading(true) }}>Xem 2D</button>
         <button type="button" aria-pressed={mode === '3d'} disabled={!entry.has3D || !can3d} aria-describedby={tip3d ? 'xstage-no3d' : undefined}

@@ -43,3 +43,13 @@ describe('không dùng emoji làm biểu tượng', () => {
     }
   })
 })
+
+describe('mức an toàn hiện ở bước Dự đoán (không chỉ ở Quan sát)', () => {
+  it('110 thẻ: mức >=2 có đúng một dải cảnh báo, mức 1 có nhãn xanh', () => {
+    for (const it of getLibraryItems()) {
+      const html = renderToStaticMarkup(<Steps item={it} />)
+      if (it.level >= 2) expect((html.match(/class="kit-safety"/g) ?? []).length, it.code).toBe(1)
+      else expect(html, it.code).toContain('xstage__safe')
+    }
+  })
+})

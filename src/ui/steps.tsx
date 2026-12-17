@@ -6,7 +6,7 @@ import { adjustables, amountSupport, computeWith } from '../core/amounts'
 import { docOf, loadDocs } from '../data/docs'
 import { gradeLib, LEVELS, phenChoices, questions } from '../core/library'
 import type { LibQuestion } from '../core/library'
-import { ExperimentStage } from './experiment-stage'
+import { ExperimentStage, SafetyBlock } from './experiment-stage'
 import { getLibraryItems } from './library-data'
 import { QuantityPanel } from './quantity-panel'
 import { addRecord } from './progress'
@@ -39,6 +39,7 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
   const reachable = (i: number) => i === 0 || locked
 
   if (docs !== 'ready') return <section className="exp" aria-label={`Thí nghiệm: ${item.name}`}>
+    <SafetyBlock level={item.level} />
     {docs === 'loading' ? <p role="status">Đang tải hồ sơ thí nghiệm…</p> : <p role="alert">Chưa tải được hồ sơ. <button type="button" onClick={() => {
       setDocs('loading'); loadDocs().then(() => setDocs('ready')).catch(() => setDocs('error'))
     }}>Thử lại</button></p>}
@@ -49,7 +50,7 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
       <h2>{item.name}</h2>
       <Worksheet item={item} />
       <p className="muted">Lớp {item.grade} · {item.lesson}</p>
-      {item.level >= 3 && step !== 1 && <p className="note" role="note"><strong>CHỈ MÔ PHỎNG:</strong> không làm thí nghiệm này ngoài đời thật.</p>}
+      {step !== 1 && <SafetyBlock level={item.level} />}
       <p className="exp__progress no-print" aria-live="polite">Bước {step + 1}/{STEPS.length}: <strong>{STEPS[step]}</strong></p>
       <div className="exp__dots no-print" aria-hidden="true">{STEPS.map((n, i) => <span key={n} data-done={i < step} data-now={i === step} />)}</div>
       <ol className="stepper no-print">
@@ -79,7 +80,7 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
       {step === 4 && <Apply item={item} onClose={onClose} />}
       <nav className="exp__nav no-print" aria-label="Chuyển bước">
         <button type="button" className="btn-secondary" disabled={step === 0} onClick={() => setStep(step - 1)}>← Bước trước</button>
-        {step < STEPS.length - 1 && <button type="button" className="btn-primary" disabled={!reachable(step + 1)} onClick={() => setStep(step + 1)}>Tiếp: {STEPS[step + 1]} →</button>}
+        {step < STEPS.length - 1 && <button type="button" className={step === 1 || !reachable(step + 1) ? 'btn-secondary' : 'btn-primary'} disabled={!reachable(step + 1)} onClick={() => setStep(step + 1)}>Tiếp: {STEPS[step + 1]} →</button>}
       </nav>
       {step === STEPS.length - 1 && <p className="no-print exp__print"><button type="button" className="btn-secondary" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button></p>}
     </section>
@@ -151,31 +152,32 @@ function Apply({ item, onClose }: { item: LibraryItem; onClose?: () => void }) {
     const po = phenChoices(item, LIB)
     return { ...q, options: po.map((o, i) => ({ id: `o${i}`, text: o.text })), answer: `o${po.findIndex((o) => o.ok)}` }
   }), [item])
+  const [vals, setVals] = useState<Record<string, string>>({})
   const [scores, setScores] = useState<Record<string, 0 | 1>>({})
   const done = Object.keys(scores).length === qs.length
   const right = Object.values(scores).filter((x) => x === 1).length
+  const pending = qs.filter((q) => scores[q.id] === undefined && (vals[q.id] ?? '') !== '')
+  const checkAll = () => setScores((o) => ({ ...o, ...Object.fromEntries(pending.map((q) => [q.id, gradeLib(q, vals[q.id])])) }))
   return <div>
-    {qs.map((q) => <LibQ key={q.id} q={q} onScore={(s) => setScores((o) => ({ ...o, [q.id]: s }))} />)}
-    <div className="exp__summary" role="status">{done ? <p><strong>Em làm đúng {right}/{qs.length} câu.</strong></p> : <p>Đã trả lời {Object.keys(scores).length}/{qs.length} câu.</p>}</div>
+    {qs.map((q) => <LibQ key={q.id} q={q} v={vals[q.id] ?? ''} score={scores[q.id] ?? null} onChange={(v) => setVals((o) => ({ ...o, [q.id]: v }))} />)}
+    <div className="exp__summary" role="status">{done ? <p><strong>Em làm đúng {right}/{qs.length} câu.</strong></p> : <p>Chọn đáp án cho từng câu rồi bấm “Kiểm tra”. Đã chọn {Object.values(vals).filter(Boolean).length}/{qs.length}; đã kiểm tra {Object.keys(scores).length}/{qs.length}.</p>}</div>
     <div className="exp__nav no-print">
       <button type="button" className="btn-secondary" onClick={onClose}>Về thư viện</button>
-      <button type="button" className="btn-primary" disabled={!done} onClick={() => { void addRecord({ type: 'practice', code: item.code, name: item.name, score: right, total: qs.length, ts: Date.now() }); onClose?.() }}>Hoàn thành</button>
+      {done
+        ? <button type="button" className="btn-primary" onClick={() => { void addRecord({ type: 'practice', code: item.code, name: item.name, score: right, total: qs.length, ts: Date.now() }); onClose?.() }}>Hoàn thành</button>
+        : <button type="button" className="btn-primary" disabled={pending.length === 0} onClick={checkAll}>Kiểm tra {pending.length > 1 ? `${pending.length} câu đã chọn` : 'câu đã chọn'}</button>}
     </div>
   </div>
 }
 
-function LibQ({ q, onScore }: { q: LibQuestion; onScore: (s: 0 | 1) => void }) {
-  const [v, setV] = useState('')
-  const [score, setScore] = useState<0 | 1 | null>(null)
+function LibQ({ q, v, score, onChange }: { q: LibQuestion; v: string; score: 0 | 1 | null; onChange: (v: string) => void }) {
   return (
     <div className="q">
       {q.html ? <p dangerouslySetInnerHTML={{ __html: q.prompt }} /> : <p>{q.prompt}</p>}
       {q.type === 'mcq'
-        ? q.options!.map((o) => <label key={o.id} className="opt"><input type="radio" name={q.id} disabled={score !== null} checked={v === o.id} onChange={() => setV(o.id)} /> {o.text}</label>)
-        : <input type="text" inputMode="numeric" aria-label="Đáp số" disabled={score !== null} value={v} onChange={(e) => setV(e.currentTarget.value)} />}
-      {score === null
-        ? <button type="button" disabled={v === ''} className="btn-primary" onClick={() => { const s = gradeLib(q, v); setScore(s); onScore(s) }}>Kiểm tra</button>
-        : <div className="res" role="status"><p className={score ? 'ok' : 'bad'}>{score ? 'Đúng' : 'Chưa đúng'}</p>{!score && <p><strong>Đáp án đúng:</strong> {q.type === 'mcq' ? q.options!.find((o) => o.id === String(q.answer))?.text : String(q.answer)}</p>}<p>{q.explain}</p></div>}
+        ? q.options!.map((o) => <label key={o.id} className="opt"><input type="radio" name={q.id} disabled={score !== null} checked={v === o.id} onChange={() => onChange(o.id)} /> {o.text}</label>)
+        : <input type="text" inputMode="numeric" aria-label="Đáp số" disabled={score !== null} value={v} onChange={(e) => onChange(e.currentTarget.value)} />}
+      {score !== null && <div className="res" role="status"><p className={score ? 'ok' : 'bad'}>{score ? 'Đúng' : 'Chưa đúng'}</p>{!score && <p><strong>Đáp án đúng:</strong> {q.type === 'mcq' ? q.options!.find((o) => o.id === String(q.answer))?.text : String(q.answer)}</p>}<p>{q.explain}</p></div>}
     </div>
   )
 }
