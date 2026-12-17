@@ -1,5 +1,5 @@
-# coder-1 · S3.18–S3.25 (nhánh coder-1/amounts-3, từ coder-1/amounts-2; origin/main f25572f đã có #25) · 2026-12-17
-Commit code: 2a03cf8 (+ báo cáo). Chưa push/PR. Mục cũ nén; chi tiết trong lịch sử git.
+# coder-1 · S3.18–S3.28 · 2026-12-17
+Nhánh hiện tại coder-1/thresholds; các mục cũ nén, chi tiết ở lịch sử git. Chưa push/PR.
 - S3.18: scripts/review-sheet.cjs gen|apply (phiếu duyệt NHÓM CHẤT 110 mục, BOM, mơ hồ xếp đầu; apply chỉ chạy tay, cần tên+ngày, KHÔNG lưu tên vào repo). Hiện 110/110 vẫn groupReviewed:false.
 - S3.19/S3.20: JS 1,73 MB do three+fiber+react-dom ≈45%, library.json ≈18%. Tách doc: library-lite.json + library-docs.json (tải trễ), src/data/docs.ts (loadDocs/getDoc/docSync/docOf), chat askAsync (src/chat/lazy.ts) kết quả = ask (10/73 đúng, 0 sai). UI chưa chuyển nên bản dựng thật chưa giảm.
 - S3.20b size-guard: `initial` (JS tải ban đầu, chưa bật CI, selftest 6/6); allowlist reports/design.md + design-2d.md (selftest 9/9).
@@ -28,5 +28,10 @@ tsc --noEmit 0 dòng lỗi; npm test 33 file, 232/232; vite build đạt; size-g
 ## Chưa kiểm chứng
 Khoảng/mặc định do coder đặt, hằng số chưa đối chiếu SGK, mọi mô hình định tính/1 bước (bỏ hoạt độ), chưa giáo viên duyệt (lời chủ dự án chưa có văn bản); chưa thử cảnh 2D/3D thật; amounts.ts chưa được UI import.
 
-## S3.27 Bản nháp bước CI "initial" (nhánh coder-1/ci-initial-draft, từ origin/main 91114a8)
-.github/workflows-draft/ci-initial.patch (git apply --check đạt) + README.md: thêm vào job verify bước `scripts/ci-size-guard.sh initial` với MAX_INITIAL_JS_BYTES lấy từ biến Actions `vars.MAX_INITIAL_JS_BYTES`; chưa đặt/trống → chỉ IN số đo (đã thử: 719.195 B, đạt), đặt 700000 → lỗi (đã thử). Kèm bước check-no-full-library.sh dạng chú thích (script ở coder-1/lite-only). KHÔNG bật (GitHub chỉ chạy .github/workflows/); ngưỡng tổng 2.097.152 và bước dist không đổi; đặt biến là cài đặt GitHub do chủ dự án làm. Bật = `git apply` patch + đặt biến.
+## S3.28 Ngưỡng JS (nhánh coder-1/thresholds, từ origin/main ed9d621)
+- Chủ dự án duyệt (số do research đề xuất, CHƯA đo máy yếu): tải ban đầu ≤ 1.100.000 B (viết cứng MAX_INITIAL_JS_BYTES='1100000' trong .github/workflows/ci.yml, không dùng biến Actions) và tổng ≤ 2.500.000 B (scripts/ci-size-guard.sh, trước 2.097.152; tổng tính cả chunk lazy). Bản nháp workflows-draft đã áp rồi xóa.
+- Bước check-no-full-library.sh (đưa từ coder-1/lite-only cùng selftest) ở CI với continue-on-error: true (CHƯA CHẶN): trên main nó báo KHÔNG đạt (entry chứa 25/25 dấu hiệu) vì 4 importer UI/scene; bỏ continue-on-error khi giao diện đã đổi. Không làm đỏ CI.
+- ci-size-guard.sh dist nay nhận DIST_DIR (để thử); selftest 10/10 (thêm: tổng đúng 2.500.000 đạt, 2.500.001 lỗi, MAX_JS_BYTES ghi đè, thiếu dist); selftest repo 9/9; check-no-full-library selftest 5/5.
+- Số thật ở nhánh: tsc 0 dòng lỗi (một lần đọc đầu in 5 dòng, hai lần chạy lại 0, không tái hiện); npm test 33 file, 232/232; vite build đạt; dist tổng 1.739.118 B (≤ 2.500.000); initial 719.195 B (≤ 1.100.000); repo đạt.
+## Chưa kiểm chứng
+Ngưỡng chưa đo máy yếu/mạng trường; chưa chạy workflow trên GitHub (YAML chỉ parse bằng python yaml); bước check-no-full-library đang báo lỗi có chủ đích.
