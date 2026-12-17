@@ -94,6 +94,9 @@ export function LibraryTab({ onOpen, onOpenBench }: { onOpen: (item: LibraryItem
             <option value="">Tất cả loại</option>{Object.entries(KIND_VI).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         </div>
       </details>
+      <KitButton className="library-safe-filter" aria-pressed={f.level === 1}
+        aria-label="Lọc thí nghiệm mức 1, An toàn minh họa"
+        onPress={() => set({ level: f.level === 1 ? undefined : 1 })}>Mức 1 · An toàn minh họa</KitButton>
       {hasFilters && <KitButton className="library-reset" onPress={reset}>Xóa bộ lọc</KitButton>}
     </section>
 

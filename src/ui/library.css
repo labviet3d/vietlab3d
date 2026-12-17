@@ -8,7 +8,7 @@
 .narr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); margin: 0 0 var(--s4); color: var(--text-2); }
 .narr p { margin: 0; }
 .narr__toggle { min-height: 44px; flex: 0 0 auto; white-space: nowrap; }
-.library-filters { display: grid; grid-template-columns: minmax(14rem, 2fr) minmax(17rem, 1.5fr) auto; align-items: end; gap: var(--s2); margin: 0 0 var(--s5); }
+.library-filters { display: grid; grid-template-columns: minmax(14rem, 2fr) minmax(17rem, 1.5fr) auto auto; align-items: end; gap: var(--s2); margin: 0 0 var(--s5); }
 .library-filters label { display: grid; gap: var(--s1); min-width: 0; color: var(--text-2); font-size: .85rem; font-weight: 600; }
 .library-filters input, .library-filters select { box-sizing: border-box; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: var(--r1); padding: 0 var(--s2); background: var(--surface); color: var(--text); font: inherit; }
 .library-filters input:focus-visible, .library-filters select:focus-visible, .curriculum-filter summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -16,6 +16,8 @@
 .library-advanced > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent); font-weight: 600; }
 .library-advanced__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); padding: var(--s2) 0; }
 .library-reset { min-height: 44px; }
+.library-safe-filter { min-height: 44px; }
+.library-safe-filter[aria-pressed='true'] { border-color: var(--g-huuco); box-shadow: inset 0 0 0 1px var(--g-huuco); font-weight: 700; }
 .library-section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s2); }
 .library-section-heading h3 { margin: 0; font: 700 1.2rem/1.3 var(--font-head); }
 .library-section-heading > p { margin: 0; color: var(--text-2); font-size: .9rem; }
@@ -68,8 +70,7 @@
   .library-search { grid-column: auto; }
   .narr { flex-wrap: wrap; }
   .narr p { min-width: 0; }
-  .groups { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--s1); scrollbar-width: thin; }
-  .groups .kit-button { flex: 0 0 auto; }
+  .groups { flex-wrap: wrap; overflow: visible; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .experiment-card .kit-card { padding: var(--s3); }
 }
