@@ -17,8 +17,8 @@ export function Reactor({ s, g, colors, fs }: { s: Phase; g: Geo; colors: string
       {num(s, 'gl') > 0.02 && <rect x={-160} y={-165} width={320} height={160} fill="var(--sc-hot)" fillOpacity={0.25 * num(s, 'gl')} />}
       {groups}
       <g className="sc-stroke" strokeWidth={9} fill="none"><path d="M-165 -120 H-205 M165 -50 H205" /></g>
-      <text x={-185} y={-142} textAnchor="middle" fontSize={fs} fontWeight={700}>vào</text>
-      <text x={185} y={-72} textAnchor="middle" fontSize={fs} fontWeight={700}>ra</text>
+      <text x={-172} y={-120 + fs + 8} textAnchor="end" fontSize={fs} fontWeight={700}>vào</text>
+      <text x={172} y={-50 - 14} textAnchor="start" fontSize={fs} fontWeight={700}>ra</text>
     </g>
   )
 }
@@ -36,8 +36,8 @@ export function CellParts({ s, g, u }: { s: Phase; g: Geo; u: number }) {
       {e && bubbles(num(s, 'b1'), 78, str(s, 'b1c') ?? '#ffffff')}
       {e && bubbles(num(s, 'b2'), -78, str(s, 'b2c') ?? '#ffffff')}
       {num(s, 'mb') > 0.5 && <path d="M0 -168 V-6" className="sc-stroke" strokeWidth={4} strokeDasharray="10 8" />}
-      <g className="sc-stroke" fill="none" strokeWidth={3}><path d="M-78 -210 V-258 H-52 M78 -210 V-258 H52" /><rect x={-u * 1.7} y={-278 - u * 0.5} width={u * 3.4} height={u * 1.25} rx={6} fill="var(--sc-glass)" /></g>
-      <text x={0} y={-258 + u * 0.2} textAnchor="middle" fontSize={u} fontWeight={700}>Nguồn</text>
+      <g className="sc-stroke" fill="none" strokeWidth={3}><path d={`M-78 -210 V${-278 - u * 0.5 + u * 0.625} H${-u * 1.7} M78 -210 V${-278 - u * 0.5 + u * 0.625} H${u * 1.7}`} /><rect x={-u * 1.7} y={-278 - u * 0.5} width={u * 3.4} height={u * 1.25} rx={6} fill="var(--sc-glass)" /></g>
+      <text x={0} y={-278 - u * 0.5 + u * 0.625 + u * 0.35} textAnchor="middle" fontSize={u} fontWeight={700}>Nguồn</text>
       <text x={-78} y={-218} textAnchor="middle" fontSize={26} fontWeight={700}>−</text>
       <text x={78} y={-218} textAnchor="middle" fontSize={26} fontWeight={700}>+</text>
     </g>
