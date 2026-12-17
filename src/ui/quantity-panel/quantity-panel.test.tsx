@@ -46,10 +46,12 @@ describe('QuantityPanel', () => {
     expect(html).not.toContain('type="range"')
   })
 
-  it('shows controls only for the eight level-one cards supported by the deterministic core', () => {
+  it('shows controls only for the eighteen level-one (SAFE_DEMO) cards supported by the deterministic core', () => {
     const items = libraryLite as unknown as LibraryItem[]
     const supported = items.filter((item) => amountSupport(item).supported).map((item) => item.code).sort()
-    expect(supported).toEqual(['DH10-005', 'DH10-010', 'DH10-014', 'DH10-015', 'DH11-018', 'DH11-019', 'DH12-015', 'DH12-018'].sort())
+    const levelOne = items.filter((item) => item.level === 1 && item.label === 'SAFE_DEMO').map((item) => item.code).sort()
+    expect(levelOne).toHaveLength(18)
+    expect(supported).toEqual(levelOne) // đúng 18 thẻ mức 1; mọi thẻ mức ≥2 khóa
     for (const item of items) {
       const support = amountSupport(item), parameters = adjustables(item), output = computeWith(item)
       const html = renderToStaticMarkup(<QuantityPanel supported={support.supported} reason={support.reason}
