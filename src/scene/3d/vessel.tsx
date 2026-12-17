@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react'
 import { BackSide, Color, MeshStandardMaterial, Object3D } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../contract'
+import { Thermometer } from './effects/thermometer'
 import { fill, num, readable, str } from './util'
 import { SPEC } from './vessels'
 
@@ -110,7 +111,7 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
       glow2.current.position.set(0, BOTTOM + 0.12, 0); glow2.current.scale.setScalar(0.22 + 0.2 * gl)
       glow2Mat.current.color.set(str(s, 'glc') ?? '#ff6a1a'); glow2Mat.current.opacity = 0.55 * gl
     }
-    const st = Math.min(1, num(s, 'st')), gz = Math.min(1, num(s, 'gz')), pf = Math.max(st, gz), pm = puffs.current // hơi nước (st, trắng) hoặc khí (gz, xám xanh) bay lên khỏi miệng
+    const st = Math.min(1, num(s, 'st')), gz = Math.min(1, num(s, 'gz')), sm = Math.min(1, num(s, 'sm')), pf = Math.max(st, gz, sm), pm = puffs.current // hơi nước (st, trắng) hoặc khí (gz, xám xanh) bay lên khỏi miệng
     if (pm) {
       pm.count = pf > 0.02 ? Math.max(8, Math.ceil(pf * MAX_PUFFS)) : 0
       for (let k = 0; k < pm.count; k++) {
@@ -119,10 +120,10 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
         dummy.scale.setScalar(0.09 + f * 0.14); dummy.updateMatrix(); pm.setMatrixAt(k, dummy.matrix)
       }
       if (pm.count > 0) pm.instanceMatrix.needsUpdate = true
-      if (puffMat.current) { puffMat.current.color.set(st >= gz ? '#ffffff' : '#6f808f'); puffMat.current.opacity = 0.3 + 0.35 * pf }
+      if (puffMat.current) { puffMat.current.color.set(sm >= Math.max(st, gz) ? readable(str(s, 'smc') ?? '#dddddd', 0.82) : st >= gz ? '#ffffff' : '#6f808f'); puffMat.current.opacity = 0.3 + 0.35 * pf }
     }
     const lamp = Math.min(1, num(s, 'lamp')), ht = Math.min(1, num(s, 'ht'))
-    rise.current += ((kind === 'tube' ? lamp * 0.4 : 0) - rise.current) * (frozen ? 1 : 1 - Math.exp(-6 * delta)) // ống nghiệm nâng lên khi hơ lửa
+    rise.current += (lamp * (kind === 'tube' ? 0.4 : 0.45) - rise.current) * (frozen ? 1 : 1 - Math.exp(-6 * delta)) // bình nâng lên khi hơ (ống nghiệm lên kẹp, cốc lên kiềng)
     if (lift.current) lift.current.position.y = rise.current
     if (lampBody.current) lampBody.current.visible = lamp > 0.02 // đèn chỉ đưa vào khi hơ (không đè lên đáy ống)
     if (flame.current && flameMat.current) {
@@ -146,8 +147,14 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
           <meshBasicMaterial ref={flameMat} color="#ff9d2e" transparent opacity={0.8} depthWrite={false} />
         </mesh>
       </group>
-      {hasLamp && kind === 'tube' && (
+      {hasLamp && (
         <group ref={lampBody} visible={false}>
+          {kind === 'beaker' && ( // kiềng ba chân + lưới amiăng đỡ cốc phía trên đèn
+            <group>
+              {[0, 2.094, 4.189].map((a) => <mesh key={a} position={[Math.cos(a) * 0.5, 0.25, Math.sin(a) * 0.5]}><cylinderGeometry args={[0.02, 0.02, 0.5, 8]} /><meshStandardMaterial color="#4b5258" metalness={0.4} /></mesh>)}
+              <mesh position={[0, 0.5, 0]}><cylinderGeometry args={[0.55, 0.55, 0.025, 24]} /><meshStandardMaterial color="#8a9096" metalness={0.3} roughness={0.7} /></mesh>
+            </group>
+          )}
           <mesh position={[0, 0.1, 0]}><cylinderGeometry args={[0.19, 0.19, 0.2, 20]} /><meshStandardMaterial color="#c4dce1" /></mesh>
           <mesh position={[0, 0.23, 0]}><cylinderGeometry args={[0.04, 0.05, 0.08, 10]} /><meshStandardMaterial color="#67635a" metalness={0.3} /></mesh>
         </group>
@@ -195,6 +202,7 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial ref={solidMat} emissiveIntensity={0.15} metalness={0.38} roughness={0.37} />
       </mesh>
+      <Thermometer getState={getState} i={i} r={R} base={BOTTOM} inner={INNER} />
       <mesh ref={solidEdge} visible={false}>
         <boxGeometry args={[1, 1, 1]} />
         <meshBasicMaterial color="#3b4651" side={BackSide} />

@@ -26,3 +26,7 @@ Nhánh coder-2/engine3d (từ origin/integration/ui-v2). Đã có: `src/scene/co
 - 19 cảnh chạy trên bộ máy mới (chưa tách `effects/` riêng từng khóa — vẫn trong vessel.tsx ~250 dòng; sẽ tách khi thêm khóa mới). Xem ảnh 3 cảnh đại diện (DH11-011 một ống, DH11-007 ba ống, HH12-EST-002 cốc có khóa đèn): hình như trước, camera khớp khung nên cảnh hơi nhỏ hơn.
 - `liquidFrac` chưa dùng; `consistency` (DH12-010) chưa có cảnh 3D.
 - Giới hạn đã biết: cảnh cốc + đèn (EST-002) chưa vẽ đèn/kẹp (chỉ ống nghiệm có đèn); `scene2d-view` còn truyền `size` cố định 700×340 (giao diện mới nên truyền kích thước thật).
+## 7. Lô 6 (cùng nhánh)
+- Cốc + đèn: kiềng ba chân + lưới đỡ cốc, cốc nâng 0,45 khi hơ (HH12-EST-002). Khóa mới: `tp` nhiệt kế (`effects/thermometer.tsx`, nhãn vẽ bằng canvas 2D, không DOM/phông ngoài; thử drei Html trước nhưng nhãn không hiện ở bình 0), `sm/smc` khói (dùng chung hệ hạt với st/gz). +7 cảnh → **26 cảnh 3D**: DH10-009/010/011/013 (tp), DH11-010, DH11-012, HH11-NS-006 (sm). Tất cả mức 1–2 (dải an toàn theo mức; test từng cảnh xanh).
+- Phát hiện: **41 cảnh nữa đã vẽ được bằng khóa hiện có** (tube/beaker, không khóa lạ); 33 là mức 1–2. Chưa thêm vì cần xem ảnh từng cảnh; mức 3–4 (8 cảnh) chưa thêm có chủ ý.
+- Chưa tách `effects/` cho các khóa cũ; bột có viền tối trông như "bát đen" ở DH10-009/DH11-010.
