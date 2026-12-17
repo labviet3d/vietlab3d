@@ -8,6 +8,7 @@ Nhánh: coder-2/3d-theme (từ coder-2/3d-review). Chưa push/PR. Chỉ sửa `s
 - `scene3d.tsx` `useSceneBg`: đọc `--scene-bg` từ <html> bằng getComputedStyle, fallback #e2edf0 (token CHƯA có trên main lúc làm). Cập nhật khi thuộc tính data-theme/class/style của <html> đổi, hoặc khi hệ điều hành đổi sáng/tối (matchMedia).
 - Kiểm bằng Chrome headless 390 px: giả lập theme tối bằng `data-theme=dark` + đặt `--scene-bg` thủ công → nền 3D đổi tức thì (ảnh theme-390-light-dark.jpg). Chưa kiểm với tokens.css thật của labviet-design.
 - Miệng ống không còn sát mép trên ở 390 px (DH11-007, DH10-016: camera n>1 z 6,5, mục tiêu y 1,45). Khối rắn nhỏ (Zn) to hơn: 0,14+0,3·sa thay vì 0,1+0,26·sa (chỉ hiển thị).
+- DH10-012 chụp lại sau khi tăng kích thước (rv-DH10-012-after-zn.jpg, giai đoạn 1 và 2): Zn và bọt vẫn nhỏ, mờ, khó thấy trên nền sáng — CHƯA cải thiện đủ; cần viền/màu đậm hơn cho Zn dạng hạt/bột.
 - Bàn/ánh sáng 3D vẫn màu sáng ở theme tối (chưa theo token). Chưa có test cho hook (cần DOM + WebGL).
 ## Bảng cảnh → lỗi còn lại (đã xem ảnh)
 | Cảnh | Còn lại |
