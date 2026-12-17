@@ -21,15 +21,15 @@
 .exp__nav { display: flex; justify-content: space-between; gap: var(--s3); margin-top: var(--s4); }
 .exp__nav button { min-height: 44px; padding: 0 var(--s4); }
 
-.btn-primary { min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--accent); border-radius: var(--r1); background: var(--accent); color: var(--on-solid); font: inherit; font-weight: 700; cursor: pointer; }
-.btn-primary:disabled { border-color: var(--line); background: var(--surface); color: var(--text-2); cursor: not-allowed; }
+.shell .btn-primary { min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--accent); border-radius: var(--r1); background: var(--accent); color: var(--on-solid); font: inherit; font-weight: 700; cursor: pointer; }
+.shell .btn-primary:disabled { border-color: var(--line); background: var(--surface); color: var(--text-2); cursor: not-allowed; }
 .exp__dots { display: flex; gap: var(--s1); margin: var(--s2) 0; } .exp__dots span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
 .exp__dots span[data-done='true'] { background: var(--accent); opacity: .55; } .exp__dots span[data-now='true'] { background: var(--accent); }
 .exp__summary { margin: var(--s3) 0; }
 .exp .opt { display: flex; align-items: center; gap: var(--s2); min-height: 44px; } .exp .opt input { flex: 0 0 22px; width: 22px; height: 22px; accent-color: var(--accent); }
 .exp__print button, .exp .q button:not(.btn-primary) { min-height: 44px; }
 
-.btn-secondary { min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--r1); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
-.btn-secondary:disabled { color: var(--text-2); cursor: not-allowed; }
+.shell .btn-secondary { min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--r1); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.shell .btn-secondary:disabled { color: var(--text-2); cursor: not-allowed; }
 .exp .opt input:disabled { opacity: 1; } .exp .opt:has(input:disabled) { color: var(--text); }
 .exp { max-width: 70ch; } .experiment-shell .exp:has(.experiment-observe) { max-width: none; }

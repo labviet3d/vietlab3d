@@ -145,7 +145,12 @@ function Connect({ item }: { item: LibraryItem }) {
 }
 
 function Apply({ item, onClose }: { item: LibraryItem; onClose?: () => void }) {
-  const qs = useMemo(() => questions(item, LIB), [item])
+  // Câu hiện tượng (q2) dùng cùng bộ đáp án nhiễu gần chủ đề với bước Dự đoán; các câu còn lại giữ nguyên (đều gắn với thẻ).
+  const qs = useMemo(() => questions(item, LIB).map((q) => {
+    if (!q.id.endsWith('-q2')) return q
+    const po = phenChoices(item, LIB)
+    return { ...q, options: po.map((o, i) => ({ id: `o${i}`, text: o.text })), answer: `o${po.findIndex((o) => o.ok)}` }
+  }), [item])
   const [scores, setScores] = useState<Record<string, 0 | 1>>({})
   const done = Object.keys(scores).length === qs.length
   const right = Object.values(scores).filter((x) => x === 1).length
