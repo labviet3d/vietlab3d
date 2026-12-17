@@ -21,9 +21,10 @@ export function Heat({ g, amount }: { g: Geo; amount: number }) {
   return <g fill="none" className="sc-stroke" style={{ stroke: 'var(--sc-hot)' }} strokeWidth={3} opacity={clamp(amount, 0.25, 1)}>{xs.map((x, i) => <path key={i} className="a-drift" d={`M${x} ${g.it - 8} q8 -9 0 -18 t0 -18`} style={dyn({ '--rise': '-26px', '--dx': '0px', '--dur': '2.2s', '--delay': `${-i * 0.5}s` })} />)}</g>
 }
 
-export function Puffs({ g, amount, color, kind }: { g: Geo; amount: number; color: string; kind: 'steam' | 'smoke' }) {
-  const n = Math.max(3, Math.round(amount * 8)), r0 = kind === 'smoke' ? 14 : 9
-  return <g>{Array.from({ length: n }, (_, i) => <circle key={i} className="a-drift" cx={(rnd(i) - 0.5) * g.hw * 1.1} cy={g.it - 6} r={r0 + rnd(i + 3) * 8} fill={color} fillOpacity={kind === 'smoke' ? 0.7 : 0.55} stroke="var(--sc-ink)" strokeOpacity={0.55} strokeWidth={2} style={dyn({ '--rise': `${-70 - rnd(i + 8) * 40}px`, '--dx': `${(rnd(i + 5) - 0.5) * 30}px`, '--dur': `${3 + rnd(i + 2) * 2}s`, '--delay': `${-i * 0.6}s` })} />)}</g>
+export function Puffs({ g, amount, color, kind }: { g: Geo; amount: number; color: string; kind: 'steam' | 'smoke' }) { // khói/hơi: các nét lượn lên (không phải quả cầu)
+  const n = Math.max(3, Math.round(amount * 6))
+  const c = kind === 'smoke' && color !== 'var(--sc-glass)' && !/^#f/i.test(color) ? color : 'var(--sc-ink)'
+  return <g fill="none" strokeLinecap="round" stroke={c} strokeWidth={kind === 'smoke' ? 7 : 4} strokeOpacity={0.55}>{Array.from({ length: n }, (_, i) => <path key={i} className="a-drift" d="M0 0 q12 -14 0 -28 t0 -28" transform={`translate(${(i / Math.max(1, n - 1) - 0.5) * g.hw * 1.3} ${g.it - 4})`} style={dyn({ '--rise': `${-40 - rnd(i + 8) * 25}px`, '--dx': `${(rnd(i + 5) - 0.5) * 16}px`, '--dur': `${3 + rnd(i + 2) * 1.5}s`, '--delay': `${-i * 0.6}s` })} />)}</g>
 }
 
 export function Haze({ g, amount }: { g: Geo; amount: number }) { // khí thoát ra: các mũi tên đi lên

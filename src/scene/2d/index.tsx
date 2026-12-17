@@ -67,7 +67,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? 215 : conduct ? 215 : scene.pin ? 190 : 292 // tủ hút chiếm dải trên cùng
+    const room = scene.hood ? 200 : conduct ? 215 : scene.pin ? 190 : 292 // tủ hút chiếm dải trên cùng
     const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     const lines = capLines[i]
@@ -115,7 +115,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect width={VW} height={VH} fill="var(--sc-bg)" />
       <rect y={BENCH} width={VW} height={VH - BENCH} fill="var(--sc-bench)" />
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
-      {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={96} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
+      {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={104} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
       {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - Math.max(158, font * 5.4 + 8)} y={10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - Math.max(158, font * 5.4 + 8) + Math.max(150, font * 5.4) / 2} y={10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={-(BENCH - 44)} /></g>}

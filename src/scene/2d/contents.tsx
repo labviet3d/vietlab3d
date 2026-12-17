@@ -12,13 +12,14 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   const span = g.ib - g.it
   const hasLq = Boolean(str(s, 'lq')) && num(s, 'lv') > 0.005
   const surf = g.ib - clamp(num(s, 'lv'), 0, 1) * span
-  const l2h = str(s, 'l2') ? clamp(num(s, 'l2v'), 0, 1) * span : 0
+  const l2h = str(s, 'l2') && num(s, 'l2v') > 0.005 ? Math.max(30, clamp(num(s, 'l2v'), 0, 1) * span) : 0 // lớp trên luôn đủ dày để thấy
   const l2top = (hasLq ? surf : g.ib) - l2h
   const fill = liquidFill(str(s, 'lq'))
   const out: ReactNode[] = []
   const gasTop = g.it, gasBot = hasLq ? Math.min(surf, l2top) : l2top
   if (num(s, 'ga') > 0.01) out.push(<rect key="gas" x={-g.w} y={gasTop} width={g.w * 2} height={Math.max(0, gasBot - gasTop)} fill={gasFill(str(s, 'gc'))} fillOpacity={clamp(num(s, 'ga') * 0.8, 0, 0.85)} />)
   const gasPale = isColourlessGas(s)
+  if (num(s, 'ga') > 0.02 && !gasPale) out.push(<rect key="gframe" x={-g.hw + 3} y={gasTop + 4} width={g.hw * 2 - 6} height={Math.max(14, gasBot - gasTop - 8)} fill="none" className="sc-stroke" strokeWidth={2} strokeDasharray="7 6" strokeOpacity={0.45} />)
   if (gasPale) out.push(<g key="gl"><rect x={-g.hw + 3} y={gasTop + 4} width={g.hw * 2 - 6} height={Math.max(14, gasBot - gasTop - 8)} fill="none" className="sc-stroke" strokeWidth={2} strokeDasharray="7 6" strokeOpacity={0.6} /></g>)
   if (num(s, 'ga') > 0.02) for (let i = 0; i < 9; i++) out.push(<circle key={`gd${i}`} cx={(rnd(i + 30) - 0.5) * g.hw * 1.6} cy={gasTop + 14 + rnd(i + 31) * Math.max(10, gasBot - gasTop - 24)} r={3} fill="var(--sc-ink)" fillOpacity={0.4} />) // hạt khí
   if (hasLq) {
@@ -30,14 +31,14 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
     if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 26); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.6, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<polygon key={`ts${i}`} points={`${cx},${cy - 4.5} ${cx + 4.5},${cy} ${cx},${cy + 4.5} ${cx - 4.5},${cy}`} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={1.8} />) }
   }
   if (l2h > 2) {
-    out.push(<rect key="l2" x={-g.w} y={l2top} width={g.w * 2} height={l2h} fill={liquidFill(str(s, 'l2'))} />)
+    out.push(<rect key="l2" x={-g.w} y={l2top} width={g.w * 2} height={l2h} fill={isPale(str(s, 'l2')) ? darken(liquidFill(str(s, 'l2')), 28) : liquidFill(str(s, 'l2'))} />)
     out.push(<path key="l2s" d={`M${-g.hw} ${l2top} H${g.hw} M${-g.hw} ${hasLq ? surf : g.ib} H${g.hw}`} className="sc-stroke" strokeWidth={SW} strokeOpacity={0.75} />)
   }
   if (num(s, 'cons') > 0) out.push(<g key="cons">{Array.from({ length: Math.round(num(s, 'cons') * 12) }, (_, i) => <circle key={i} cx={(rnd(i + 4) - 0.5) * g.hw * 1.5} cy={surf + 8 + rnd(i + 2) * (g.ib - surf - 14)} r={4} fill="var(--sc-ink)" fillOpacity={0.35} />)}</g>)
   // kết tủa: đống ở đáy + hạt đang lắng
   const pa = clamp(num(s, 'pa'), 0, 1)
   if (pa > 0.01) {
-    const pf = solidFill(str(s, 'pc')), ph = 8 + pa * 46
+    const pf = isPale(str(s, 'pc')) ? darken(solidFill(str(s, 'pc')), 35) : solidFill(str(s, 'pc')), ph = 8 + pa * 46
     out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeWidth={SW} />)
     if (isPale(str(s, 'pc'))) out.push(<path key="preh" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={`url(#${pat}d)`} />)
     if (hasLq) for (let i = 0; i < 5; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.4, cy = surf + 12; out.push(<polygon key={`pd${i}`} className="a-fall" points={`${cx},${cy - 5.5} ${cx + 5.5},${cy} ${cx},${cy + 5.5} ${cx - 5.5},${cy}`} fill={pf} stroke="var(--sc-ink)" strokeWidth={1.8} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.9}s`, ['--dur' as string]: '4.5s' }} />) }
@@ -46,7 +47,7 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
     const top = hasLq ? surf : g.it, n = Math.ceil(bb * 18), travel = g.ib - top - 14
-    for (let i = 0; i < n; i++) out.push(<circle key={`b${i}`} className="a-rise" cx={(rnd(i + 40) - 0.5) * g.hw * 1.5} cy={g.ib - 10} r={4 + rnd(i + 7) * 4} fill={str(s, 'bc') ?? '#ffffff'} fillOpacity={0.9} stroke="var(--sc-ink)" strokeWidth={2} style={{ ['--rise' as string]: `${-travel}px`, ['--dur' as string]: `${2.2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }} />)
+    for (let i = 0; i < n; i++) out.push(<circle key={`b${i}`} className="a-rise" cx={(rnd(i + 40) - 0.5) * g.hw * 1.5} cy={g.ib - 10} r={4 + rnd(i + 7) * 4} fill={str(s, 'bc') ?? '#ffffff'} fillOpacity={0.22} stroke={str(s, 'bc') && !isPale(str(s, 'bc')) ? str(s, 'bc') : '#ffffff'} strokeWidth={3} style={{ ['--rise' as string]: `${-travel}px`, ['--dur' as string]: `${2.2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }} />)
   }
   if (num(s, 'gl') > 0.02) out.push(<circle key="gl" cx={0} cy={g.ib - 22} r={26 + num(s, 'gl') * 26} fill={str(s, 'glc') ?? 'var(--sc-hot)'} fillOpacity={0.45 * num(s, 'gl')} />)
   if (num(s, 'fs') > 0.02) for (let i = 0; i < 10; i++) out.push(<circle key={`fs${i}`} cx={(rnd(i + 60) - 0.5) * g.hw * 1.7} cy={(hasLq ? surf : g.it + 20) + 4 - rnd(i + 2) * 22 * num(s, 'fs')} r={6 + rnd(i) * 5} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={2} fillOpacity={0.9} />)
