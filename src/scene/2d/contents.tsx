@@ -28,7 +28,7 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
     out.push(<path key="lqedge" d={`M${-g.hw} ${surf} H${g.hw}`} className="sc-stroke" strokeWidth={4} />)
     out.push(<path key="surf" d={`M${-g.hw} ${surf} q${g.hw / 2} -4 ${g.hw} 0 t${g.hw} 0`} className="sc-stroke" fill="none" strokeWidth={SW} strokeOpacity={0.7} />)
     if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75)} />)
-    if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 26); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.6, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<polygon key={`ts${i}`} points={`${cx},${cy - 6} ${cx + 6},${cy} ${cx},${cy + 6} ${cx - 6},${cy}`} fill="var(--sc-ink)" fillOpacity={0.8} stroke="var(--sc-ink)" strokeWidth={1.8} />) }
+    if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 26); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.6, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<polygon key={`ts${i}`} points={`${cx},${cy - 6} ${cx + 6},${cy} ${cx},${cy + 6} ${cx - 6},${cy}`} fill={str(s, 'tc') && isHex(str(s, 'tc')) ? (str(s, 'tc') as string) : '#ffffff'} stroke="var(--sc-ink)" strokeWidth={2.2} />) }
   }
   if (l2h > 2) {
     out.push(<rect key="l2" x={-g.w} y={l2top} width={g.w * 2} height={l2h} fill={isPale(str(s, 'l2')) ? darken(liquidFill(str(s, 'l2')), 28) : liquidFill(str(s, 'l2'))} />)
@@ -38,8 +38,8 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   // kết tủa: đống ở đáy + hạt đang lắng
   const pa = clamp(num(s, 'pa'), 0, 1)
   if (pa > 0.01) {
-    const pcc = str(s, 'pc'), white = isPale(pcc) && isHex(pcc) && sat(pcc) < 0.12
-    const pf = white ? darken(solidFill(pcc), 62) : darken(solidFill(pcc), isPale(pcc) ? 8 : 25), ph = 8 + pa * 46
+    const ph = 8 + pa * 46, pcc = str(s, 'pc'), white = isPale(pcc) && isHex(pcc) && sat(pcc) < 0.12
+    const pf = white ? (pcc as string) : darken(solidFill(pcc), isPale(pcc) ? 8 : 25) // kết tủa trắng vẽ TRẮNG (viền đậm + chấm) đúng nhãn, ph = 8 + pa * 46
     out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeWidth={SW} />)
     if (isPale(str(s, 'pc'))) out.push(<path key="preh" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={`url(#${pat}d)`} />)
     if (hasLq) for (let i = 0; i < 5; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.4, cy = surf + 12; out.push(<polygon key={`pd${i}`} className="a-fall" points={`${cx},${cy - 7} ${cx + 7},${cy} ${cx},${cy + 7} ${cx - 7},${cy}`} fill={pf} stroke="var(--sc-ink)" strokeWidth={1.8} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.9}s`, ['--dur' as string]: '4.5s' }} />) }
@@ -74,7 +74,7 @@ function solids(s: Phase, g: Geo, surf: number, hasLq: boolean, pat: string): Re
   }
   if (sk === 'powder') { // lớp bột mịn phủ đáy, nhiều chấm
     const w = g.hw * 0.95, h = 10 + 30 * a
-    const pts = Array.from({ length: 26 }, (_, i) => <circle key={i} cx={(rnd(i + 5) - 0.5) * w * 1.8} cy={g.ib - 4 - rnd(i + 8) * h * 0.85} r={1.8} fill={edge} fillOpacity={0.8} />)
+    const pts = Array.from({ length: 26 }, (_, i) => <circle key={i} cx={(rnd(i + 5) - 0.5) * w * 1.8} cy={g.ib - 4 - rnd(i + 8) * h * 0.85} r={1.8} fill={edge} fillOpacity={pale ? 0.4 : 0.8} />)
     return [<path key="pw" d={`M${-w} ${g.ib + 2} V${g.ib - h * 0.7} Q${-w * 0.4} ${g.ib - h * 1.1} 0 ${g.ib - h} Q${w * 0.4} ${g.ib - h * 1.1} ${w} ${g.ib - h * 0.7} V${g.ib + 2} Z`} fill={fillC} stroke={edge} strokeWidth={SW} />, ...pts]
   }
   if (sk === 'wire' || sk === 'strip') {

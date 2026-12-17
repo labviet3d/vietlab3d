@@ -9,6 +9,7 @@ Nhánh `design/scenes-2d` (gộp `integration/ui-v2`). Chi tiết: `reports/code
 - 3D chỉ dùng khi máy đủ mạnh/`?3d=1`; không GPU → tự về 2D (flow-check đạt).
 ## Kiểm tra (da26732 + lô sau): tsc 0 lỗi, test đạt, build, size-guard (tổng JS ~2,03 MB / 2,5 MB), flow-check, offline-check (110 thẻ ngoại tuyến) đạt; verify-branch.sh đạt ở SHA cuối.
 ## Lỗi còn lại (không giấu)
+- Vòng 8 (AI mô phỏng, do tôi chạy): lỗi cao là kết tủa trắng vẽ tối (do tôi gây ở vòng 7) → đã sửa ở f60f2f1, lưới 110 ô cuối xem lại một lượt, không thấy tác dụng phụ. Chuyển sang dữ liệu (đã thêm vào CSV): DH10-016 thiếu tag, DH11-015 'Na tan hết' còn cục, DH11-014 'chén sứ' vẽ cốc, HAL-007, CBHH-002.
 - Ống/bình giống nhau chỉ khác nhãn do dữ liệu (CSV `reports/coder-2-2d-shots/du-lieu-thieu.csv`); lớp thứ hai DH10-003, khí HAL-007 thiếu dữ liệu.
 - Bọt/hạt rất nhỏ ở ô nhỏ; chữ "vào/Nguồn" đã sửa nhưng chưa chấm lại; DH12-004 gương bạc vẽ cách điệu.
 - 3D: chất nhạt/trong suốt gần vô hình; 3D mức 4 chưa làm; THREE.Clock cảnh báo console (từ @react-three/fiber).

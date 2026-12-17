@@ -49,3 +49,8 @@ mã thẻ,tên thẻ,ống/cốc số,nhãn hình,thiếu gì,đề xuất hiệ
 "HH12-KLCT-015","Tạo phức [Cu(NH₃)₄]²⁺","1","Cu²⁺ + NH₃","chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)","",""
 "HH12-POL-005","Trùng hợp ethylene tạo polyethylene","1","Trùng hợp ethylene (sơ đồ công nghiệp)","trạng thái cuối giống hệt: HH12-POL-006","",""
 "HH12-POL-006","Trùng hợp vinyl chloride tạo PVC","1","Trùng hợp vinyl chloride (sơ đồ công nghiệp)","trạng thái cuối giống hệt: HH12-POL-005","",""
+"DH10-016","Halide + AgNO3 (3 ống)","1-3","NaCl / NaBr / NaI","thiếu dòng hiện tượng (tag) ở trạng thái cuối; không nhắc AgNO3/kết tủa AgX","kết tủa màu gì ở từng ống (giáo viên điền)","vòng 8"
+"DH11-015","Ethanol + Na","1","Ethanol + Na / Na đã tan hết","pha cuối còn cục kim loại (sa>0) nhưng nhãn ghi 'Na đã tan hết'","đặt sa=0 ở pha cuối hoặc sửa nhãn","vòng 8; sửa ở dữ liệu"
+"DH11-014","Ethanol cháy","1","Ethanol cháy (chén sứ minh họa)","dụng cụ là cốc (kind beaker) nhưng nhãn ghi chén sứ","đổi nhãn hoặc thêm dạng 'chén sứ'","vòng 8"
+"HH10-HAL-007","HF ăn mòn thủy tinh","1","Thủy tinh + HF (mô phỏng sơ đồ)","không có khóa vẽ vết khắc; chỉ có nét mờ","có cần vẽ vết khắc rõ không (giáo viên)","vòng 8"
+"HH11-CBHH-002","Cân bằng hóa học NO2/N2O4","1-2","Ngâm nước đá / nước nóng","không có dữ liệu chậu nước đá / nước nóng; chỉ khác màu hai ống","thêm khóa chậu đá/nước nóng hoặc để nhãn","vòng 8"
