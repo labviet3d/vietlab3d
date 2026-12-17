@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Giới hạn kích thước và loại tệp (D22). Ngưỡng là GIẢ ĐỊNH, chỉnh sau 2 tuần đo.
+# Giới hạn kích thước và loại tệp (D22). Ngưỡng là GIẢ ĐỊNH, chỉnh sau 2 tuần đo (chưa đo máy yếu).
+# 2026-12-17: chủ dự án duyệt nới trần TỔNG 2.097.152 → 2.500.000 B (tổng gồm cả chunk tải trễ) và bật trần JS TẢI BAN ĐẦU 1.100.000 B (đặt trong ci.yml).
 #   scripts/ci-size-guard.sh dist            : tổng JS trong dist/assets <= MAX_JS_BYTES (chạy sau vite build)
-#   scripts/ci-size-guard.sh initial         : JS TẢI BAN ĐẦU (script + modulepreload trong dist/index.html). CHƯA bật trong CI.
-#       Không đặt MAX_INITIAL_JS_BYTES → chỉ in số đo, luôn đạt. Đặt MAX_INITIAL_JS_BYTES=<byte> → vượt thì lỗi. Ngưỡng tổng không đổi.
+#   scripts/ci-size-guard.sh initial         : JS TẢI BAN ĐẦU (script + modulepreload trong dist/index.html).
+#       Không đặt MAX_INITIAL_JS_BYTES → chỉ in số đo, luôn đạt. Đặt MAX_INITIAL_JS_BYTES=<byte> → vượt thì lỗi (ci.yml đặt 1100000).
 #   scripts/ci-size-guard.sh repo <base-sha> : kiểm tệp thêm/sửa từ <base-sha> đến HEAD
 set -euo pipefail
-MAX_JS_BYTES="${MAX_JS_BYTES:-2097152}"      # 2,0 MiB
+MAX_JS_BYTES="${MAX_JS_BYTES:-2500000}"      # tổng JS trong dist/assets (cả chunk lazy); trước 2.097.152 (2,0 MiB)
 MAX_NEW_IMAGE_BYTES="${MAX_NEW_IMAGE_BYTES:-512000}" # 500 KB (ảnh thêm mới, mọi nơi)
 MAX_REPORT_ASSET_BYTES="${MAX_REPORT_ASSET_BYTES:-307200}" # 300 KB (tệp thêm mới trong reports/archive/** và reports/*-shots/**)
 fail=0
@@ -14,8 +15,8 @@ err() { echo "::error::$*"; fail=1; }
 mode="${1:-}"
 case "$mode" in
   dist)
-    [ -d dist/assets ] || { echo "Không có dist/assets: chạy vite build trước." >&2; exit 2; }
-    total=$(find dist/assets -type f -name '*.js' -printf '%s\n' | awk '{s+=$1} END {print s+0}')
+    [ -d "${DIST_DIR:-dist}/assets" ] || { echo "Không có ${DIST_DIR:-dist}/assets: chạy vite build trước." >&2; exit 2; }
+    total=$(find "${DIST_DIR:-dist}/assets" -type f -name '*.js' -printf '%s\n' | awk '{s+=$1} END {print s+0}')
     echo "JS tổng: $total byte (ngưỡng $MAX_JS_BYTES)"
     [ "$total" -le "$MAX_JS_BYTES" ] || err "Tổng JS $total byte vượt ngưỡng $MAX_JS_BYTES."
     ;;

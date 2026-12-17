@@ -126,3 +126,6 @@ D19 coder mở PR từ tài khoản chủ dự án (ruleset 0 phê duyệt, thay
 - **Ngân sách JS:** trần 2,0 MB (`size-guard`); nhánh `labviet-design` đang 1,83 MB. Không nâng trần nếu chưa hỏi chủ dự án.
 - **Liên lạc với phiên Codex:** research gửi bằng `codex queue --thread <UUID>`; Codex báo bằng `reports/design.md` / `reports/design-2d.md`; chưa xác nhận phiên Codex tự đọc hàng đợi khi rảnh (có thể cần chủ dự án gõ một dòng).
 - **Còn chờ chủ dự án/bên ngoài:** Q4 (câu hỏi và FAQ giáo viên), Q7 (điều kiện sandbox D8), Q8 (xem 3D thật trên trình duyệt/máy thật, đo FPS), giáo viên duyệt nhóm chất, định nghĩa "Hoàn thành" (đang tạm), thử nghiệm với 3–5 học sinh + 1 giáo viên, nhắc đóng băng giao diện 10/01/2027.
+
+## Cập nhật 17/12 (tối): chủ dự án chốt hướng tích hợp
+`briefs/integration-ui-v2.md`: MỘT giao diện, mã tách module (lõi / sân khấu thí nghiệm / Scene2D SVG / Scene3D theo Bench / sổ đăng ký cảnh); nhánh chung `integration/ui-v2`; một PR duy nhất vào `main`; ưu tiên khi thiếu thời gian: giao diện > 2D > lượng chất > 3D; mốc M1 21/12, M2 28/12, M3 05/01, M4 10/01 (đóng băng). Ngưỡng JS: tải ban đầu ≤ 1,1 MB, tổng ≤ 2,5 MB (số do research đề xuất, chưa đo máy yếu). Thanh trượt lượng chất: 18/18 thẻ mức 1 (16 định lượng, 2 định tính); chờ cô xác nhận hằng số và khoảng điều chỉnh; ghi nhận lời chủ dự án "cô đã chấp nhận" (chưa có văn bản).
