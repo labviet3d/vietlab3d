@@ -33,5 +33,6 @@ Khoảng/mặc định do coder đặt, hằng số chưa đối chiếu SGK, m�
 - Bước check-no-full-library.sh (đưa từ coder-1/lite-only cùng selftest) ở CI với continue-on-error: true (CHƯA CHẶN): trên main nó báo KHÔNG đạt (entry chứa 25/25 dấu hiệu) vì 4 importer UI/scene; bỏ continue-on-error khi giao diện đã đổi. Không làm đỏ CI.
 - ci-size-guard.sh dist nay nhận DIST_DIR (để thử); selftest 10/10 (thêm: tổng đúng 2.500.000 đạt, 2.500.001 lỗi, MAX_JS_BYTES ghi đè, thiếu dist); selftest repo 9/9; check-no-full-library selftest 5/5.
 - Số thật ở nhánh: tsc 0 dòng lỗi (một lần đọc đầu in 5 dòng, hai lần chạy lại 0, không tái hiện); npm test 33 file, 232/232; vite build đạt; dist tổng 1.739.118 B (≤ 2.500.000); initial 719.195 B (≤ 1.100.000); repo đạt.
+- scripts/verify-branch.sh [base]: chạy một lượt tsc, npm test, vite build (xóa dist trước), size-guard dist/initial/repo, check-no-full-library (mềm) và in bảng đạt/không đạt thật; dùng cho integration/ui-v2 (mã thoát 1 nếu bước bắt buộc hỏng).
 ## Chưa kiểm chứng
 Ngưỡng chưa đo máy yếu/mạng trường; chưa chạy workflow trên GitHub (YAML chỉ parse bằng python yaml); bước check-no-full-library đang báo lỗi có chủ đích.
