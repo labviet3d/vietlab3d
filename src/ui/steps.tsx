@@ -1,5 +1,6 @@
+import { withSubscripts } from './formula'
 import { Icon } from './icons'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LibraryItem } from '../contract'
 import { adjustables, amountSupport, computeWith } from '../core/amounts'
 import { docOf, loadDocs } from '../data/docs'
@@ -15,10 +16,12 @@ import './steps.css'
 const LIB = getLibraryItems()
 export const STEPS = ['Dự đoán', 'Quan sát', 'Giải thích', 'Kết nối', 'Vận dụng'] as const
 
-export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => void }) {
+export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?: () => void; onClose?: () => void }) {
   const [step, setStep] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
   const [locked, setLocked] = useState(false)
+  const activeRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => { activeRef.current?.scrollIntoView?.({ inline: 'center', block: 'nearest' }) }, [step])
   const [docs, setDocs] = useState<'loading' | 'ready' | 'error'>('loading')
   const [amountValues, setAmountValues] = useState<Record<string, number>>({})
   const options = useMemo(() => phenOptions(item, LIB), [item])
@@ -48,9 +51,10 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
       <p className="muted">Lớp {item.grade} · {item.lesson}</p>
       {item.level >= 3 && step !== 1 && <p className="note" role="note"><strong>CHỈ MÔ PHỎNG:</strong> không làm thí nghiệm này ngoài đời thật.</p>}
       <p className="exp__progress no-print" aria-live="polite">Bước {step + 1}/{STEPS.length}: <strong>{STEPS[step]}</strong></p>
+      <div className="exp__dots no-print" aria-hidden="true">{STEPS.map((n, i) => <span key={n} data-done={i < step} data-now={i === step} />)}</div>
       <ol className="stepper no-print">
         {STEPS.map((name, i) => (
-          <li key={name}><button type="button" aria-current={i === step ? 'step' : undefined} disabled={!reachable(i)} onClick={() => setStep(i)}>{i + 1}. {name}</button></li>
+          <li key={name}><button type="button" ref={i === step ? activeRef : undefined} aria-current={i === step ? 'step' : undefined} disabled={!reachable(i)} onClick={() => setStep(i)}>{i + 1}. {name}</button></li>
         ))}
       </ol>
       {step === 0 && (
@@ -64,7 +68,7 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
             <legend>Em dự đoán hiện tượng nào xảy ra trong “{item.name}”?</legend>
             {options.map((o, i) => <label key={o.text} className="opt"><input type="radio" name="predict" checked={choice === i} onChange={() => setChoice(i)} /> {o.text}</label>)}
           </fieldset>
-          {locked ? <p role="status">Đã khóa dự đoán. Chuyển sang bước Quan sát.</p> : <button type="submit" disabled={choice === null}>Khóa dự đoán</button>}
+          {locked ? <p role="status">Đã khóa dự đoán. Chuyển sang bước Quan sát.</p> : <><button type="submit" className="btn-primary" disabled={choice === null}>Khóa dự đoán</button><p className="muted">Chọn một đáp án, bấm “Khóa dự đoán”, rồi em sẽ xem thí nghiệm để so sánh.</p></>}
         </form>
       )}
       {step === 1 && <Observe item={item} onBench={onBench} predicted={choice === null ? null : options[choice].ok} correctText={options.find((o) => o.ok)?.text ?? ''}
@@ -72,10 +76,10 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
         onAmountChange={(id, value) => setAmountValues((old) => ({ ...old, [id]: value }))} onAmountReset={() => setAmountValues({})} />}
       {step === 2 && <Explain item={item} />}
       {step === 3 && <Connect item={item} />}
-      {step === 4 && <Apply item={item} />}
+      {step === 4 && <Apply item={item} onClose={onClose} />}
       <nav className="exp__nav no-print" aria-label="Chuyển bước">
         <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>← Bước trước</button>
-        <button type="button" disabled={step === STEPS.length - 1 || !reachable(step + 1)} onClick={() => setStep(step + 1)}>Bước tiếp →</button>
+        {step < STEPS.length - 1 && <button type="button" className="btn-primary" disabled={!reachable(step + 1)} onClick={() => setStep(step + 1)}>Bước tiếp →</button>}
       </nav>
       <p className="no-print exp__print"><button type="button" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button></p>
     </section>
@@ -124,7 +128,7 @@ const Field = ({ label, text }: { label: string; text: string }) => text ? <p><s
 function Explain({ item }: { item: LibraryItem }) {
   const d = docOf(item)
   return (<div>
-    {item.eqs.length > 0 && <p><strong>Phương trình:</strong> {item.eqs.join(' ; ')}</p>}
+    {item.eqs.length > 0 && <p><strong>Phương trình:</strong> {withSubscripts(item.eqs.join(' ; '))}</p>}
     <Field label="Vĩ mô" text={d.macro} /><Field label="Vi mô (mô hình hạt)" text={d.micro} />
     <Field label="Biểu diễn bằng ký hiệu" text={d.symbol} /><Field label="Oxi hóa – khử" text={d.redox} />
   </div>)
@@ -140,12 +144,22 @@ function Connect({ item }: { item: LibraryItem }) {
   </div>)
 }
 
-function Apply({ item }: { item: LibraryItem }) {
+function Apply({ item, onClose }: { item: LibraryItem; onClose?: () => void }) {
   const qs = useMemo(() => questions(item, LIB), [item])
-  return <div>{qs.map((q) => <LibQ key={q.id} q={q} />)}</div>
+  const [scores, setScores] = useState<Record<string, 0 | 1>>({})
+  const done = Object.keys(scores).length === qs.length
+  const right = Object.values(scores).filter((x) => x === 1).length
+  return <div>
+    {qs.map((q) => <LibQ key={q.id} q={q} onScore={(s) => setScores((o) => ({ ...o, [q.id]: s }))} />)}
+    <div className="exp__summary" role="status">{done ? <p><strong>Em làm đúng {right}/{qs.length} câu.</strong></p> : <p>Đã trả lời {Object.keys(scores).length}/{qs.length} câu.</p>}</div>
+    <div className="exp__nav no-print">
+      <button type="button" onClick={onClose}>Về thư viện</button>
+      <button type="button" className="btn-primary" disabled={!done} onClick={() => { void addRecord({ type: 'practice', code: item.code, name: item.name, score: right, total: qs.length, ts: Date.now() }); onClose?.() }}>Hoàn thành</button>
+    </div>
+  </div>
 }
 
-function LibQ({ q }: { q: LibQuestion }) {
+function LibQ({ q, onScore }: { q: LibQuestion; onScore: (s: 0 | 1) => void }) {
   const [v, setV] = useState('')
   const [score, setScore] = useState<0 | 1 | null>(null)
   return (
@@ -155,7 +169,7 @@ function LibQ({ q }: { q: LibQuestion }) {
         ? q.options!.map((o) => <label key={o.id} className="opt"><input type="radio" name={q.id} disabled={score !== null} checked={v === o.id} onChange={() => setV(o.id)} /> {o.text}</label>)
         : <input type="text" inputMode="numeric" aria-label="Đáp số" disabled={score !== null} value={v} onChange={(e) => setV(e.currentTarget.value)} />}
       {score === null
-        ? <button type="button" disabled={v === ''} onClick={() => setScore(gradeLib(q, v))}>Kiểm tra</button>
+        ? <button type="button" disabled={v === ''} className="btn-primary" onClick={() => { const s = gradeLib(q, v); setScore(s); onScore(s) }}>Kiểm tra</button>
         : <div className="res" role="status"><p className={score ? 'ok' : 'bad'}>{score ? 'Đúng' : 'Chưa đúng'}</p><p>{q.explain}</p></div>}
     </div>
   )

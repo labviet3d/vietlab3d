@@ -4,9 +4,8 @@ import { useEffect, useState } from 'react'
 import { KitSlider } from '../kit/slider'
 import './quantity-panel.css'
 
-const SUB = '₀₁₂₃₄₅₆₇₈₉'
-/** Hiển thị công thức/ghi chú từ lõi với chỉ số dưới (CuSO4 → CuSO₄); chỉ đổi chữ số đứng liền sau chữ cái hoặc ngoặc đóng. */
-export const withSubscripts = (text: string) => text.replace(/(?<=[A-Za-z)\]])\d+/g, (d) => [...d].map((c) => SUB[+c]).join(''))
+import { withSubscripts } from '../formula'
+export { withSubscripts }
 type Names = Record<string, { name: string }>
 /** Công thức có chỉ số dưới, kèm tên IUPAC đúng như thẻ ghi nếu có (chưa duyệt); không có tên thì chỉ công thức. */
 export const withName = (f: string, names: Names) => withSubscripts(f) + (names[f] ? ` (${names[f].name})` : '')

@@ -41,6 +41,7 @@ const PORT = 9800 + Math.floor(Math.random() * 100), sleep = (ms) => new Promise
     out('bấm Bắt đầu', await click('Bắt đầu')); await sleep(1500);
     out('thanh thời gian sau 1,5 s', await ev(`document.querySelector('.xstage__timeline input')?.value`));
     await go('amounts', base + '/?open=DH10-005'); await ev(`(async()=>{${W}document.querySelector('input[name=predict]')?.click();await wait(100)})()`); await click('Khóa dự đoán'); await click('2. Quan sát'); await sleep(1200);
+    out('ứng dụng không trắng trang (gốc có nội dung)', await ev(`document.getElementById('root').innerText.length > 200`));
     // 4 lượng chất
     step = 'luong-chat'; const before = await ev(`document.querySelector('.quantity-panel__results')?.textContent`);
     await ev(`(async()=>{${W}const i=document.querySelector('.quantity-panel input[type=number]');if(!i)return;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,String(Number(i.max)));i.dispatchEvent(new Event('input',{bubbles:true}));await wait(500)})()`);
