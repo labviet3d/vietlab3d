@@ -1,4 +1,5 @@
 import type { Adjustable, AmountsOutput } from '../../contract'
+import { I18nProvider } from 'react-aria-components'
 import { KitSlider } from '../kit/slider'
 import './quantity-panel.css'
 
@@ -16,7 +17,7 @@ export function QuantityPanel({ supported, reason, parameters, output, onChange,
   onReset: () => void
 }) {
   const ready = supported && parameters !== null && output !== null
-  return <section className="quantity-panel" aria-labelledby="quantity-title">
+  return <I18nProvider locale="vi-VN"><section className="quantity-panel" aria-labelledby="quantity-title">
     <header className="quantity-panel__heading"><h3 id="quantity-title">Lượng chất</h3>
       <p>Mô phỏng gần đúng để học, không phải số đo thật.</p></header>
     <p className="quantity-panel__disclaimer">Khoảng điều chỉnh và lượng mặc định là giá trị minh họa, chờ giáo viên duyệt.</p>
@@ -39,8 +40,8 @@ export function QuantityPanel({ supported, reason, parameters, output, onChange,
       </fieldset>
       <h4 className="quantity-panel__result-title">Kết quả mô phỏng · sau phản ứng</h4>
       <dl className="quantity-panel__results" aria-label="Kết quả mô phỏng" aria-live="polite">
-        <div><dt>Chất giới hạn<small>Chất hết trước, quyết định lượng sản phẩm.</small></dt><dd>{output.results.limiting ? withSubscripts(output.results.limiting) : 'Không có'}</dd></div>
-        <div><dt>Chất dư<small>Chất còn lại sau phản ứng.</small></dt><dd>{output.results.excess ? `${withSubscripts(output.results.excess.f)} · ${numberVi(output.results.excess.massG)} g` : 'Không có'}</dd></div>
+        <div><dt>Chất hết trước<small>(chất giới hạn) Phản ứng dừng khi chất này hết.</small></dt><dd>{output.results.limiting ? withSubscripts(output.results.limiting) : 'Không có'}</dd></div>
+        <div><dt>Chất còn thừa<small>(chất dư) Còn lại sau khi phản ứng dừng.</small></dt><dd>{output.results.excess ? `${withSubscripts(output.results.excess.f)} · ${numberVi(output.results.excess.massG)} g` : 'Không có'}</dd></div>
         <div><dt>Lượng khí</dt><dd>{!output.results.gasMl ? 'Không tạo khí' : `${numberVi(output.results.gasMl)} mL`}</dd></div>
         <div><dt>Kết tủa / chất rắn bám</dt><dd>{!output.results.precipitateG ? 'Không có' : `${numberVi(output.results.precipitateG)} g`}</dd></div>
         <div><dt>Hiện tượng</dt><dd>{withSubscripts(output.visual.phenomena.join(' ')) || 'Không có hiện tượng được ghi nhận.'}</dd></div>
@@ -50,5 +51,5 @@ export function QuantityPanel({ supported, reason, parameters, output, onChange,
         {output.notes.map((note) => <p key={note}>{note}</p>)}
       </details>
     </>}
-  </section>
+  </section></I18nProvider>
 }

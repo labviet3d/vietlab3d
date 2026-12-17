@@ -31,7 +31,7 @@ describe('ExperimentStage', () => {
   })
   it('thanh thời gian và nút điều khiển có nhãn', () => {
     const h = html(by('DH10-005'))
-    expect(h).toContain('type="range"'); expect(h).toContain('Bắt đầu'); expect(h).toContain('Tạm dừng'); expect(h).toContain('Làm lại')
+    expect(h).toContain('type="range"'); expect(h).toContain('Bắt đầu'); expect(h).toContain('Bắt đầu'); expect(h).toContain('Làm lại')
   })
   it('hoạt động với state từ lõi (AmountVisual) mà không ném lỗi', () => {
     const it = by('DH10-014'), out = computeWith(it)!

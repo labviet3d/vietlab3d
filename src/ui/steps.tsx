@@ -44,8 +44,8 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
     <section className="exp" aria-label={`Thí nghiệm: ${item.name}`}>
       <h2>{item.name}</h2>
       <Worksheet item={item} />
-      <p className="muted">{item.code} · Lớp {item.grade} · {item.lesson}</p>
-      {item.level >= 3 && <p className="note" role="note"><strong>CHỈ MÔ PHỎNG:</strong> không làm thí nghiệm này ngoài đời thật.</p>}
+      <p className="muted">Lớp {item.grade} · {item.lesson}</p>
+      {item.level >= 3 && step !== 1 && <p className="note" role="note"><strong>CHỈ MÔ PHỎNG:</strong> không làm thí nghiệm này ngoài đời thật.</p>}
       <ol className="stepper no-print">
         {STEPS.map((name, i) => (
           <li key={name}><button type="button" aria-current={i === step ? 'step' : undefined} disabled={!reachable(i)} onClick={() => setStep(i)}>{i + 1}. {name}</button></li>
@@ -99,14 +99,17 @@ function Observe({ item, predicted, onBench, supported, reason, parameters, outp
     <div className="experiment-observe">
       <div className="experiment-observe__scene">
         <ExperimentStage key={item.code} item={item} state={output?.visual} />
-        {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
-        <p><strong>Hiện tượng:</strong> {item.phen}</p>
-        {predicted !== null && <p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : 'Dự đoán của em chưa khớp với hiện tượng ở trên. Em thử xem lại cảnh nhé.'}</p>}
       </div>
       <details className="experiment-observe__amounts" open={wide || open} onToggle={(e) => { if (!wide) setOpen(e.currentTarget.open) }}>
-        <summary>Thay đổi lượng chất và xem kết quả</summary>
+        <summary>{open ? '▾' : '▸'} Bấm để đổi lượng chất và xem kết quả</summary>
         <QuantityPanel supported={supported} reason={reason} parameters={parameters} output={output} onChange={onAmountChange} onReset={onAmountReset} />
       </details>
+      <div className="experiment-observe__notes">
+        {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
+        <p><strong>Hiện tượng:</strong> {item.phen}</p>
+        {predicted === null ? <p role="status">Em hãy dự đoán trước ở bước 1 để so với hiện tượng.</p>
+          : <p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : 'Dự đoán của em chưa khớp với hiện tượng ở trên. Em thử xem lại cảnh nhé.'}</p>}
+      </div>
     </div>
   )
 }

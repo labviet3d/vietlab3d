@@ -25,7 +25,7 @@ describe('QuantityPanel', () => {
       output={FAKE_OUTPUT_FOR_TEST_ONLY} onChange={vi.fn()} onReset={vi.fn()} />)
     expect(html).toContain('Lượng chất')
     expect(html).toContain('Khối lượng giả')
-    expect(html).toContain('Chất giới hạn')
+    expect(html).toContain('Chất hết trước')
     expect(html).toContain('Chất giả A')
     expect(html).toContain('Mô phỏng gần đúng để học, không phải số đo thật')
     expect(html).toContain('giá trị minh họa, chờ giáo viên duyệt')
