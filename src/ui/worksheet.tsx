@@ -1,3 +1,4 @@
+import { withSubscripts } from './formula'
 import type { LibraryItem } from '../contract'
 import { docOf } from '../data/docs'
 import { LEVELS } from '../core/library'
@@ -17,7 +18,7 @@ export function Worksheet({ item }: { item: LibraryItem }) {
       <h3>2. Quan sát</h3>
       <p>Ghi hiện tượng quan sát được (màu, khí, kết tủa, nhiệt):</p><Lines n={4} />
       <h3>3. Giải thích</h3>
-      {item.eqs.length > 0 && <p>Phương trình gợi ý để đối chiếu: {item.eqs.join(' ; ')}</p>}
+      {item.eqs.length > 0 && <p>Phương trình gợi ý để đối chiếu: {withSubscripts(item.eqs.join(' ; '))}</p>}
       <Lines n={3} />
       <h3>4. Kết nối và vận dụng</h3>
       {docOf(item).question && <p>{docOf(item).question}</p>}

@@ -75,7 +75,7 @@ export function LibraryTab({ onOpen, onOpenBench }: { onOpen: (item: LibraryItem
 
   return <div className="library-page">
     <header className="library-heading">
-      <div><p className="library-kicker">HẢI ĐỒ NGUYÊN TỐ · LỚP 10–12</p><h2>Thư viện thí nghiệm</h2></div>
+      <div><p className="library-kicker">Hóa học lớp 10–12</p><h2>Thư viện thí nghiệm</h2></div>
       <KitButton className="library-bench" aria-label="Bàn thí nghiệm" onPress={onOpenBench}><Icon name="baso" size={18} /><span className="library-bench__label">Bàn thí nghiệm</span></KitButton>
     </header>
     <Narration />
@@ -102,7 +102,7 @@ export function LibraryTab({ onOpen, onOpenBench }: { onOpen: (item: LibraryItem
     </section>
 
     <section className="library-groups" aria-labelledby="library-groups-title">
-      <div className="library-section-heading"><div><p className="library-kicker">VÙNG ĐẤT</p><h3 id="library-groups-title">Nhóm chất</h3></div>
+      <div className="library-section-heading"><div><p className="library-kicker">Lọc theo loại chất</p><h3 id="library-groups-title">Nhóm chất</h3></div>
         <p>Một thí nghiệm có thể thuộc nhiều nhóm.</p></div>
       <div className="groups" role="group" aria-label="Lọc theo nhóm chất">
         <KitButton aria-pressed={group === null} onPress={() => setGroup(null)}>Tất cả nhóm</KitButton>
