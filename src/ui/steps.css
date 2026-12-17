@@ -37,3 +37,8 @@
 .shell .btn-secondary:disabled { border-style: dashed; opacity: .75; }
 .xstage__why3d summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--accent); border-radius: var(--r1); }
 @media (max-width: 600px) { .exp > .stepper { display: none; } }
+
+.shell .btn-secondary { border-color: var(--text-2); color: var(--text); }
+.shell .btn-secondary:disabled { border: 1px dashed var(--text-2); color: var(--text-2); opacity: 1; }
+.exp .q input[type='text'], .exp .q input[type='number'] { min-height: 44px; border: 1px solid var(--text-2); border-radius: var(--r1); background: var(--surface); color: var(--text); padding: 0 var(--s2); font: inherit; }
+.xstage__hint { margin: 0; color: var(--text-2); }

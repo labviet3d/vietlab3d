@@ -72,7 +72,7 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
           {locked ? <p role="status">Đã khóa dự đoán. Chuyển sang bước Quan sát.</p> : <><button type="submit" className="btn-primary" disabled={choice === null}>Khóa dự đoán</button><p className="muted">Chọn một đáp án, bấm “Khóa dự đoán”, rồi em sẽ xem thí nghiệm để so sánh.</p></>}
         </form>
       )}
-      {step === 1 && <Observe item={item} onBench={onBench} predicted={choice === null ? null : options[choice].ok} correctText={options.find((o) => o.ok)?.text ?? ''}
+      {step === 1 && <Observe item={item} onBench={onBench} predicted={!locked || choice === null ? null : options[choice].ok} correctText={options.find((o) => o.ok)?.text ?? ''}
         supported={support.supported} reason={support.reason} parameters={parameters} output={amountOutput}
         onAmountChange={(id, value) => setAmountValues((old) => ({ ...old, [id]: value }))} onAmountReset={() => setAmountValues({})} />}
       {step === 2 && <Explain item={item} />}
@@ -80,7 +80,7 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
       {step === 4 && <Apply item={item} onClose={onClose} />}
       <nav className="exp__nav no-print" aria-label="Chuyển bước">
         <button type="button" className="btn-secondary" disabled={step === 0} onClick={() => setStep(step - 1)}>← Bước trước</button>
-        {step < STEPS.length - 1 && <button type="button" className={step === 1 || !reachable(step + 1) ? 'btn-secondary' : 'btn-primary'} disabled={!reachable(step + 1)} onClick={() => setStep(step + 1)}>Tiếp: {STEPS[step + 1]} →</button>}
+        {step < STEPS.length - 1 && <button type="button" className={step === 1 || !reachable(step + 1) ? 'btn-secondary' : 'btn-primary'} disabled={!reachable(step + 1)} onClick={() => setStep(step + 1)}>Tiếp: {STEPS[step + 1]}{reachable(step + 1) ? ' →' : ' (chưa mở)'}</button>}
       </nav>
       {step === STEPS.length - 1 && <p className="no-print exp__print"><button type="button" className="btn-secondary" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button></p>}
     </section>
@@ -117,7 +117,7 @@ export function Observe({ item, predicted, onBench, supported, reason, parameter
       </details>
       <div className="experiment-observe__notes">
         {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
-        {predicted === null ? <p role="status">Em hãy dự đoán trước ở bước 1 rồi xem hiện tượng để so sánh.</p>
+        {predicted === null ? <p role="status">Em chưa dự đoán ở bước 1. Hãy dự đoán và bấm “Khóa dự đoán” rồi xem hiện tượng để so sánh.</p>
           : <><p><strong>Hiện tượng:</strong> {item.phen}</p><p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : 'Dự đoán của em chưa khớp với hiện tượng ở trên. Em thử xem lại cảnh nhé.'}</p></>}
       </div>
     </div>
@@ -165,7 +165,7 @@ function Apply({ item, onClose }: { item: LibraryItem; onClose?: () => void }) {
       <button type="button" className="btn-secondary" onClick={onClose}>Về thư viện</button>
       {done
         ? <button type="button" className="btn-primary" onClick={() => { void addRecord({ type: 'practice', code: item.code, name: item.name, score: right, total: qs.length, ts: Date.now() }); onClose?.() }}>Hoàn thành</button>
-        : <button type="button" className="btn-primary" disabled={pending.length === 0} onClick={checkAll}>Kiểm tra {pending.length > 1 ? `${pending.length} câu đã chọn` : 'câu đã chọn'}</button>}
+        : <button type="button" className="btn-primary" disabled={pending.length === 0} onClick={checkAll}>{pending.length === 0 ? 'Kiểm tra (chọn đáp án trước)' : `Kiểm tra ${pending.length > 1 ? `${pending.length} câu đã chọn` : 'câu đã chọn'}`}</button>}
     </div>
   </div>
 }

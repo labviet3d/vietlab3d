@@ -90,6 +90,7 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
         {loading && <p role="status" className="xstage__loading">{mode === '3d' ? 'Đang tải 3D…' : 'Đang dựng cảnh…'}</p>}
       </div>
       <div className="xstage__timeline">
+        {progress === 0 && !playing && <p className="xstage__hint">Bấm “Bắt đầu” để xem phản ứng.</p>}
         <div className="xstage__buttons">
           <button type="button" onClick={() => { if (playing) { setPlaying(false); return } if (progress >= 1) setProgress(0); setPlaying(true) }}>{playing ? 'Tạm dừng' : progress > 0 && progress < 1 ? 'Tiếp tục' : 'Bắt đầu'}</button>
           <button type="button" onClick={() => { setProgress(0); setPlaying(true) }}>Làm lại</button>
