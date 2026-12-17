@@ -1,5 +1,5 @@
 # coder-2 · Thiết kế bộ máy 3D (bản nháp để duyệt) · 2026-12-17
-Nhánh coder-2/engine3d (từ origin/integration/ui-v2). Đã có: `src/scene/contract.ts` (chỉ kiểu), `registry.ts`, cầu nối `scene3d-entry.tsx`, test sổ đăng ký + test ranh giới. Chưa viết bộ máy mới.
+Nhánh coder-2/engine3d (từ origin/integration/ui-v2). Đã có: `src/scene/contract.ts` (chỉ kiểu), `registry.ts`, cầu nối `scene3d-entry.tsx`, test sổ đăng ký + test ranh giới. Bộ máy v1 đã tách (mục 6).
 ## 1. Hợp đồng (tóm tắt, xem contract.ts)
 `SceneProps = { itemId, state?: VisualState|AmountVisual, progress 0..1, size {width,height}, reducedMotion, onReady? }`; `SceneEntry = { has2D, has3D }`; `entryOf(code)` + `load3D()` (nạp trễ, `lazy(load3D)`). `state` không có → chạy theo kịch bản giai đoạn của scenes.json (hành vi hiện tại); có → các trường trùng tên ghi đè kịch bản. Ranh giới `src/scene` ↛ `src/ui` có test.
 ## 2. Cấu trúc đề xuất `src/scene/3d/` (chunk tải trễ duy nhất)
@@ -21,3 +21,8 @@ Nhánh coder-2/engine3d (từ origin/integration/ui-v2). Đã có: `src/scene/co
 - `state` (lõi) chỉ ghi đè một số trường; cảnh nhiều ống dùng `AmountVisual.tubes`. Chưa có mapping chi tiết — cần research/coder-1 xác nhận trường nào ghi đè.
 - Camera khớp khung theo `size` chưa viết; FPS 3D chưa đo; GPU/máy yếu thật chưa thử.
 - Ngưỡng JS: engine nằm trong chunk tải trễ; gói đầu chỉ thêm contract + registry + danh sách mã (vài kB).
+## 6. Tiến độ (commit tiếp theo của 0ab9079)
+- Đã tách `scene3d.tsx` thành `src/scene/3d/`: `keys.ts` (khóa/vật rắn/bình hỗ trợ), `util.ts`, `vessels.ts` (SPEC), `theme.ts` (nền theo `--scene-bg`), `vessel.tsx` (một bình: lỏng, rắn, kết tủa, bọt, khí, lớp l2, đèn+kẹp, quầng), `rig.tsx` (tủ hút), `state.ts` (`phaseAt`: ghi đè kịch bản bằng VisualState/AmountVisual theo xác nhận của coder-1, có test), `engine.tsx` (Canvas, camera khớp khung theo `size`, reducedMotion=vòng lặp theo yêu cầu + đứng yên, `onReady` sau khung đầu, `onError` khi WebGL lỗi/mất ngữ cảnh), `index.tsx` (SceneComponent). Xóa scene3d.tsx và scene3d-entry.tsx. `registry.load3D` → `./3d`; `scene2d-view.tsx` dùng `lazy(load3D)` (sửa 3 dòng chỗ nối).
+- 19 cảnh chạy trên bộ máy mới (chưa tách `effects/` riêng từng khóa — vẫn trong vessel.tsx ~250 dòng; sẽ tách khi thêm khóa mới). Xem ảnh 3 cảnh đại diện (DH11-011 một ống, DH11-007 ba ống, HH12-EST-002 cốc có khóa đèn): hình như trước, camera khớp khung nên cảnh hơi nhỏ hơn.
+- `liquidFrac` chưa dùng; `consistency` (DH12-010) chưa có cảnh 3D.
+- Giới hạn đã biết: cảnh cốc + đèn (EST-002) chưa vẽ đèn/kẹp (chỉ ống nghiệm có đèn); `scene2d-view` còn truyền `size` cố định 700×340 (giao diện mới nên truyền kích thước thật).

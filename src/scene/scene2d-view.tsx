@@ -4,11 +4,12 @@ import scenes from '../data/scenes.json'
 import { drawScene, H, W } from './scene2d-draw'
 import { tagsAt, vesselCount, vesselLabel } from './scene2d'
 import { canUse3D } from './capability'
+import { load3D } from './registry'
 import { SCENES_3D } from './scene3d-list'
 import { SafetyBand } from './safety'
 
 // three + scene3d chỉ tải khi bấm "Xem 3D" (giữ gói JS đầu nhỏ)
-const Scene3D = lazy(() => import('./scene3d').then((m) => ({ default: m.Scene3D })))
+const Scene3D = lazy(load3D)
 
 const SCENES = scenes as unknown as Record<string, Scene>
 export const STAGES = ['Trước phản ứng', 'Trong phản ứng', 'Sau phản ứng']
@@ -66,7 +67,7 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
     <div className="scene2d">
       {SCENES_3D.has(code) && <SafetyBand code={code} />}
       <div className="vessels">
-        {mode3d ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Scene3D scene={scene} pRef={pRef} /></Suspense> : <canvas ref={canvas} width={W} height={H} role="img"
+        {mode3d ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Scene3D itemId={code} progress={last ? Math.min(1, Math.max(0, p / last)) : 0} size={{ width: 700, height: 340 }} reducedMotion={false} /></Suspense> : <canvas ref={canvas} width={W} height={H} role="img"
           aria-label={`${Array.from({ length: n }, (_, i) => vesselLabel(scene, i)).join('; ')} — ${STAGES[stage]}`} />}
       </div>
       <label className="timeline">Thời gian: <strong>{STAGES[stage]}</strong>

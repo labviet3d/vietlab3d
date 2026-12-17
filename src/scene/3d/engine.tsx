@@ -1,0 +1,77 @@
+// Bộ máy 3D: Canvas + camera khớp khung + nền theo token + các bình + giàn (tủ hút…). Mọi hình ảnh đọc từ kịch bản cảnh + state từ lõi.
+import { OrbitControls } from '@react-three/drei'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Component, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import type { ReactNode } from 'react'
+import { PerspectiveCamera } from 'three'
+import type { Scene } from '../../contract'
+import type { SceneProps } from '../contract'
+import { vesselCount, vesselKind } from '../scene2d'
+import { Hood } from './rig'
+import { phaseAt } from './state'
+import { useSceneBg } from './theme'
+import { Vessel } from './vessel'
+
+const FOV = 40
+
+class Boundary extends Component<{ onError?: (e: unknown) => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch(e: unknown) { this.props.onError?.(e) }
+  render() { return this.state.failed ? null : this.props.children }
+}
+
+/** Đặt khoảng cách camera sao cho cảnh (cao H, rộng W theo đơn vị cảnh) vừa khung theo tỉ lệ thực của khung. */
+function FitCamera({ w, h, aspect }: { w: number; h: number; aspect: number }) {
+  const camera = useThree((s) => s.camera)
+  useLayoutEffect(() => {
+    if (!(camera instanceof PerspectiveCamera)) return
+    const t = Math.tan((FOV * Math.PI) / 360)
+    const dist = Math.max(h / 2 / t, w / 2 / (t * aspect)) * 1.25
+    camera.position.set(0, h * 0.55 + 0.2, Math.max(4.5, dist))
+    camera.updateProjectionMatrix()
+  }, [camera, w, h, aspect])
+  return null
+}
+
+function ReadyOnce({ onReady }: { onReady?: () => void }) {
+  const done = useRef(false)
+  useFrame(() => { if (!done.current) { done.current = true; onReady?.() } })
+  return null
+}
+
+function Redraw({ deps }: { deps: unknown[] }) { // reducedMotion: vòng lặp theo yêu cầu, vẽ lại khi tiến trình/trạng thái đổi
+  const invalidate = useThree((s) => s.invalidate)
+  useEffect(() => { invalidate() }, deps) // eslint-disable-line react-hooks/exhaustive-deps
+  return null
+}
+
+export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
+  const { progress, state, size, reducedMotion, onReady, onError } = props
+  const bg = useSceneBg()
+  const n = vesselCount(scene)
+  const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
+  const kinds = Array.from({ length: n }, (_, i) => (vesselKind(scene, i) === 'beaker' ? 'beaker' : 'tube') as 'tube' | 'beaker')
+  const tall = hasLamp || Boolean(scene.hood) || kinds.some((k) => k === 'tube') // ống nghiệm cao hơn cốc
+  const stateRef = useRef({ progress, state })
+  stateRef.current = { progress, state }
+  const getState = useMemo(() => (i: number) => phaseAt(scene, stateRef.current.progress, i, stateRef.current.state), [scene])
+  const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
+  return (
+    <Boundary onError={onError}>
+      <Canvas style={{ width: '100%', height: size.height || 340 }} dpr={[1, 1.5]} camera={{ position: [0, 2.75, 6.5], fov: FOV }} frameloop={reducedMotion ? 'demand' : 'always'}
+        onCreated={({ gl }) => { gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onError?.(new Error('webglcontextlost')) }) }}>
+        <color attach="background" args={[bg]} />
+        <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
+        <directionalLight position={[3, 5, 4]} intensity={2.2} />
+        <FitCamera w={Math.max(4.4, n * 1.5 + 1)} h={tall ? 3.5 : 2.7} aspect={aspect} />
+        <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 3.6]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
+        {scene.hood && <Hood />}
+        {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} x={(i - (n - 1) / 2) * 1.5} getState={getState} frozen={reducedMotion} kind={kind} />)}
+        <OrbitControls target={[0, tall ? 1.45 : 0.95, 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
+        <ReadyOnce onReady={onReady} />
+        {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
+      </Canvas>
+    </Boundary>
+  )
+}

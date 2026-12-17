@@ -8,4 +8,4 @@ export function entryOf(itemId: string): SceneEntry {
 }
 
 /** Nạp trễ bộ máy 3D (three nằm trong chunk riêng). Dùng: `const Scene3D = lazy(load3D)`. */
-export const load3D = (): Promise<{ default: SceneComponent }> => import('./scene3d-entry')
+export const load3D = (): Promise<{ default: SceneComponent }> => import('./3d')
