@@ -64,10 +64,10 @@ export function Pin({ xs, voltage }: { xs: number[]; voltage: number }) {
     <g className="sc-stroke" fill="none" strokeWidth={5}>
       <path d={`M${a + 30} -150 V-230 H${b - 30} V-150`} strokeWidth={9} />
       <path d={`M${a + 30} -150 V-230 H${b - 30} V-150`} strokeWidth={4} style={{ stroke: 'var(--sc-glass)' }} />
-      <circle cx={mid} cy={-310} r={34} fill="var(--sc-glass)" strokeWidth={3.5} />
-      <path d={`M${a} -170 V-310 H${mid - 34} M${b} -170 V-310 H${mid + 34}`} strokeWidth={3} />
-      <text x={mid} y={-304} textAnchor="middle" fontSize={22} fontWeight={700} stroke="none">{voltage > 0.05 ? voltage.toFixed(2) : '0'} V</text>
-      <text x={mid} y={-224 - 18} textAnchor="middle" fontSize={18} stroke="none">Cầu muối</text>
+      <circle cx={mid} cy={-320} r={46} fill="var(--sc-glass)" strokeWidth={3.5} />
+      <path d={`M${a} -170 V-320 H${mid - 46} M${b} -170 V-320 H${mid + 46}`} strokeWidth={3} />
+      <text x={mid} y={-310} textAnchor="middle" fontSize={32} fontWeight={700} stroke="none">{voltage > 0.05 ? voltage.toFixed(2) : '0'} V</text>
+      <text x={mid} y={-224 - 16} textAnchor="middle" fontSize={30} stroke="none">Cầu muối</text>
     </g>
   )
 }
