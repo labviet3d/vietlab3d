@@ -4,7 +4,7 @@ import { BackSide, Color, MeshStandardMaterial, Object3D } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../contract'
 import { Thermometer } from './effects/thermometer'
-import { fill, num, readable, str } from './util'
+import { fill, liquidView, num, readable, str } from './util'
 import { SPEC } from './vessels'
 
 const MAX_BUBBLES = 28
@@ -38,7 +38,7 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
     fill(liquidCap.current, liquid.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R, BOTTOM)
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01
     const ta = Math.min(1, num(s, 'ta'))
-    liquidMaterial.color.set(str(s, 'lq') ?? '#ffffff').lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.8)
+    liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.8)
     liquidMaterial.opacity = 0.55 + 0.25 * ta // cap dùng chung vật liệu
     const sk = str(s, 'sk'), sa = Math.min(1, num(s, 'sa')), sp = str(s, 'sp'), on = Boolean(sk) && sa > 0.02
     const col = str(s, 'sc') ?? '#888888'

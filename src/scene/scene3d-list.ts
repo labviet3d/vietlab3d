@@ -10,4 +10,5 @@ export const SCENES_3D = new Set([
   'DH11-010', 'DH11-012', 'HH11-NS-006', // lô 6: khói sm
   'DH10-015', 'DH11-018', 'DH12-018', 'DH11-004', 'DH11-005', 'DH12-002', 'DH12-008', // lô 7: mức 1
   'DH10-008', 'DH11-015', 'DH12-006', // lô 7: mức 2
+  'HH10-HAL-008', 'HH11-NS-013', 'HH12-KLCT-013', // lô 8: mức 3 (chỉ xem; dải cảnh báo + tủ hút theo hồ sơ). HC-016, ROH-022, NIT-004 thử và bỏ: chất nhạt trong 3D trông gần như bình trống
 ])
