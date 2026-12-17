@@ -27,7 +27,7 @@ describe('QuantityPanel', () => {
     expect(html).toContain('Khối lượng giả')
     expect(html).toContain('Chất giới hạn')
     expect(html).toContain('Chất giả A')
-    expect(html).toContain('Mô phỏng định tính, không phải số đo thật')
+    expect(html).toContain('Mô phỏng gần đúng để học, không phải số đo thật')
     expect(html).toContain('giá trị minh họa, chờ giáo viên duyệt')
     expect(html).not.toContain('disabled=""')
   })

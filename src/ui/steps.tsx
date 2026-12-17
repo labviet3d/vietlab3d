@@ -43,9 +43,8 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
   return (
     <section className="exp" aria-label={`Thí nghiệm: ${item.name}`}>
       <h2>{item.name}</h2>
-      <button type="button" className="no-print" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button>
       <Worksheet item={item} />
-      <p className="muted">{item.code} · Lớp {item.grade} · {item.lesson} · Mức: {LEVELS[item.level].name}</p>
+      <p className="muted">{item.code} · Lớp {item.grade} · {item.lesson}</p>
       {item.level >= 3 && <p className="note" role="note"><strong>CHỈ MÔ PHỎNG:</strong> không làm thí nghiệm này ngoài đời thật.</p>}
       <ol className="stepper no-print">
         {STEPS.map((name, i) => (
@@ -72,31 +71,42 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
       {step === 2 && <Explain item={item} />}
       {step === 3 && <Connect item={item} />}
       {step === 4 && <Apply item={item} />}
+      <p className="no-print exp__print"><button type="button" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button></p>
     </section>
   )
 }
 
-function Observe({ item, predicted, correctText, onBench, supported, reason, parameters, output, onAmountChange, onAmountReset }: {
-  item: LibraryItem; predicted: boolean | null; correctText: string; onBench?: () => void
+const WIDE = '(min-width: 900px)'
+function useWide() {
+  const [wide, setWide] = useState(() => typeof matchMedia === 'function' && matchMedia(WIDE).matches)
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return
+    const m = matchMedia(WIDE), on = () => setWide(m.matches)
+    on(); m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [])
+  return wide
+}
+
+function Observe({ item, predicted, onBench, supported, reason, parameters, output, onAmountChange, onAmountReset }: {
+  item: LibraryItem; predicted: boolean | null; correctText?: string; onBench?: () => void
   supported: boolean; reason: string; parameters: ReturnType<typeof adjustables>; output: ReturnType<typeof computeWith>
   onAmountChange: (id: string, value: number) => void; onAmountReset: () => void
 }) {
-  const [mobileView, setMobileView] = useState<'scene' | 'amounts'>('scene')
+  const wide = useWide()
+  const [open, setOpen] = useState(false)
   return (
     <div className="experiment-observe">
-      <nav className="experiment-observe__switch" aria-label="Chọn nội dung quan sát">
-        <button type="button" aria-pressed={mobileView === 'scene'} onClick={() => setMobileView('scene')}>Cảnh 2D</button>
-        <button type="button" aria-pressed={mobileView === 'amounts'} onClick={() => setMobileView('amounts')}>Lượng chất</button>
-      </nav>
-      <div className="experiment-observe__scene" data-active={mobileView === 'scene'}>
+      <div className="experiment-observe__scene">
         <ExperimentStage key={item.code} item={item} state={output?.visual} />
         {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
         <p><strong>Hiện tượng:</strong> {item.phen}</p>
-        {predicted !== null && <p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : `Dự đoán của em chưa khớp. Hiện tượng đúng: ${correctText}`}</p>}
+        {predicted !== null && <p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : 'Dự đoán của em chưa khớp với hiện tượng ở trên. Em thử xem lại cảnh nhé.'}</p>}
       </div>
-      <div className="experiment-observe__amounts" data-active={mobileView === 'amounts'}>
+      <details className="experiment-observe__amounts" open={wide || open} onToggle={(e) => { if (!wide) setOpen(e.currentTarget.open) }}>
+        <summary>Thay đổi lượng chất và xem kết quả</summary>
         <QuantityPanel supported={supported} reason={reason} parameters={parameters} output={output} onChange={onAmountChange} onReset={onAmountReset} />
-      </div>
+      </details>
     </div>
   )
 }

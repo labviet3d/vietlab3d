@@ -18,7 +18,7 @@ export const safetyLine = (level: number) =>
 
 const prefersReduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-type Notes = { stageName: string; tags: string[] } | null
+type Notes = { stage: number; stageName: string; tags: string[] } | null
 
 export function ExperimentStage({ item, state, children }: { item: LibraryItem; state?: SceneState; children?: React.ReactNode }) {
   const entry = useMemo(() => entryOf(item.code), [item.code])
@@ -62,17 +62,19 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
   const onError = useCallback(() => { setError3d(true); setMode('2d'); setLoading(true) }, [])
   const size = { width: width || 700, height: Math.round((width || 700) * RATIO) }
   const Scene = mode === '3d' ? Scene3D : Scene2D
-  const tip3d = !entry.has3D ? 'Thí nghiệm này chưa có cảnh 3D.' : !can3d ? 'Máy này được coi là máy yếu nên dùng 2D cho nhẹ. (Giáo viên: thêm ?3d=1 vào địa chỉ để thử 3D.)' : ''
+  const tip3d = !entry.has3D ? 'Thí nghiệm này chưa có cảnh 3D.' : !can3d ? 'Máy này được coi là máy yếu nên dùng 2D cho nhẹ.' : ''
 
   return (
     <section className="xstage" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
       <SafetyBanner level={item.level} title={`Cảnh báo an toàn · ${LEVELS[item.level].name}`}>{safetyLine(item.level)}</SafetyBanner>
+      {item.level === 1 && <p className="xstage__safe"><strong>Mức 1 · An toàn minh họa.</strong> Làm thật ở trường khi có giáo viên hướng dẫn.</p>}
       <div className="xstage__modes" role="group" aria-label="Kiểu xem cảnh">
         <button type="button" aria-pressed={mode === '2d'} onClick={() => { setMode('2d'); setLoading(true) }}>Xem 2D</button>
         <button type="button" aria-pressed={mode === '3d'} disabled={!entry.has3D || !can3d} aria-describedby={tip3d ? 'xstage-no3d' : undefined}
           onClick={() => { setError3d(false); setMode('3d'); setLoading(true) }}>Xem 3D</button>
       </div>
-      {tip3d && <p id="xstage-no3d" className="xstage__tip">{tip3d}</p>}
+      {tip3d && <p id="xstage-no3d" className="xstage__tip">{tip3d}{' '}
+        {entry.has3D && !can3d && <details className="xstage__why3d"><summary>Vì sao?</summary>Giáo viên: thêm <code>?3d=1</code> vào địa chỉ trang để thử 3D trên máy này.</details>}</p>}
       {error3d && <p role="alert" className="xstage__tip">Không dựng được 3D trên máy này; đã chuyển về 2D.</p>}
       <div className="xstage__view" ref={box} style={{ minHeight: size.height }}>
         <Suspense fallback={<p role="status" className="xstage__loading">Đang tải cảnh…</p>}>
@@ -84,6 +86,7 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
         <label>Thời gian: <strong>{notes?.stageName ?? '…'}</strong>
           <input type="range" min={0} max={1} step={0.01} value={progress} aria-valuetext={notes?.stageName}
             onChange={(e) => { setPlaying(false); setProgress(e.currentTarget.valueAsNumber) }} /></label>
+        <div className="xstage__marks" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} data-on={notes?.stage === i}>{m}</span>)}</div>
         <div className="xstage__buttons">
           <button type="button" disabled={playing} onClick={() => { if (progress >= 1) setProgress(0); setPlaying(true) }}>{progress > 0 && progress < 1 ? 'Tiếp tục' : 'Bắt đầu'}</button>
           <button type="button" disabled={!playing} onClick={() => setPlaying(false)}>Tạm dừng</button>

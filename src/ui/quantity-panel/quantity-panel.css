@@ -26,3 +26,7 @@
 .quantity-panel__details li, .quantity-panel__details p { overflow-wrap: anywhere; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 600px) { .quantity-panel__parameter { grid-template-columns: minmax(0, 1fr); gap: var(--s2); } .quantity-panel__number-control input { max-width: 10rem; } }
+
+.quantity-panel__results dt small { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.3; }
+.quantity-panel__number small { white-space: nowrap; font-weight: 400; }
+.quantity-panel .kit-slider { margin: var(--s2) 0; }

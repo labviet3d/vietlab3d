@@ -16,6 +16,8 @@
 .soon, .note { padding: 1rem; border: 2px dashed var(--line); background: var(--surface); }
 .back { margin-bottom: 0.75rem; }
 .lv1 { color: var(--g-huuco); } .lv2 { color: var(--g-axit); } .lv3 { color: var(--g-khi); } .lv4 { color: var(--g-nguyhiem); }
+.stepper button { min-height: 44px; padding: 0 var(--s3); }
+.back { min-height: 44px; }
 .stepper { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; }
 .stepper [aria-current='step'] { background: var(--accent); color: var(--on-solid); }
 .opt { display: block; margin: 0.4rem 0; }
@@ -73,6 +75,8 @@
   .shell__header-actions { flex-wrap: nowrap; gap: var(--s2); }
   .shell__present-full { display: none; }
   .shell__present-short { display: inline; }
+  .shell__header-actions button { min-height: 44px; white-space: nowrap; }
+  .shell__header-actions label, .shell__header-actions [class*='theme'] { white-space: nowrap; font-size: .85rem; }
   .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
   .tabs [role='tab'] { min-width: 0; padding: .35rem .25rem; white-space: normal; overflow-wrap: anywhere; font-size: .9rem; }
 }

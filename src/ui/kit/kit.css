@@ -52,7 +52,7 @@
 .kit-slider__track { position: relative; height: 28px; display: flex; align-items: center; }
 .kit-slider__track::before { position: absolute; right: 0; left: 0; height: 6px; border-radius: 3px; background: var(--line); content: ''; }
 .kit-slider__fill { position: absolute; left: 0; height: 6px; border-radius: 3px; background: var(--accent); }
-.kit-slider__thumb { z-index: 1; width: 24px; height: 24px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.kit-slider__thumb { top: 50%; z-index: 1; width: 24px; height: 24px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .kit-slider__thumb:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .kit-slider[data-disabled] { opacity: .6; }
 .kit-slider[data-invalid='true'] .kit-slider__track::before { background: color-mix(in srgb, var(--g-nguyhiem) 35%, var(--line)); }

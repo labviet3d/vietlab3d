@@ -3,7 +3,10 @@
 .xstage__modes { display: inline-grid; grid-auto-flow: column; gap: var(--s1); justify-self: start; padding: var(--s1); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); }
 .xstage__modes button, .xstage__buttons button { min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
 .xstage__modes button[aria-pressed='true'], .xstage__buttons button:first-child:not(:disabled) { border-color: var(--accent); background: var(--accent); color: var(--on-solid); font-weight: 700; }
-.xstage__modes button:disabled, .xstage__buttons button:disabled { opacity: .55; cursor: not-allowed; }
+.xstage__modes button:disabled, .xstage__buttons button:disabled { border-style: dashed; background: var(--bg); color: var(--text-2); cursor: not-allowed; }
+.xstage__safe { margin: 0; padding: var(--s2) var(--s3); border: 1px solid var(--g-huuco); border-left-width: 5px; border-radius: var(--r1); background: var(--surface); color: var(--text); font-size: .95rem; }
+.xstage__why3d { display: inline; } .xstage__why3d summary { display: inline; cursor: pointer; color: var(--accent); font-weight: 600; }
+.xstage__marks { display: flex; justify-content: space-between; color: var(--text-2); font-size: .85rem; } .xstage__marks span[data-on='true'] { color: var(--text); font-weight: 700; }
 .xstage button:focus-visible, .xstage input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .xstage__view { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: var(--r2); background: var(--scene-bg); overflow: hidden; }
 .xstage__view canvas { display: block; }

@@ -15,7 +15,7 @@ import './tokens.css'
 import './shell.css'
 import './kit/kit.css'
 
-export const TABS = ['Thư viện', 'Dụng cụ', 'Luyện tập', 'Bài tính', 'Tiến độ', 'Dành cho giáo viên'] as const
+export const TABS = ['Thư viện', 'Dụng cụ', 'Luyện tập', 'Bài tính', 'Tiến độ', 'Giáo viên'] as const
 
 type Open = { kind: 'steps'; item: LibraryItem } | { kind: 'bench'; initial?: Partial<ReactionInput> } | null
 
