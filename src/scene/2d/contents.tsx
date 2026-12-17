@@ -17,6 +17,7 @@ export function Contents({ s, g, id }: { s: Phase; g: Geo; id: string }) {
   const out: ReactNode[] = []
   const gasTop = g.it, gasBot = hasLq ? Math.min(surf, l2top) : l2top
   if (num(s, 'ga') > 0.01) out.push(<rect key="gas" x={-g.w} y={gasTop} width={g.w * 2} height={Math.max(0, gasBot - gasTop)} fill={gasFill(str(s, 'gc'))} fillOpacity={clamp(num(s, 'ga') * 0.8, 0, 0.85)} />)
+  if (num(s, 'ga') > 0.02) for (let i = 0; i < 9; i++) out.push(<circle key={`gd${i}`} cx={(rnd(i + 30) - 0.5) * g.hw * 1.6} cy={gasTop + 14 + rnd(i + 31) * Math.max(10, gasBot - gasTop - 24)} r={3} fill="var(--sc-ink)" fillOpacity={0.4} />) // hạt khí
   if (hasLq) {
     out.push(<rect key="lq" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={fill} />)
     out.push(<path key="lqedge" d={`M${-g.hw} ${surf} H${g.hw}`} className="sc-stroke" strokeWidth={4} />)
