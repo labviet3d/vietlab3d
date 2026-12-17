@@ -43,12 +43,13 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const k = (w > 0 ? w : size.width > 0 ? size.width : 700) / VW
   const font = clamp(17 / k, 22, 40)
   const cell = n === 1 ? VW : VW / n
+  const conduct = JSON.stringify(scene.ph).includes('"el"')
   const heated = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
   const xs = Array.from({ length: n }, (_, i) => (n === 1 ? VW / 2 : cell * (i + 0.5)))
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? 232 : 292 // tủ hút chiếm dải trên cùng
+    const room = scene.hood ? 200 : conduct ? 215 : 292 // tủ hút chiếm dải trên cùng
     const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     const label = vesselLabel(scene, i)
@@ -82,6 +83,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
             {overlays(s, g)}
           </g>
         </g>
+        {lines.length > 0 && <rect x={-Math.max(...lines.map((l) => l.length)) * font * 0.29 - 10} y={5} width={Math.max(...lines.map((l) => l.length)) * font * 0.58 + 20} height={lines.length * font * 1.15 + 14} rx={6} fill="var(--sc-bg)" fillOpacity={0.88} />}
         {lines.map((t, j) => <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}>{t}</text>)}
       </g>
     )

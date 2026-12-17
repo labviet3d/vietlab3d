@@ -5,6 +5,7 @@ import { clamp, darken, isHex, isPale, liquidFill, num, rnd, solidFill, str } fr
 import type { Phase } from './palette'
 
 const SW = 2.5
+const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'var(--sc-pale-solid)')
 
 export function Contents({ s, g, id }: { s: Phase; g: Geo; id: string }) {
   const span = g.ib - g.it
@@ -15,9 +16,10 @@ export function Contents({ s, g, id }: { s: Phase; g: Geo; id: string }) {
   const fill = liquidFill(str(s, 'lq'))
   const out: ReactNode[] = []
   const gasTop = g.it, gasBot = hasLq ? Math.min(surf, l2top) : l2top
-  if (num(s, 'ga') > 0.01) out.push(<rect key="gas" x={-g.w} y={gasTop} width={g.w * 2} height={Math.max(0, gasBot - gasTop)} fill={str(s, 'gc') ?? 'var(--sc-pale-solid)'} fillOpacity={clamp(num(s, 'ga') * 0.7, 0, 0.75)} />)
+  if (num(s, 'ga') > 0.01) out.push(<rect key="gas" x={-g.w} y={gasTop} width={g.w * 2} height={Math.max(0, gasBot - gasTop)} fill={gasFill(str(s, 'gc'))} fillOpacity={clamp(num(s, 'ga') * 0.8, 0, 0.85)} />)
   if (hasLq) {
     out.push(<rect key="lq" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={fill} />)
+    out.push(<path key="lqedge" d={`M${-g.hw} ${surf} H${g.hw}`} className="sc-stroke" strokeWidth={4} />)
     out.push(<path key="surf" d={`M${-g.hw} ${surf} q${g.hw / 2} -4 ${g.hw} 0 t${g.hw} 0`} className="sc-stroke" fill="none" strokeWidth={SW} strokeOpacity={0.7} />)
     if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75)} />)
     if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 14); i++) out.push(<circle key={`ts${i}`} cx={(rnd(i) - 0.5) * g.hw * 1.6} cy={surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18)} r={2.6} fill="var(--sc-ink)" fillOpacity={0.55} />)
@@ -37,7 +39,7 @@ export function Contents({ s, g, id }: { s: Phase; g: Geo; id: string }) {
   out.push(...solids(s, g, surf, hasLq))
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
-    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 12), travel = g.ib - top - 14
+    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 18), travel = g.ib - top - 14
     for (let i = 0; i < n; i++) out.push(<circle key={`b${i}`} className="a-rise" cx={(rnd(i + 40) - 0.5) * g.hw * 1.5} cy={g.ib - 10} r={4 + rnd(i + 7) * 4} fill={str(s, 'bc') ?? '#ffffff'} fillOpacity={0.9} stroke="var(--sc-ink)" strokeWidth={2} style={{ ['--rise' as string]: `${-travel}px`, ['--dur' as string]: `${2.2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }} />)
   }
   if (num(s, 'gl') > 0.02) out.push(<circle key="gl" cx={0} cy={g.ib - 22} r={26 + num(s, 'gl') * 26} fill={str(s, 'glc') ?? 'var(--sc-hot)'} fillOpacity={0.45 * num(s, 'gl')} />)
@@ -53,15 +55,17 @@ function solids(s: Phase, g: Geo, surf: number, hasLq: boolean): ReactNode[] {
   const fillC = solidFill(str(s, 'sc')), pale = isPale(str(s, 'sc'))
   const edge = pale ? 'var(--sc-ink)' : darken(isHex(str(s, 'sc')) ? (str(s, 'sc') as string) : '#888888', 55)
   const y = sp === 'float' ? surf - 6 : sp === 'mid' ? (surf + g.ib) / 2 : sp === 'hang' ? g.it + 70 + (hasLq ? 0 : 20) : g.ib - 4
-  if (sk === 'lump') {
-    const r = Math.min(g.hw * 0.62, 9 + 20 * a ** 0.75), cy = sp === 'bottom' ? y - r * 0.6 : y
-    const d = `M${-r} ${cy} Q${-r * 0.95} ${cy - r * 0.7} ${-r * 0.4} ${cy - r * 0.85} Q${r * 0.2} ${cy - r * 1.15} ${r * 0.6} ${cy - r * 0.7} Q${r * 1.05} ${cy - r * 0.35} ${r} ${cy} Q${r * 0.6} ${cy + r * 0.45} 0 ${cy + r * 0.4} Q${-r * 0.7} ${cy + r * 0.42} ${-r} ${cy} Z`
-    return [sp === 'hang' && <path key="th" d={`M0 ${g.it - 30} V${cy - r}`} className="sc-stroke" strokeWidth={2.5} />, <path key="lump" d={d} fill={fillC} stroke={edge} strokeWidth={SW + 0.5} />, pale && <path key="lh" d={`M${-r * 0.4} ${cy - r * 0.3} h${r * 0.5}`} stroke="var(--sc-ink)" strokeWidth={2} strokeOpacity={0.5} />].filter(Boolean) as ReactNode[]
+  if (sk === 'lump') { // khối góc cạnh, to, có mặt cắt
+    const r = Math.min(g.hw * 0.85, 14 + 30 * a ** 0.6), cy = sp === 'bottom' ? y - r * 0.7 : y
+    const P = [[-1, 0.5], [-0.8, -0.35], [-0.3, -0.85], [0.35, -0.95], [0.9, -0.4], [1, 0.45], [0.4, 0.8], [-0.5, 0.8]].map(([px, py]) => `${(px * r).toFixed(1)} ${(cy + py * r * 0.8).toFixed(1)}`)
+    return [sp === 'hang' && <path key="th" d={`M0 ${g.it - 30} V${cy - r}`} className="sc-stroke" strokeWidth={2.5} />,
+      <polygon key="lump" points={P.join(' ')} fill={fillC} stroke={edge} strokeWidth={SW + 1} strokeLinejoin="round" />,
+      <path key="facet" d={`M${-r * 0.3} ${cy - r * 0.65} L${r * 0.1} ${cy} L${r * 0.9} ${cy - r * 0.3} M${r * 0.1} ${cy} L${r * 0.3} ${cy + r * 0.6}`} fill="none" stroke={edge} strokeWidth={2} strokeOpacity={0.7} />].filter(Boolean) as ReactNode[]
   }
-  if (sk === 'powder') {
-    const w = 18 + 44 * a, h = 8 + 30 * a
-    const pts = Array.from({ length: 14 }, (_, i) => <circle key={i} cx={(rnd(i + 5) - 0.5) * w * 1.5} cy={g.ib - 4 - rnd(i + 8) * h * 0.8} r={2.2} fill="var(--sc-ink)" fillOpacity={0.5} />)
-    return [<path key="pw" d={`M${-w} ${g.ib + 2} Q${-w * 0.4} ${g.ib - h} 0 ${g.ib - h * 1.25} Q${w * 0.4} ${g.ib - h} ${w} ${g.ib + 2} Z`} fill={fillC} stroke={edge} strokeWidth={SW} />, ...pts]
+  if (sk === 'powder') { // lớp bột mịn phủ đáy, nhiều chấm
+    const w = g.hw * 0.95, h = 10 + 30 * a
+    const pts = Array.from({ length: 26 }, (_, i) => <circle key={i} cx={(rnd(i + 5) - 0.5) * w * 1.8} cy={g.ib - 4 - rnd(i + 8) * h * 0.85} r={1.8} fill={edge} fillOpacity={0.8} />)
+    return [<path key="pw" d={`M${-w} ${g.ib + 2} V${g.ib - h * 0.7} Q${-w * 0.4} ${g.ib - h * 1.1} 0 ${g.ib - h} Q${w * 0.4} ${g.ib - h * 1.1} ${w} ${g.ib - h * 0.7} V${g.ib + 2} Z`} fill={fillC} stroke={edge} strokeWidth={SW} />, ...pts]
   }
   if (sk === 'wire' || sk === 'strip') {
     const wide = sk === 'strip' ? 13 : 7
