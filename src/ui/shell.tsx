@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 import type { LibraryItem, ReactionInput } from '../contract'
 const Bench = lazy(() => import('./bench').then((m) => ({ default: m.Bench })))
 import { ChatPanel } from './chat'
@@ -23,6 +23,17 @@ type Open = { kind: 'steps'; item: LibraryItem } | { kind: 'bench'; initial?: Pa
 const BENCH_ITEMS: Record<string, Partial<ReactionInput>> = {
   'HH11-NS-008': { experiment: 'cu-hno3-conc', metal: 'Cu', vHCl: 10, mZn: 1 },
   'HH11-NS-009': { experiment: 'cu-hno3-dilute', metal: 'Cu', vHCl: 10, mZn: 1 },
+}
+
+/** Bàn thí nghiệm 3D cũ ném lỗi khi máy không tạo được WebGL: không để cả ứng dụng trắng trang. */
+class BenchGuard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    return this.state.failed
+      ? <p role="alert">Máy này không dựng được cảnh 3D (thiếu WebGL). Em xem thí nghiệm ở khung 5 bước (2D) nhé.</p>
+      : this.props.children
+  }
 }
 
 export function Shell() {
@@ -79,7 +90,7 @@ export function Shell() {
           : open ? (
             <>
               <button type="button" className="back" onClick={() => setOpen(null)}>← Về thư viện</button>
-              {open.kind === 'bench' ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Bench initial={open.initial} /></Suspense> : <Steps key={open.item.code} item={open.item}
+              {open.kind === 'bench' ? <BenchGuard><Suspense fallback={<p role="status">Đang tải 3D…</p>}><Bench initial={open.initial} /></Suspense></BenchGuard> : <Steps key={open.item.code} item={open.item}
                   onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}
             </>
           ) : <LibraryTab onOpen={openItem} onOpenBench={() => setOpen({ kind: 'bench' })} />}
