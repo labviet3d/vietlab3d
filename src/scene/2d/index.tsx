@@ -1,5 +1,5 @@
 // Bộ vẽ 2D (SVG) theo hợp đồng SceneComponent: tham số hóa theo dữ liệu cảnh (scenes.json) + trạng thái lõi, màu/nét theo token, không dùng mã vẽ kế thừa từ bản HTML cũ.
-import { useEffect, useId } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Scene } from '../../contract'
 import scenes from '../../data/scenes.json'
@@ -28,11 +28,20 @@ function wrap(text: string, max: number): string[] {
 export default function Scene2D({ itemId, state, progress, size, reducedMotion, onReady }: SceneProps) {
   const scene = SCENES[itemId]
   const uid = useId().replace(/:/g, '')
+  const ref = useRef<SVGSVGElement>(null)
+  const [w, setW] = useState(0)
   useEffect(() => { onReady?.() }, [onReady])
+  useEffect(() => { // đo bề rộng thật để chữ luôn ≥ ~16 px trên màn hình
+    const el = ref.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => setW(el.getBoundingClientRect().width))
+    ro.observe(el); setW(el.getBoundingClientRect().width)
+    return () => ro.disconnect()
+  }, [scene])
   if (!scene) return null
   const n = vesselCount(scene)
-  const k = (size.width > 0 ? size.width : 700) / VW
-  const font = clamp(16 / k, 22, 34)
+  const k = (w > 0 ? w : size.width > 0 ? size.width : 700) / VW
+  const font = clamp(17 / k, 22, 40)
   const cell = n === 1 ? VW : VW / n
   const heated = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
   const xs = Array.from({ length: n }, (_, i) => (n === 1 ? VW / 2 : cell * (i + 0.5)))
@@ -40,7 +49,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
     const room = scene.hood ? 232 : 292 // tủ hút chiếm dải trên cùng
-    const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.6 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
+    const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     const label = vesselLabel(scene, i)
     const lines = wrap(label, Math.floor((cell - 24) / (font * 0.56)))
@@ -79,7 +88,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   })
   const aria = scene.tags.map(([t]) => t).join('; ')
   return (
-    <svg className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
+    <svg ref={ref} className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
       <rect width={VW} height={VH} fill="var(--sc-bg)" />
       <rect y={BENCH} width={VW} height={VH - BENCH} fill="var(--sc-bench)" />
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />

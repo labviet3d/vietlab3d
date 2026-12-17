@@ -19,7 +19,7 @@ export function Reactor({ s, g, colors, labels }: { s: Phase; g: Geo; colors: st
       <g className="sc-stroke" strokeWidth={9} fill="none"><path d="M-165 -120 H-205 M165 -50 H205" /></g>
       <text x={-185} y={-132} textAnchor="middle" fontSize={22} fontWeight={700}>vào</text>
       <text x={185} y={-62} textAnchor="middle" fontSize={22} fontWeight={700}>ra</text>
-      <g>{labels.map((l, i) => l && <g key={i} transform={`translate(${-150 + i * 110} 30)`}><circle r={9} fill={colors[i] ?? '#888888'} stroke="var(--sc-ink)" strokeWidth={2} /><text x={16} y={7} fontSize={22} fontWeight={700}>{l}</text></g>)}</g>
+      <g>{labels.map((l, i) => l && <g key={i} transform={`translate(${-150 + i * 110} -188)`}><circle r={9} fill={colors[i] ?? '#888888'} stroke="var(--sc-ink)" strokeWidth={2} /><text x={16} y={7} fontSize={22} fontWeight={700}>{l}</text></g>)}</g>
     </g>
   )
 }
