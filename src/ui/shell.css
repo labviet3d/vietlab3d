@@ -73,14 +73,15 @@
   .shell__brand p { display: none; }
   .shell__brand h1 { white-space: nowrap; font-size: 1.2rem; }
   .shell__header-actions { flex-wrap: nowrap; gap: var(--s2); }
-  .shell__present-full { display: none; }
-  .shell__present-short { display: inline; }
+  .shell__header-actions > button { display: none; }
   .shell__header-actions button { min-height: 44px; white-space: nowrap; }
-  .shell__header-actions label, .shell__header-actions [class*='theme'] { white-space: nowrap; font-size: .85rem; }
-  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
-  .tabs [role='tab'] { min-width: 0; padding: .35rem .25rem; white-space: normal; overflow-wrap: anywhere; font-size: .9rem; }
+  .shell__header-actions * { white-space: nowrap; }
+  .tabs [role='tab'] { white-space: nowrap; font-size: .9rem; min-height: 44px; padding: 0 var(--s3); }
 }
 
 /* Dải cảnh báo an toàn (cảnh 3D): viền đậm màu nguy hiểm + chữ thường, không dựa vào màu nền */
 .safety-band { margin: 0 0 var(--s2); padding: var(--s2) var(--s3); border: 2px solid var(--g-nguyhiem); border-radius: var(--r1); background: var(--surface); color: var(--text); }
 @media print { .safety-band { border-color: #000; background: #fff; color: #000; } }
+
+@media (max-width: 600px) { .stepper { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .stepper button { white-space: nowrap; } }
+@media (max-width: 800px) { .shell main { padding-bottom: 5rem; } .chat-toggle { padding: 0 var(--s3); } }

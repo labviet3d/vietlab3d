@@ -62,7 +62,7 @@ export function Shell() {
         <div className="shell__brand"><h1>ChemQuest 3D</h1><p>Phòng thí nghiệm Hóa học · lớp 10–12</p></div>
         <div className="shell__header-actions"><button type="button" aria-label={present ? 'Thoát trình chiếu' : 'Chế độ trình chiếu'} aria-pressed={present} onClick={() => setPresent(!present)}>
           <span className="shell__present-full">{present ? 'Thoát trình chiếu (Esc)' : 'Chế độ trình chiếu'}</span>
-          <span className="shell__present-short">{present ? 'Thoát' : 'Chiếu'}</span></button><ThemeSwitch /></div>
+          <span className="shell__present-short">{present ? 'Thoát' : 'Trình chiếu'}</span></button><ThemeSwitch /></div>
       </header>
       <nav role="tablist" aria-label="Khu vực học tập" className="tabs shell__nav">
         {TABS.map((t, i) => (
