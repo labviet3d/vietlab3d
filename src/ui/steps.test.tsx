@@ -33,3 +33,13 @@ describe('không lộ mã enum thô trong chữ hiển thị', () => {
     }
   })
 })
+
+import { ExperimentStage } from './experiment-stage'
+describe('không dùng emoji làm biểu tượng', () => {
+  it('khung 5 bước và Stage của 110 thẻ không có ký tự emoji (dùng bộ icon SVG)', () => {
+    for (const it of getLibraryItems()) {
+      const html = renderToStaticMarkup(<><Steps item={it} /><ExperimentStage item={it} /></>)
+      expect(html, it.code).not.toMatch(/\p{Extended_Pictographic}/u)
+    }
+  })
+})

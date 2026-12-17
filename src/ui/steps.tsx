@@ -1,3 +1,4 @@
+import { Icon } from './icons'
 import { useEffect, useMemo, useState } from 'react'
 import type { LibraryItem } from '../contract'
 import { adjustables, amountSupport, computeWith } from '../core/amounts'
@@ -101,7 +102,7 @@ export function Observe({ item, predicted, onBench, supported, reason, parameter
         <ExperimentStage key={item.code} item={item} state={output?.visual} />
       </div>
       <details className="experiment-observe__amounts" open={wide || open} onToggle={(e) => { if (!wide) setOpen(e.currentTarget.open) }}>
-        <summary>{!supported ? (item.level >= 2 ? '🔒 Thí nghiệm này chỉ xem mô phỏng nên không đổi được lượng chất' : 'Thí nghiệm này chưa đổi được lượng chất') : `${open ? '▾' : '▸'} Bấm để đổi lượng chất và xem kết quả`}</summary>
+        <summary><Icon name={supported ? 'mui' : 'khoa'} size={20} /> {supported ? 'Bấm để đổi lượng chất và xem kết quả' : item.level >= 2 ? 'Thí nghiệm này chỉ xem mô phỏng nên không đổi được lượng chất' : 'Thí nghiệm này chưa đổi được lượng chất'}</summary>
         <QuantityPanel supported={supported} reason={reason} parameters={parameters} output={output} onChange={onAmountChange} onReset={onAmountReset} />
       </details>
       <div className="experiment-observe__notes">

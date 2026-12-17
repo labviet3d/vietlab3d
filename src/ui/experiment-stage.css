@@ -21,3 +21,5 @@
 
 .xstage__modes, .xstage__tip { order: 5; } .xstage__tags { order: 4; }
 .xstage__tags li { border: 0; border-left: 3px solid var(--line); border-radius: 0; background: transparent; padding: 0 var(--s2); }
+
+.xstage__safe strong { display: inline-flex; align-items: center; gap: var(--s1); } .xstage__safe svg { color: var(--g-huuco); }

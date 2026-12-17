@@ -13,6 +13,7 @@ const PATHS: Record<string, ReactNode> = {
   giamsat: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5" /></>,
   khoa: <><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></>,
   cam: <><circle cx="12" cy="12" r="8.5" /><path d="M6 6l12 12" /></>,
+  mui: <path d="M6 9l6 6 6-6" />,
   chuaxem: <circle cx="12" cy="12" r="7.5" strokeDasharray="3 3" />,
   daxem: <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="2.8" /></>,
   hoanthanh: <><circle cx="12" cy="12" r="8.5" /><path d="M8 12.3l2.8 2.8L16.2 9.5" /></>,
