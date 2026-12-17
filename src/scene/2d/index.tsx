@@ -9,7 +9,7 @@ import { tagsAt, vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Contents, isColourlessGas } from './contents'
 import { AlcoholLamp, ClampStand, overlays, Rack, Tripod } from './effects'
 import { geoOf } from './geometry'
-import { clamp, num } from './palette'
+import { clamp, isPale, num } from './palette'
 import type { Phase } from './palette'
 import { Burner, CellParts, HoodFrame, Pin, Reactor } from './special'
 import './scene2d.css'
@@ -53,8 +53,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const phOf = (i: number) => (n > 1 && notes && notes.length === n ? notes[i].match(/pH\s*≈\s*([\d.,]+)/)?.[1] : undefined)
   const turbid = (i: number) => { // trạng thái đục/trong lấy từ khóa ta của dữ liệu (không chỉ dựa vào vân)
     const ta = num(phaseAt(scene, progress, i, state), 'ta'), peak = scene.ph.some((p) => [p].flat().some((q) => q && (q as Phase).ta !== undefined && Number((q as Phase).ta) > 0.15))
-    const pa = num(phaseAt(scene, progress, i, state), 'pa')
-    return ta > 0.15 ? ['đục'] : peak && ta < 0.05 && pa < 0.05 ? ['trong'] : []
+    const cur = phaseAt(scene, progress, i, state), pa = num(cur, 'pa')
+    return ta > 0.15 ? ['đục'] : peak && ta < 0.05 && pa < 0.05 && isPale(typeof cur.lq === 'string' ? cur.lq : undefined) ? ['trong'] : []
   }
   const stage = Math.min(scene.ph.length - 1, Math.round(progress * (scene.ph.length - 1)))
   const tags = tagsAt(scene, stage).map((t) => t.text)

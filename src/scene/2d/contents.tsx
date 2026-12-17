@@ -1,7 +1,7 @@
 // Chất bên trong bình: dung dịch, lớp lỏng thứ hai, khí, chất rắn, kết tủa, bọt, độ đục... Mọi nét ≥ 2 px; chất nhạt được pha màu và có viền để thấy được.
 import type { ReactNode } from 'react'
 import type { Geo } from './geometry'
-import { clamp, darken, isHex, isPale, lum, liquidFill, num, rnd, solidFill, str } from './palette'
+import { clamp, darken, isHex, isPale, lum, sat, liquidFill, num, rnd, solidFill, str } from './palette'
 import type { Phase } from './palette'
 
 const SW = 2.5
@@ -38,7 +38,8 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   // kết tủa: đống ở đáy + hạt đang lắng
   const pa = clamp(num(s, 'pa'), 0, 1)
   if (pa > 0.01) {
-    const pf = isPale(str(s, 'pc')) ? darken(solidFill(str(s, 'pc')), 62) : darken(solidFill(str(s, 'pc')), 25), ph = 8 + pa * 46
+    const pcc = str(s, 'pc'), white = isPale(pcc) && isHex(pcc) && sat(pcc) < 0.12
+    const pf = white ? darken(solidFill(pcc), 62) : darken(solidFill(pcc), isPale(pcc) ? 8 : 25), ph = 8 + pa * 46
     out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeWidth={SW} />)
     if (isPale(str(s, 'pc'))) out.push(<path key="preh" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={`url(#${pat}d)`} />)
     if (hasLq) for (let i = 0; i < 5; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.4, cy = surf + 12; out.push(<polygon key={`pd${i}`} className="a-fall" points={`${cx},${cy - 7} ${cx + 7},${cy} ${cx},${cy + 7} ${cx - 7},${cy}`} fill={pf} stroke="var(--sc-ink)" strokeWidth={1.8} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.9}s`, ['--dur' as string]: '4.5s' }} />) }
