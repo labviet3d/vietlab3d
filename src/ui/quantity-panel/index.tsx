@@ -2,6 +2,9 @@ import type { Adjustable, AmountsOutput } from '../../contract'
 import { KitSlider } from '../kit/slider'
 import './quantity-panel.css'
 
+const SUB = '₀₁₂₃₄₅₆₇₈₉'
+/** Hiển thị công thức/ghi chú từ lõi với chỉ số dưới (CuSO4 → CuSO₄); chỉ đổi chữ số đứng liền sau chữ cái hoặc ngoặc đóng. */
+export const withSubscripts = (text: string) => text.replace(/(?<=[A-Za-z)\]])\d+/g, (d) => [...d].map((c) => SUB[+c]).join(''))
 const numberVi = (n: number, digits = 2) => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: digits }).format(n)
 
 export function QuantityPanel({ supported, reason, parameters, output, onChange, onReset }: {
@@ -36,14 +39,14 @@ export function QuantityPanel({ supported, reason, parameters, output, onChange,
       </fieldset>
       <h4 className="quantity-panel__result-title">Kết quả mô phỏng · sau phản ứng</h4>
       <dl className="quantity-panel__results" aria-label="Kết quả mô phỏng" aria-live="polite">
-        <div><dt>Chất giới hạn</dt><dd>{output.results.limiting ?? 'Không có'}</dd></div>
-        <div><dt>Chất dư</dt><dd>{output.results.excess ? `${output.results.excess.f} · ${numberVi(output.results.excess.massG)} g` : 'Không có'}</dd></div>
+        <div><dt>Chất giới hạn</dt><dd>{output.results.limiting ? withSubscripts(output.results.limiting) : 'Không có'}</dd></div>
+        <div><dt>Chất dư</dt><dd>{output.results.excess ? `${withSubscripts(output.results.excess.f)} · ${numberVi(output.results.excess.massG)} g` : 'Không có'}</dd></div>
         <div><dt>Lượng khí</dt><dd>{!output.results.gasMl ? 'Không tạo khí' : `${numberVi(output.results.gasMl)} mL`}</dd></div>
         <div><dt>Kết tủa / chất rắn bám</dt><dd>{!output.results.precipitateG ? 'Không có' : `${numberVi(output.results.precipitateG)} g`}</dd></div>
-        <div><dt>Hiện tượng</dt><dd>{output.visual.phenomena.join(' ') || 'Không có hiện tượng được ghi nhận.'}</dd></div>
+        <div><dt>Hiện tượng</dt><dd>{withSubscripts(output.visual.phenomena.join(' ')) || 'Không có hiện tượng được ghi nhận.'}</dd></div>
       </dl>
       <details className="quantity-panel__details"><summary>Sản phẩm và ghi chú mô hình</summary>
-        <ul>{output.results.products.map((product, index) => <li key={`${product.f}-${product.role}-${index}`}>{product.f}: {numberVi(product.massG)} g</li>)}</ul>
+        <ul>{output.results.products.map((product, index) => <li key={`${product.f}-${product.role}-${index}`}>{withSubscripts(product.f)}: {numberVi(product.massG)} g</li>)}</ul>
         {output.notes.map((note) => <p key={note}>{note}</p>)}
       </details>
     </>}

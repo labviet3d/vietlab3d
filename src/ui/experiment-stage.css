@@ -1,16 +1,17 @@
-.stage { display: grid; gap: var(--s3); min-width: 0; }
-.stage__modes { display: inline-grid; grid-auto-flow: column; gap: var(--s1); justify-self: start; padding: var(--s1); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); }
-.stage__modes button, .stage__buttons button { min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
-.stage__modes button[aria-pressed='true'], .stage__buttons button:first-child:not(:disabled) { border-color: var(--accent); background: var(--accent); color: var(--on-solid); font-weight: 700; }
-.stage__modes button:disabled, .stage__buttons button:disabled { opacity: .55; cursor: not-allowed; }
-.stage button:focus-visible, .stage input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.stage__view { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: var(--r2); background: var(--scene-bg); overflow: hidden; }
-.stage__view canvas { display: block; }
-.stage__loading { position: absolute; inset: auto var(--s3) var(--s3) auto; margin: 0; padding: var(--s1) var(--s3); border-radius: var(--r1); background: var(--surface); color: var(--text-2); font-size: .9rem; }
-.stage__tip { margin: 0; color: var(--text-2); font-size: .9rem; }
-.stage__timeline { display: grid; gap: var(--s2); }
-.stage__timeline label { display: grid; gap: var(--s1); }
-.stage__timeline input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--accent); }
-.stage__buttons { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.stage__tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
-.stage__tags li { padding: var(--s1) var(--s3); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); font-size: .9rem; }
+.xstage { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.xstage *, .xstage *::before, .xstage *::after { box-sizing: border-box; }
+.xstage__modes { display: inline-grid; grid-auto-flow: column; gap: var(--s1); justify-self: start; padding: var(--s1); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); }
+.xstage__modes button, .xstage__buttons button { min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.xstage__modes button[aria-pressed='true'], .xstage__buttons button:first-child:not(:disabled) { border-color: var(--accent); background: var(--accent); color: var(--on-solid); font-weight: 700; }
+.xstage__modes button:disabled, .xstage__buttons button:disabled { opacity: .55; cursor: not-allowed; }
+.xstage button:focus-visible, .xstage input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.xstage__view { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: var(--r2); background: var(--scene-bg); overflow: hidden; }
+.xstage__view canvas { display: block; }
+.xstage__loading { position: absolute; inset: auto var(--s3) var(--s3) auto; margin: 0; padding: var(--s1) var(--s3); border-radius: var(--r1); background: var(--surface); color: var(--text-2); font-size: .9rem; }
+.xstage__tip { margin: 0; color: var(--text-2); font-size: .9rem; }
+.xstage__timeline { display: grid; gap: var(--s2); }
+.xstage__timeline label { display: grid; gap: var(--s1); }
+.xstage__timeline input[type='range'] { width: 100%; margin: 0; min-height: 44px; accent-color: var(--accent); }
+.xstage__buttons { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.xstage__tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.xstage__tags li { padding: var(--s1) var(--s3); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); font-size: .9rem; }

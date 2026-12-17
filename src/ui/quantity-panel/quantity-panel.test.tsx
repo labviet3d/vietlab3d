@@ -61,3 +61,11 @@ describe('QuantityPanel', () => {
     }
   })
 })
+
+import { withSubscripts } from './index'
+describe('withSubscripts', () => {
+  it('chỉ đổi chữ số liền sau chữ cái/ngoặc; giữ nguyên số khác', () => {
+    expect(withSubscripts('CuSO4 hết; Ca(OH)2; CO2: 49.6 mL (25 °C); ống 2')).toBe('CuSO₄ hết; Ca(OH)₂; CO₂: 49.6 mL (25 °C); ống 2')
+    expect(withSubscripts('C6H8O7')).toBe('C₆H₈O₇')
+  })
+})

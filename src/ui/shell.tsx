@@ -6,6 +6,7 @@ import { ChatPanel } from './chat'
 import { LibraryTab } from './library-tab'
 import { ProgressTab } from './progress-tab'
 import { CalcTab, PracticeTab } from './quiz'
+import { getLibraryItems } from './library-data'
 import { Steps } from './steps'
 import { TeacherTab } from './teacher-tab'
 import { ThemeSwitch } from './kit/theme-switch'
@@ -27,7 +28,12 @@ const BENCH_ITEMS: Record<string, Partial<ReactionInput>> = {
 export function Shell() {
   const showKit = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('kit')
   const [tab, setTab] = useState(0)
-  const [open, setOpen] = useState<Open>(null)
+  // ?open=<mã thí nghiệm> mở thẳng khung 5 bước (liên kết nhanh cho giáo viên và để chụp ảnh kiểm); mã lạ bị bỏ qua.
+  const [open, setOpen] = useState<Open>(() => {
+    const code = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('open')
+    const item = code ? getLibraryItems().find((i) => i.code === code) : undefined
+    return item ? { kind: 'steps', item } : null
+  })
   const [present, setPresent] = useState(false)
   const openItem = (i: LibraryItem) => { setTab(0); setOpen({ kind: 'steps', item: i }) }
   const refs = useRef<(HTMLButtonElement | null)[]>([])
