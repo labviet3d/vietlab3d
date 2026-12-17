@@ -20,7 +20,7 @@ describe('điều chỉnh lượng chất (S3.22)', () => {
     const l1 = items.filter((i) => i.level === 1)
     expect(l1).toHaveLength(18)
     expect(supported.map((i) => i.code).sort()).toEqual(Object.keys(cfg.cards).sort())
-    expect(supported).toHaveLength(17); expect(items.filter((i) => i.level === 1 && !amountSupport(i).supported).map((i) => i.code)).toEqual(['DH12-010'])
+    expect(supported).toHaveLength(18); expect(items.filter((i) => i.level === 1 && !amountSupport(i).supported)).toEqual([])
     for (const i of l1.filter((x) => !amountSupport(x).supported)) expect(amountSupport(i).reason.length, i.code).toBeGreaterThan(20)
     for (const i of items.filter((x) => x.level >= 2)) { expect(adjustables(i), i.code).toBeNull(); expect(computeWith(i, {}), i.code).toBeNull(); expect(amountSupport(i).reason).toContain('SAFE_DEMO') }
     for (const c of [...Object.keys(cfg.cards), ...Object.keys(cfg.unsupported)]) expect(by(c).level, c).toBe(1)
@@ -160,8 +160,16 @@ describe('điều chỉnh lượng chất (S3.22)', () => {
       const lo = computeWith(by('DH12-008'), { level: 0 })!, hi = computeWith(by('DH12-008'), { level: 1 })!
       expect(lo.visual.solutionColor).not.toBe(hi.visual.solutionColor); expect(hi.results.products).toEqual([]); expect(hi.notes.join(' ')).toContain('ĐỊNH TÍNH')
     })
-    it('DH12-010 vẫn khóa, có lý do; hằng số cần giáo viên xác nhận đều có nguồn', () => {
-      expect(adjustables(by('DH12-010'))).toBeNull(); expect(amountSupport(by('DH12-010')).reason).toContain('không bịa')
+    it('DH12-010 slime (định tính): lời mô tả lấy từ hồ sơ theo mức, màu đi từ PVA đến gel, nhãn ghi rõ không phải nồng độ', () => {
+      const it0 = by('DH12-010'), a = adjustables(it0)!
+      expect(a).toHaveLength(1); expect(a[0].unit).toBe('mức'); expect(a[0].label).toContain('KHÔNG phải nồng độ')
+      const at = (level: number) => computeWith(it0, { level })!
+      expect(at(0).visual.phenomena).toEqual([it0.doc.before]); expect(at(0.4).visual.phenomena).toEqual([it0.doc.during]); expect(at(1).visual.phenomena).toEqual([it0.doc.afterx])
+      expect([at(0).visual.consistency, at(0.4).visual.consistency, at(1).visual.consistency]).toEqual([0, 0.4, 1])
+      expect(at(0).visual.solutionColor).not.toBe(at(1).visual.solutionColor); expect(at(1).results.products).toEqual([]); expect(at(1).notes.join(' ')).toContain('ĐỊNH TÍNH')
+      expect(at(5).values.level).toBe(1); expect(at(-1).values.level).toBe(0)
+    })
+    it('hằng số cần giáo viên xác nhận đều có nguồn', () => {
       for (const k of Object.values(cfg.constants)) expect(k.source.length).toBeGreaterThan(10)
     })
   })

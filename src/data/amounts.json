@@ -651,14 +651,32 @@
     }
    ],
    "note": "ĐỊNH TÍNH: không có phương trình định lượng; thanh trượt chỉ đổi độ đậm của màu tím biuret từ nhạt đến đậm, không phải nồng độ thật."
+  },
+  "DH12-010": {
+   "model": "qual",
+   "params": [
+    {
+     "id": "level",
+     "label": "Lượng borax thêm (định tính, KHÔNG phải nồng độ hay thể tích)",
+     "unit": "mức",
+     "min": 0,
+     "max": 1,
+     "step": 0.1,
+     "default": 0.8
+    }
+   ],
+   "stages": [
+    "before",
+    "during",
+    "afterx"
+   ],
+   "note": "ĐỊNH TÍNH: thanh trượt chỉ nội suy giữa ba giai đoạn có sẵn của thí nghiệm (dung dịch PVA → đặc dần → khối dẻo) và dùng đúng lời mô tả trong hồ sơ; không phải số mol, nồng độ hay độ cứng thật. Mức liên kết ngang thật còn phụ thuộc pH, nồng độ và loại PVA nên không tính được tất định."
   }
  },
- "unsupported": {
-  "DH12-010": "Tạo polymer dẻo (slime) PVA + borax: không có phương trình hợp thức và không có đại lượng định lượng nào để tính; chưa có mô hình độ dẻo, nên giữ khóa (không bịa thang điểm)."
- },
+ "unsupported": {},
  "constants": {
   "Ka_CH3COOH": {
-   "value": 0.000018,
+   "value": 1.8e-05,
    "unit": "",
    "label": "Hằng số phân li acid của CH₃COOH (25 °C)",
    "source": "hằng số tham khảo phổ biến; CHƯA đối chiếu SGK GDPT 2018, cần giáo viên xác nhận"
