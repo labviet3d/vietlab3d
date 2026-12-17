@@ -37,8 +37,8 @@ export function CellParts({ s, g }: { s: Phase; g: Geo }) {
       {e && bubbles(num(s, 'b1'), 78, str(s, 'b1c') ?? '#ffffff')}
       {e && bubbles(num(s, 'b2'), -78, str(s, 'b2c') ?? '#ffffff')}
       {num(s, 'mb') > 0.5 && <path d="M0 -168 V-6" className="sc-stroke" strokeWidth={4} strokeDasharray="10 8" />}
-      <g className="sc-stroke" fill="none" strokeWidth={3}><path d="M-78 -210 V-250 H-30 M78 -210 V-250 H30" /><rect x={-30} y={-272} width={60} height={44} rx={4} fill="var(--sc-glass)" /></g>
-      <text x={0} y={-244} textAnchor="middle" fontSize={16} fontWeight={700}>Nguồn</text>
+      <g className="sc-stroke" fill="none" strokeWidth={3}><path d="M-78 -210 V-258 H-52 M78 -210 V-258 H52" /><rect x={-52} y={-286} width={104} height={56} rx={6} fill="var(--sc-glass)" /></g>
+      <text x={0} y={-250} textAnchor="middle" fontSize={30} fontWeight={700}>Nguồn</text>
       <text x={-78} y={-218} textAnchor="middle" fontSize={26} fontWeight={700}>−</text>
       <text x={78} y={-218} textAnchor="middle" fontSize={26} fontWeight={700}>+</text>
     </g>

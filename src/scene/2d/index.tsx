@@ -5,7 +5,7 @@ import type { Scene } from '../../contract'
 import scenes from '../../data/scenes.json'
 import type { SceneProps } from '../contract'
 import { phaseAt } from '../phase'
-import { vesselCount, vesselKind, vesselLabel } from '../scene2d'
+import { tagsAt, vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Contents, isColourlessGas } from './contents'
 import { AlcoholLamp, ClampStand, overlays, Rack, Tripod } from './effects'
 import { geoOf } from './geometry'
@@ -53,9 +53,14 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const phOf = (i: number) => (n > 1 && notes && notes.length === n ? notes[i].match(/pH\s*≈\s*([\d.,]+)/)?.[1] : undefined)
   const turbid = (i: number) => { // trạng thái đục/trong lấy từ khóa ta của dữ liệu (không chỉ dựa vào vân)
     const ta = num(phaseAt(scene, progress, i, state), 'ta'), peak = scene.ph.some((p) => [p].flat().some((q) => q && (q as Phase).ta !== undefined && Number((q as Phase).ta) > 0.15))
-    return ta > 0.15 ? ['dung dịch đục'] : peak && ta < 0.05 ? ['dung dịch trong'] : []
+    const pa = num(phaseAt(scene, progress, i, state), 'pa')
+    return ta > 0.15 ? ['đục'] : peak && ta < 0.05 && pa < 0.05 ? ['trong'] : []
   }
-  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.64))), ...(phOf(i) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...turbid(i)])
+  const stage = Math.min(scene.ph.length - 1, Math.round(progress * (scene.ph.length - 1)))
+  const tags = tagsAt(scene, stage).map((t) => t.text)
+  const perVessel = (i: number) => tags.flatMap((t) => { const m = t.match(/^(?:Ống|Cốc|Bình)\s*(\d+)\s*:\s*(.+)$/); return m && Number(m[1]) === i + 1 ? [m[2]] : [] }) // nhãn riêng từng bình lấy từ dữ liệu
+  const solo = n === 1 ? tags.filter((t) => !/^(?:Ống|Cốc|Bình)\s*\d/.test(t)).slice(0, 1) : [] // một bình: ghi hiện tượng đang diễn ra ngay trong khung
+  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.64))), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...turbid(i), ...perVessel(i).flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3), ...(i === 0 ? solo.flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3) : [])])
   const VH = Math.max(500, Math.ceil(BENCH + font * 1.15 * Math.max(...capLines.map((l) => l.length)) + font + 30)) // chiều cao nới theo số dòng nhãn
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
