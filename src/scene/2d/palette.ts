@@ -11,7 +11,7 @@ export function lum(c: string) {
 export const isPale = (c?: string) => isHex(c) && lum(c) > 0.55
 export const darken = (c: string, pct: number) => `color-mix(in srgb, ${c} ${100 - pct}%, var(--sc-ink))`
 /** Màu dung dịch hiển thị: nhạt → pha với màu nước của chủ đề để nhìn thấy; có màu thì giữ. */
-const sat = (c: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return Math.max(r, g, b) === 0 ? 0 : (Math.max(r, g, b) - Math.min(r, g, b)) / Math.max(r, g, b) }
+export const sat = (c: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return Math.max(r, g, b) === 0 ? 0 : (Math.max(r, g, b) - Math.min(r, g, b)) / Math.max(r, g, b) }
 /** Màu dung dịch hiển thị: không màu (độ bão hòa thấp) → màu nước của chủ đề; nhạt nhưng CÓ màu (hồng, vàng…) → giữ đúng sắc, chỉ pha xám để thấy được; đậm → giữ nguyên. */
 export function liquidFill(c?: string) {
   if (!isHex(c)) return 'var(--sc-water)'
@@ -20,6 +20,7 @@ export function liquidFill(c?: string) {
 }
 export function solidFill(c?: string) {
   if (!isHex(c)) return 'var(--sc-pale-solid)'
-  return isPale(c) ? `color-mix(in srgb, ${c} 25%, var(--sc-pale-solid))` : c
+  if (!isPale(c)) return c
+  return sat(c) < 0.12 ? `color-mix(in srgb, ${c} 25%, var(--sc-pale-solid))` : `color-mix(in srgb, ${c} 85%, var(--sc-pale-solid))` // chất nhạt CÓ màu (vàng, kem…) giữ đúng sắc
 }
 export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x) } // tất định theo chỉ số
