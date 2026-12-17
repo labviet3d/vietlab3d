@@ -129,3 +129,8 @@ D19 coder mở PR từ tài khoản chủ dự án (ruleset 0 phê duyệt, thay
 
 ## Cập nhật 17/12 (tối): chủ dự án chốt hướng tích hợp
 `briefs/integration-ui-v2.md`: MỘT giao diện, mã tách module (lõi / sân khấu thí nghiệm / Scene2D SVG / Scene3D theo Bench / sổ đăng ký cảnh); nhánh chung `integration/ui-v2`; một PR duy nhất vào `main`; ưu tiên khi thiếu thời gian: giao diện > 2D > lượng chất > 3D; mốc M1 21/12, M2 28/12, M3 05/01, M4 10/01 (đóng băng). Ngưỡng JS: tải ban đầu ≤ 1,1 MB, tổng ≤ 2,5 MB (số do research đề xuất, chưa đo máy yếu). Thanh trượt lượng chất: 18/18 thẻ mức 1 (16 định lượng, 2 định tính); chờ cô xác nhận hằng số và khoảng điều chỉnh; ghi nhận lời chủ dự án "cô đã chấp nhận" (chưa có văn bản).
+
+## Cập nhật 17/12 (muộn): hai phiên Codex hết hạn mức, đổi vai
+- Hai phiên Codex (`labviet-design`, `labviet-design-2D`) báo "usage limit" (used ~99%), dùng lại được từ **16/01/2027** (sau mốc đóng băng 10/01). Các tin research gửi sau khoảng 12:35 (giờ máy) không được xử lý. Tiêu hao rất lớn: khoảng 41,7 triệu token ở phiên 2D, 19,7 triệu ở phiên thiết kế (số đọc từ nhật ký Codex, không phải hóa đơn).
+- Chủ dự án chọn chuyển sang Claude. **coder-1 nhận vai giao diện** (làm tiếp trong worktree `../vietlab3d-design`, nhánh `design/experiments-ui`, ngoại lệ ghi `src/ui/**`); **coder-2 nhận vai 2D** (worktree `../vietlab3d-design-2d`, nhánh `design/scenes-2d`, module `src/scene/2d/`); 3D tạm dừng ở 36 cảnh trên bộ máy `src/scene/3d/`. Khi Codex dùng lại được (16/01) tránh dùng chung worktree với phiên Claude.
+- Nhánh chung `integration/ui-v2` đang chứa bộ máy 3D v1 + 36 cảnh (SHA 77dbe97 tại thời điểm này). Ngưỡng CI mới đã vào `main` (#29): tải ban đầu ≤ 1.100.000 B, tổng ≤ 2.500.000 B (số đề xuất, chưa đo máy yếu).
