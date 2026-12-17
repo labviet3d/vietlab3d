@@ -17,8 +17,19 @@ describe('Observe · dự đoán', () => {
   const html = (predicted: boolean | null) => renderToStaticMarkup(<Observe item={item} predicted={predicted} supported={false} reason="" parameters={[]} output={null as never} onAmountChange={() => {}} onAmountReset={() => {}} />)
   it('chưa dự đoán: lời mời; đã dự đoán: báo khớp hoặc chưa khớp', () => {
     expect(html(null)).toContain('dự đoán trước ở bước 1')
-    expect(html(null)).not.toContain('khớp')
+    expect(html(null)).not.toContain('Hiện tượng:')
     expect(html(true)).toContain('Dự đoán của em khớp')
     expect(html(false)).toContain('chưa khớp')
+  })
+})
+
+import { amountSupport } from '../core/amounts'
+describe('không lộ mã enum thô trong chữ hiển thị', () => {
+  const RAW = /SAFE_DEMO|SUPERVISED|VIRTUAL_ONLY|HIGH_RISK/
+  it('lý do khóa lượng chất và khung 5 bước của 110 thẻ', () => {
+    for (const it of getLibraryItems()) {
+      expect(amountSupport(it).reason, it.code).not.toMatch(RAW)
+      expect(renderToStaticMarkup(<Steps item={it} />).replace(/data-[a-z-]+="[^"]*"/g, ''), it.code).not.toMatch(RAW)
+    }
   })
 })

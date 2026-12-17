@@ -22,7 +22,7 @@ describe('điều chỉnh lượng chất (S3.22)', () => {
     expect(supported.map((i) => i.code).sort()).toEqual(Object.keys(cfg.cards).sort())
     expect(supported).toHaveLength(18); expect(items.filter((i) => i.level === 1 && !amountSupport(i).supported)).toEqual([])
     for (const i of l1.filter((x) => !amountSupport(x).supported)) expect(amountSupport(i).reason.length, i.code).toBeGreaterThan(20)
-    for (const i of items.filter((x) => x.level >= 2)) { expect(adjustables(i), i.code).toBeNull(); expect(computeWith(i, {}), i.code).toBeNull(); expect(amountSupport(i).reason).toContain('SAFE_DEMO') }
+    for (const i of items.filter((x) => x.level >= 2)) { expect(adjustables(i), i.code).toBeNull(); expect(computeWith(i, {}), i.code).toBeNull(); expect(amountSupport(i).reason).toContain('mức 1 (An toàn minh họa)') }
     for (const c of [...Object.keys(cfg.cards), ...Object.keys(cfg.unsupported)]) expect(by(c).level, c).toBe(1)
   })
   it('phương trình của thẻ hỗ trợ cân bằng; mỗi tham số có khoảng hợp lệ và mặc định nằm trong khoảng', () => {

@@ -84,16 +84,15 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
         {loading && <p role="status" className="xstage__loading">{mode === '3d' ? 'Đang tải 3D…' : 'Đang dựng cảnh…'}</p>}
       </div>
       <div className="xstage__timeline">
-        <label><span>Thời gian: <strong>{notes?.stageName ?? '…'}</strong> · {new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(progress * SECONDS)} giây</span>
-          <input type="range" min={0} max={1} step={0.01} value={progress} aria-valuetext={notes?.stageName}
-            onChange={(e) => { setPlaying(false); setProgress(e.currentTarget.valueAsNumber) }} /></label>
-        <div className="xstage__marks" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} data-on={notes?.stage === i}>{m}</span>)}</div>
         <div className="xstage__buttons">
           <button type="button" onClick={() => { if (playing) { setPlaying(false); return } if (progress >= 1) setProgress(0); setPlaying(true) }}>{playing ? 'Tạm dừng' : progress > 0 && progress < 1 ? 'Tiếp tục' : 'Bắt đầu'}</button>
           <button type="button" onClick={() => { setProgress(0); setPlaying(true) }}>Làm lại</button>
         </div>
+        <label><span>Thời gian: <strong>{notes?.stageName ?? '…'}</strong> · {new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(progress * SECONDS)} giây</span>
+          <input type="range" min={0} max={1} step={0.01} value={progress} aria-valuetext={notes?.stageName}
+            onChange={(e) => { setPlaying(false); setProgress(e.currentTarget.valueAsNumber) }} /></label>
+        <div className="xstage__marks" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} data-on={notes?.stage === i}>{m}</span>)}</div>
       </div>
-      {notes && notes.tags.length > 0 && <ul className="xstage__tags" aria-label="Ghi chú giai đoạn">{notes.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
       {children}
     </section>
   )

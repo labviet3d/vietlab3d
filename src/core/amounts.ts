@@ -37,7 +37,7 @@ const rxn = (it: LibraryItem, k: number): Rxn => {
 export interface Support { supported: boolean; reason: string }
 /** Có hỗ trợ điều chỉnh lượng không, kèm lý do bằng chữ (cho giao diện hiện lý do khóa). */
 export function amountSupport(it: LibraryItem): Support {
-  if (it.level !== 1) return { supported: false, reason: `Chỉ thí nghiệm mức SAFE_DEMO (mức 1) được điều chỉnh lượng chất; thẻ này là mức ${it.level} (${it.label}). Không nhập lượng tự do cho thí nghiệm có nguy hiểm.` }
+  if (it.level !== 1) return { supported: false, reason: `Chỉ thí nghiệm mức 1 (An toàn minh họa) được đổi lượng chất; thẻ này là mức ${it.level}. Không nhập lượng tự do cho thí nghiệm có nguy hiểm.` }
   if (!CARDS[it.code]) return { supported: false, reason: UNSUPPORTED[it.code] ?? 'Chưa có mô hình tính theo lượng chất cho thẻ này.' }
   return { supported: true, reason: '' }
 }

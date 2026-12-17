@@ -23,7 +23,7 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
   const options = useMemo(() => phenOptions(item, LIB), [item])
   const support = useMemo(() => item.level === 1 && item.label === 'SAFE_DEMO'
     ? amountSupport(item)
-    : { supported: false, reason: `Chỉ thí nghiệm SAFE_DEMO (mức 1) được điều chỉnh lượng; thẻ này là mức ${item.level} (${item.label}).` }, [item.code])
+    : { supported: false, reason: `Chỉ thí nghiệm mức 1 (An toàn minh họa) được đổi lượng chất; thẻ này là mức ${item.level}.` }, [item.code])
   const parameters = useMemo(() => support.supported ? adjustables(item) : null, [item.code, support.supported])
   const amountOutput = useMemo(() => support.supported ? computeWith(item, amountValues) : null, [item, support.supported, amountValues])
   useEffect(() => {
@@ -101,14 +101,13 @@ export function Observe({ item, predicted, onBench, supported, reason, parameter
         <ExperimentStage key={item.code} item={item} state={output?.visual} />
       </div>
       <details className="experiment-observe__amounts" open={wide || open} onToggle={(e) => { if (!wide) setOpen(e.currentTarget.open) }}>
-        <summary>{open ? '▾' : '▸'} Bấm để đổi lượng chất và xem kết quả</summary>
+        <summary>{!supported ? (item.level >= 2 ? '🔒 Thí nghiệm này chỉ xem mô phỏng nên không đổi được lượng chất' : 'Thí nghiệm này chưa đổi được lượng chất') : `${open ? '▾' : '▸'} Bấm để đổi lượng chất và xem kết quả`}</summary>
         <QuantityPanel supported={supported} reason={reason} parameters={parameters} output={output} onChange={onAmountChange} onReset={onAmountReset} />
       </details>
       <div className="experiment-observe__notes">
         {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
-        <p><strong>Hiện tượng:</strong> {item.phen}</p>
-        {predicted === null ? <p role="status">Em hãy dự đoán trước ở bước 1 để so với hiện tượng.</p>
-          : <p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : 'Dự đoán của em chưa khớp với hiện tượng ở trên. Em thử xem lại cảnh nhé.'}</p>}
+        {predicted === null ? <p role="status">Em hãy dự đoán trước ở bước 1 rồi xem hiện tượng để so sánh.</p>
+          : <><p><strong>Hiện tượng:</strong> {item.phen}</p><p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : 'Dự đoán của em chưa khớp với hiện tượng ở trên. Em thử xem lại cảnh nhé.'}</p></>}
       </div>
     </div>
   )
