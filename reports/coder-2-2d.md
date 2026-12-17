@@ -26,5 +26,7 @@ Kiểm: tsc sạch; 293 test đạt (test mới dựng 110 cảnh × 5 mức); b
   - trung bình: tủ hút chiếm ~1/5 khung; hai bóng khí trắng không chú thích; kết tủa luôn là "gò xám" cho mọi chất; cảnh "sơ đồ" vẽ như thật.
   - thấp: giá đỡ đen tranh chú ý với chất; nhiều cảnh cùng khuôn.
 Lưới có hàng cao thay đổi nên cắt ngang ô; vòng sau cần chụp từng ô.
+## Lô 5–6 (sau vòng 3, đã gộp integration/ui-v2)
+Không màu: vân chéo cho dung dịch, chấm cho rắn/kết tủa trắng, khung nét đứt + "khí không màu" cho khí; pH vẽ trong SVG (lấy từ state.phenomena); nhãn "minh họa" cho cảnh sơ đồ; pin/nhiệt kế chữ to. Ảnh trong stage thật: `stage-390-*.jpg`, `stage-1280-sang.jpg` (sáng 390 + 1280: DH12-018, DH10-010, DH11-005, DH12-002; tối 390: DH10-010, DH12-011, DH11-005, HH10-HAL-008 và DH10-013, DH12-007/008/020). Đã xem hết ảnh này. Vòng chấm 4 chưa chạy.
 ## Chưa làm
 Chỉnh tay đủ 20–30 cảnh mức 1 (đã xem riêng DH10-005/014/015, DH11-004/018/019, DH12-015); kết tủa theo màu từng chất; hai bóng khí trắng; ảnh trước/sau 1280 thật (chỉ có "sau"); chấm vòng 4 không làm (quá 3 vòng theo brief).

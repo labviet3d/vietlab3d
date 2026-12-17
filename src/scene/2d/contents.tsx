@@ -1,13 +1,14 @@
 // Chất bên trong bình: dung dịch, lớp lỏng thứ hai, khí, chất rắn, kết tủa, bọt, độ đục... Mọi nét ≥ 2 px; chất nhạt được pha màu và có viền để thấy được.
 import type { ReactNode } from 'react'
 import type { Geo } from './geometry'
-import { clamp, darken, isHex, isPale, liquidFill, num, rnd, solidFill, str } from './palette'
+import { clamp, darken, isHex, isPale, lum, liquidFill, num, rnd, solidFill, str } from './palette'
 import type { Phase } from './palette'
 
 const SW = 2.5
+export const isColourlessGas = (s: Phase) => num(s, 'ga') > 0.02 && (!str(s, 'gc') || (isHex(str(s, 'gc')) && lum(str(s, 'gc') as string) > 0.9))
 const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'var(--sc-pale-solid)')
 
-export function Contents({ s, g, id }: { s: Phase; g: Geo; id: string }) {
+export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat: string }) {
   const span = g.ib - g.it
   const hasLq = Boolean(str(s, 'lq')) && num(s, 'lv') > 0.005
   const surf = g.ib - clamp(num(s, 'lv'), 0, 1) * span
@@ -17,9 +18,12 @@ export function Contents({ s, g, id }: { s: Phase; g: Geo; id: string }) {
   const out: ReactNode[] = []
   const gasTop = g.it, gasBot = hasLq ? Math.min(surf, l2top) : l2top
   if (num(s, 'ga') > 0.01) out.push(<rect key="gas" x={-g.w} y={gasTop} width={g.w * 2} height={Math.max(0, gasBot - gasTop)} fill={gasFill(str(s, 'gc'))} fillOpacity={clamp(num(s, 'ga') * 0.8, 0, 0.85)} />)
+  const gasPale = isColourlessGas(s)
+  if (gasPale) out.push(<g key="gl"><rect x={-g.hw + 3} y={gasTop + 4} width={g.hw * 2 - 6} height={Math.max(14, gasBot - gasTop - 8)} fill="none" className="sc-stroke" strokeWidth={2} strokeDasharray="7 6" strokeOpacity={0.6} /></g>)
   if (num(s, 'ga') > 0.02) for (let i = 0; i < 9; i++) out.push(<circle key={`gd${i}`} cx={(rnd(i + 30) - 0.5) * g.hw * 1.6} cy={gasTop + 14 + rnd(i + 31) * Math.max(10, gasBot - gasTop - 24)} r={3} fill="var(--sc-ink)" fillOpacity={0.4} />) // hạt khí
   if (hasLq) {
     out.push(<rect key="lq" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={fill} />)
+    if (isPale(str(s, 'lq'))) out.push(<rect key="lqh" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={`url(#${pat}h)`} />) // dung dịch không màu: vân chéo nhẹ
     out.push(<path key="lqedge" d={`M${-g.hw} ${surf} H${g.hw}`} className="sc-stroke" strokeWidth={4} />)
     out.push(<path key="surf" d={`M${-g.hw} ${surf} q${g.hw / 2} -4 ${g.hw} 0 t${g.hw} 0`} className="sc-stroke" fill="none" strokeWidth={SW} strokeOpacity={0.7} />)
     if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75)} />)
@@ -35,9 +39,10 @@ export function Contents({ s, g, id }: { s: Phase; g: Geo; id: string }) {
   if (pa > 0.01) {
     const pf = solidFill(str(s, 'pc')), ph = 8 + pa * 46
     out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeWidth={SW} />)
+    if (isPale(str(s, 'pc'))) out.push(<path key="preh" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={`url(#${pat}d)`} />)
     if (hasLq) for (let i = 0; i < 5; i++) out.push(<circle key={`pd${i}`} className="a-fall" cx={(rnd(i + 20) - 0.5) * g.hw * 1.4} cy={surf + 12} r={3.4} fill={pf} stroke="var(--sc-ink)" strokeWidth={1.5} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.9}s`, ['--dur' as string]: '4.5s' }} />)
   }
-  out.push(...solids(s, g, surf, hasLq))
+  out.push(...solids(s, g, surf, hasLq, pat))
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
     const top = hasLq ? surf : g.it, n = Math.ceil(bb * 18), travel = g.ib - top - 14
@@ -50,7 +55,7 @@ export function Contents({ s, g, id }: { s: Phase; g: Geo; id: string }) {
   return <g clipPath={`url(#${id})`}>{out}</g>
 }
 
-function solids(s: Phase, g: Geo, surf: number, hasLq: boolean): ReactNode[] {
+function solids(s: Phase, g: Geo, surf: number, hasLq: boolean, pat: string): ReactNode[] {
   const sk = str(s, 'sk'), a = clamp(num(s, 'sa'), 0, 1), sp = str(s, 'sp') ?? 'bottom'
   if (!sk || a < 0.01) return []
   const fillC = solidFill(str(s, 'sc')), pale = isPale(str(s, 'sc'))
@@ -61,6 +66,7 @@ function solids(s: Phase, g: Geo, surf: number, hasLq: boolean): ReactNode[] {
     const P = [[-1, 0.5], [-0.8, -0.35], [-0.3, -0.85], [0.35, -0.95], [0.9, -0.4], [1, 0.45], [0.4, 0.8], [-0.5, 0.8]].map(([px, py]) => `${(px * r).toFixed(1)} ${(cy + py * r * 0.8).toFixed(1)}`)
     return [sp === 'hang' && <path key="th" d={`M0 ${g.it - 30} V${cy - r}`} className="sc-stroke" strokeWidth={2.5} />,
       <polygon key="lump" points={P.join(' ')} fill={fillC} stroke={edge} strokeWidth={SW + 1} strokeLinejoin="round" />,
+      pale && <polygon key="lumpd" points={P.join(' ')} fill={`url(#${pat}d)`} />,
       <path key="facet" d={`M${-r * 0.3} ${cy - r * 0.65} L${r * 0.1} ${cy} L${r * 0.9} ${cy - r * 0.3} M${r * 0.1} ${cy} L${r * 0.3} ${cy + r * 0.6}`} fill="none" stroke={edge} strokeWidth={2} strokeOpacity={0.7} />].filter(Boolean) as ReactNode[]
   }
   if (sk === 'powder') { // lớp bột mịn phủ đáy, nhiều chấm

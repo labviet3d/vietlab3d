@@ -36,14 +36,14 @@ export function Spark({ g }: { g: Geo }) {
 }
 
 export function Thermometer({ g, tp }: { g: Geo; tp: number }) {
-  const x = g.hw * 0.5, top = g.it - 30, bot = g.ib - 22, f = clamp((tp + 10) / 110, 0, 1), h = bot - top
+  const x = g.hw * 0.62, top = g.it - 30, bot = g.ib - 22, f = clamp((tp + 10) / 110, 0, 1), h = bot - top
   return (
     <g>
       <rect x={x - 5} y={top} width={10} height={h} rx={5} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={2.5} />
       <rect x={x - 2.5} y={bot - h * f} width={5} height={h * f} fill="#d9342b" />
       <circle cx={x} cy={bot + 4} r={8} fill="#d9342b" stroke="var(--sc-ink)" strokeWidth={2.5} />
-      <rect x={x - 100} y={g.it + 6} width={90} height={34} rx={4} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} />
-      <text x={x - 55} y={g.it + 31} textAnchor="middle" fontSize={24} fontWeight={700}>{Math.round(tp)} °C</text>
+      <rect x={x - 86} y={g.it + 6} width={74} height={32} rx={4} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} />
+      <text x={x - 49} y={g.it + 29} textAnchor="middle" fontSize={22} fontWeight={700}>{Math.round(tp)} °C</text>
     </g>
   )
 }
