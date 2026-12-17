@@ -21,6 +21,6 @@ export function liquidFill(c?: string) {
 export function solidFill(c?: string) {
   if (!isHex(c)) return 'var(--sc-pale-solid)'
   if (!isPale(c)) return c
-  return sat(c) < 0.12 ? `color-mix(in srgb, ${c} 25%, var(--sc-pale-solid))` : `color-mix(in srgb, ${c} 85%, var(--sc-pale-solid))` // chất nhạt CÓ màu (vàng, kem…) giữ đúng sắc
+  return sat(c) < 0.12 ? `color-mix(in srgb, ${c} 62%, var(--sc-pale-solid))` : `color-mix(in srgb, ${c} 85%, var(--sc-pale-solid))` // chất nhạt CÓ màu (vàng, kem…) giữ đúng sắc
 }
 export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x) } // tất định theo chỉ số
