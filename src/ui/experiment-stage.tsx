@@ -4,11 +4,11 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import type { LibraryItem } from '../contract'
 import { LEVELS } from '../core/library'
 import type { SceneComponent, SceneState } from '../scene/contract'
-import { canUse3D, entryOf, load2D, load3D } from '../scene/registry'
+import { canUse3D, entryOf, load2D, load3D, loadNotes } from '../scene/registry'
 import { SafetyBanner } from './kit/safety-banner'
 import './experiment-stage.css'
 
-const Scene2D = lazy<SceneComponent>(async () => ({ default: (await load2D()).default }))
+const Scene2D = lazy<SceneComponent>(load2D)
 const Scene3D = lazy<SceneComponent>(load3D)
 const SECONDS = 12 // thời gian chạy hết một lượt (hoạt ảnh, không phải thời gian thật)
 const RATIO = 340 / 760 // khung cảnh 2D hiện tại (W×H)
@@ -35,7 +35,7 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
   const notesFn = useRef<((id: string, p: number) => Notes) | null>(null)
 
   useEffect(() => { setMode('2d'); setProgress(0); setPlaying(false); setLoading(true); setError3d(false) }, [item.code])
-  useEffect(() => { let on = true; load2D().then((m) => { notesFn.current = m.notesAt; if (on) setNotes(m.notesAt(item.code, progress)) }); return () => { on = false } }, [item.code]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { let on = true; loadNotes().then((m) => { notesFn.current = m.notesAt; if (on) setNotes(m.notesAt(item.code, progress)) }); return () => { on = false } }, [item.code]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (notesFn.current) setNotes(notesFn.current(item.code, progress)) }, [item.code, progress])
   useEffect(() => {
     const el = box.current

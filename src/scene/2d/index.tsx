@@ -1,42 +1,100 @@
-// Bộ vẽ 2D theo hợp đồng SceneComponent (src/scene/contract.ts). Vẽ canvas từ kịch bản cảnh + ghi đè của lõi (phaseAt); không tự tính hóa học.
-// Đứng cạnh bộ 3D: cùng props. Giao diện (ExperimentStage) tải trễ qua registry.load2D.
-import { useEffect, useRef } from 'react'
+// Bộ vẽ 2D (SVG) theo hợp đồng SceneComponent: tham số hóa theo dữ liệu cảnh (scenes.json) + trạng thái lõi, màu/nét theo token, không dùng mã vẽ kế thừa từ bản HTML cũ.
+import { useEffect, useId, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import type { Scene } from '../../contract'
 import scenes from '../../data/scenes.json'
 import type { SceneProps } from '../contract'
-import { phaseAt } from '../3d/state'
-import { drawSceneWith, H, W } from '../scene2d-draw'
-import { tagsAt, vesselCount, vesselLabel } from '../scene2d'
+import { phaseAt } from '../phase'
+import { vesselCount, vesselKind, vesselLabel } from '../scene2d'
+import { Contents } from './contents'
+import { AlcoholLamp, ClampStand, overlays, Rack, Tripod } from './effects'
+import { geoOf } from './geometry'
+import { clamp, num } from './palette'
+import { Burner, CellParts, HoodFrame, Pin, Reactor } from './special'
+import './scene2d.css'
 
-const SCENES = scenes as unknown as Record<string, Scene>
-export const STAGE_NAMES = ['Trước phản ứng', 'Trong phản ứng', 'Sau phản ứng']
+const SCENES = scenes as unknown as Record<string, Scene & { rc?: string[]; rl?: string[]; pin?: boolean }>
+const VW = 760, VH = 500, BENCH = 380
 
-/** Ghi chú pha tại `progress` (0..1): tên giai đoạn và các nhãn của cảnh; null nếu không có cảnh. */
-export function notesAt(itemId: string, progress: number): { stage: number; stageName: string; tags: string[]; labels: string[] } | null {
-  const sc = SCENES[itemId]
-  if (!sc) return null
-  const last = sc.ph.length - 1, stage = Math.min(last, Math.round(Math.min(1, Math.max(0, progress)) * last))
-  return { stage, stageName: STAGE_NAMES[stage] ?? `Giai đoạn ${stage + 1}`, tags: tagsAt(sc, stage).map((t) => t.text),
-    labels: Array.from({ length: vesselCount(sc) }, (_, i) => vesselLabel(sc, i)) }
+function wrap(text: string, max: number): string[] {
+  const words = text.split(' '), lines: string[] = []
+  let cur = ''
+  for (const w of words) { if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w } else cur = (cur + ' ' + w).trim() }
+  if (cur) lines.push(cur)
+  return lines.slice(0, 3)
 }
 
-export default function Scene2DCanvas({ itemId, state, progress, size, reducedMotion, onReady }: SceneProps) {
-  const ref = useRef<HTMLCanvasElement>(null)
+/** Cảnh 2D của một thí nghiệm. Không có cảnh cho itemId → null (giao diện tự xử lý). */
+export default function Scene2D({ itemId, state, progress, size, reducedMotion, onReady }: SceneProps) {
   const scene = SCENES[itemId]
-  const info = notesAt(itemId, progress)
-  useEffect(() => {
-    if (!scene) return
-    let raf = 0, started = performance.now(), first = true
-    const draw = (now: number) => {
-      const c = ref.current?.getContext('2d')
-      if (c) drawSceneWith(c, scene, (i) => phaseAt(scene, progress, i, state), reducedMotion ? 0 : (now - started) / 1000)
-      if (first) { first = false; onReady?.() }
-      if (!reducedMotion) raf = requestAnimationFrame(draw)
-    }
-    raf = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(raf)
-  }, [scene, progress, state, reducedMotion, onReady])
-  if (!scene) return <p className="soon" role="status">Thí nghiệm này chưa có cảnh mô phỏng.</p>
-  return <canvas ref={ref} width={W} height={H} className="scene2d-canvas" style={{ width: '100%', maxWidth: size.width || undefined, height: 'auto', aspectRatio: `${W} / ${H}` }}
-    role="img" aria-label={`${info!.labels.join('; ')} — ${info!.stageName}`} />
+  const uid = useId().replace(/:/g, '')
+  const ref = useRef<SVGSVGElement>(null)
+  const [w, setW] = useState(0)
+  useEffect(() => { onReady?.() }, [onReady])
+  useEffect(() => { // đo bề rộng thật để chữ luôn ≥ ~16 px trên màn hình
+    const el = ref.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => setW(el.getBoundingClientRect().width))
+    ro.observe(el); setW(el.getBoundingClientRect().width)
+    return () => ro.disconnect()
+  }, [scene])
+  if (!scene) return null
+  const n = vesselCount(scene)
+  const k = (w > 0 ? w : size.width > 0 ? size.width : 700) / VW
+  const font = clamp(17 / k, 22, 40)
+  const cell = n === 1 ? VW : VW / n
+  const heated = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
+  const xs = Array.from({ length: n }, (_, i) => (n === 1 ? VW / 2 : cell * (i + 0.5)))
+  const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
+    const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
+    const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
+    const room = scene.hood ? 232 : 292 // tủ hút chiếm dải trên cùng
+    const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
+    const cid = `${uid}c${i}`
+    const label = vesselLabel(scene, i)
+    const lines = wrap(label, Math.floor((cell - 24) / (font * 0.56)))
+    const body = kind === 'reactor' ? (
+      <Reactor s={s} g={g} colors={scene.rc ?? ['#5b7fd6', '#9aa4ad', '#2e9d62']} labels={scene.rl ?? []} />
+    ) : kind === 'burner' ? <Burner s={s} /> : null
+    return (
+      <g key={i} transform={`translate(${xs[i]} ${BENCH})`}>
+        <g transform={`scale(${scale})`}>
+          <defs><clipPath id={cid}><path d={g.inner} /></clipPath></defs>
+          {kind === 'tube' && (n === 1 || heated ? <ClampStand g={g} lift={lift} /> : <Rack w={g.w + 54} />)}
+          {heated && (kind === 'beaker' || kind === 'flask') && <Tripod g={g} />}
+          {heated && <g transform={`translate(0 0)`}><AlcoholLamp lit={num(s, 'lamp')} size={kind === 'tube' ? 1 : 1.1} /></g>}
+          <g transform={`translate(0 ${-lift})`}>
+            {kind === 'reactor' || kind === 'burner' ? (
+              <>
+                {kind === 'reactor' && <path d={g.outer} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={4} />}
+                {body}
+              </>
+            ) : (
+              <>
+                <path d={g.outer + (kind === 'cell' || kind === 'jar' ? '' : '')} fill="var(--sc-glass)" stroke="none" />
+                <Contents s={s} g={g} id={cid} />
+                {kind === 'cell' && <CellParts s={s} g={g} />}
+                <path d={g.outer} fill="none" className="sc-stroke" strokeWidth={4} />
+                <path d={`M${-g.hw * 0.7} ${g.it + 18} V${g.ib - 40}`} stroke="#ffffff" strokeOpacity={0.75} strokeWidth={5} strokeLinecap="round" fill="none" />
+                {kind === 'beaker' && [1, 2, 3, 4].map((m) => <path key={m} d={`M${g.hw - 3} ${g.it + m * 28} h${m % 2 ? 14 : 22}`} className="sc-stroke" strokeWidth={2.5} />)}
+              </>
+            )}
+            {overlays(s, g)}
+          </g>
+        </g>
+        {lines.map((t, j) => <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}>{t}</text>)}
+      </g>
+    )
+  })
+  const aria = scene.tags.map(([t]) => t).join('; ')
+  return (
+    <svg ref={ref} className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
+      <rect width={VW} height={VH} fill="var(--sc-bg)" />
+      <rect y={BENCH} width={VW} height={VH - BENCH} fill="var(--sc-bench)" />
+      <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
+      {nodes}
+      {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} /></g>}
+      {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={-(BENCH - 24)} /></g>}
+    </svg>
+  )
 }

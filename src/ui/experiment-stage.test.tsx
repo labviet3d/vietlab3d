@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { LibraryItem } from '../contract'
 import { computeWith } from '../core/amounts'
 import libraryLite from '../data/library-lite.json'
-import { notesAt } from '../scene/2d'
+import { notesAt } from '../scene/2d/notes'
 import { entryOf } from '../scene/registry'
 import { ExperimentStage, safetyLine } from './experiment-stage'
 

@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
-import { drawScene } from './scene2d-draw'
-import { stateAt, stateAtStage, tagsAt, vesselCount } from './scene2d'
+import Scene2D from './2d'
+import { sceneMotionTime, stateAt, stateAtStage, tagsAt, vesselCount, vesselLabel } from './scene2d'
 
 const all = Object.entries(scenes as unknown as Record<string, Scene>)
-const grad = { addColorStop: () => undefined }
-const fns: Record<string, unknown> = { createLinearGradient: () => grad, createRadialGradient: () => grad, measureText: () => ({ width: 10 }) }
-const ctx = new Proxy({}, { get: (_t, k) => fns[k as string] ?? (() => undefined), set: () => true }) as unknown as CanvasRenderingContext2D
 
 describe('scene2d', () => {
   it('cộng dồn các giai đoạn (legacy chỉ ghi phần đổi)', () => {
@@ -22,13 +21,26 @@ describe('scene2d', () => {
     expect(stateAt(s, -3)).toEqual(stateAtStage(s, 0))
     expect(stateAt(s, 99)).toEqual(stateAtStage(s, 2))
   })
+  it('dừng chuyển động trang trí khi hệ thống yêu cầu giảm chuyển động', () => {
+    expect(sceneMotionTime(4.2, true)).toBe(0)
+    expect(sceneMotionTime(4.2, false)).toBe(4.2)
+  })
   it('đủ 110 cảnh, 22 cảnh nhiều bình, nhãn còn hiệu lực theo giai đoạn', () => {
     expect(all).toHaveLength(110)
     expect(all.filter(([, s]) => vesselCount(s) > 1)).toHaveLength(22)
     const s = all[0][1]
     expect(tagsAt(s, 0).map((t) => t.text)).toEqual(['Cl₂: khí vàng lục'])
   })
-  it('vẽ cả 110 cảnh ở mọi giai đoạn không ném lỗi', () => {
-    for (const [code, s] of all) for (const p of [0, 0.5, 1, 1.5, 2]) expect(() => drawScene(ctx, s, p, p), code).not.toThrow()
+  it('kết xuất SVG (bộ vẽ mới src/scene/2d) cho cả 110 cảnh ở mọi mức tiến trình, có nhãn từng bình', () => {
+    for (const [code, s] of all) for (const p of [0, 0.25, 0.5, 0.75, 1]) {
+      const markup = renderToStaticMarkup(createElement(Scene2D, { itemId: code, progress: p, size: { width: 390, height: 300 }, reducedMotion: false }))
+      expect(markup, code).toContain('viewBox="0 0 760 500"')
+      expect(markup, code).toContain('class="sc2"')
+      for (let i = 0; i < vesselCount(s); i++) expect(markup, `${code} nhãn bình ${i}`).toContain(String(vesselLabel(s, i)).split(' ')[0])
+    }
+  })
+  it('reducedMotion: lớp static; không có cảnh → null', () => {
+    expect(renderToStaticMarkup(createElement(Scene2D, { itemId: all[0][0], progress: 0.5, size: { width: 700, height: 340 }, reducedMotion: true }))).toContain('sc2 static')
+    expect(renderToStaticMarkup(createElement(Scene2D, { itemId: 'KHONG-CO', progress: 0, size: { width: 700, height: 340 }, reducedMotion: false }))).toBe('')
   })
 })
