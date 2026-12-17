@@ -1,0 +1,333 @@
+{
+ "AgNO3": {
+  "name": "silver nitrate",
+  "sources": [
+   "DH10-006",
+   "DH10-016",
+   "DH12-004"
+  ],
+  "reviewed": false
+ },
+ "AlCl3": {
+  "name": "aluminium chloride",
+  "sources": [
+   "DH10-002"
+  ],
+  "reviewed": false
+ },
+ "BaCl2": {
+  "name": "barium chloride",
+  "sources": [
+   "DH11-011"
+  ],
+  "reviewed": false
+ },
+ "CH3CHO": {
+  "name": "acetaldehyde",
+  "sources": [
+   "DH11-017"
+  ],
+  "reviewed": false
+ },
+ "CH3COOC2H5": {
+  "name": "ethyl acetate",
+  "sources": [
+   "DH12-001"
+  ],
+  "reviewed": false
+ },
+ "CH3COOH": {
+  "name": "acetic acid",
+  "sources": [
+   "DH11-004",
+   "DH11-018",
+   "DH11-019",
+   "DH12-009"
+  ],
+  "reviewed": false
+ },
+ "CO2": {
+  "name": "carbon dioxide",
+  "sources": [
+   "DH12-018"
+  ],
+  "reviewed": false
+ },
+ "CaCO3": {
+  "name": "calcium carbonate",
+  "sources": [
+   "DH10-014",
+   "DH11-018"
+  ],
+  "reviewed": false
+ },
+ "CuSO4": {
+  "name": "copper(II) sulfate",
+  "sources": [
+   "DH10-005",
+   "DH11-007",
+   "DH11-016",
+   "DH11-017",
+   "DH12-003",
+   "DH12-008",
+   "DH12-011",
+   "DH12-012",
+   "DH12-013",
+   "DH12-015",
+   "DH12-021",
+   "DH12-022"
+  ],
+  "reviewed": false
+ },
+ "C2H4": {
+  "name": "ethylene",
+  "sources": [
+   "DH11-013"
+  ],
+  "reviewed": false
+ },
+ "C2H5OH": {
+  "name": "ethanol",
+  "sources": [
+   "DH11-014"
+  ],
+  "reviewed": false
+ },
+ "C3H5(OH)3": {
+  "name": "glycerol",
+  "sources": [
+   "DH11-016"
+  ],
+  "reviewed": false
+ },
+ "C6H14": {
+  "name": "hexane",
+  "sources": [
+   "DH10-003"
+  ],
+  "reviewed": false
+ },
+ "C6H8O7": {
+  "name": "citric acid",
+  "sources": [
+   "DH10-010"
+  ],
+  "reviewed": false
+ },
+ "Fe": {
+  "name": "iron",
+  "sources": [
+   "DH11-010"
+  ],
+  "reviewed": false
+ },
+ "FeCl3": {
+  "name": "iron(III) chloride",
+  "sources": [
+   "DH11-001",
+   "DH11-007",
+   "DH12-020"
+  ],
+  "reviewed": false
+ },
+ "FeSO4": {
+  "name": "iron(II) sulfate",
+  "sources": [
+   "DH12-020"
+  ],
+  "reviewed": false
+ },
+ "HCl": {
+  "name": "hydrochloric acid",
+  "sources": [
+   "DH10-002",
+   "DH10-011",
+   "DH10-014",
+   "DH11-003",
+   "DH11-004",
+   "DH11-009",
+   "DH11-011"
+  ],
+  "reviewed": false
+ },
+ "H2O2": {
+  "name": "hydrogen peroxide",
+  "sources": [
+   "DH10-007",
+   "DH10-008",
+   "DH10-015"
+  ],
+  "reviewed": false
+ },
+ "I2": {
+  "name": "iodine",
+  "sources": [
+   "DH10-003",
+   "DH12-006"
+  ],
+  "reviewed": false
+ },
+ "KI": {
+  "name": "potassium iodide",
+  "sources": [
+   "DH10-008"
+  ],
+  "reviewed": false
+ },
+ "KMnO4": {
+  "name": "potassium permanganate",
+  "sources": [
+   "DH10-007",
+   "DH11-013"
+  ],
+  "reviewed": false
+ },
+ "KSCN": {
+  "name": "potassium thiocyanate",
+  "sources": [
+   "DH11-001"
+  ],
+  "reviewed": false
+ },
+ "Mg": {
+  "name": "magnesium",
+  "sources": [
+   "DH10-001",
+   "DH11-019"
+  ],
+  "reviewed": false
+ },
+ "MgCl2": {
+  "name": "magnesium chloride",
+  "sources": [
+   "DH11-007"
+  ],
+  "reviewed": false
+ },
+ "MnO2": {
+  "name": "manganese(IV) oxide",
+  "sources": [
+   "DH10-015"
+  ],
+  "reviewed": false
+ },
+ "NH2CH2COOH": {
+  "name": "glycine",
+  "sources": [
+   "DH12-007"
+  ],
+  "reviewed": false
+ },
+ "NH3": {
+  "name": "ammonia",
+  "sources": [
+   "DH11-009",
+   "DH12-004",
+   "DH12-022"
+  ],
+  "reviewed": false
+ },
+ "NH4Cl": {
+  "name": "ammonium chloride",
+  "sources": [
+   "DH11-005",
+   "DH11-008",
+   "DH11-012"
+  ],
+  "reviewed": false
+ },
+ "NH4NO3": {
+  "name": "ammonium nitrate",
+  "sources": [
+   "DH10-009"
+  ],
+  "reviewed": false
+ },
+ "Na": {
+  "name": "sodium",
+  "sources": [
+   "DH11-015"
+  ],
+  "reviewed": false
+ },
+ "NaBr": {
+  "name": "sodium bromide",
+  "sources": [
+   "DH10-016"
+  ],
+  "reviewed": false
+ },
+ "NaCl": {
+  "name": "sodium chloride",
+  "sources": [
+   "DH10-004",
+   "DH10-016",
+   "DH11-005",
+   "DH12-014"
+  ],
+  "reviewed": false
+ },
+ "NaHCO3": {
+  "name": "sodium hydrogencarbonate",
+  "sources": [
+   "DH10-010",
+   "DH12-005"
+  ],
+  "reviewed": false
+ },
+ "NaI": {
+  "name": "sodium iodide",
+  "sources": [
+   "DH10-016"
+  ],
+  "reviewed": false
+ },
+ "NaOH": {
+  "name": "sodium hydroxide",
+  "sources": [
+   "DH10-002",
+   "DH10-011",
+   "DH11-003",
+   "DH11-007",
+   "DH11-008",
+   "DH11-016",
+   "DH11-017",
+   "DH12-001",
+   "DH12-003",
+   "DH12-008",
+   "DH12-016",
+   "DH12-020",
+   "DH12-021"
+  ],
+  "reviewed": false
+ },
+ "Na2CO3": {
+  "name": "sodium carbonate",
+  "sources": [
+   "DH11-005",
+   "DH12-019"
+  ],
+  "reviewed": false
+ },
+ "Na2SO4": {
+  "name": "sodium sulfate",
+  "sources": [
+   "DH11-011"
+  ],
+  "reviewed": false
+ },
+ "S": {
+  "name": "sulfur",
+  "sources": [
+   "DH11-010"
+  ],
+  "reviewed": false
+ },
+ "ZnSO4": {
+  "name": "zinc sulfate",
+  "sources": [
+   "DH12-011"
+  ],
+  "reviewed": false
+ }
+}
