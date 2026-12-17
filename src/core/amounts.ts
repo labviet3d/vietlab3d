@@ -37,7 +37,7 @@ const rxn = (it: LibraryItem, k: number): Rxn => {
 export interface Support { supported: boolean; reason: string }
 /** Có hỗ trợ điều chỉnh lượng không, kèm lý do bằng chữ (cho giao diện hiện lý do khóa). */
 export function amountSupport(it: LibraryItem): Support {
-  if (it.level !== 1) return { supported: false, reason: `Chỉ thí nghiệm mức SAFE_DEMO (mức 1) được điều chỉnh lượng chất; thẻ này là mức ${it.level} (${it.label}). Không nhập lượng tự do cho thí nghiệm có nguy hiểm.` }
+  if (it.level !== 1) return { supported: false, reason: `Chỉ thí nghiệm mức 1 (An toàn minh họa) được đổi lượng chất; thẻ này là mức ${it.level}. Không nhập lượng tự do cho thí nghiệm có nguy hiểm.` }
   if (!CARDS[it.code]) return { supported: false, reason: UNSUPPORTED[it.code] ?? 'Chưa có mô hình tính theo lượng chất cho thẻ này.' }
   return { supported: true, reason: '' }
 }
@@ -133,8 +133,8 @@ export function computeWith(it: LibraryItem, values: Record<string, number> = {}
   }
   const ph = visual.phenomena
   if (results.gasMl) ph.push(`Sủi bọt khí ${gas!.f}: khoảng ${results.gasMl.toFixed(1)} mL (25 °C).`)
-  if (sol) ph.push(visual.solidRemainingFrac < 0.005 ? `${sol.f} tan/phản ứng hết.` : `${sol.f} còn dư ${(visual.solidRemainingFrac * 100).toFixed(0)}%.`)
-  if (col) ph.push(frac(col) > 0.995 ? `${col} hết: dung dịch mất màu của ${col}.` : `Màu dung dịch nhạt đi ${(frac(col) * 100).toFixed(0)}% so với ban đầu.`)
+  if (sol) ph.push(visual.solidRemainingFrac < 0.005 ? `${sol.f} đã phản ứng hết.` : `${sol.f} còn thừa ${(visual.solidRemainingFrac * 100).toFixed(0)}% so với ban đầu.`)
+  if (col) ph.push(frac(col) > 0.995 ? `${col} đã hết nên dung dịch mất màu của ${col}; phản ứng dừng.` : `Màu dung dịch nhạt đi ${(frac(col) * 100).toFixed(0)}% so với ban đầu.`)
   if (c.then && pre) ph.push(pre.mol < 1e-9 ? 'Nước vôi trong lại trong suốt (kết tủa đã tan do CO₂ dư).' : visual.precipitateFrac > 0.995 ? 'Vẩn đục cực đại (CaCO₃).' : 'Có vẩn đục CaCO₃.')
   const notes = [
     `Phương trình: ${it.eqs[c.eq]}. Lượng tính tất định từ hệ số phương trình và khối lượng mol nguyên SGK; không đo tốc độ.`,

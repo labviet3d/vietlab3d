@@ -13,3 +13,6 @@
 @media (min-width: 900px) { .experiment-observe__amounts > summary { display: none; } }
 .exp__print { margin-top: var(--s4); } .exp__print button, .exp .back { min-height: 44px; padding: 0 var(--s4); }
 @media (max-width: 600px) { .experiment-observe .stepper { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .experiment-observe .stepper button { white-space: nowrap; } }
+
+.experiment-observe__amounts > summary > svg { flex: 0 0 auto; margin-right: var(--s2); transition: transform .15s; }
+.experiment-observe__amounts[open] > summary > svg { transform: rotate(180deg); }

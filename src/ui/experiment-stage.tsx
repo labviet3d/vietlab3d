@@ -1,5 +1,6 @@
 // ExperimentStage: MỘT nơi duy nhất cho dải cảnh báo an toàn, nút 2D/3D (theo sổ đăng ký), thanh thời gian và ghi chú pha.
 // Bộ vẽ (src/scene) nhận trạng thái từ lõi qua props, không tự tính hóa học và không được che dải cảnh báo. Xem src/scene/contract.ts.
+import { Icon } from './icons'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { LibraryItem } from '../contract'
 import { LEVELS } from '../core/library'
@@ -67,7 +68,7 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
   return (
     <section className="xstage" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
       <SafetyBanner level={item.level} title={`Cảnh báo an toàn · ${LEVELS[item.level].name}`}>{safetyLine(item.level)}</SafetyBanner>
-      {item.level === 1 && <p className="xstage__safe"><strong>✔ Mức 1 · An toàn minh họa.</strong> Chỉ làm thật ở trường khi có giáo viên hướng dẫn.
+      {item.level === 1 && <p className="xstage__safe"><strong><Icon name="hoanthanh" size={18} /> Mức 1 · An toàn minh họa.</strong> Chỉ làm thật ở trường khi có giáo viên hướng dẫn.
         <details className="xstage__why3d"><summary>Vì sao?</summary>Mức này do tác giả đề xuất, chờ giáo viên duyệt.</details></p>}
       <div className="xstage__modes" role="group" aria-label="Kiểu xem cảnh">
         <button type="button" aria-pressed={mode === '2d'} onClick={() => { setMode('2d'); setLoading(true) }}>Xem 2D</button>
@@ -84,16 +85,15 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
         {loading && <p role="status" className="xstage__loading">{mode === '3d' ? 'Đang tải 3D…' : 'Đang dựng cảnh…'}</p>}
       </div>
       <div className="xstage__timeline">
-        <label><span>Thời gian: <strong>{notes?.stageName ?? '…'}</strong> · {new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(progress * SECONDS)} giây</span>
-          <input type="range" min={0} max={1} step={0.01} value={progress} aria-valuetext={notes?.stageName}
-            onChange={(e) => { setPlaying(false); setProgress(e.currentTarget.valueAsNumber) }} /></label>
-        <div className="xstage__marks" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} data-on={notes?.stage === i}>{m}</span>)}</div>
         <div className="xstage__buttons">
           <button type="button" onClick={() => { if (playing) { setPlaying(false); return } if (progress >= 1) setProgress(0); setPlaying(true) }}>{playing ? 'Tạm dừng' : progress > 0 && progress < 1 ? 'Tiếp tục' : 'Bắt đầu'}</button>
           <button type="button" onClick={() => { setProgress(0); setPlaying(true) }}>Làm lại</button>
         </div>
+        <label><span>Thời gian: <strong>{notes?.stageName ?? '…'}</strong> · {new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(progress * SECONDS)} giây</span>
+          <input type="range" min={0} max={1} step={0.01} value={progress} aria-valuetext={notes?.stageName}
+            onChange={(e) => { setPlaying(false); setProgress(e.currentTarget.valueAsNumber) }} /></label>
+        <div className="xstage__marks" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} data-on={notes?.stage === i}>{m}</span>)}</div>
       </div>
-      {notes && notes.tags.length > 0 && <ul className="xstage__tags" aria-label="Ghi chú giai đoạn">{notes.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
       {children}
     </section>
   )

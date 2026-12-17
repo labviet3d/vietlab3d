@@ -18,3 +18,8 @@
 .xstage__buttons { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .xstage__tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
 .xstage__tags li { padding: var(--s1) var(--s3); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); font-size: .9rem; }
+
+.xstage__modes, .xstage__tip { order: 5; } .xstage__tags { order: 4; }
+.xstage__tags li { border: 0; border-left: 3px solid var(--line); border-radius: 0; background: transparent; padding: 0 var(--s2); }
+
+.xstage__safe strong { display: inline-flex; align-items: center; gap: var(--s1); } .xstage__safe svg { color: var(--g-huuco); }
