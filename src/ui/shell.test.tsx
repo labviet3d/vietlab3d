@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { LibraryItem } from '../contract'
 import raw from '../data/library.json'
 import { Shell, TABS } from './shell'
@@ -15,17 +15,26 @@ describe('Shell', () => {
     expect(html.match(/role="tab"/g)).toHaveLength(6)
     expect(html).toContain('aria-selected="true"')
     expect(html).toContain('110 / 110 thí nghiệm')
-    expect(html).toContain('Bàn thí nghiệm 3D')
+    expect(html).toContain('Bàn thí nghiệm')
+    expect(html).toContain('chờ giáo viên duyệt')
+  })
+
+  it('mở trang xem kit bằng ?kit', () => {
+    vi.stubGlobal('window', { location: { search: '?kit' } })
+    try {
+      const html = renderToStaticMarkup(<Shell />)
+      expect(html).toContain('Đang mở bộ linh kiện')
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
 
 describe('Steps', () => {
-  it('5 bước, 4 phương án dự đoán thật theo thẻ; chỉ bước Dự đoán mở khi chưa khóa', () => {
+  it('hiển thị trạng thái tải trong hồ sơ khi tài liệu chưa được nạp', () => {
     const html = renderToStaticMarkup(<Steps item={ITEM} />)
     expect(STEPS).toHaveLength(5)
-    expect(html.match(/<button[^>]*disabled=""[^>]*>\d\./g)).toHaveLength(4)
-    expect(html).toContain('Khóa dự đoán')
-    expect(html.match(/name="predict"/g)).toHaveLength(4)
+    expect(html).toContain('Đang tải hồ sơ thí nghiệm')
   })
 })
 

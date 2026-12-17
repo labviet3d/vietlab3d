@@ -1,29 +1,50 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { LibraryItem } from '../contract'
+import { adjustables, amountSupport, computeWith } from '../core/amounts'
+import { docOf, loadDocs } from '../data/docs'
 import { gradeLib, LEVELS, phenOptions, questions } from '../core/library'
 import type { LibQuestion } from '../core/library'
-import raw from '../data/library.json'
-import { Scene2D } from '../scene/scene2d-view'
+import { ExperimentStage } from './experiment-stage'
+import { getLibraryItems } from './library-data'
+import { QuantityPanel } from './quantity-panel'
 import { addRecord } from './progress'
 import { Worksheet } from './worksheet'
+import './steps.css'
 
-const LIB = raw as LibraryItem[]
+const LIB = getLibraryItems()
 export const STEPS = ['Dự đoán', 'Quan sát', 'Giải thích', 'Kết nối', 'Vận dụng'] as const
 
 export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => void }) {
   const [step, setStep] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
   const [locked, setLocked] = useState(false)
+  const [docs, setDocs] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [amountValues, setAmountValues] = useState<Record<string, number>>({})
   const options = useMemo(() => phenOptions(item, LIB), [item])
+  const support = useMemo(() => item.level === 1 && item.label === 'SAFE_DEMO'
+    ? amountSupport(item)
+    : { supported: false, reason: `Chỉ thí nghiệm SAFE_DEMO (mức 1) được điều chỉnh lượng; thẻ này là mức ${item.level} (${item.label}).` }, [item.code])
+  const parameters = useMemo(() => support.supported ? adjustables(item) : null, [item.code, support.supported])
+  const amountOutput = useMemo(() => support.supported ? computeWith(item, amountValues) : null, [item, support.supported, amountValues])
+  useEffect(() => {
+    let active = true
+    loadDocs().then(() => { if (active) setDocs('ready') }).catch(() => { if (active) setDocs('error') })
+    return () => { active = false }
+  }, [item.code])
   useEffect(() => { void addRecord({ type: 'view', code: item.code, name: item.name, ts: Date.now() }) }, [item.code, item.name])
   const reachable = (i: number) => i === 0 || locked
+
+  if (docs !== 'ready') return <section className="exp" aria-label={`Thí nghiệm: ${item.name}`}>
+    {docs === 'loading' ? <p role="status">Đang tải hồ sơ thí nghiệm…</p> : <p role="alert">Chưa tải được hồ sơ. <button type="button" onClick={() => {
+      setDocs('loading'); loadDocs().then(() => setDocs('ready')).catch(() => setDocs('error'))
+    }}>Thử lại</button></p>}
+  </section>
 
   return (
     <section className="exp" aria-label={`Thí nghiệm: ${item.name}`}>
       <h2>{item.name}</h2>
-      <button type="button" className="no-print" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button>
       <Worksheet item={item} />
-      <p className="muted">{item.code} · Lớp {item.grade} · {item.lesson} · Mức: {LEVELS[item.level].name}</p>
+      <p className="muted">{item.code} · Lớp {item.grade} · {item.lesson}</p>
       {item.level >= 3 && <p className="note" role="note"><strong>CHỈ MÔ PHỎNG:</strong> không làm thí nghiệm này ngoài đời thật.</p>}
       <ol className="stepper no-print">
         {STEPS.map((name, i) => (
@@ -44,21 +65,48 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
           {locked ? <p role="status">Đã khóa dự đoán. Chuyển sang bước Quan sát.</p> : <button type="submit" disabled={choice === null}>Khóa dự đoán</button>}
         </form>
       )}
-      {step === 1 && <Observe item={item} onBench={onBench} predicted={choice === null ? null : options[choice].ok} correctText={options.find((o) => o.ok)?.text ?? ''} />}
+      {step === 1 && <Observe item={item} onBench={onBench} predicted={choice === null ? null : options[choice].ok} correctText={options.find((o) => o.ok)?.text ?? ''}
+        supported={support.supported} reason={support.reason} parameters={parameters} output={amountOutput}
+        onAmountChange={(id, value) => setAmountValues((old) => ({ ...old, [id]: value }))} onAmountReset={() => setAmountValues({})} />}
       {step === 2 && <Explain item={item} />}
       {step === 3 && <Connect item={item} />}
       {step === 4 && <Apply item={item} />}
+      <p className="no-print exp__print"><button type="button" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button></p>
     </section>
   )
 }
 
-function Observe({ item, predicted, correctText, onBench }: { item: LibraryItem; predicted: boolean | null; correctText: string; onBench?: () => void }) {
+const WIDE = '(min-width: 900px)'
+function useWide() {
+  const [wide, setWide] = useState(() => typeof matchMedia === 'function' && matchMedia(WIDE).matches)
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return
+    const m = matchMedia(WIDE), on = () => setWide(m.matches)
+    on(); m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [])
+  return wide
+}
+
+function Observe({ item, predicted, onBench, supported, reason, parameters, output, onAmountChange, onAmountReset }: {
+  item: LibraryItem; predicted: boolean | null; correctText?: string; onBench?: () => void
+  supported: boolean; reason: string; parameters: ReturnType<typeof adjustables>; output: ReturnType<typeof computeWith>
+  onAmountChange: (id: string, value: number) => void; onAmountReset: () => void
+}) {
+  const wide = useWide()
+  const [open, setOpen] = useState(false)
   return (
-    <div>
-      <Scene2D key={item.code} code={item.code} />
-      {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
-      <p><strong>Hiện tượng:</strong> {item.phen}</p>
-      {predicted !== null && <p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : `Dự đoán của em chưa khớp. Hiện tượng đúng: ${correctText}`}</p>}
+    <div className="experiment-observe">
+      <div className="experiment-observe__scene">
+        <ExperimentStage key={item.code} item={item} state={output?.visual} />
+        {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
+        <p><strong>Hiện tượng:</strong> {item.phen}</p>
+        {predicted !== null && <p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : 'Dự đoán của em chưa khớp với hiện tượng ở trên. Em thử xem lại cảnh nhé.'}</p>}
+      </div>
+      <details className="experiment-observe__amounts" open={wide || open} onToggle={(e) => { if (!wide) setOpen(e.currentTarget.open) }}>
+        <summary>Thay đổi lượng chất và xem kết quả</summary>
+        <QuantityPanel supported={supported} reason={reason} parameters={parameters} output={output} onChange={onAmountChange} onReset={onAmountReset} />
+      </details>
     </div>
   )
 }
@@ -66,7 +114,7 @@ function Observe({ item, predicted, correctText, onBench }: { item: LibraryItem;
 const Field = ({ label, text }: { label: string; text: string }) => text ? <p><strong>{label}:</strong> {text}</p> : null
 
 function Explain({ item }: { item: LibraryItem }) {
-  const d = item.doc
+  const d = docOf(item)
   return (<div>
     {item.eqs.length > 0 && <p><strong>Phương trình:</strong> {item.eqs.join(' ; ')}</p>}
     <Field label="Vĩ mô" text={d.macro} /><Field label="Vi mô (mô hình hạt)" text={d.micro} />
@@ -75,7 +123,7 @@ function Explain({ item }: { item: LibraryItem }) {
 }
 
 function Connect({ item }: { item: LibraryItem }) {
-  const d = item.doc
+  const d = docOf(item)
   return (<div>
     <Field label="Ứng dụng và liên hệ" text={d.use} />
     <p><strong>An toàn ({LEVELS[item.level].name}):</strong> {LEVELS[item.level].vi}</p>

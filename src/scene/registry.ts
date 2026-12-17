@@ -9,3 +9,11 @@ export function entryOf(itemId: string): SceneEntry {
 
 /** Nạp trễ bộ máy 3D (three nằm trong chunk riêng). Dùng: `const Scene3D = lazy(load3D)`. */
 export const load3D = (): Promise<{ default: SceneComponent }> => import('./3d')
+
+/** Nạp trễ bộ vẽ 2D (SVG + dữ liệu cảnh): `lazy(load2D)`. */
+export const load2D = (): Promise<{ default: SceneComponent }> => import('./2d')
+/** Nạp trễ ghi chú pha (`notesAt(itemId, progress)`): tên giai đoạn và nhãn của cảnh. */
+export const loadNotes = () => import('./2d/notes')
+
+/** Máy có dùng được 3D không (máy yếu → 2D; `?3d=1` ép bật). */
+export { canUse3D } from './capability'

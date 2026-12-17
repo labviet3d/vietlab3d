@@ -1,0 +1,76 @@
+# labviet-design · D1 Thư viện · 2026-12-17
+Nhánh: `design/experiments-ui` · Commit mã: `fd0da1de4b024f3028e9dd0de5dc75bb4beeebf9` · Đã merge `origin/main` (1305eaa) trước khi làm.
+
+## Đã làm
+- D0 tiếp: bộ kit React Aria đầy đủ các linh kiện được giao, mỗi linh kiện có trạng thái và test; showcase tại `/?kit`.
+- Theme: trước lần đầu tự theo cài đặt hệ điều hành và thiếu công tắc; nay mặc định sáng, có công tắc sáng/tối lưu trong localStorage.
+- Thư viện trước: cây chương/bài chiếm cột riêng và các bộ lọc cùng hiện; sau: tìm kiếm và nhóm chất làm lối vào chính, lọc nâng cao/cây chương thu gọn, kết quả dạng thẻ đáp ứng; nút Bàn thí nghiệm giữ lối sang màn dụng cụ.
+- Nhóm trước suy từ một nhóm chính; nay hiện nhóm theo dữ liệu, lọc với `item.groups.includes(...)`; `groupReviewed:false` ghi “chờ giáo viên duyệt”. Cảnh báo đặt trước metadata/thao tác; nhóm an toàn 2+ có dải cảnh báo.
+- Thêm ảnh: `reports/d1-shots/` — hai theme × 390/768/1280 px, ảnh đầu trang và kết quả (12 ảnh).
+- Không sửa vùng khác; dependency chỉ là React Aria Components đã được duyệt. Research chấp nhận giấy phép 0BSD của `tslib`; cổng dependency-review CI vẫn là kiểm tra cuối.
+
+## Vòng phản biện (mô phỏng AI bằng ảnh, không phải thử người thật)
+| Vòng | Phát hiện | Xử lý |
+|---|---|---|
+| 1 | Cao: kết quả xuống thấp trên mobile; trung bình: hướng dẫn/nhãn chờ duyệt khó thấy; Hỏi đáp che danh sách | Thu gọn bộ lọc phụ, rút gọn đầu trang, chuyển Hỏi đáp khỏi lớp phủ trên Thư viện, tăng nhấn trạng thái chờ duyệt; đưa cảnh báo lên trước metadata. |
+| 2 | Cao: ảnh có vẻ cắt hàng bộ lọc/tab; trung bình: hướng dẫn chưa cụ thể, nhãn chờ duyệt và cảnh báo cần nổi hơn | Đo trình duyệt: trang rộng đúng 390 px; hàng nhóm cuộn riêng 787 px trong vùng 358 px, không tràn trang; tab cũng có vùng cuộn ngang. Làm rõ hướng dẫn thành “Tìm theo tên, hoặc chọn nhóm chất.”; tăng viền/chữ trạng thái và giữ cảnh báo trước metadata. Hai nhận xét về vị trí cảnh báo/nhãn đã được xử lý. |
+| 3 | Không còn lỗi hình ảnh mức cao/trung bình ở hai theme và ba kích thước | Đạt theo reviewer mô phỏng. |
+
+## Số liệu thật
+- `npx tsc --noEmit`: đạt (không có đầu ra).
+- `npm test`: 37 file, 179/179 test đạt.
+- `npm run build`: đạt, Vite 8.4.2; bundle JS tổng 1,902,018 byte (gzip entry 502.71 kB); Vite cảnh báo chunk trên 500 kB.
+- `scripts/ci-size-guard.sh dist`: đạt, 1,902,018 / 2,097,152 byte; còn 195,134 byte. So với baseline `origin/main` 1,730,751 byte đã đo cùng đợt: +171,267 byte. So với lần build D0 trước 1,902,643 byte: -625 byte.
+- Browser smoke ở 390 px: theme lần đầu sáng; chuyển tối lưu `cq-theme=dark` và còn sau reload; lọc Axit ra 22/110 thí nghiệm, có 19 dải cảnh báo; chiều rộng tài liệu 390 px. Nút/ô nhập chính và chip nhóm cao 44 px; focus bàn phím hiện viền 3 px.
+- `git diff --check`: đạt. Không push/PR.
+
+## Chưa kiểm chứng / HỎI
+- Chưa thử với học sinh/giáo viên thật, thiết bị thật hoặc trình đọc màn hình; chưa xác nhận WCAG 2.2 AA toàn diện hay đo tương phản từng cặp. Reviewer là mô phỏng AI.
+- Chưa chạy cổng dependency-review CI trong phiên này. Build còn cảnh báo chunk lớn; ngân sách JS còn 195,134 byte cho các phần tiếp theo.
+- Không có câu hỏi chờ research/chủ dự án cho lô D1.
+
+## Cập nhật tải trễ Bench · 2026-12-17
+- `origin/main` hiện tại chưa chứa commit `0b1f9a4`; đã áp dụng thay đổi vào `shell.tsx` hiện tại, commit `01c49efd8c41beca9995966bb571371c3d2270fe`: Bench dùng `React.lazy` và có `Suspense` fallback “Đang tải 3D…”. Không bỏ Bench.
+- Phân biệt ngân sách: tải trễ tách riêng `bench-BjUdBjtB.js` 57,159 byte và đưa JS entry từ 1,902.45 kB xuống 1,845.95 kB (giảm khoảng 56.5 kB tải ban đầu); tổng JS mà size-guard tính là 1,906,680 byte, tăng 4,662 byte so với lần chạy trước 1,902,018 byte. Lazy loading không giải phóng trần tổng 2 MiB; còn 190,472 byte.
+- Kiểm tra sau thay đổi: `npx tsc --noEmit` đạt; `npm test` 37 file, 179/179 đạt; `npm run build` đạt; `scripts/ci-size-guard.sh dist` đạt (1,906,680 / 2,097,152 byte); `git diff --check` đạt. Vite vẫn cảnh báo chunk lớn hơn 500 kB.
+
+## Chuẩn bị tách dữ liệu · 2026-12-17
+- Commit adapter: `e14e8763b9d5f9311d2a2db1f9b1557cea9d9e32`.
+- Tạo `src/ui/library-data.ts` với một hàm đọc `getLibraryItems()`; Library, chat và khung 5 bước lấy dữ liệu qua đây. Hiện hàm vẫn đọc `library.json` đầy đủ vì PR #17 chưa vào `main`; đây là điểm thay nguồn sang `library-lite.json` khi có hợp đồng mới. Test fixtures vẫn có thể nhập JSON trực tiếp.
+- Chưa nối `askAsync`, `loadDocs`/`docOf` hoặc sửa `src/scene/safety.tsx`: chờ PR #17 vào `main`; `safety.tsx` thuộc research theo phân công.
+- Kiểm tra sau adapter: `npx tsc --noEmit` đạt; `npm test` 37 file, 179/179 đạt; build đạt; size guard 1,906,687 / 2,097,152 byte (còn 190,465 byte); `git diff --check` đạt. Tải trễ Bench vẫn giữ nguyên; tổng JS không giảm vì adapter hiện trỏ dữ liệu cũ.
+
+## D1 cập nhật sau PR #17 · 2026-12-17
+- Gộp `origin/main` (commit `2be2cc8`, gồm PR #17 doc-split và lazy Bench); `shell.tsx` còn React.lazy/Suspense cho Bench.
+- Adapter UI nay đọc `library-lite.json`; chat gọi `await askAsync()` qua `src/chat/lazy`; khung 5 bước chờ `loadDocs()` rồi dùng `docOf()` cho nội dung và câu hỏi; worksheet cũng dùng `docOf()`. Không sửa `src/scene/safety.tsx`.
+- Chưa commit phần cập nhật UI này vì build vượt ngân sách mới. `npx tsc --noEmit`: đạt. `npm test`: 40 file, 217/217 đạt. `npm run build`: đạt, nhưng size guard **không đạt**: 2,256,240 / 2,097,152 byte (vượt 159,088 byte). Vite cảnh báo chunk >500 kB và `[INEFFECTIVE_DYNAMIC_IMPORT]` cho `library-lite.json` vì UI cần nhập tĩnh thư viện nhẹ, chat cũng yêu cầu dynamic import cùng file.
+- Đo đối chứng bằng worktree sạch `origin/main` (`2be2cc8`): 1,738,545 byte, size guard đạt. Nhánh thiết kế hiện lớn hơn baseline main 517,695 byte. Vite ghi entry 1,032.65 kB; chunks khác gồm library-docs 201.43 kB, scene 949.84 kB, bench 57.19 kB, scene3d 11.55 kB và showcase 3.56 kB. Lazy loading giảm entry ban đầu nhưng size guard cộng tổng JS.
+- D2 chưa bắt đầu. **HỎI research/chủ dự án:** giới hạn mới 1,95 MB thấp hơn build nhánh hiện tại; xin hướng giảm tổng JS hoặc điều chỉnh phần việc/ngưỡng. Không commit code hay bắt đầu màn tiếp theo trước khi có đường đạt ngưỡng.
+
+## Hợp đồng token cảnh · 2026-12-17
+- Commit: `5897d28f1c1544bb989fc469a300bf973efdd8d6`.
+- Thêm `--scene-bg`, `--scene-surface`, `--scene-ink` cho sáng/tối trong `tokens.css`; nền cảnh sáng giữ `#e2edf0`. Không đổi tên token.
+- `tokens.test.ts`: kiểm tra chữ cảnh đạt tương phản ≥4,5:1 trên cả nền và mặt bàn ở hai theme. Tỷ lệ đo: sáng 12,37:1 / 14,16:1; tối 14,05:1 / 11,39:1.
+- `npm test -- src/ui/tokens.test.ts`: 1 file, 9/9 đạt; `git diff --check`: đạt. CSS không đổi JS; build gần nhất trước token vẫn 2.256.240 byte và size guard chưa đạt. Chưa kiểm tra thay token trên cảnh thật; phần tích hợp canvas do phiên design-2D/coder-2 đảm nhiệm.
+- Trình duyệt tại lần kiểm tra: `~/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome` và `chromium_headless_shell-1259`; xác nhận bằng `ls ~/.cache/ms-playwright` (cũng có `chromium-1259`). Phiên bản có thể đổi; kiểm tra lại trước mỗi lần chụp.
+
+## Khung bảng Lượng chất · 2026-12-17
+- Dựng `QuantityPanel` cạnh cảnh 2D trong Quan sát. Giao diện nhận tham số và kết quả qua props; slider React Aria + ô số gọi callback, nút Đặt lại gọi callback, UI không tính hóa học. Hiển thị chất giới hạn/dư, khí, kết tủa, hiện tượng và dòng “Mô phỏng định tính, không phải số đo thật”.
+- Chỉ mở điều khiển khi đồng thời `level === 1` và `label === SAFE_DEMO`; mọi mức ≥2, hoặc nhãn không khớp, khóa slider/ô số/nút và ghi “Mức này chỉ xem mô phỏng, không tinh chỉnh lượng.” Không có ô nhập chất tự do. Khi chưa có model từ lõi, giao diện hiện trạng thái chưa hỗ trợ; không bịa thông số/kết quả.
+- Fixture trong `quantity-panel.test.tsx` được đánh dấu rõ là dữ liệu giả chỉ dùng kiểm tra hiển thị/khóa. API lượng chất thật chưa được coder-1 cung cấp; vì vậy chưa thể nối tương tác đổi lượng → tính lại từ lõi → cập nhật cảnh/kết quả.
+- Ảnh trình duyệt: `reports/d2-shots/` (390/768/1280 px × sáng/tối; mỗi ảnh <100 KB). Đã xác nhận document không tràn ngang ở cả ba độ rộng. Hỏi đáp chuyển xuống luồng trang thí nghiệm; điều khiển cảnh xuống dòng và cao tối thiểu 44 px.
+- Chấm khó tính (AI mô phỏng, không phải người dùng thật): vòng 1 phát hiện Hỏi đáp che điều khiển và thiếu API; vòng 2 còn khoảng cách trên mobile/no API; vòng 3 không còn lỗi thị giác cụ thể, nhưng xác nhận chưa thể hiểu/thử tác động lượng khi API chưa có. Phát hiện chưa giải quyết: cần API coder-1; không dùng dữ liệu giả trong sản phẩm.
+- `npx tsc --noEmit`: đạt. `npm test`: 41 file, 225/225 đạt. `npm run build`: đạt nhưng cảnh báo chunk >500 KB và dynamic import `library-lite.json` bị vô hiệu do UI cũng dùng tĩnh. `scripts/ci-size-guard.sh dist`: **không đạt**, tổng 2,259,032 / 2,097,152 byte; vượt guard 161,880 byte và vượt trần mới 1,95 MB. `git diff --check`: đạt.
+- Chưa commit code bảng lượng chất hoặc phần D1 adapter đang chờ do ngân sách nhánh vượt trần; các thay đổi nằm trong working tree. **HỎI research/coder-1:** gửi SHA và kiểu API tham số/kết quả khi sẵn sàng; trước đó chưa thể tích hợp thật. Đồng thời cần hướng xử lý tổng JS dưới 1,95 MB. Ghi chú kỹ thuật `?3d=1` còn trong cảnh thuộc coder-2/design-2D. `src/scene/safety.tsx` không được sửa.
+
+## Lô I1 · 2026-12-17 · coder-1 tiếp quản vai giao diện (Codex hết hạn mức)
+- Commit phần dở dang của Codex thành 4 commit (adapter library-lite + askAsync/loadDocs; Thư viện; khung shell + QuantityPanel; ảnh), gộp origin/main (ngưỡng CI mới) và origin/integration/ui-v2 (engine 3D, contract.ts, registry): không xung đột.
+- ExperimentStage (src/ui/experiment-stage.tsx): MỘT nơi cho dải cảnh báo (kit SafetyBanner, đúng 1 dải cho mức ≥2, test 110 thẻ), nút Xem 2D/Xem 3D theo registry (`entryOf`, `canUse3D`; nút 3D luôn hiện, khóa kèm lý do), thanh thời gian, ghi chú pha, truyền size đo thật (ResizeObserver) và `state` từ lõi (AmountVisual của bảng Lượng chất) cho bộ vẽ. Bộ vẽ 2D mới theo hợp đồng SceneComponent ở src/scene/2d (canvas cũ + phaseAt có ghi đè của coder-2), tải trễ qua registry.load2D; Bảng Lượng chất nay nối API thật cho 18/18 thẻ mức 1 và đổi cảnh.
+- Gói: entry 1.056.156 → 743.114 B (≤ 1.100.000), tổng 1.991.301 B; check-no-full-library ĐẠT nên bỏ continue-on-error trong ci.yml.
+- Chụp ảnh bằng scripts/shots.cjs (CDP, không thêm gói): reports/stage-shots/ (390/768/1280 × sáng/tối, trạng thái cuối DH10-005); không tràn ngang ở cả 6 ảnh.
+- Số thật: tsc 0 lỗi; npm test 47 file, 316/316; build đạt; size-guard dist/initial/repo đạt.
+- Chưa làm/chưa kiểm chứng: chấm khó tính bằng subagent độc lập (công cụ này chỉ được chạy khi chủ dự án yêu cầu rõ; xem tin nhắn gửi research); canvas 2D vẫn nền sáng ở theme tối (cần bộ vẽ SVG theo token --scene-*); chưa thử người thật, máy yếu, FPS 3D.
+
+## Lô I2 · sửa theo vòng chấm độc lập 1 (research) · 2026-12-17
+Gộp integration/ui-v2 (7c80312, 2D SVG của coder-2) và sửa 11 lỗi: (1) mobile: cảnh ngay dưới thanh bước, bỏ cặp tab 'Cảnh 2D/Lượng chất'; Lượng chất là mục mở rộng 'Thay đổi lượng chất và xem kết quả' (luôn mở ở ≥900 px), còn MỘT cặp Xem 2D/3D; (2) mức 1 có nhãn xanh dịu 'Mức 1 · An toàn minh họa. Làm thật ở trường khi có giáo viên hướng dẫn.' (không phải dải cảnh báo; CHỮ CẦN research xác nhận khớp chính sách); (3) cảnh SVG của coder-2; (4) bỏ câu bị cắt, thay bằng 'chưa khớp với hiện tượng ở trên'; (5) giải nghĩa 'Chất giới hạn/Chất dư' ngay dưới nhãn, 'Mô phỏng gần đúng để học', '?3d=1' chỉ trong mục 'Vì sao?'; (6) nút bước/Về thư viện/In ≥44 px; (7) nút khóa/chưa chọn: viền nét đứt, chữ --text-2 (không dùng độ mờ); (8) mốc Trước/Trong/Sau dưới thanh thời gian; (9) lỗi thật: tay kéo thanh trượt thiếu top:50% nên đè nhãn: đã sửa; (10) 2D SVG đã theo theme; (11) tab 'Giáo viên' một dòng, nút Chiếu ≥44 px.
+Ảnh: reports/stage-shots/ (r2-* DH10-005, r3-DH10-014-* trạng thái cuối). Đây là TỰ chấm + vòng độc lập của research; chưa phải người thật.
