@@ -27,17 +27,17 @@ interface Spec { hood?: boolean; rc?: string[]; rl?: string[]; pin?: boolean }
 interface SceneGraphicProps { scene: Scene; code: string; progress: number; time?: number; ariaLabel: string }
 
 function geometry(type: string): Geo {
-  if (type === 'tube') return { x0: -30, x1: 30, top: 66, bot: BASE, path: `M-29 66 V${BASE - 30} A30 30 0 0 0 29 ${BASE - 30} V66` }
-  if (type === 'beaker') return { x0: -75, x1: 75, top: 120, bot: BASE, path: `M-75 120 V${BASE - 9} Q-75 ${BASE} -66 ${BASE} H66 Q75 ${BASE} 75 ${BASE - 9} V120` }
-  if (type === 'jar') return { x0: -61, x1: 61, top: 66, bot: BASE, path: `M-61 66 V${BASE - 7} Q-61 ${BASE} -54 ${BASE} H54 Q61 ${BASE} 61 ${BASE - 7} V66` }
+  if (type === 'tube') return { x0: -29, x1: 29, top: 66, bot: BASE, path: `M-27 67 V${BASE - 30} A27 27 0 0 0 27 ${BASE - 30} V67` }
+  if (type === 'beaker') return { x0: -75, x1: 75, top: 120, bot: BASE, path: `M-76 119 L-69 127 V${BASE - 12} Q-69 ${BASE} -57 ${BASE} H57 Q69 ${BASE} 69 ${BASE - 12} V127 L76 119` }
+  if (type === 'jar') return { x0: -61, x1: 61, top: 66, bot: BASE, path: `M-61 67 V${BASE - 8} Q-61 ${BASE} -53 ${BASE} H53 Q61 ${BASE} 61 ${BASE - 8} V67` }
   if (type === 'cell') return { x0: -110, x1: 110, top: 126, bot: BASE, path: `M-110 126 V${BASE} H110 V126` }
-  if (type === 'flask') return { x0: -80, x1: 80, top: 78, bot: BASE, path: `M-22 78 V145 L-78 ${BASE - 10} Q-82 ${BASE} -70 ${BASE} H70 Q82 ${BASE} 78 ${BASE - 10} L22 145 V78` }
+  if (type === 'flask') return { x0: -80, x1: 80, top: 78, bot: BASE, path: `M-20 67 H20 V143 L70 ${BASE - 14} Q80 ${BASE} 64 ${BASE} H-64 Q-80 ${BASE} -70 ${BASE - 14} L-20 143 Z` }
   if (type === 'reactor') return { x0: -150, x1: 150, top: 78, bot: BASE + 8, path: `M-150 78 H150 V${BASE + 8} H-150 Z` }
   if (type === 'burner') return { x0: -14, x1: 14, top: 166, bot: BASE, path: `M-13 166 H13 V${BASE} H-13 Z` }
   return { x0: -30, x1: 30, top: 66, bot: BASE, path: `M-29 66 V${BASE - 30} A30 30 0 0 0 29 ${BASE - 30} V66` }
 }
 
-function vesselSolid(s: VesselState, g: Geo, type: string, time: number): ReactNode[] {
+function vesselSolid(s: VesselState, g: Geo, type: string, time: number, fill: string): ReactNode[] {
   const sk = str(s, 'sk'), amount = clamp(num(s, 'sa'), 0, 1), sc = color(s, 'sc', 'var(--text-2)'), sp = str(s, 'sp')
   if (!sk || amount < 0.01) return []
   const cx = sp === 'float' ? Math.sin(time * (num(s, 'bb') > 0.3 ? 2.2 : 0.6)) * (num(s, 'bb') > 0.3 ? 38 : 4) : 0
@@ -45,18 +45,15 @@ function vesselSolid(s: VesselState, g: Geo, type: string, time: number): ReactN
   const edge = luminance(sc) > 0.8 ? 'var(--text-2)' : 'var(--line)'
   if (sk === 'lump') {
     const r = 5 + 17 * Math.pow(amount, 0.75)
-    const points = Array.from({ length: 9 }, (_, i) => {
-      const a = i / 9 * Math.PI * 2, radius = r * (0.8 + 0.2 * Math.sin(i * 2.3))
-      return `${i ? 'L' : 'M'}${cx + Math.cos(a) * radius} ${y + Math.sin(a) * radius * 0.78}`
-    }).join(' ') + ' Z'
+    const points = `M${cx - r} ${y} Q${cx - r * 0.94} ${y - r * 0.55} ${cx - r * 0.42} ${y - r * 0.72} Q${cx + r * 0.12} ${y - r * 1.1} ${cx + r * 0.53} ${y - r * 0.68} Q${cx + r} ${y - r * 0.48} ${cx + r} ${y} Z`
     return [
       sp === 'hang' && svg('path', { key: 'suspension', d: `M0 ${g.top - 14} V${y - r}`, stroke: 'var(--text-2)', strokeWidth: 1.6 }),
-      svg('path', { key: 'lump', d: points, fill: sc, stroke: edge, strokeWidth: 1.2 }),
+      svg('path', { key: 'lump', d: points, fill, stroke: edge, strokeWidth: 1.5 }),
     ].filter(Boolean)
   }
   if (sk === 'powder') {
     const w = 16 + 50 * amount, h = 5 + 20 * amount
-    return [svg('path', { key: sk, d: `M${-w} ${g.bot} Q0 ${g.bot - h * 2} ${w} ${g.bot} Z`, fill: sc, stroke: edge, strokeWidth: 1.2 })]
+    return [svg('path', { key: sk, d: `M${-w} ${g.bot} Q0 ${g.bot - h * 2} ${w} ${g.bot} Z`, fill, stroke: edge, strokeWidth: 1.5 })]
   }
   if (sk === 'wire') {
     if (sp === 'mid') return [svg('path', { key: sk, d: `M-12 ${g.top + 58} l24 10 -24 10 24 10 -24 10 24 10 -24 10 24 10`, fill: 'none', stroke: sc, strokeWidth: 3 })]
@@ -68,14 +65,14 @@ function vesselSolid(s: VesselState, g: Geo, type: string, time: number): ReactN
     const cc = color(s, 'cc', sc), coated = clamp(num(s, 'ck'), 0, 1)
     return [
       sp === 'hang' && svg('path', { key: 'suspension', d: `M${x} ${g.top - 14} V${top}`, stroke: 'var(--text-2)', strokeWidth: 1.5 }),
-      svg('rect', { key: sk, x: x - w / 2, y: top, width: w, height: h, fill: sc, stroke: edge, strokeWidth: 1 }),
+      svg('rect', { key: sk, x: x - w / 2, y: top, width: w, height: h, fill, stroke: edge, strokeWidth: 1.5 }),
       coated > 0.02 && svg('rect', { key: 'coating', x: x - w / 2 - 2 * coated, y: top + 10, width: w + 4 * coated, height: h - 12, fill: cc, opacity: coated }),
     ].filter(Boolean)
   }
-  if (sk === 'paper') return Array.from({ length: 9 }, (_, i) => svg('circle', { key: `paper-${i}`, cx: -40 + (i % 5) * 20 + (i > 4 ? 10 : 0), cy: g.bot - 14 - Math.floor(i / 5) * 14 - amount * 6, r: 12 + amount * 4, fill: sc, stroke: edge, strokeWidth: 1 }))
+  if (sk === 'paper') return Array.from({ length: 9 }, (_, i) => svg('circle', { key: `paper-${i}`, cx: -40 + (i % 5) * 20 + (i > 4 ? 10 : 0), cy: g.bot - 14 - Math.floor(i / 5) * 14 - amount * 6, r: 12 + amount * 4, fill, stroke: edge, strokeWidth: 1.5 }))
   if (sk === 'foam') {
     const h = amount * (g.bot - g.top), d = `M-36 ${g.bot} V${g.bot - h} ${Array.from({ length: 8 }, (_, i) => `L${-27 + i * 9} ${g.bot - h + Math.sin(i * 2.1 + time) * 4}`).join(' ')} L36 ${g.bot} Z`
-    return [svg('path', { key: sk, d, fill: sc, stroke: edge, strokeWidth: 1 })]
+    return [svg('path', { key: sk, d, fill, stroke: edge, strokeWidth: 1.5 })]
   }
   return []
 }
@@ -84,11 +81,11 @@ function vesselEffects(s: VesselState, g: Geo, time: number): ReactNode[] {
   const out: ReactNode[] = []
   const bb = clamp(num(s, 'bb'), 0, 1), ta = clamp(num(s, 'ta'), 0, 1), surf = g.bot - clamp(num(s, 'lv'), 0, 1) * (g.bot - g.top)
   const gasColor = color(s, 'bc', 'var(--surface)')
-  for (let i = 0; i < Math.round(bb * 18); i++) {
-    const b = SPECKS[i], f = (b.y + time * 0.22 * b.v) % 1
-    out.push(svg('circle', { key: `bubble-${i}`, cx: (b.x - 0.5) * Math.min(46, (g.x1 - g.x0) * 0.45), cy: g.bot - 5 - f * (g.bot - 5 - (num(s, 'lv') > 0.005 ? surf : g.top)), r: 2.5 + (i % 3), fill: gasColor, fillOpacity: 0.65, stroke: 'var(--text-2)', strokeWidth: 1 }))
+  for (let i = 0; i < Math.round(bb * 10); i++) {
+    const b = SPECKS[i], f = (b.y + time * 0.12 * b.v) % 1
+    out.push(svg('circle', { key: `bubble-${i}`, cx: (b.x - 0.5) * Math.min(46, (g.x1 - g.x0) * 0.45), cy: g.bot - 5 - f * (g.bot - 5 - (num(s, 'lv') > 0.005 ? surf : g.top)), r: 2 + (i % 2), fill: gasColor, fillOpacity: 0.78, stroke: 'var(--text-2)', strokeWidth: 0.8 }))
   }
-  for (let i = 0; i < Math.round(ta * 8); i++) {
+  for (let i = 0; i < Math.round(ta * 5); i++) {
     const b = SPECKS[(i * 5) % SPECKS.length], y = surf + 8 + b.y * Math.max(8, g.bot - surf - 16)
     out.push(svg('circle', { key: `microbubble-${i}`, cx: g.x0 + 8 + b.x * (g.x1 - g.x0 - 16), cy: y, r: 2.2, fill: color(s, 'tc', 'var(--surface)'), fillOpacity: 0.8, stroke: 'var(--text-2)', strokeWidth: 0.7 }))
   }
@@ -108,11 +105,18 @@ function vesselEffects(s: VesselState, g: Geo, time: number): ReactNode[] {
 function burner(s: VesselState, time: number, label: string): ReactNode {
   const flame = clamp(num(s, 'fl'), 0, 1), ht = clamp(num(s, 'ht'), 0, 1)
   return svg('g', {},
-    svg('rect', { x: -22, y: 184, width: 44, height: 74, rx: 5, fill: 'var(--surface)', stroke: 'var(--text-2)', strokeWidth: 2 }),
-    svg('rect', { x: -48, y: 258, width: 96, height: 12, rx: 2, fill: 'var(--line)', stroke: 'var(--text-2)', strokeWidth: 1.5 }),
-    svg('rect', { x: -13, y: 172, width: 26, height: 13, rx: 2, fill: 'var(--text-2)' }),
-    flame > 0.02 && svg('path', { d: `M-15 174 Q-24 ${152 - 14 * flame} 0 ${152 - 38 * flame} Q24 ${152 - 14 * flame} 15 174 Q4 166 0 160 Q-5 168 -15 174 Z`, fill: color(s, 'flc', 'var(--g-axit)'), stroke: 'var(--text-2)', strokeWidth: 1.4, opacity: 0.9 + Math.sin(time * 12) * 0.08 }),
-    ht > 0.02 && svg('path', { d: 'M-22 168 q-8-8 0-16 m0 10 q-8-8 0-16 m44 22 q8-8 0-16 m0 10 q8-8 0-16', fill: 'none', stroke: 'var(--g-axit)', strokeWidth: 2, opacity: ht }),
+    svg('ellipse', { cx: 0, cy: 269, rx: 39, ry: 5, fill: 'var(--text)', opacity: 0.1 }),
+    svg('path', { d: 'M-35 262 H35 L27 252 H-27 Z', fill: 'var(--line)', stroke: 'var(--text-2)', strokeWidth: 1.8, strokeLinejoin: 'round' }),
+    svg('path', { d: 'M-17 253 L-12 190 H12 L17 253 Z', fill: 'var(--surface)', stroke: 'var(--text-2)', strokeWidth: 2.2, strokeLinejoin: 'round' }),
+    svg('path', { d: 'M-13 218 H13 M-12 226 H12', stroke: 'var(--line)', strokeWidth: 1.5 }),
+    svg('circle', { cx: -8, cy: 222, r: 2.3, fill: 'var(--text-2)' }), svg('circle', { cx: 8, cy: 222, r: 2.3, fill: 'var(--text-2)' }),
+    svg('circle', { cx: -7, cy: 233, r: 2.3, fill: 'var(--text-2)' }), svg('circle', { cx: 7, cy: 233, r: 2.3, fill: 'var(--text-2)' }),
+    svg('path', { d: 'M12 238 H25 Q31 238 31 244 V247 H22', fill: 'none', stroke: 'var(--text-2)', strokeWidth: 2.5, strokeLinecap: 'round', strokeLinejoin: 'round' }),
+    svg('rect', { x: -13, y: 185, width: 26, height: 8, rx: 2, fill: 'var(--line)', stroke: 'var(--text-2)', strokeWidth: 1.5 }),
+    svg('ellipse', { cx: 0, cy: 185, rx: 12, ry: 3.5, fill: 'var(--bg)', stroke: 'var(--text-2)', strokeWidth: 1.5 }),
+    flame > 0.02 && svg('path', { d: `M-13 184 Q-18 ${166 - 12 * flame} 0 ${160 - 34 * flame} Q18 ${166 - 12 * flame} 13 184 Q5 178 0 169 Q-5 178 -13 184 Z`, fill: color(s, 'flc', 'var(--g-axit)'), stroke: 'var(--text-2)', strokeWidth: 1.2, opacity: 0.94 + Math.sin(time * 5) * 0.025 }),
+    flame > 0.02 && svg('path', { d: 'M-4 184 Q-3 174 0 170 Q4 177 4 184 Z', fill: 'var(--bg)', opacity: 0.9 }),
+    ht > 0.02 && svg('path', { d: 'M-23 164 q-6-7 0-14 m0 8 q-6-7 0-14 m46 20 q6-7 0-14 m0 8 q6-7 0-14', fill: 'none', stroke: 'var(--g-axit)', strokeWidth: 2, opacity: ht }),
     svg('text', { className: 'scene-caption', x: 0, y: 300, textAnchor: 'middle', fill: 'var(--text)', fontFamily: FONT, fontSize: 21, fontWeight: 600 }, label),
   )
 }
@@ -140,22 +144,28 @@ function reactor(s: VesselState, g: GeoWithId, time: number, spec: Spec, label: 
 }
 
 interface GeoWithId extends Geo { id: string }
-function apparatus(s: VesselState, type: string, g: GeoWithId, time: number, spec: Spec, label: string): ReactNode {
+function apparatus(s: VesselState, type: string, g: GeoWithId, time: number, spec: Spec, label: string, count: number): ReactNode {
   if (type === 'burner') return burner(s, time, label)
   if (type === 'reactor') return reactor(s, g, time, spec, label)
   const inner = g.bot - g.top, lv = str(s, 'lq') ? clamp(num(s, 'lv'), 0, 1) : 0, surface = g.bot - lv * inner
   const l2v = clamp(num(s, 'l2v'), 0, 1), l2top = surface - l2v * inner, hasLiquid = lv > 0.005
-  const sSolid = vesselSolid(s, g, type, time)
+  const solidColor = color(s, 'sc', 'var(--text-2)'), solidFill = luminance(solidColor) > 0.82 ? `url(#${g.id}-solid)` : solidColor
+  const sSolid = vesselSolid(s, g, type, time, solidFill)
   const outline = 'var(--text-2)'
   const paleLiquid = luminance(color(s, 'lq', 'var(--surface)')) > 0.82
   const children: ReactNode[] = [
-    svg('path', { key: 'glass', d: g.path, fill: 'var(--surface)', fillOpacity: 0.18 }),
+    svg('ellipse', { key: 'shadow', cx: 0, cy: BASE + 6, rx: (g.x1 - g.x0) * 0.46, ry: 5, fill: 'var(--text)', opacity: 0.09 }),
+    svg('path', { key: 'glass', d: g.path, fill: 'var(--surface)', fillOpacity: 0.34, stroke: 'var(--line)', strokeWidth: 1.3, strokeLinejoin: 'round' }),
     svg('g', { key: 'contents', clipPath: `url(#${g.id})` },
       num(s, 'ga') > 0.01 && svg('rect', { x: g.x0, y: g.top, width: g.x1 - g.x0, height: (hasLiquid ? Math.min(surface, l2top) : g.bot) - g.top, fill: color(s, 'gc', 'var(--surface)'), fillOpacity: clamp(num(s, 'ga') * 0.58, 0, 0.65) }),
-      hasLiquid && svg('rect', { x: g.x0, y: surface, width: g.x1 - g.x0, height: g.bot - surface + 2, fill: color(s, 'lq', 'var(--surface)'), fillOpacity: 0.72, stroke: 'var(--text-2)', strokeOpacity: 0.62, strokeWidth: 1.4 }),
+      hasLiquid && svg('path', { d: `M${g.x0} ${surface} Q0 ${surface + 3} ${g.x1} ${surface} V${g.bot + 2} H${g.x0} Z`, fill: color(s, 'lq', 'var(--surface)'), fillOpacity: 0.78, stroke: 'var(--text-2)', strokeOpacity: 0.55, strokeWidth: 1.25 }),
       hasLiquid && paleLiquid && svg('rect', { x: g.x0, y: surface, width: g.x1 - g.x0, height: g.bot - surface, fill: `url(#${g.id}-hatch)` }),
       l2v > 0.005 && str(s, 'l2') && svg('rect', { x: g.x0, y: l2top, width: g.x1 - g.x0, height: surface - l2top, fill: color(s, 'l2', 'var(--surface)'), fillOpacity: 0.78, stroke: 'var(--text-2)', strokeOpacity: 0.5, strokeWidth: 1 }),
-      num(s, 'pa') > 0.01 && svg('path', { d: `M${g.x0} ${g.bot} Q0 ${g.bot - (4 + num(s, 'pa') * 32)} ${g.x1} ${g.bot} Z`, fill: color(s, 'pc', 'var(--surface)'), stroke: 'var(--text-2)', strokeWidth: luminance(color(s, 'pc', 'var(--surface)')) > 0.82 ? 1.6 : 0.8 }),
+      num(s, 'pa') > 0.01 && svg('path', { d: `M${g.x0} ${g.bot} Q${g.x0 * 0.6} ${g.bot - 4} 0 ${g.bot - (4 + num(s, 'pa') * 30)} Q${g.x1 * 0.6} ${g.bot - 4} ${g.x1} ${g.bot} Z`, fill: color(s, 'pc', 'var(--surface)'), stroke: 'var(--text-2)', strokeWidth: 1.35 }),
+      ...Array.from({ length: Math.round(clamp(num(s, 'pa'), 0, 1) * 4) }, (_, i) => {
+        const phase = (rnd(i + 71) + time * 0.08) % 1
+        return svg('circle', { key: `settling-${i}`, cx: g.x0 * 0.45 + rnd(i + 91) * (g.x1 - g.x0) * 0.45, cy: Math.min(surface + phase * (g.bot - surface - 12), g.bot - 14), r: 2.2, fill: color(s, 'pc', 'var(--surface)'), stroke: 'var(--text-2)', strokeWidth: 0.8 })
+      }),
       num(s, 'mir') > 0.01 && svg('path', { d: `M${g.x0 + 5} ${g.bot - 78} v68 m${g.x1 - g.x0 - 10} -68 v68`, fill: 'none', stroke: 'var(--text-2)', strokeOpacity: clamp(num(s, 'mir'), 0, 0.7), strokeWidth: 5 }),
       num(s, 'et') > 0.01 && svg('path', { d: `M${g.x0 + 5} ${g.top + 45} l8 3 m${g.x1 - g.x0 - 26} 5 -7 3 m-2 12 8 3`, fill: 'none', stroke: 'var(--text-2)', strokeOpacity: 0.55, strokeWidth: 1.3 }),
       ...sSolid,
@@ -164,15 +174,18 @@ function apparatus(s: VesselState, type: string, g: GeoWithId, time: number, spe
       num(s, 'fs') > 0.02 && svg('rect', { x: g.x0, y: g.top, width: g.x1 - g.x0, height: g.bot - g.top, fill: 'var(--surface)', fillOpacity: clamp(num(s, 'fs') * 0.6, 0, 0.6) }),
       type === 'cell' && num(s, 'mb') > 0.5 && svg('path', { d: `M0 ${g.top + 18} V${g.bot}`, stroke: 'var(--text-2)', strokeWidth: 2, strokeDasharray: '5 4' }),
     ),
-    svg('path', { key: 'outline', d: g.path, fill: 'none', stroke: outline, strokeWidth: 2.4, strokeLinejoin: 'round' }),
+    svg('path', { key: 'outline', d: g.path, fill: 'none', stroke: outline, strokeWidth: 2.2, strokeLinejoin: 'round', strokeLinecap: 'round' }),
   ]
-  if (type === 'tube') children.push(
-    svg('path', { key: 'rack-stem', d: `M42 64 V${BENCH} M-12 115 H42 M28 112 H45`, fill: 'none', stroke: 'var(--text-2)', strokeWidth: 4, strokeLinejoin: 'round' }),
-    svg('path', { key: 'rack-foot', d: `M31 ${BENCH} h26`, stroke: 'var(--text-2)', strokeWidth: 5, strokeLinecap: 'round' }),
+  if (type === 'tube') children.push(...tubeSupport(count === 1))
+  if (type === 'beaker' || type === 'flask' || type === 'cell') children.push(
+    svg('path', { key: 'support-shadow', d: `M${g.x0 - 10} ${BASE + 7} h${g.x1 - g.x0 + 20}`, stroke: 'var(--line)', strokeWidth: 5, strokeLinecap: 'round' }),
+    svg('path', { key: 'support', d: `M${g.x0 - 10} ${BASE + 5} h${g.x1 - g.x0 + 20} M${g.x0 - 6} ${BASE + 7} l-14 ${BENCH - BASE - 7} M${g.x1 + 6} ${BASE + 7} l14 ${BENCH - BASE - 7}`, fill: 'none', stroke: 'var(--text-2)', strokeOpacity: 0.58, strokeWidth: 2, strokeLinecap: 'round' }),
   )
-  if (type === 'beaker' || type === 'flask' || type === 'cell') children.push(svg('path', { key: 'support', d: `M${g.x0 - 10} ${BASE + 5} h${g.x1 - g.x0 + 20} M${g.x0 - 6} ${BASE + 7} l-14 ${BENCH - BASE - 7} M${g.x1 + 6} ${BASE + 7} l14 ${BENCH - BASE - 7}`, fill: 'none', stroke: 'var(--line)', strokeWidth: 3, strokeLinecap: 'round' }))
   if (type === 'beaker') for (let i = 1; i <= 5; i++) children.push(svg('path', { key: `mark-${i}`, d: `M${g.x0} ${g.top + i * 21} h${i % 2 ? 10 : 16}`, stroke: outline, strokeWidth: 1 }))
-  if (type !== 'cell') children.push(svg('ellipse', { key: 'rim', cx: 0, cy: g.top, rx: type === 'flask' ? 22 : (g.x1 - g.x0) / 2, ry: type === 'tube' ? 4 : 5, fill: 'none', stroke: outline, strokeWidth: 1.7 }))
+  if (type !== 'cell') children.push(
+    svg('ellipse', { key: 'rim', cx: 0, cy: g.top + (type === 'flask' ? -10 : 0), rx: type === 'flask' ? 21 : (g.x1 - g.x0) / 2, ry: type === 'tube' ? 4 : 5, fill: 'var(--bg)', fillOpacity: 0.38, stroke: outline, strokeWidth: 1.8 }),
+    svg('path', { key: 'glass-highlight', d: type === 'flask' ? `M-14 82 V139 M-66 213 Q-72 242 -54 253` : `M${g.x0 + 7} ${g.top + 15} V${g.bot - 38}`, fill: 'none', stroke: 'var(--surface)', strokeWidth: type === 'tube' ? 3.5 : 4, strokeOpacity: 0.82, strokeLinecap: 'round' }),
+  )
   if (type === 'cell') children.push(...electrodes(s, g))
   if (num(s, 'el') > 0.5 && type !== 'cell') children.push(...conduct(s, g))
   if (num(s, 'tp') > 0) children.push(...thermometer(s, g))
@@ -182,13 +195,28 @@ function apparatus(s: VesselState, type: string, g: GeoWithId, time: number, spe
   if (num(s, 'fl') > 0.02) children.push(flame(s, g, time))
   if (num(s, 'sm') > 0.01) children.push(...smokeOut(s, g, time))
   if (spec.hood) children.push(
-    svg('path', { key: 'hood', d: `M${g.x0 - 28} ${g.top - 42} h${g.x1 - g.x0 + 56} v${g.bot - g.top + 105} h-${g.x1 - g.x0 + 56} Z`, fill: 'none', stroke: 'var(--g-nguyhiem)', strokeWidth: 1.8, strokeDasharray: '6 5' }),
+    svg('path', { key: 'hood', d: `M${g.x0 - 28} ${g.top - 42} h${g.x1 - g.x0 + 56} v${BENCH - g.top + 42} h-${g.x1 - g.x0 + 56} Z`, fill: 'none', stroke: 'var(--g-nguyhiem)', strokeWidth: 1.8, strokeDasharray: '6 5' }),
     svg('rect', { key: 'hood-label-bg', x: -170, y: g.top - 58, width: 340, height: 34, rx: 4, fill: 'var(--bg)', stroke: 'var(--g-nguyhiem)', strokeWidth: 1.5 }),
     svg('text', { key: 'hood-label', className: 'scene-safety-label', x: 0, y: g.top - 35, textAnchor: 'middle', fill: 'var(--g-nguyhiem)', fontFamily: FONT, fontSize: 22, fontWeight: 700 }, 'Tủ hút – giáo viên thực hiện'),
   )
   if (num(s, 'lamp') > 0.02) children.push(alcoholLamp(num(s, 'lamp'), time))
   children.push(svg('text', { key: 'caption', className: 'scene-caption', x: 0, y: BENCH + 30, textAnchor: 'middle', fill: 'var(--text)', fontFamily: FONT, fontSize: 20, fontWeight: 600 }, label))
   return svg('g', { transform: `translate(0 0)` }, ...children)
+}
+
+function tubeSupport(clamped: boolean): ReactNode[] {
+  if (clamped) return [
+    svg('path', { key: 'stand-foot', d: `M24 ${BENCH} H66 L58 ${BENCH - 5} H28 Z`, fill: 'var(--line)', stroke: 'var(--text-2)', strokeWidth: 1.5, strokeLinejoin: 'round' }),
+    svg('path', { key: 'stand-post', d: `M48 64 V${BENCH - 4}`, stroke: 'var(--text-2)', strokeWidth: 5, strokeLinecap: 'round' }),
+    svg('path', { key: 'boss-head', d: 'M28 111 H48 V125 H32', fill: 'var(--surface)', stroke: 'var(--text-2)', strokeWidth: 2, strokeLinejoin: 'round' }),
+    svg('path', { key: 'clamp-jaws', d: 'M-38 125 H-25 M25 125 H38 M-38 125 Q-34 134 -25 134 M38 125 Q34 134 25 134', fill: 'none', stroke: 'var(--text-2)', strokeWidth: 2.2, strokeLinecap: 'round' }),
+    svg('circle', { key: 'boss-knob', cx: 42, cy: 118, r: 3.5, fill: 'var(--accent)', stroke: 'var(--bg)', strokeWidth: 1 }),
+  ]
+  return [
+    svg('path', { key: 'rack-top', d: `M-43 ${BENCH - 29} H43 V${BENCH - 18} H-43 Z`, fill: 'var(--line)', stroke: 'var(--text-2)', strokeWidth: 1.5, strokeLinejoin: 'round' }),
+    svg('path', { key: 'rack-holes', d: `M-31 ${BENCH - 29} v11 M-15 ${BENCH - 29} v11 M1 ${BENCH - 29} v11 M17 ${BENCH - 29} v11 M33 ${BENCH - 29} v11`, stroke: 'var(--surface)', strokeWidth: 2, strokeLinecap: 'round' }),
+    svg('path', { key: 'rack-legs', d: `M-38 ${BENCH - 18} l-8 18 M38 ${BENCH - 18} l8 18`, stroke: 'var(--text-2)', strokeWidth: 2.4, strokeLinecap: 'round' }),
+  ]
 }
 
 function electrodes(s: VesselState, g: Geo): ReactNode[] {
@@ -200,8 +228,10 @@ function electrodes(s: VesselState, g: Geo): ReactNode[] {
     svg('text', { key: 'minus', x: -50, y: g.top - 47, textAnchor: 'middle', fill: 'var(--text)', fontFamily: FONT, fontSize: 20, fontWeight: 700 }, '−'),
     svg('text', { key: 'plus', x: 50, y: g.top - 47, textAnchor: 'middle', fill: 'var(--text)', fontFamily: FONT, fontSize: 20, fontWeight: 700 }, '+'),
     svg('path', { key: 'leads', d: `M-50 ${g.top - 40} V${g.top - 65} H-20 M50 ${g.top - 40} V${g.top - 65} H20`, fill: 'none', stroke: 'var(--text-2)', strokeWidth: 2 }),
-    svg('rect', { key: 'source', x: -22, y: g.top - 80, width: 44, height: 28, rx: 3, fill: 'var(--surface)', stroke: 'var(--text-2)', strokeWidth: 1.5 }),
-    svg('text', { key: 'source-label', x: 0, y: g.top - 61, textAnchor: 'middle', fill: 'var(--text)', fontFamily: FONT, fontSize: 14 }, 'Nguồn'),
+    svg('rect', { key: 'source', x: -36, y: g.top - 80, width: 72, height: 28, rx: 3, fill: 'var(--surface)', stroke: 'var(--text-2)', strokeWidth: 1.5 }),
+    svg('text', { key: 'source-label', x: 0, y: g.top - 61, textAnchor: 'middle', fill: 'var(--text)', fontFamily: FONT, fontSize: 14 }, 'Nguồn điện'),
+    svg('text', { key: 'cathode-label', x: -101, y: g.top + 27, fill: 'var(--text)', fontFamily: FONT, fontSize: 14, fontWeight: 600 }, 'Catốt'),
+    svg('text', { key: 'anode-label', x: 63, y: g.top + 27, fill: 'var(--text)', fontFamily: FONT, fontSize: 14, fontWeight: 600 }, 'Anốt'),
     num(s, 'e') > 0.1 && [...Array.from({ length: Math.round(clamp(num(s, 'b1'), 0, 1) * 12) }, (_, i) => svg('circle', { key: `b1-${i}`, cx: 50 + (i % 3 - 1) * 8, cy: g.bot - 30 - (i * 17 % Math.max(1, g.bot - g.top - 30)), r: 3, fill: color(s, 'b1c', 'var(--surface)'), stroke: 'var(--text-2)', strokeWidth: 0.8 }))],
     num(s, 'e') > 0.1 && [...Array.from({ length: Math.round(clamp(num(s, 'b2'), 0, 1) * 12) }, (_, i) => svg('circle', { key: `b2-${i}`, cx: -50 + (i % 3 - 1) * 8, cy: g.bot - 30 - (i * 13 % Math.max(1, g.bot - g.top - 30)), r: 3, fill: color(s, 'b2c', 'var(--surface)'), stroke: 'var(--text-2)', strokeWidth: 0.8 }))],
   ]
@@ -257,10 +287,12 @@ function smokeOut(s: VesselState, g: Geo, time: number): ReactNode[] {
 
 function alcoholLamp(amount: number, time: number): ReactNode {
   return svg('g', {},
-    svg('path', { d: `M-25 ${BENCH - 2} l7-24 h36 l7 24 Z`, fill: 'var(--surface)', stroke: 'var(--text-2)', strokeWidth: 1.6 }),
-    svg('rect', { x: -7, y: BENCH - 36, width: 14, height: 9, rx: 2, fill: 'var(--line)', stroke: 'var(--text-2)', strokeWidth: 1 }),
-    svg('path', { d: `M0 ${BENCH - 28} v-10`, stroke: 'var(--text-2)', strokeWidth: 2 }),
-    amount > 0.02 && svg('path', { d: `M-8 ${BENCH - 38} Q-13 ${BENCH - 52} 0 ${BENCH - 68} Q13 ${BENCH - 52} 8 ${BENCH - 38} Z`, fill: 'var(--g-axit)', stroke: 'var(--text-2)', strokeWidth: 1, opacity: 0.9 + Math.sin(time * 10) * 0.07 }),
+    svg('ellipse', { cx: 0, cy: BENCH - 1, rx: 27, ry: 4, fill: 'var(--text)', opacity: 0.1 }),
+    svg('path', { d: `M-21 ${BENCH - 3} Q-23 ${BENCH - 7} -18 ${BENCH - 21} Q-15 ${BENCH - 28} -11 ${BENCH - 30} H11 Q15 ${BENCH - 28} 18 ${BENCH - 21} Q23 ${BENCH - 7} 21 ${BENCH - 3} Z`, fill: 'var(--surface)', stroke: 'var(--text-2)', strokeWidth: 1.8, strokeLinejoin: 'round' }),
+    svg('path', { d: `M-16 ${BENCH - 9} Q0 ${BENCH - 14} 16 ${BENCH - 9} M-14 ${BENCH - 6} Q0 ${BENCH - 10} 14 ${BENCH - 6}`, fill: 'none', stroke: 'var(--line)', strokeWidth: 1.2 }),
+    svg('rect', { x: -10, y: BENCH - 37, width: 20, height: 8, rx: 2, fill: 'var(--line)', stroke: 'var(--text-2)', strokeWidth: 1.5 }),
+    svg('path', { d: `M0 ${BENCH - 29} V${BENCH - 39}`, stroke: 'var(--text-2)', strokeWidth: 2.3, strokeLinecap: 'round' }),
+    amount > 0.02 && svg('path', { d: `M-6 ${BENCH - 39} Q-9 ${BENCH - 44} 0 ${BENCH - 47} Q9 ${BENCH - 44} 6 ${BENCH - 39} Z`, fill: 'var(--g-axit)', stroke: 'var(--text-2)', strokeWidth: 1.1, opacity: 0.92 + Math.sin(time * 5) * 0.025 }),
   )
 }
 
@@ -288,9 +320,14 @@ function vesselSvg(scene: Scene, i: number, cx: number, progress: number, time: 
     reactor(state, g, time, spec, label),
   )
   const hatch = svg('pattern', { id: `${g.id}-hatch`, width: 7, height: 7, patternUnits: 'userSpaceOnUse' }, svg('path', { d: 'M-2 2 l4-4 M0 7 l7-7 M5 9 l4-4', fill: 'none', stroke: 'var(--text-2)', strokeOpacity: 0.3, strokeWidth: 1 }))
+  const solidColor = color(state, 'sc', 'var(--text-2)')
+  const solidHatch = svg('pattern', { id: `${g.id}-solid`, width: 6, height: 6, patternUnits: 'userSpaceOnUse' },
+    svg('rect', { width: 6, height: 6, fill: solidColor }),
+    svg('path', { d: 'M-1 1 l6 6 M3 -1 l4 4', stroke: 'var(--text-2)', strokeOpacity: 0.42, strokeWidth: 0.9 }),
+  )
   return svg('g', { key: i, transform },
-    svg('defs', {}, svg('clipPath', { id: g.id }, svg('path', { d: g.path })), hatch),
-    apparatus(state, type, g, time, spec, label),
+    svg('defs', {}, svg('clipPath', { id: g.id }, svg('path', { d: g.path })), hatch, solidHatch),
+    apparatus(state, type, g, time, spec, label, count),
   )
 }
 

@@ -65,7 +65,7 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
         <button type="button" onClick={() => { if (p >= last) setP(0); setPlaying(true) }} disabled={playing}>{p > 0 && p < last ? 'Tiếp tục' : 'Bắt đầu'}</button>
         <button type="button" onClick={() => setPlaying(false)} disabled={!playing}>Tạm dừng</button>
         <button type="button" onClick={() => { setP(0); setPlaying(true) }}>Làm lại</button>
-        {has3d && <button type="button" disabled={!can3d} aria-describedby={can3d ? undefined : 'no3d-' + code} onClick={() => setMode3d((v) => !v)}>{mode3d ? 'Xem 2D' : 'Xem 3D (thử nghiệm)'}</button>}
+        {has3d && <button type="button" disabled={!can3d} aria-label={mode3d ? 'Xem 2D' : 'Xem 3D (thử nghiệm)'} aria-describedby={can3d ? undefined : 'no3d-' + code} onClick={() => setMode3d((v) => !v)}>{mode3d ? 'Xem 2D' : 'Xem 3D'}</button>}
       </div>
       {has3d && !can3d && <p id={'no3d-' + code} className="muted">Máy hoặc trình duyệt này không hỗ trợ 3D (hoặc được coi là máy yếu); thêm ?3d=1 vào địa chỉ để thử.</p>}
       <ul className="tags">{tagsAt(scene, stage).map((t) => <li key={t.text}>{t.text}</li>)}</ul>
