@@ -23,7 +23,7 @@ Phiếu BOM 50 dòng dữ liệu (44 tham số + 6 hằng số): mã, tên, tham
 Thí nghiệm: nhỏ 6–10 giọt dung dịch borax vào cốc PVA, khuấy: dung dịch nhớt đặc dần thành khối dẻo. Trước khóa vì không có phương trình hợp thức và không có đại lượng đo nào. Xét (a): lượng thật có (thể tích, giọt, 4%) + "cận trên số cầu nối = min(n borate, n OH/4)" cần giả định thêm: 4% là w/v, borax là decahydrate, PVA thủy phân hoàn toàn; mức liên kết ngang thật là cân bằng phụ thuộc pH và loại PVA ⇒ con số sẽ giả chính xác, KHÔNG làm. Chọn (b): thang "mức" 0–1 "Lượng borax thêm (định tính, KHÔNG phải nồng độ hay thể tích)"; chỉ nội suy 3 giai đoạn có sẵn của cảnh (màu lỏng, độ đặc consistency), lời mô tả lấy NGUYÊN từ hồ sơ (before < 0,15; during < 0,6; afterx). Không hằng số mới.
 ## Bảng 18 thẻ mức 1 → loại: ĐỊNH LƯỢNG 16 · ĐỊNH TÍNH 2 · KHÓA 0
 ĐL: DH10-005, 009 (nồng độ ion), 010, 013 (như 010; tốc độ không mô hình), 014, 015, DH11-004 (pH), 005 (pH), 018, 019, DH12-002 (kết tủa; bọt định tính), 007 (chỉ glycine+HCl), 011 (Nernst), 015, 018, 020 (ống 1). ĐT (thang "mức", không đơn vị vật lý): DH12-008 biuret, DH12-010 slime.
-## Số thật (chạy lại ở 767d83e)
+## Số thật (chạy lại ở 2a03cf8)
 tsc --noEmit 0 dòng lỗi; npm test 33 file, 232/232; vite build đạt; size-guard dist (JS tổng 1.738.561 B) và repo đạt.
 ## Chưa kiểm chứng
 Khoảng/mặc định do coder đặt, hằng số chưa đối chiếu SGK, mọi mô hình định tính/1 bước (bỏ hoạt độ), chưa giáo viên duyệt (lời chủ dự án chưa có văn bản); chưa thử cảnh 2D/3D thật; amounts.ts chưa được UI import.
