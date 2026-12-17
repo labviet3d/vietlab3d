@@ -27,7 +27,7 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
     out.push(<path key="lqedge" d={`M${-g.hw} ${surf} H${g.hw}`} className="sc-stroke" strokeWidth={4} />)
     out.push(<path key="surf" d={`M${-g.hw} ${surf} q${g.hw / 2} -4 ${g.hw} 0 t${g.hw} 0`} className="sc-stroke" fill="none" strokeWidth={SW} strokeOpacity={0.7} />)
     if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75)} />)
-    if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 14); i++) out.push(<circle key={`ts${i}`} cx={(rnd(i) - 0.5) * g.hw * 1.6} cy={surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18)} r={2.6} fill="var(--sc-ink)" fillOpacity={0.55} />)
+    if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 26); i++) out.push(<circle key={`ts${i}`} cx={(rnd(i) - 0.5) * g.hw * 1.6} cy={surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18)} r={3.4} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={1.8} />)
   }
   if (l2h > 2) {
     out.push(<rect key="l2" x={-g.w} y={l2top} width={g.w * 2} height={l2h} fill={liquidFill(str(s, 'l2'))} />)
