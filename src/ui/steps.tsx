@@ -47,6 +47,7 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
       <Worksheet item={item} />
       <p className="muted">Lớp {item.grade} · {item.lesson}</p>
       {item.level >= 3 && step !== 1 && <p className="note" role="note"><strong>CHỈ MÔ PHỎNG:</strong> không làm thí nghiệm này ngoài đời thật.</p>}
+      <p className="exp__progress no-print" aria-live="polite">Bước {step + 1}/{STEPS.length}: <strong>{STEPS[step]}</strong></p>
       <ol className="stepper no-print">
         {STEPS.map((name, i) => (
           <li key={name}><button type="button" aria-current={i === step ? 'step' : undefined} disabled={!reachable(i)} onClick={() => setStep(i)}>{i + 1}. {name}</button></li>
@@ -72,6 +73,10 @@ export function Steps({ item, onBench }: { item: LibraryItem; onBench?: () => vo
       {step === 2 && <Explain item={item} />}
       {step === 3 && <Connect item={item} />}
       {step === 4 && <Apply item={item} />}
+      <nav className="exp__nav no-print" aria-label="Chuyển bước">
+        <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>← Bước trước</button>
+        <button type="button" disabled={step === STEPS.length - 1 || !reachable(step + 1)} onClick={() => setStep(step + 1)}>Bước tiếp →</button>
+      </nav>
       <p className="no-print exp__print"><button type="button" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button></p>
     </section>
   )
