@@ -60,7 +60,9 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const tags = tagsAt(scene, stage).map((t) => t.text)
   const perVessel = (i: number) => tags.flatMap((t) => { const m = t.match(/^(?:Ống|Cốc|Bình)\s*(\d+)\s*:\s*(.+)$/); return m && Number(m[1]) === i + 1 ? [m[2]] : [] }) // nhãn riêng từng bình lấy từ dữ liệu
   const solo = n === 1 ? tags.filter((t) => !/^(?:Ống|Cốc|Bình)\s*\d/.test(t)).slice(0, 1) : [] // một bình: ghi hiện tượng đang diễn ra ngay trong khung
-  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.64))), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...turbid(i), ...perVessel(i).flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3), ...(i === 0 ? solo.flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3) : [])])
+  const rcols = scene.rc ?? ['#5b7fd6', '#9aa4ad', '#2e9d62']
+  const legend = (i: number) => (vesselKind(scene, i) === 'reactor' ? (scene.rl ?? []).flatMap((l, j) => (l ? [`●${j} ${l}`] : [])) : [])
+  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.64))), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...legend(i), ...turbid(i), ...perVessel(i).flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3), ...(i === 0 ? solo.flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3) : [])])
   const VH = Math.max(500, Math.ceil(BENCH + font * 1.15 * Math.max(...capLines.map((l) => l.length)) + font + 30)) // chiều cao nới theo số dòng nhãn
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
@@ -70,7 +72,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     const cid = `${uid}c${i}`
     const lines = capLines[i]
     const body = kind === 'reactor' ? (
-      <Reactor s={s} g={g} colors={scene.rc ?? ['#5b7fd6', '#9aa4ad', '#2e9d62']} labels={scene.rl ?? []} />
+      <Reactor s={s} g={g} colors={rcols} fs={Math.max(22, font / scale)} />
     ) : kind === 'burner' ? <Burner s={s} /> : null
     return (
       <g key={i} transform={`translate(${xs[i]} ${BENCH})`}>
@@ -89,7 +91,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
               <>
                 <path d={g.outer + (kind === 'cell' || kind === 'jar' ? '' : '')} fill="var(--sc-glass)" stroke="none" />
                 <Contents s={s} g={g} id={cid} pat={uid} />
-                {kind === 'cell' && <CellParts s={s} g={g} />}
+                {kind === 'cell' && <CellParts s={s} g={g} u={Math.max(24, font / scale)} />}
                 <path d={g.outer} fill="none" className="sc-stroke" strokeWidth={4} />
                 <path d={`M${-g.hw * 0.7} ${g.it + 18} V${g.ib - 40}`} stroke="#ffffff" strokeOpacity={0.75} strokeWidth={5} strokeLinecap="round" fill="none" />
                 {kind === 'beaker' && [1, 2, 3, 4].map((m) => <path key={m} d={`M${g.hw - 3} ${g.it + m * 28} h${m % 2 ? 14 : 22}`} className="sc-stroke" strokeWidth={2.5} />)}
@@ -99,7 +101,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
           </g>
         </g>
         {lines.length > 0 && <rect x={-Math.max(...lines.map((l) => l.length)) * font * 0.32 - 10} y={5} width={Math.max(...lines.map((l) => l.length)) * font * 0.64 + 20} height={lines.length * font * 1.15 + 14} rx={6} fill="var(--sc-bg)" fillOpacity={0.88} />}
-        {lines.map((t, j) => <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}>{t}</text>)}
+        {lines.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return m ? <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}><tspan fill={rcols[Number(m[1])]} stroke="var(--sc-ink)" strokeWidth={2} fontSize={font * 1.35}>●</tspan> {m[2]}</text> : <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}>{t}</text> })}
       </g>
     )
   })
@@ -114,8 +116,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={BENCH} width={VW} height={VH - BENCH} fill="var(--sc-bench)" />
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={96} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
-      {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} /></g>}
-      {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - 158} y={10} width={150} height={34} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - 83} y={33} textAnchor="middle" fontSize={22} fontWeight={700}>minh họa</text></g>}
+      {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
+      {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - Math.max(158, font * 5.4 + 8)} y={10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - Math.max(158, font * 5.4 + 8) + Math.max(150, font * 5.4) / 2} y={10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={-(BENCH - 44)} /></g>}
     </svg>
   )
