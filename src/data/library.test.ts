@@ -30,7 +30,7 @@ describe('library.json', () => {
 })
 
 describe('nhóm chất (S3.16)', () => {
-  const GROUPS = ['Axit', 'Bazơ', 'Kim loại', 'Muối', 'Khí', 'Hữu cơ', 'Khác']
+  const GROUPS = ['Acid', 'Base', 'Kim loại', 'Muối', 'Khí', 'Hữu cơ', 'Khác']
   it('110/110 mục có group hợp lệ, groups chứa group, cờ duyệt/mơ hồ đúng kiểu', () => {
     for (const i of items) {
       expect(GROUPS, i.code).toContain(i.group)

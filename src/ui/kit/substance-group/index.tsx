@@ -2,8 +2,8 @@ import type { IconName } from '../../icons'
 import { Icon } from '../../icons'
 
 const GROUPS = {
-  axit: ['Axit', 'axit'],
-  baso: ['Bazơ', 'baso'],
+  axit: ['Acid', 'axit'],
+  baso: ['Base', 'baso'],
   kimloai: ['Kim loại', 'kimloai'],
   muoi: ['Muối', 'muoi'],
   khi: ['Khí', 'khi'],

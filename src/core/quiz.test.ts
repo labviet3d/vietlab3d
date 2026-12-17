@@ -65,3 +65,17 @@ describe('S2.2 khớp legacy với hạt giống cố định', () => {
     expect(L.gradeLib(q[0], 'sai')).toBe(0)
   })
 })
+
+describe('phenChoices (bước Dự đoán)', () => {
+  it('đúng 1 đáp án đúng + 3 nhiễu khác nhau, không trùng đáp án đúng, cho cả 110 thẻ; nhiễu ưu tiên cùng nhóm', () => {
+    let sameGroup = 0, total = 0
+    for (const it of lib) {
+      const o = L.phenChoices(it, lib)
+      expect(o.length, it.code).toBe(4)
+      expect(o.filter((x) => x.ok).length, it.code).toBe(1)
+      expect(new Set(o.map((x) => x.text)).size, it.code).toBe(4)
+      for (const x of o.filter((y) => !y.ok)) { total++; if (lib.some((l) => l.group === it.group && l.code !== it.code && l.phen.startsWith(x.text.slice(0, 20)))) sameGroup++ }
+    }
+    expect(sameGroup / total).toBeGreaterThan(0.5)
+  })
+})

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LibraryItem } from '../contract'
 import { adjustables, amountSupport, computeWith } from '../core/amounts'
 import { docOf, loadDocs } from '../data/docs'
-import { gradeLib, LEVELS, phenOptions, questions } from '../core/library'
+import { gradeLib, LEVELS, phenChoices, questions } from '../core/library'
 import type { LibQuestion } from '../core/library'
 import { ExperimentStage } from './experiment-stage'
 import { getLibraryItems } from './library-data'
@@ -24,7 +24,7 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
   useEffect(() => { activeRef.current?.scrollIntoView?.({ inline: 'center', block: 'nearest' }) }, [step])
   const [docs, setDocs] = useState<'loading' | 'ready' | 'error'>('loading')
   const [amountValues, setAmountValues] = useState<Record<string, number>>({})
-  const options = useMemo(() => phenOptions(item, LIB), [item])
+  const options = useMemo(() => phenChoices(item, LIB), [item])
   const support = useMemo(() => item.level === 1 && item.label === 'SAFE_DEMO'
     ? amountSupport(item)
     : { supported: false, reason: `Chỉ thí nghiệm mức 1 (An toàn minh họa) được đổi lượng chất; thẻ này là mức ${item.level}.` }, [item.code])
@@ -78,10 +78,10 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
       {step === 3 && <Connect item={item} />}
       {step === 4 && <Apply item={item} onClose={onClose} />}
       <nav className="exp__nav no-print" aria-label="Chuyển bước">
-        <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>← Bước trước</button>
-        {step < STEPS.length - 1 && <button type="button" className="btn-primary" disabled={!reachable(step + 1)} onClick={() => setStep(step + 1)}>Bước tiếp →</button>}
+        <button type="button" className="btn-secondary" disabled={step === 0} onClick={() => setStep(step - 1)}>← Bước trước</button>
+        {step < STEPS.length - 1 && <button type="button" className="btn-primary" disabled={!reachable(step + 1)} onClick={() => setStep(step + 1)}>Tiếp: {STEPS[step + 1]} →</button>}
       </nav>
-      <p className="no-print exp__print"><button type="button" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button></p>
+      {step === STEPS.length - 1 && <p className="no-print exp__print"><button type="button" className="btn-secondary" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button></p>}
     </section>
   )
 }
@@ -140,7 +140,7 @@ function Connect({ item }: { item: LibraryItem }) {
     <Field label="Ứng dụng và liên hệ" text={d.use} />
     <p><strong>An toàn ({LEVELS[item.level].name}):</strong> {LEVELS[item.level].vi}</p>
     {d.risk.length > 0 && <ul>{d.risk.map((r) => <li key={r}>{r}</li>)}</ul>}
-    <p className="muted">{item.ghs}</p>
+    <p className="muted">{item.ghs.replace('SDS', 'phiếu an toàn hóa chất (SDS)')}</p>
   </div>)
 }
 
@@ -153,7 +153,7 @@ function Apply({ item, onClose }: { item: LibraryItem; onClose?: () => void }) {
     {qs.map((q) => <LibQ key={q.id} q={q} onScore={(s) => setScores((o) => ({ ...o, [q.id]: s }))} />)}
     <div className="exp__summary" role="status">{done ? <p><strong>Em làm đúng {right}/{qs.length} câu.</strong></p> : <p>Đã trả lời {Object.keys(scores).length}/{qs.length} câu.</p>}</div>
     <div className="exp__nav no-print">
-      <button type="button" onClick={onClose}>Về thư viện</button>
+      <button type="button" className="btn-secondary" onClick={onClose}>Về thư viện</button>
       <button type="button" className="btn-primary" disabled={!done} onClick={() => { void addRecord({ type: 'practice', code: item.code, name: item.name, score: right, total: qs.length, ts: Date.now() }); onClose?.() }}>Hoàn thành</button>
     </div>
   </div>
@@ -170,7 +170,7 @@ function LibQ({ q, onScore }: { q: LibQuestion; onScore: (s: 0 | 1) => void }) {
         : <input type="text" inputMode="numeric" aria-label="Đáp số" disabled={score !== null} value={v} onChange={(e) => setV(e.currentTarget.value)} />}
       {score === null
         ? <button type="button" disabled={v === ''} className="btn-primary" onClick={() => { const s = gradeLib(q, v); setScore(s); onScore(s) }}>Kiểm tra</button>
-        : <div className="res" role="status"><p className={score ? 'ok' : 'bad'}>{score ? 'Đúng' : 'Chưa đúng'}</p><p>{q.explain}</p></div>}
+        : <div className="res" role="status"><p className={score ? 'ok' : 'bad'}>{score ? 'Đúng' : 'Chưa đúng'}</p>{!score && <p><strong>Đáp án đúng:</strong> {q.type === 'mcq' ? q.options!.find((o) => o.id === String(q.answer))?.text : String(q.answer)}</p>}<p>{q.explain}</p></div>}
     </div>
   )
 }

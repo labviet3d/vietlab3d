@@ -53,7 +53,7 @@ function ItemCard({ item, status, onOpen }: { item: LibraryItem; status: Status;
         {item.groupReviewed === false && <span className="group-review">chờ giáo viên duyệt</span>}
       </div>
       <div className="experiment-card__meta">
-        <span className={`badge lv${item.level}`}>Mức {item.level} · {LEVELS[item.level].label}</span>
+        {item.level === 1 && <span className={`badge lv${item.level}`}>Mức {item.level} · {LEVELS[item.level].label}</span>}
         <span className={`chip st ${status}`}><Icon name={status} size={16} />{STATUS[status]}</span>
       </div>
       <KitButton variant="primary" className="experiment-card__open" onPress={() => onOpen(item)}>Làm thí nghiệm</KitButton>
