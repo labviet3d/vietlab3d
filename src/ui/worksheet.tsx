@@ -1,4 +1,5 @@
 import type { LibraryItem } from '../contract'
+import { docOf } from '../data/docs'
 import { LEVELS } from '../core/library'
 
 const Lines = ({ n }: { n: number }) => <>{Array.from({ length: n }, (_, i) => <div className="ws-line" key={i} />)}</>
@@ -19,7 +20,7 @@ export function Worksheet({ item }: { item: LibraryItem }) {
       {item.eqs.length > 0 && <p>Phương trình gợi ý để đối chiếu: {item.eqs.join(' ; ')}</p>}
       <Lines n={3} />
       <h3>4. Kết nối và vận dụng</h3>
-      {item.doc.question && <p>{item.doc.question}</p>}
+      {docOf(item).question && <p>{docOf(item).question}</p>}
       <Lines n={4} />
     </article>
   )
