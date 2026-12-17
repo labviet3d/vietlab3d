@@ -56,7 +56,7 @@ function ItemCard({ item, status, onOpen }: { item: LibraryItem; status: Status;
         <span className={`badge lv${item.level}`}>Mức {item.level} · {LEVELS[item.level].label}</span>
         <span className={`chip st ${status}`}><Icon name={status} size={16} />{STATUS[status]}</span>
       </div>
-      <KitButton variant="primary" className="experiment-card__open" onPress={() => onOpen(item)}>Mở nhật ký khám phá</KitButton>
+      <KitButton variant="primary" className="experiment-card__open" onPress={() => onOpen(item)}>Làm thí nghiệm</KitButton>
     </KitCard>
   </li>
 }
