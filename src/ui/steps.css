@@ -1,0 +1,16 @@
+.experiment-observe { display: grid; gap: var(--s4); align-items: start; }
+.experiment-observe__scene { min-width: 0; }
+.experiment-observe__switch { display: none; }
+.experiment-observe__scene .row { flex-wrap: wrap; }
+.experiment-observe__scene .row button { min-height: 44px; }
+.experiment-observe__scene .row button:first-child { border-color: var(--accent); background: var(--accent); color: var(--on-solid); font-weight: 700; }
+.experiment-observe .stepper button { min-height: 44px; }
+.experiment-observe .timeline input { min-height: 44px; }
+@media (min-width: 900px) { .experiment-observe { grid-template-columns: minmax(0, 1fr) minmax(22rem, 1fr); } }
+@media (max-width: 899px) {
+  .experiment-observe__switch { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); padding: var(--s2); border: 1px solid var(--line); background: var(--surface); }
+  .experiment-observe__switch button { min-height: 44px; border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); color: var(--text); font: inherit; }
+  .experiment-observe__switch button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--on-solid); font-weight: 700; }
+  .experiment-observe__switch button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .experiment-observe__scene[data-active='false'], .experiment-observe__amounts[data-active='false'] { display: none; }
+}

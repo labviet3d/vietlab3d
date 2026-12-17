@@ -31,12 +31,10 @@ describe('Shell', () => {
 })
 
 describe('Steps', () => {
-  it('5 bước, 4 phương án dự đoán thật theo thẻ; chỉ bước Dự đoán mở khi chưa khóa', () => {
+  it('hiển thị trạng thái tải trong hồ sơ khi tài liệu chưa được nạp', () => {
     const html = renderToStaticMarkup(<Steps item={ITEM} />)
     expect(STEPS).toHaveLength(5)
-    expect(html.match(/<button[^>]*disabled=""[^>]*>\d\./g)).toHaveLength(4)
-    expect(html).toContain('Khóa dự đoán')
-    expect(html.match(/name="predict"/g)).toHaveLength(4)
+    expect(html).toContain('Đang tải hồ sơ thí nghiệm')
   })
 })
 

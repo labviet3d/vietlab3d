@@ -49,18 +49,22 @@ export function Shell() {
 
   if (showKit) return <Suspense fallback={<p role="status">Đang mở bộ linh kiện…</p>}><KitShowcase /></Suspense>
 
+  const experimentScreen = tab === 0 && open?.kind === 'steps'
   return (
-    <div className={`${present ? 'shell present' : 'shell'} ${tab === 0 && !open ? 'library-shell' : ''}`}>
-      <header><h1>ChemQuest 3D</h1><p>Phòng thí nghiệm Hóa học ảo · lớp 10–12</p>
-        <button type="button" aria-pressed={present} onClick={() => setPresent(!present)}>
-          {present ? 'Thoát trình chiếu (Esc)' : 'Chế độ trình chiếu'}</button><ThemeSwitch /></header>
-      <div role="tablist" aria-label="Chức năng" className="tabs">
+    <div className={`${present ? 'shell present' : 'shell'} ${tab === 0 && !open ? 'library-shell' : ''} ${experimentScreen ? 'experiment-shell' : ''}`}>
+      <header className="shell__header">
+        <div className="shell__brand"><h1>ChemQuest 3D</h1><p>Phòng thí nghiệm Hóa học · lớp 10–12</p></div>
+        <div className="shell__header-actions"><button type="button" aria-label={present ? 'Thoát trình chiếu' : 'Chế độ trình chiếu'} aria-pressed={present} onClick={() => setPresent(!present)}>
+          <span className="shell__present-full">{present ? 'Thoát trình chiếu (Esc)' : 'Chế độ trình chiếu'}</span>
+          <span className="shell__present-short">{present ? 'Thoát' : 'Chiếu'}</span></button><ThemeSwitch /></div>
+      </header>
+      <nav role="tablist" aria-label="Khu vực học tập" className="tabs shell__nav">
         {TABS.map((t, i) => (
           <button key={t} role="tab" id={`tab-${i}`} aria-selected={tab === i} aria-controls="panel" tabIndex={tab === i ? 0 : -1}
             ref={(el) => { refs.current[i] = el }} onClick={() => setTab(i)} onKeyDown={(e) => onKey(e, i)}>{t}</button>
         ))}
-      </div>
-      <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+      </nav>
+      <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="shell__main">
         {tab === 2 ? <PracticeTab />
           : tab === 3 ? <CalcTab />
           : tab === 4 ? <ProgressTab />
