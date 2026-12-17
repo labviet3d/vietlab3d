@@ -1,4 +1,4 @@
-// Xuất phiếu CSV các thẻ có cảnh 2D thiếu khác biệt hình (để giáo viên/người nhập liệu bổ sung). Chạy: node scripts/export-scene-data-gaps.mjs > reports/coder-2-du-lieu-thieu.csv
+// Xuất phiếu CSV các thẻ có cảnh 2D thiếu khác biệt hình (để giáo viên/người nhập liệu bổ sung). Chạy: node scripts/export-scene-data-gaps.mjs > reports/coder-2-2d-shots/du-lieu-thieu.csv
 import { readFileSync } from 'node:fs'
 const scenes = JSON.parse(readFileSync(new URL('../src/data/scenes.json', import.meta.url), 'utf8'))
 const lib = JSON.parse(readFileSync(new URL('../src/data/library-lite.json', import.meta.url), 'utf8'))
