@@ -67,7 +67,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? 200 : conduct ? 215 : scene.pin ? 190 : 292 // tủ hút chiếm dải trên cùng
+    const room = scene.hood ? 200 : conduct ? 215 : scene.pin ? 190 : heated ? 255 : 292 // tủ hút chiếm dải trên cùng
     const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     const lines = capLines[i]

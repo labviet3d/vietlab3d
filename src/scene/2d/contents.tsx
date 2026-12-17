@@ -51,7 +51,7 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   }
   if (num(s, 'gl') > 0.02) out.push(<circle key="gl" cx={0} cy={g.ib - 22} r={26 + num(s, 'gl') * 26} fill={str(s, 'glc') ?? 'var(--sc-hot)'} fillOpacity={0.45 * num(s, 'gl')} />)
   if (num(s, 'fs') > 0.02) for (let i = 0; i < 10; i++) out.push(<circle key={`fs${i}`} cx={(rnd(i + 60) - 0.5) * g.hw * 1.7} cy={(hasLq ? surf : g.it + 20) + 4 - rnd(i + 2) * 22 * num(s, 'fs')} r={6 + rnd(i) * 5} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={2} fillOpacity={0.9} />)
-  if (num(s, 'mir') > 0.02) out.push(<g key="mir" fill="none" strokeLinecap="round" opacity={clamp(num(s, 'mir') + 0.25, 0.4, 1)}><path d={`M${-g.hw + 4} ${g.ib - 110} V${g.ib - 10} M${g.hw - 4} ${g.ib - 110} V${g.ib - 10}`} stroke="var(--sc-ink)" strokeWidth={13} /><path d={`M${-g.hw + 4} ${g.ib - 110} V${g.ib - 10} M${g.hw - 4} ${g.ib - 110} V${g.ib - 10}`} stroke="#eef2f6" strokeWidth={7} /><path d={`M${-g.hw + 2} ${g.ib - 95} v20 M${g.hw - 6} ${g.ib - 95} v20`} stroke="#ffffff" strokeWidth={2.5} /></g>)
+  if (num(s, 'mir') > 0.02) out.push(<g key="mir" opacity={clamp(num(s, 'mir') + 0.25, 0.4, 1)}><path d={`M${-g.hw + 2} ${g.ib - 110} V${g.ib - 10} h9 V${g.ib - 110} Z M${g.hw - 2} ${g.ib - 110} V${g.ib - 10} h-9 V${g.ib - 110} Z`} fill="#e3e9ef" stroke="var(--sc-ink)" strokeWidth={1.5} /><path d={`M${-g.hw + 6} ${g.ib - 100} l0 18 M${g.hw - 7} ${g.ib - 100} l0 18`} stroke="#ffffff" strokeWidth={3} /></g>)
   if (num(s, 'et') > 0.02) out.push(<path key="et" d={`M${-g.hw + 4} ${g.it + 40} l9 4 M${g.hw - 4} ${g.it + 54} l-9 4 M${-g.hw + 4} ${g.it + 80} l9 4`} className="sc-stroke" strokeWidth={2} strokeOpacity={num(s, 'et')} />)
   return <g clipPath={`url(#${id})`}>{out}</g>
 }
