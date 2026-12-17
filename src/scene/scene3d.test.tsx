@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import type { LibraryItem } from '../contract'
 import library from '../data/library.json'
 import { Scene2D } from './scene2d-view'
-import { KEYS_3D, KINDS_3D, SCENES_3D, SOLIDS_3D } from './scene3d'
+import { KEYS_3D, KINDS_3D, SCENES_3D, SOLIDS_3D } from './3d/keys'
 
 const SC = scenes as unknown as Record<string, Scene>
 

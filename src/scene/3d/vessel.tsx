@@ -1,63 +1,16 @@
-import { OrbitControls } from '@react-three/drei'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { BackSide, Color, MeshStandardMaterial, Object3D, Vector2 } from 'three'
+import { useFrame } from '@react-three/fiber'
+import { useMemo, useRef } from 'react'
+import { BackSide, Color, MeshStandardMaterial, Object3D } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
-import type { Scene } from '../contract'
-import { glassProfile } from './index'
-import { stateAt, vesselCount, vesselKind } from './scene2d'
-
-/** Khóa trạng thái và kiểu vật rắn mà bản 3D vẽ được; một cảnh chỉ được vào SCENES_3D khi MỌI khóa/kiểu của nó nằm trong đây (có test kiểm). */
-export const KEYS_3D = new Set(['lq', 'lv', 'sk', 'sc', 'sa', 'sp', 'bb', 'bc', 'ta', 'tc', 'ck', 'cc', 'pc', 'pa', 'lamp', 'ht', 'st', 'gz', 'l2', 'l2v', 'gl', 'glc'])
-export const SOLIDS_3D = new Set(['lump', 'wire', 'powder'])
-export const KINDS_3D = new Set(['tube', 'beaker'])
-export { SCENES_3D } from './scene3d-list'
+import type { Scene } from '../../contract'
+import { Thermometer } from './effects/thermometer'
+import { fill, num, readable, str } from './util'
+import { SPEC } from './vessels'
 
 const MAX_BUBBLES = 28
 const MAX_PUFFS = 24
-const scratch = new Color()
-/** Màu nhạt (trắng, kem) khó thấy trên nền sáng: hạ độ sáng xuống tối đa `maxL`, giữ sắc độ. Chỉ để hiển thị. */
-function readable(col: string, maxL: number) {
-  const h = { h: 0, s: 0, l: 0 }; scratch.set(col).getHSL(h)
-  return h.l > maxL ? scratch.setHSL(h.h, Math.min(h.s, 0.35), maxL).getStyle() : col
-}
-const beakerProfile = [[0, 0.06], [0.45, 0.07], [0.54, 0.14], [0.56, 0.24], [0.56, 1.5], [0.61, 1.56], [0.52, 1.56], [0.5, 1.5], [0.5, 0.26], [0.43, 0.17], [0, 0.13]].map(([r, y]) => new Vector2(r, y))
-/** Hình học từng kiểu bình: đáy trong, chiều cao trong, bán kính trong, bán kính khối kết tủa. */
-const BG_FALLBACK = '#e2edf0'
-/** Màu nền cảnh: đọc token `--scene-bg` từ <html> (chưa có token thì dùng màu cũ); cập nhật khi đổi theme (thuộc tính/class/style của <html>) hoặc đổi cài đặt sáng/tối của hệ điều hành. */
-function useSceneBg() {
-  const read = () => (typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue('--scene-bg').trim()) || BG_FALLBACK
-  const [bg, setBg] = useState(read)
-  useEffect(() => {
-    const update = () => setBg(read())
-    const mo = new MutationObserver(update)
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] })
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    mq.addEventListener('change', update)
-    return () => { mo.disconnect(); mq.removeEventListener('change', update) }
-  }, [])
-  return bg
-}
-const SPEC = {
-  tube: { profile: glassProfile, B: 0.15, IN: 2.47, R: 0.31, PR: 0.27 },
-  beaker: { profile: beakerProfile, B: 0.15, IN: 1.35, R: 0.5, PR: 0.46 },
-}
-const str = (s: Record<string, unknown>, k: string) => (typeof s[k] === 'string' ? (s[k] as string) : undefined)
-const num = (s: Record<string, unknown>, k: string) => (typeof s[k] === 'number' ? (s[k] as number) : 0)
 
-
-/** Đổ đầy tới độ cao `top` (tính từ B): ống nghiệm có đáy tròn → nửa elipsoid (đáy trong ở 0,11, cao 0,28) + trụ phía trên 0,39; cốc đáy phẳng → chỉ trụ. */
-function fill(cap: Mesh | null, cyl: Mesh | null, kind: 'tube' | 'beaker', top: number, r: number, base: number) {
-  const round = kind === 'tube', cy0 = round ? 0.39 : base
-  if (cap) {
-    cap.visible = round && top > 0.12
-    const ch = Math.min(0.28, Math.max(0.001, top - 0.11))
-    cap.scale.set(r, ch, r); cap.position.y = 0.11 + ch
-  }
-  if (cyl) { const hh = Math.max(0.001, top - cy0); cyl.scale.set(r, hh, r); cyl.position.y = cy0 + hh / 2; cyl.visible = top > cy0 + 0.005 }
-}
-
-function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number; pRef: { current: number }; kind: 'tube' | 'beaker' }) {
+export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; i: number; x: number; getState: (i: number) => Record<string, unknown>; frozen: boolean; kind: 'tube' | 'beaker' }) {
   const { B: BOTTOM, IN: INNER, R, PR, profile } = SPEC[kind]
   const lift = useRef<Group>(null), flame = useRef<Group>(null), flameMat = useRef<MeshBasicMaterial>(null), glow = useRef<Mesh>(null), glowMat = useRef<MeshBasicMaterial>(null)
   const rise = useRef(0), lampBody = useRef<Group>(null)
@@ -80,7 +33,7 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
   const dummy = useMemo(() => new Object3D(), [])
 
   useFrame(({ clock }, delta) => {
-    const s = stateAt(scene, pRef.current, i), t = clock.elapsedTime
+    const s = getState(i), t = frozen ? 0 : clock.elapsedTime // frozen = reducedMotion: bọt/lửa đứng yên
     const h = str(s, 'lq') ? Math.max(0.001, Math.min(0.97, num(s, 'lv')) * INNER) : 0.001
     fill(liquidCap.current, liquid.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R, BOTTOM)
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01
@@ -104,7 +57,7 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
       solidEdge.current.scale.copy(solid.current.scale).multiplyScalar(1.2); solidEdge.current.position.copy(solid.current.position)
     }
     if (heapEdge.current && heap.current) {
-      heapEdge.current.visible = powder
+      heapEdge.current.visible = false // bột không viền (viền tối quanh đống dẹt trông như bát đen); chỉ cục có viền
     }
     if (heap.current) { // bột: đống dẹt ở đáy
       heap.current.visible = powder
@@ -158,19 +111,19 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
       glow2.current.position.set(0, BOTTOM + 0.12, 0); glow2.current.scale.setScalar(0.22 + 0.2 * gl)
       glow2Mat.current.color.set(str(s, 'glc') ?? '#ff6a1a'); glow2Mat.current.opacity = 0.55 * gl
     }
-    const st = Math.min(1, num(s, 'st')), gz = Math.min(1, num(s, 'gz')), pf = Math.max(st, gz), pm = puffs.current // hơi nước (st, trắng) hoặc khí (gz, xám xanh) bay lên khỏi miệng
+    const st = Math.min(1, num(s, 'st')), gz = Math.min(1, num(s, 'gz')), sm = Math.min(1, num(s, 'sm')), pf = Math.max(st, gz, sm), pm = puffs.current // hơi nước (st, trắng) hoặc khí (gz, xám xanh) bay lên khỏi miệng
     if (pm) {
       pm.count = pf > 0.02 ? Math.max(8, Math.ceil(pf * MAX_PUFFS)) : 0
       for (let k = 0; k < pm.count; k++) {
         const f = (k * 0.382 + t * 0.18) % 1, a = k * 2.4
-        dummy.position.set(Math.cos(a) * R * 0.5 * f, BOTTOM + INNER * (kind === 'tube' ? 0.92 : 0.9) + f * (kind === 'tube' ? 0.4 : 0.9), Math.sin(a) * R * 0.5 * f)
+        dummy.position.set(Math.cos(a) * R * 0.5 * f, BOTTOM + INNER * (kind === 'tube' ? 0.92 : 0.9) + f * (kind === 'tube' ? 0.3 : 0.7), Math.sin(a) * R * 0.5 * f)
         dummy.scale.setScalar(0.09 + f * 0.14); dummy.updateMatrix(); pm.setMatrixAt(k, dummy.matrix)
       }
       if (pm.count > 0) pm.instanceMatrix.needsUpdate = true
-      if (puffMat.current) { puffMat.current.color.set(st >= gz ? '#ffffff' : '#6f808f'); puffMat.current.opacity = 0.3 + 0.35 * pf }
+      if (puffMat.current) { puffMat.current.color.set(sm >= Math.max(st, gz) ? readable(str(s, 'smc') ?? '#dddddd', 0.82) : st >= gz ? '#ffffff' : '#6f808f'); puffMat.current.opacity = 0.3 + 0.35 * pf }
     }
     const lamp = Math.min(1, num(s, 'lamp')), ht = Math.min(1, num(s, 'ht'))
-    rise.current += ((kind === 'tube' ? lamp * 0.4 : 0) - rise.current) * (1 - Math.exp(-6 * delta)) // ống nghiệm nâng lên khi hơ lửa
+    rise.current += (lamp * (kind === 'tube' ? 0.4 : 0.45) - rise.current) * (frozen ? 1 : 1 - Math.exp(-6 * delta)) // bình nâng lên khi hơ (ống nghiệm lên kẹp, cốc lên kiềng)
     if (lift.current) lift.current.position.y = rise.current
     if (lampBody.current) lampBody.current.visible = lamp > 0.02 // đèn chỉ đưa vào khi hơ (không đè lên đáy ống)
     if (flame.current && flameMat.current) {
@@ -194,8 +147,14 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
           <meshBasicMaterial ref={flameMat} color="#ff9d2e" transparent opacity={0.8} depthWrite={false} />
         </mesh>
       </group>
-      {hasLamp && kind === 'tube' && (
+      {hasLamp && (
         <group ref={lampBody} visible={false}>
+          {kind === 'beaker' && ( // kiềng ba chân + lưới amiăng đỡ cốc phía trên đèn
+            <group>
+              {[0, 2.094, 4.189].map((a) => <mesh key={a} position={[Math.cos(a) * 0.5, 0.25, Math.sin(a) * 0.5]}><cylinderGeometry args={[0.02, 0.02, 0.5, 8]} /><meshStandardMaterial color="#4b5258" metalness={0.4} /></mesh>)}
+              <mesh position={[0, 0.5, 0]}><cylinderGeometry args={[0.55, 0.55, 0.025, 24]} /><meshStandardMaterial color="#8a9096" metalness={0.3} roughness={0.7} /></mesh>
+            </group>
+          )}
           <mesh position={[0, 0.1, 0]}><cylinderGeometry args={[0.19, 0.19, 0.2, 20]} /><meshStandardMaterial color="#c4dce1" /></mesh>
           <mesh position={[0, 0.23, 0]}><cylinderGeometry args={[0.04, 0.05, 0.08, 10]} /><meshStandardMaterial color="#67635a" metalness={0.3} /></mesh>
         </group>
@@ -243,6 +202,7 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial ref={solidMat} emissiveIntensity={0.15} metalness={0.38} roughness={0.37} />
       </mesh>
+      <Thermometer getState={getState} i={i} r={R} base={BOTTOM} inner={INNER} />
       <mesh ref={solidEdge} visible={false}>
         <boxGeometry args={[1, 1, 1]} />
         <meshBasicMaterial color="#3b4651" side={BackSide} />
@@ -280,33 +240,3 @@ function Tube({ scene, i, x, pRef, kind }: { scene: Scene; i: number; x: number;
   )
 }
 
-/** Tủ hút đơn giản (đủ nhận ra): hai cột, thanh ngang trên, tấm kính sau. Không mô phỏng luồng khí. */
-function Hood() {
-  const frame = <meshStandardMaterial color="#8d99a3" roughness={0.6} metalness={0.2} />
-  return (
-    <group position={[0, 0, -0.5]}>
-      {[-1.9, 1.9].map((x) => <mesh key={x} position={[x, 1.3, 0]}><boxGeometry args={[0.14, 2.6, 0.5]} />{frame}</mesh>)}
-      <mesh position={[0, 2.6, 0]}><boxGeometry args={[4, 0.28, 0.6]} />{frame}</mesh>
-      <mesh position={[0, 1.3, -0.2]}><boxGeometry args={[3.7, 2.4, 0.03]} /><meshStandardMaterial color="#b9d4df" transparent opacity={0.35} depthWrite={false} /></mesh>
-    </group>
-  )
-}
-
-/** Cảnh 3D của một thí nghiệm; `pRef.current` là tiến trình p (cùng thanh thời gian với cảnh 2D). */
-export function Scene3D({ scene, pRef }: { scene: Scene; pRef: { current: number } }) {
-  const bg = useSceneBg()
-  const n = vesselCount(scene)
-  const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
-  const tall = hasLamp || Boolean(scene.hood) || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k !== 'beaker') // ống nghiệm cao: lùi camera để khói/miệng ống không bị cắt
-  return (
-    <Canvas style={{ width: '100%', height: 340 }} dpr={[1, 1.5]} camera={{ position: [0, tall ? 2.75 : 2.3, tall ? (n > 1 ? 6.5 : 6.6) : n > 1 ? 5 : 5.2], fov: 40 }}>
-      <color attach="background" args={[bg]} />
-      <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
-      <directionalLight position={[3, 5, 4]} intensity={2.2} />
-      <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 3.6]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
-      {scene.hood && <Hood />}
-      {Array.from({ length: n }, (_, i) => <Tube key={i} scene={scene} i={i} x={(i - (n - 1) / 2) * 1.5} pRef={pRef} kind={vesselKind(scene, i) === 'beaker' ? 'beaker' : 'tube'} />)}
-      <OrbitControls target={[0, tall ? 1.45 : 0.95, 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} />
-    </Canvas>
-  )
-}
