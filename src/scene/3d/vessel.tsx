@@ -57,7 +57,7 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
       solidEdge.current.scale.copy(solid.current.scale).multiplyScalar(1.2); solidEdge.current.position.copy(solid.current.position)
     }
     if (heapEdge.current && heap.current) {
-      heapEdge.current.visible = powder
+      heapEdge.current.visible = false // bột không viền (viền tối quanh đống dẹt trông như bát đen); chỉ cục có viền
     }
     if (heap.current) { // bột: đống dẹt ở đáy
       heap.current.visible = powder
@@ -116,7 +116,7 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
       pm.count = pf > 0.02 ? Math.max(8, Math.ceil(pf * MAX_PUFFS)) : 0
       for (let k = 0; k < pm.count; k++) {
         const f = (k * 0.382 + t * 0.18) % 1, a = k * 2.4
-        dummy.position.set(Math.cos(a) * R * 0.5 * f, BOTTOM + INNER * (kind === 'tube' ? 0.92 : 0.9) + f * (kind === 'tube' ? 0.4 : 0.9), Math.sin(a) * R * 0.5 * f)
+        dummy.position.set(Math.cos(a) * R * 0.5 * f, BOTTOM + INNER * (kind === 'tube' ? 0.92 : 0.9) + f * (kind === 'tube' ? 0.3 : 0.7), Math.sin(a) * R * 0.5 * f)
         dummy.scale.setScalar(0.09 + f * 0.14); dummy.updateMatrix(); pm.setMatrixAt(k, dummy.matrix)
       }
       if (pm.count > 0) pm.instanceMatrix.needsUpdate = true

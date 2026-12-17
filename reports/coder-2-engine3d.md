@@ -30,3 +30,8 @@ Nhánh coder-2/engine3d (từ origin/integration/ui-v2). Đã có: `src/scene/co
 - Cốc + đèn: kiềng ba chân + lưới đỡ cốc, cốc nâng 0,45 khi hơ (HH12-EST-002). Khóa mới: `tp` nhiệt kế (`effects/thermometer.tsx`, nhãn vẽ bằng canvas 2D, không DOM/phông ngoài; thử drei Html trước nhưng nhãn không hiện ở bình 0), `sm/smc` khói (dùng chung hệ hạt với st/gz). +7 cảnh → **26 cảnh 3D**: DH10-009/010/011/013 (tp), DH11-010, DH11-012, HH11-NS-006 (sm). Tất cả mức 1–2 (dải an toàn theo mức; test từng cảnh xanh).
 - Phát hiện: **41 cảnh nữa đã vẽ được bằng khóa hiện có** (tube/beaker, không khóa lạ); 33 là mức 1–2. Chưa thêm vì cần xem ảnh từng cảnh; mức 3–4 (8 cảnh) chưa thêm có chủ ý.
 - Chưa tách `effects/` cho các khóa cũ; bột có viền tối trông như "bát đen" ở DH10-009/DH11-010.
+## 8. Lô 7 (36 cảnh 3D tổng cộng → nay 36; trước đó 26)
+- Sửa trước: bột bỏ viền tối (chỉ cục có viền); khói hạ độ cao + camera cảnh có đèn rộng hơn (khung 4,2, mục tiêu y 1,75) nên khói DH11-010/012 không còn sát mép.
+- Bảng mã → mức → đã xem ảnh riêng (2 giai đoạn mỗi cảnh): lô 6 DH11-010 (2), DH11-012 (2), DH10-009 (1), DH10-010 (1), HH11-NS-006 (2) — xem lại sau sửa; lô 7 mức 1: DH10-015, DH11-018, DH12-018, DH11-004, DH11-005, DH12-002, DH12-008; mức 2: DH10-008, DH11-015, DH12-006 — đều đã xem.
+- Lỗi hình lô 7: DH12-018 (nước vôi vẩn đục) rất nhạt; DH11-004/005 (ba ống chỉ thị) màu nhạt nhưng phân biệt được; DH12-006 bước "đun" không có đèn (kịch bản không có khóa lamp); bọt DH10-015 ống 1 ít.
+- Chưa làm: 23 cảnh mức 1–2 còn lại và 8 cảnh mức 3–4.

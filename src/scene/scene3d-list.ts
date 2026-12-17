@@ -8,4 +8,6 @@ export const SCENES_3D = new Set([
   'HH12-IIA-012', 'HH10-TDPU-014', 'HH12-EST-002', 'HH10-NLH-013', // lô 5 (hơi/khí st+gz, lớp lỏng thứ hai l2, quầng gl)
   'DH10-009', 'DH10-010', 'DH10-011', 'DH10-013', // lô 6: nhiệt kế tp
   'DH11-010', 'DH11-012', 'HH11-NS-006', // lô 6: khói sm
+  'DH10-015', 'DH11-018', 'DH12-018', 'DH11-004', 'DH11-005', 'DH12-002', 'DH12-008', // lô 7: mức 1
+  'DH10-008', 'DH11-015', 'DH12-006', // lô 7: mức 2
 ])
