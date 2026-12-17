@@ -97,3 +97,6 @@ Chưa: tên bài 3 dòng ở 390, nền cảnh nâu tối, cá tính Hải đồ
 | DH11-007 | màu kết tủa từng ống | không có pH (không phải thẻ pH) | không cần |
 | DH11-008 | tag 'Khí NH₃ thoát ra (mùi khai)' | tên khí đã có trong tag | đủ; SVG chỉ cần dùng tag |
 Tên khí cụ thể: chỉ có trong chữ tag/nhãn hiện có; không có trường riêng; thêm trường 'khí' có nguồn cần hồ sơ gốc đối chiếu.
+
+## Lô I9 · 2026-12-17
+Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 B; mục tiêu ≤ 746 KB chưa đạt, hụt ~1 KB do các tính năng thêm trong cùng lô). Phiếu duyệt tên chất: scripts/names-sheet.cjs (gen/apply, không lưu tên cô; có test). D2: dòng 'Bước n/5: tên' + nút Bước trước/Bước tiếp (Bước tiếp khóa tới khi khóa dự đoán). Thư viện 390 px chụp đầu trang (MAX_H trong shots.cjs): không tràn ngang; chưa chấm độc lập.

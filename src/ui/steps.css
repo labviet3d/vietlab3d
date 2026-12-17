@@ -16,3 +16,8 @@
 
 .experiment-observe__amounts > summary > svg { flex: 0 0 auto; margin-right: var(--s2); transition: transform .15s; }
 .experiment-observe__amounts[open] > summary > svg { transform: rotate(180deg); }
+
+.exp__progress { margin: var(--s2) 0; color: var(--text-2); }
+.exp__nav { display: flex; justify-content: space-between; gap: var(--s3); margin-top: var(--s4); }
+.exp__nav button { min-height: 44px; padding: 0 var(--s4); }
+.exp__nav button:last-child:not(:disabled) { border-color: var(--accent); background: var(--accent); color: var(--on-solid); font-weight: 700; }

@@ -1,7 +1,7 @@
 // Chụp ảnh giao diện bằng Chromium headless qua DevTools Protocol (không cần thư viện ngoài; cần Node ≥ 22 có WebSocket).
 //   node scripts/shots.cjs <url> <thư-mục-ra> <tiền-tố> [js-chạy-trong-trang]
 // Chụp 3 độ rộng (390/768/1280) × 2 theme (sáng/tối) → <ra>/<tiền-tố>-<rộng>-<theme>.jpg. js (tùy chọn) chạy sau khi trang tải, trước khi chụp.
-// Biến PROBE (JS): in kết quả mỗi lần chụp (để gỡ lỗi bố cục). Chromium: CHROME hoặc ~/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome (kiểm lại phiên bản trước khi chụp).
+// MAX_H=<px>: chỉ chụp phần đầu trang (trang Thư viện dài hàng chục nghìn px). Biến PROBE (JS): in kết quả mỗi lần chụp (để gỡ lỗi bố cục). Chromium: CHROME hoặc ~/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome (kiểm lại phiên bản trước khi chụp).
 const { spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const [url, out, prefix, script = ''] = process.argv.slice(2);
 if (!url || !out || !prefix) { console.error('Dùng: node scripts/shots.cjs <url> <thư-mục-ra> <tiền-tố> [js]'); process.exit(2); }
@@ -26,7 +26,8 @@ const PORT = 9300 + Math.floor(Math.random() * 500), sleep = (ms) => new Promise
       if (script) { await ev(script); await sleep(1200); }
       if (process.env.PROBE) console.log(`[${w} ${theme}] PROBE =`, JSON.stringify(await ev(process.env.PROBE)));
       const overflow = await ev('document.documentElement.scrollWidth - document.documentElement.clientWidth');
-      const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70, captureBeyondViewport: true });
+      const maxH = Number(process.env.MAX_H || 0), full = await ev('document.documentElement.scrollHeight');
+      const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70, captureBeyondViewport: true, ...(maxH && full > maxH ? { clip: { x: 0, y: 0, width: w, height: maxH, scale: 1 } } : {}) });
       const file = path.join(out, `${prefix}-${w}-${theme}.jpg`); fs.writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
       console.log(file, `${Math.round(fs.statSync(file).size / 1024)} KB`, overflow > 0 ? `TRÀN NGANG ${overflow}px` : 'không tràn ngang');
     }
