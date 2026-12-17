@@ -3,6 +3,7 @@
 import type { Adjustable, AmountProduct, AmountResults, AmountsOutput, AmountVisual, LibraryItem } from '../contract'
 import cfgJson from '../data/amounts.json'
 import scenesJson from '../data/scenes.json'
+import { docOf } from '../data/docs'
 import { check, parseEq, parseSpecies, type ParsedEq } from './library'
 
 /** Khối lượng mol nguyên SGK (GDPT 2018, như bản HTML chuẩn D7). */
@@ -13,7 +14,7 @@ interface Input { f: string; kind: 'solid' | 'solution' | 'gas' | 'solvent'; mas
 interface Species { f: string; label: string; type: 'strong-acid' | 'weak' | 'weak-acid' | 'weak-base' | 'neutral'; K?: string }
 interface Card {
   model?: 'stoich' | 'ph' | 'emf' | 'qual'; params?: Adjustable[]; conc?: Adjustable; species?: Species[]
-  note?: string; dissolve?: boolean; foam?: boolean; basis?: string; rateNote?: string
+  note?: string; stages?: ('before' | 'during' | 'afterx')[]; dissolve?: boolean; foam?: boolean; basis?: string; rateNote?: string
   eq: number; inputs: Input[]; colored?: string; solid?: string; gas?: string; precipitate?: string; precipitateKind?: string
   endothermic?: boolean; catalyst?: string; then?: { eq: number; consume: string; with: string }
 }
@@ -189,5 +190,9 @@ function computeEmf(it: LibraryItem, c: Card, v: Record<string, number>, clamped
 }
 function computeQual(it: LibraryItem, c: Card, v: Record<string, number>, clamped: AmountsOutput['clamped'], ignored: string[]): AmountsOutput {
   const [c0, c1] = sceneColors(it.code), lvl = v[c.params![0].id]
+  if (c.stages) { // nội suy giữa các giai đoạn có sẵn của thẻ; lời mô tả lấy nguyên từ hồ sơ (before/during/afterx), không viết thêm
+    const d = docOf(it), k = lvl < 0.15 ? 0 : lvl < 0.6 ? 1 : 2
+    return base(v, clamped, ignored, {}, { solutionColor: mix(c0, c1, lvl), consistency: lvl, phenomena: [d[c.stages[k]]].filter(Boolean) }, [c.note!])
+  }
   return base(v, clamped, ignored, {}, { solutionColor: mix(c0, c1, lvl), phenomena: [`Mức protein (định tính) ${lvl.toFixed(1)}/1: màu tím biuret ${lvl < 0.15 ? 'rất nhạt/chưa rõ' : lvl < 0.6 ? 'nhạt đến vừa' : 'đậm'}.`] }, [c.note!])
 }
