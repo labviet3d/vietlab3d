@@ -28,3 +28,11 @@ describe('Lộ trình', () => {
     expect(html).toContain('Mức 2 · Cần giám sát')
   })
 })
+
+describe('thẻ tiếp theo của Lộ trình', () => {
+  it('nút chính ưu tiên thẻ mức 1 đầu tiên của lớp 10', () => {
+    const first1 = getLibraryItems().filter((i) => i.grade === 10 && i.level === 1)[0]
+    const html = renderToStaticMarkup(<PathTab onOpen={() => {}} onLibrary={() => {}} />)
+    expect(html).toContain(`Bắt đầu: ${first1.name.replace(/&/g, '&amp;')}`)
+  })
+})
