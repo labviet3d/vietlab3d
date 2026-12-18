@@ -37,7 +37,7 @@ export function PathTab({ onOpen, onLibrary }: { onOpen: (item: LibraryItem) => 
         <h4 className="text-[0.95rem] font-semibold text-ink-2">{lesson}</h4>
         <ul className="grid gap-2">{list.map((it) => <li key={it.code}>
           <button type="button" onClick={() => onOpen(it)} onPointerDown={ripple}
-            className="v3-press grid min-h-11 w-full cursor-pointer gap-2 rounded-2xl border border-line bg-s2 p-3 pr-16 text-left min-[900px]:pr-3 text-ink outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            className="v3-press grid min-h-11 w-full cursor-pointer gap-2 rounded-2xl border border-line bg-s2 p-3 text-left min-[900px]:pr-3 text-ink outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
             <span className="font-semibold">{it.name}</span>
             <span className="flex flex-wrap items-center gap-2"><LevelTag level={it.level} /><StatusTag status={status[it.code] ?? 'moi'} /></span>
           </button></li>)}

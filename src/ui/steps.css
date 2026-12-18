@@ -42,3 +42,5 @@
 .shell .btn-secondary:disabled { border: 1px dashed var(--text-2); color: var(--text-2); opacity: 1; }
 .exp .q input[type='text'], .exp .q input[type='number'] { min-height: 44px; border: 1px solid var(--text-2); border-radius: var(--r1); background: var(--surface); color: var(--text); padding: 0 var(--s2); font: inherit; }
 .xstage__hint { margin: 0; color: var(--text-2); }
+
+.exp:has(.xobserve) { max-width: none; }

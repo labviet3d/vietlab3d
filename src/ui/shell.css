@@ -90,4 +90,4 @@
 [data-theme='dark'] .tabs [aria-selected='true'] { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); color: var(--text); border-color: var(--accent); }
 
 .shell.legacy-pane { display: block; min-height: 0; background: transparent; }
-@media (max-width: 899px) { .v3 .chat { bottom: 4.75rem; } }
+@media (max-width: 899px) { .v3 .chat { top: .5rem; bottom: auto; right: 4.25rem; z-index: 40; } .v3 .chat-toggle { min-height: 44px; } .v3 .chat-log { max-height: 50dvh; } .exp > .muted { display: none; } }

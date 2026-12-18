@@ -22,7 +22,7 @@ function Demo({ theme }: { theme: 'light' | 'dark' }) {
       <div className="flex flex-wrap gap-2"><LevelTag level={1} /><LevelTag level={2} /><LevelTag level={3} /><LevelTag level={4} /></div></section>
     <section className="grid gap-3"><h3 className="font-semibold text-ink-2">Thanh số liệu và thanh trượt</h3>
       <MetricBar label="Thể tích khí" value={mass * 165} max={80} unit="mL" /><MetricBar label="Chất còn thừa" value={46} max={100} unit="%" tone="warn" />
-      <SliderRow label="Khối lượng kẽm (Zn)" unit="g" min={0.05} max={1} step={0.05} value={mass} onChange={setMass} note="Mặc định minh họa: 0,3 g" />
+      <SliderRow label="Khối lượng kẽm (Zn)" unit="g" min={0.05} max={1} step={0.05} value={mass} onChange={setMass} defaultValue={0.3} />
       <SliderRow label="Thể tích dung dịch" unit="mL" min={2} max={10} step={1} value={vol} onChange={setVol} /></section>
     <section className="grid gap-2"><h3 className="font-semibold text-ink-2">Hộp thoại / ngăn kéo đáy</h3>
       <div><Button onPress={() => setOpen(true)}>Mở ngăn kéo</Button></div>

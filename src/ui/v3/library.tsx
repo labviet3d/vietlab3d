@@ -20,7 +20,7 @@ function Card({ item, status, onOpen }: { item: LibraryItem; status: ReturnType<
   const main = groupOf(item), also = (item.groups ?? []).filter((g) => g !== GROUPS[main].label)
   return <li>
     <button type="button" onClick={() => onOpen(item)} onPointerDown={ripple}
-      className="v3-press grid h-full min-h-11 w-full cursor-pointer content-start gap-2 rounded-2xl border border-line bg-s2 p-3 pr-16 text-left text-ink outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus min-[900px]:pr-3">
+      className="v3-press grid h-full min-h-11 w-full cursor-pointer content-start gap-2 rounded-2xl border border-line bg-s2 p-3 text-left text-ink outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus">
       <span className="font-semibold">{item.name}</span>
       <span className="text-[0.8125rem] text-ink-2">{item.code} · Lớp {item.grade} · {KIND_VI[item.kind]}</span>
       <span className="flex flex-wrap items-center gap-2"><LevelTag level={item.level} /><StatusTag status={status ?? 'moi'} /></span>

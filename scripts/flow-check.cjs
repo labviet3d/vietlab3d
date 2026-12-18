@@ -47,7 +47,7 @@ const PORT = 9800 + Math.floor(Math.random() * 100), sleep = (ms) => new Promise
     out('ứng dụng không trắng trang (gốc có nội dung)', await ev(`document.getElementById('root').innerText.length > 200`));
     // 4 lượng chất
     step = 'luong-chat'; const before = await ev(`document.querySelector('.quantity-panel__results')?.textContent`);
-    await ev(`(async()=>{${W}const i=document.querySelector('.quantity-panel input[type=number]');if(!i)return;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,String(Number(i.max)));i.dispatchEvent(new Event('input',{bubbles:true}));await wait(500)})()`);
+    await ev(`(async()=>{${W}const i=document.querySelector('.quantity-panel input[inputmode=decimal]');if(!i)return;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,String(Number(i.dataset.max)));i.dispatchEvent(new Event('input',{bubbles:true}));await wait(500)})()`);
     const after = await ev(`document.querySelector('.quantity-panel__results')?.textContent`);
     out('Lượng chất: kết quả đổi khi chỉnh ô số', before !== after && !!after);
     // 5 3D

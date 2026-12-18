@@ -1,0 +1,110 @@
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
+import type { LibraryItem } from '../../contract'
+import type { SceneComponent, SceneState } from '../../scene/contract'
+import { canUse3D, entryOf, load2D, load3D, loadNotes } from '../../scene/registry'
+import { Icon } from '../icons'
+import { Button } from './button'
+import { SafetyBlock } from './safety'
+
+const Scene2D = lazy<SceneComponent>(load2D)
+const Scene3D = lazy<SceneComponent>(load3D)
+const SECONDS = 12 // thời gian chạy hết một lượt (hoạt ảnh, không phải thời gian thật)
+const prefersReduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+type Notes = { stage: number; stageName: string; tags: string[] } | null
+export interface HudItem { label: string; value: string }
+
+/** SÂN KHẤU thí nghiệm: dải an toàn (trên cùng, một nơi duy nhất), khung cảnh bo 24 px có HUD số liệu (kính nhẹ) và cụm nút pill ở đáy,
+ *  thanh thời gian một hàng bên dưới. `children` là cột thẻ bên phải (≥1024 px) / các thẻ cuộn bên dưới (điện thoại: sân khấu dính phía trên).
+ *  Bộ vẽ trong khung (2D/3D) thuộc src/scene; ở đây chỉ cấp khung và kích thước đo thật. */
+export function ExperimentStage({ item, state, hud = [], children }: { item: LibraryItem; state?: SceneState; hud?: HudItem[]; children?: ReactNode }) {
+  const entry = useMemo(() => entryOf(item.code), [item.code])
+  const can3d = useMemo(() => entry.has3D && canUse3D(), [entry.has3D])
+  const [mode, setMode] = useState<'2d' | '3d'>('2d')
+  const [progress, setProgress] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [error3d, setError3d] = useState(false)
+  const [why, setWhy] = useState(false)
+  const [notes, setNotes] = useState<Notes>(null)
+  const [dim, setDim] = useState({ width: 0, height: 0 })
+  const reduced = useMemo(prefersReduced, [])
+  const box = useRef<HTMLDivElement>(null)
+  const notesFn = useRef<((id: string, p: number) => Notes) | null>(null)
+
+  useEffect(() => { setMode('2d'); setProgress(0); setPlaying(false); setLoading(true); setError3d(false); setWhy(false) }, [item.code])
+  const amountKey = state ? JSON.stringify('initial' in state ? state.initial ?? null : null) + state.solutionColor : ''
+  useEffect(() => { setProgress(0); setPlaying(false) }, [amountKey]) // đổi lượng chất → về pha đầu, dừng, hiện trạng thái ban đầu mới
+  useEffect(() => { let on = true; loadNotes().then((m) => { notesFn.current = m.notesAt; if (on) setNotes(m.notesAt(item.code, progress)) }); return () => { on = false } }, [item.code]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (notesFn.current) setNotes(notesFn.current(item.code, progress)) }, [item.code, progress])
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const update = () => setDim({ width: Math.round(el.clientWidth), height: Math.round(el.clientHeight) })
+    update()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(update); ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  useEffect(() => { // tiến trình chạy từ vị trí hiện tại tới cuối
+    if (!playing) return
+    let raf = 0, prev = performance.now()
+    const tick = (now: number) => {
+      const dt = (now - prev) / 1000; prev = now
+      setProgress((v) => { const n = Math.min(1, v + dt / SECONDS); if (n >= 1) setPlaying(false); return n })
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [playing])
+
+  const onReady = useCallback(() => setLoading(false), [])
+  const onError = useCallback(() => { setError3d(true); setMode('2d'); setLoading(true) }, [])
+  const size = { width: dim.width || 700, height: dim.height || 480 }
+  const Scene = mode === '3d' ? Scene3D : Scene2D
+  const reason3d = !entry.has3D ? 'Thí nghiệm này chưa có cảnh 3D.' : !can3d ? '3D đang tắt để máy chạy nhẹ. Giáo viên: thêm ?3d=1 vào địa chỉ trang để thử.' : ''
+  const sec = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(progress * SECONDS)
+  const MODE = 'inline-flex min-h-11 min-w-14 cursor-pointer items-center justify-center gap-1 rounded-full px-3 text-ink-2 outline-none focus-visible:outline-3 focus-visible:outline-focus aria-pressed:bg-sel aria-pressed:font-bold aria-pressed:text-ink aria-disabled:cursor-not-allowed aria-disabled:border aria-disabled:border-dashed aria-disabled:border-ink-2'
+
+  return (
+    <section className="xobserve v3-native grid min-w-0 gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_22rem] min-[1024px]:gap-x-5 min-[1024px]:[grid-template-rows:auto_auto_auto_1fr]" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
+      <div className="min-w-0 min-[1024px]:col-start-1"><SafetyBlock level={item.level} /></div>
+      <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1">
+        <div className="grid grid-rows-[1fr_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:min-h-[max(480px,60vh)]">
+          <div ref={box} className="relative grid min-h-0 place-items-center p-2 [&_svg]:max-h-[32dvh] min-[1024px]:[&_svg]:max-h-[max(440px,60vh)]" style={{ minHeight: 200 }}>
+            <Suspense fallback={<p role="status" className="text-ink-2">Đang tải cảnh…</p>}>
+              <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
+            </Suspense>
+            {loading && <p role="status" className="absolute inset-0 grid place-items-center bg-s1/80 text-ink-2">{mode === '3d' ? 'Đang tải 3D…' : 'Đang dựng cảnh…'}</p>}
+            {hud.length > 0 && <dl className="absolute top-3 left-3 grid max-w-[60%] gap-0.5 rounded-2xl border border-line bg-s2/75 px-3 py-2 text-[0.8125rem] backdrop-blur-sm" aria-label="Số liệu hiện tại">
+              {hud.map((h) => <div key={h.label} className="flex justify-between gap-3"><dt className="truncate text-ink-2">{h.label}</dt><dd className="font-semibold tabular-nums text-ink">{h.value}</dd></div>)}
+            </dl>}
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 px-3 pb-3">
+            <Button variant="primary" onPress={() => { if (playing) { setPlaying(false); return } if (progress >= 1) setProgress(0); setPlaying(true) }}>
+              {playing ? 'Tạm dừng' : progress > 0 && progress < 1 ? 'Tiếp tục' : 'Bắt đầu'}</Button>
+            <Button onPress={() => { setProgress(0); setPlaying(true) }}>Làm lại</Button>
+            <div role="group" aria-label="Kiểu xem cảnh" className="inline-flex rounded-full border border-line bg-s2 p-0.5">
+              <button type="button" aria-label="Xem 2D" aria-pressed={mode === '2d'} className={MODE} onClick={() => { setMode('2d'); setLoading(true) }}>2D</button>
+              <button type="button" aria-label="Xem 3D" aria-pressed={mode === '3d'} aria-disabled={!can3d || undefined} aria-describedby={reason3d ? 'xstage-no3d' : undefined} className={MODE}
+                onClick={() => { if (!can3d) { setWhy((w) => !w); return } setError3d(false); setMode('3d'); setLoading(true) }}>
+                {!can3d && <Icon name="khoa" size={16} />}3D</button>
+            </div>
+          </div>
+          {(why || error3d) && <p id="xstage-no3d" role={error3d ? 'alert' : 'status'} className="px-4 pb-3 text-[0.875rem] text-ink-2">{error3d ? 'Không dựng được 3D trên máy này; đã chuyển về 2D.' : reason3d}</p>}
+          {!why && reason3d && <p id="xstage-no3d" className="sr-only">{reason3d}</p>}
+        </div>
+      </div>
+      <div className="grid min-w-0 gap-1 min-[1024px]:col-start-1">
+        <label className="flex flex-wrap items-baseline justify-between gap-x-3 text-[0.875rem] text-ink-2">
+          <span>Thời gian: <strong className="text-ink">{notes?.stageName ?? '…'}</strong> · {sec} giây</span>
+          {progress === 0 && !playing && <span>Bấm “Bắt đầu” để xem phản ứng.</span>}
+          <input type="range" min={0} max={1} step={0.01} value={progress} aria-valuetext={notes?.stageName} aria-label="Thanh thời gian"
+            onChange={(e) => { setPlaying(false); setProgress(e.currentTarget.valueAsNumber) }} className="mt-1 h-11 w-full min-h-11 accent-accent" />
+        </label>
+        <div className="flex justify-between text-[0.8125rem] text-ink-2" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} className={notes?.stage === i ? 'font-bold text-ink' : ''}>{m}</span>)}</div>
+      </div>
+      <div className="grid min-w-0 content-start gap-3 min-[1024px]:col-start-2 min-[1024px]:row-start-1 min-[1024px]:row-span-4">{children}</div>
+    </section>
+  )
+}

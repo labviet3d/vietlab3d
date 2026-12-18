@@ -9,6 +9,8 @@ import type { LibQuestion } from '../core/library'
 import { ExperimentStage, SafetyBlock } from './experiment-stage'
 import { getLibraryItems } from './library-data'
 import { QuantityPanel } from './quantity-panel'
+import { Button } from './v3/button'
+import { StepNav } from './v3/step-nav'
 import { addRecord } from './progress'
 import { Worksheet } from './worksheet'
 import './steps.css'
@@ -78,49 +80,35 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
       {step === 2 && <Explain item={item} />}
       {step === 3 && <Connect item={item} />}
       {step === 4 && <Apply item={item} onClose={onClose} />}
-      <nav className="exp__nav no-print" aria-label="Chuyển bước">
-        <button type="button" className="btn-secondary" disabled={step === 0} onClick={() => setStep(step - 1)}>← Bước trước</button>
-        {step < STEPS.length - 1 && <button type="button" className={step === 1 || !reachable(step + 1) ? 'btn-secondary' : 'btn-primary'} disabled={!reachable(step + 1)} onClick={() => setStep(step + 1)}>Tiếp: {STEPS[step + 1]}{reachable(step + 1) ? ' →' : ' (chưa mở)'}</button>}
-      </nav>
+      <StepNav onBack={() => setStep(step - 1)} backDisabled={step === 0} nextPrimary={!(step === 1 || !reachable(step + 1))}
+        onNext={step < STEPS.length - 1 ? () => setStep(step + 1) : undefined} nextDisabled={!reachable(step + 1)}
+        nextLabel={`Tiếp: ${STEPS[step + 1]}${reachable(step + 1) ? ' →' : ' (chưa mở)'}`} />
       {step === STEPS.length - 1 && <p className="no-print exp__print"><button type="button" className="btn-secondary" onClick={() => window.print()}>In / Lưu PDF phiếu học tập</button></p>}
     </section>
   )
 }
 
-const WIDE = '(min-width: 900px)'
-function useWide() {
-  const [wide, setWide] = useState(() => typeof matchMedia === 'function' && matchMedia(WIDE).matches)
-  useEffect(() => {
-    if (typeof matchMedia !== 'function') return
-    const m = matchMedia(WIDE), on = () => setWide(m.matches)
-    on(); m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return wide
-}
+const nfv = (n: number) => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }).format(n)
 
 export function Observe({ item, predicted, onBench, supported, reason, parameters, output, onAmountChange, onAmountReset }: {
   item: LibraryItem; predicted: boolean | null; correctText?: string; onBench?: () => void
   supported: boolean; reason: string; parameters: ReturnType<typeof adjustables>; output: ReturnType<typeof computeWith>
   onAmountChange: (id: string, value: number) => void; onAmountReset: () => void
 }) {
-  const wide = useWide()
-  const [open, setOpen] = useState(false)
+  // HUD: các lượng đang chọn (số do lõi trả về, giao diện chỉ hiển thị)
+  const hud = parameters && output ? parameters.slice(0, 3).map((p) => ({ label: p.label, value: `${nfv(output.values[p.id])} ${p.unit}` })) : []
   return (
-    <div className="experiment-observe">
-      <div className="experiment-observe__scene">
-        <ExperimentStage key={item.code} item={item} state={output?.visual} />
-      </div>
-      <details className="experiment-observe__amounts" open={wide || open} onToggle={(e) => { if (!wide) setOpen(e.currentTarget.open) }}>
-        <summary><Icon name={supported ? 'mui' : 'khoa'} size={20} /> {supported ? 'Bấm để đổi lượng chất và xem kết quả' : item.level >= 2 ? 'Thí nghiệm này chỉ xem mô phỏng nên không đổi được lượng chất' : 'Thí nghiệm này chưa đổi được lượng chất'}</summary>
-        <QuantityPanel supported={supported} reason={reason} parameters={parameters} output={output} onChange={onAmountChange} onReset={onAmountReset} />
-      </details>
-      <div className="experiment-observe__notes">
-        {onBench && <p><button type="button" onClick={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</button></p>}
-        {predicted === null ? <p role="status">Em chưa dự đoán ở bước 1. Hãy dự đoán và bấm “Khóa dự đoán” rồi xem hiện tượng để so sánh.</p>
-          : <><p><strong>Hiện tượng:</strong> {item.phen}</p><p role="status">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : 'Dự đoán của em chưa khớp với hiện tượng ở trên. Em thử xem lại cảnh nhé.'}</p></>}
-      </div>
-    </div>
+    <ExperimentStage key={item.code} item={item} state={output?.visual} hud={hud}>
+      <section className="v3-native grid gap-2 rounded-3xl bg-s1 p-4 text-ink" aria-label="Hiện tượng">
+        <h3 className="text-lg font-bold">Hiện tượng</h3>
+        {predicted === null
+          ? <p role="status" className="text-ink-2">Em chưa dự đoán ở bước 1. Hãy dự đoán và bấm “Khóa dự đoán” rồi xem hiện tượng để so sánh.</p>
+          : <><p className="font-semibold">{item.phen}</p>
+            <p role="status" className="text-ink-2">{predicted ? 'Dự đoán của em khớp với hiện tượng.' : 'Dự đoán của em chưa khớp với hiện tượng ở trên. Em thử xem lại cảnh nhé.'}</p></>}
+        {onBench && <div><Button onPress={onBench}>Mở bàn thí nghiệm 3D của thí nghiệm này</Button></div>}
+      </section>
+      <QuantityPanel supported={supported} reason={reason} parameters={parameters} output={output} onChange={onAmountChange} onReset={onAmountReset} />
+    </ExperimentStage>
   )
 }
 
