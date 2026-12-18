@@ -22,23 +22,25 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const scene = SCENES[itemId]
   const uid = useId().replace(/:/g, '')
   const ref = useRef<SVGSVGElement>(null)
-  const [w, setW] = useState(0)
+  const [w, setW] = useState(0), [hh, setHh] = useState(0)
   const [open, setOpen] = useState(false)
   useEffect(() => { onReady?.() }, [onReady])
   useEffect(() => { // đo bề rộng thật để chữ luôn ≥ ~16 px trên màn hình
     const el = ref.current
     if (!el || typeof ResizeObserver === 'undefined') return
-    const ro = new ResizeObserver(() => setW(el.getBoundingClientRect().width))
-    ro.observe(el); setW(el.getBoundingClientRect().width)
+    const read = () => { const r = el.getBoundingClientRect(); setW(r.width); setHh(r.height) }
+    const ro = new ResizeObserver(read)
+    ro.observe(el); read()
     return () => ro.disconnect()
   }, [scene])
   if (!scene) return null
   const n = vesselCount(scene)
   const wide = Boolean(scene.pin) || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k === 'reactor' || k === 'cell')
-  const VH = BENCH + 56 // chữ nhãn nằm NGOÀI hình (dải chú thích HTML bên dưới), hình chỉ có mặt bàn
+  const Y0 = scene.hood ? 0 : JSON.stringify(scene.ph).includes('"lamp"') ? 12 : 44 // cắt khoảng trời thừa phía trên để vật chiếm ~70% chiều cao
+  const VH = BENCH + 56 - Y0 // chữ nhãn nằm NGOÀI hình (dải chú thích HTML bên dưới), hình chỉ có mặt bàn
   const minVW = wide ? VW_MAX : n === 1 ? 460 : n === 2 ? 620 : VW_MAX
-  const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 1 // khung rộng → mở rộng cảnh theo ngang, không để dải trống hai bên
-  const VW = Math.round(clamp(VH * aspect, minVW, Math.max(minVW, wide || n > 2 ? VW_MAX : 640)))
+  const aspect = w > 0 && hh > 20 ? w / hh : size.width > 0 && size.height > 0 ? size.width / size.height : 1 // khung rộng → mở rộng cảnh theo ngang, không để dải trống hai bên
+  const VW = Math.round(clamp(VH * aspect, minVW, Math.max(minVW, 1500)))
   const k = (w > 0 ? w : size.width > 0 ? size.width : 700) / VW
   const font = clamp(17 / k, 22, 56)
   const cell = n === 1 ? VW : VW / n
@@ -103,7 +105,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const longCap = capLines.some((l) => l.join(' · ').length > 2 * chars)
   return (
     <div className="sc2 sc2box">
-    <svg ref={ref} className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
+    <svg ref={ref} className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 ${Y0} ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
       <defs>
         <pattern id={`${uid}h`} width={14} height={14} patternUnits="userSpaceOnUse"><path d="M-2 16 L16 -2" stroke="var(--sc-ink)" strokeOpacity={0.22} strokeWidth={2} /></pattern>
         <pattern id={`${uid}d`} width={12} height={12} patternUnits="userSpaceOnUse"><circle cx={3} cy={3} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /><circle cx={9} cy={9} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /></pattern>
