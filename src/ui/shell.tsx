@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import type { LibraryItem, ReactionInput } from '../contract'
 const ApparatusTab = lazy(() => import('./apparatus-tab').then((m) => ({ default: m.ApparatusTab })))
+const KitV3 = lazy(() => import('./v3/kit-page'))
 const Bench = lazy(() => import('./bench').then((m) => ({ default: m.Bench })))
 import { ChatPanel } from './chat'
 import { LibraryTab } from './library-tab'
@@ -47,6 +48,7 @@ class BenchGuard extends Component<{ children: ReactNode }, { failed: boolean }>
 }
 
 export function Shell() {
+  const showKit3 = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('kit3')
   const showKit = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('kit')
   const [tab, setTab] = useState(0)
   // ?open=<mã thí nghiệm> mở thẳng khung 5 bước (liên kết nhanh cho giáo viên và để chụp ảnh kiểm); mã lạ bị bỏ qua.
@@ -74,6 +76,7 @@ export function Shell() {
     return () => window.removeEventListener('keydown', esc)
   }, [present])
 
+  if (showKit3) return <Suspense fallback={<p role="status">Đang mở bộ thành phần v3…</p>}><KitV3 /></Suspense>
   if (showKit) return <Suspense fallback={<p role="status">Đang mở bộ linh kiện…</p>}><KitShowcase /></Suspense>
 
   const experimentScreen = tab === 0 && open?.kind === 'steps'

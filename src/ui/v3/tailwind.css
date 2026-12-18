@@ -1,0 +1,7 @@
+/* Tailwind v4 chỉ nạp theme + utilities (KHÔNG preflight, để các màn hiện tại không bị đổi kiểu trong P0).
+   source(none) + @source: chỉ quét các tệp v3 nên lớp tiện ích không "dính" vào class cũ trùng tên. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./**/*.tsx";
+@import "./tokens.css";
