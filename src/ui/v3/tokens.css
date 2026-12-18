@@ -1,7 +1,8 @@
 /* Token giao diện v3. Giá trị do dự án tự đặt (đo tương phản bằng số, xem reports/design.md); ý tưởng "bề mặt nâng bằng
    nền sáng/tối hơn một bậc, không đổ bóng" tham khảo tài liệu Astra (xem NOTICE-design.md). Phạm vi: .v3 (P0 chưa đổi màn cũ). */
 @layer base {
-.v3 {
+.v3, .v3 *, .v3 *::before, .v3 *::after { box-sizing: border-box; }
+:root, .v3 {
   color-scheme: light;
   /* bề mặt: s0 nền trang < s1 thẻ < s2 nâng (sáng: trắng; tối: sáng hơn một bậc); sel = đang chọn */
   --v3-s0: #EDF0F4; --v3-s1: #F6F8FA; --v3-s2: #FFFFFF; --v3-sel: #DFE7F6;
@@ -12,9 +13,9 @@
   /* mức an toàn 1-4: màu + biểu tượng + kiểu viền */
   --v3-lv1: #2D6C3C; --v3-lv2: #9A5A06; --v3-lv3: #6C47B0; --v3-lv4: #B3302A;
   --v3-radius: 14px; --v3-radius-sm: 10px;
-  background: var(--v3-s0); color: var(--v3-ink); font-family: 'Be Vietnam Pro', 'Noto Sans', system-ui, sans-serif;
 }
-.v3[data-theme='dark'] {
+.v3 { background: var(--v3-s0); color: var(--v3-ink); font-family: 'Be Vietnam Pro', 'Noto Sans', system-ui, sans-serif; }
+:root[data-theme='dark'], .v3[data-theme='dark'] {
   color-scheme: dark;
   --v3-s0: #0D1117; --v3-s1: #141A22; --v3-s2: #1C242E; --v3-sel: #27344D;
   --v3-ink: #E9EDF3; --v3-ink2: #A9B4C2; --v3-line: #2B3441; --v3-line-strong: #8793A3;

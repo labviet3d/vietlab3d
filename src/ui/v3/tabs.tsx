@@ -8,8 +8,14 @@ export function SegmentedTabs({ label, items, value, onChange }: {
   const list = useRef<HTMLDivElement>(null)
   const [pad, setPad] = useState({ x: 0, w: 0 })
   useLayoutEffect(() => {
-    const el = list.current?.querySelector<HTMLElement>('[data-selected]')
-    if (el) setPad({ x: el.offsetLeft + ((el.offsetParent as HTMLElement | null)?.offsetLeft ?? 0), w: el.offsetWidth })
+    const measure = () => {
+      const el = list.current?.querySelector<HTMLElement>('[data-selected]')
+      if (el) setPad({ x: el.offsetLeft + ((el.offsetParent as HTMLElement | null)?.offsetLeft ?? 0), w: el.offsetWidth })
+    }
+    measure()
+    const ro = typeof ResizeObserver === 'function' && list.current ? new ResizeObserver(measure) : null // đo lại khi phông/bố cục đổi
+    if (ro && list.current) { ro.observe(list.current); list.current.querySelectorAll('[role=tab]').forEach((t) => ro.observe(t)) }
+    return () => ro?.disconnect()
   }, [value, items.length])
   return <Tabs selectedKey={value} onSelectionChange={(k) => onChange(String(k))}>
     <div className="relative inline-flex max-w-full rounded-2xl border border-line bg-s1 p-1" ref={list}>

@@ -31,7 +31,7 @@ describe('thành phần v3', () => {
   })
   it('SliderRow có ô số + thanh, cùng giá trị', () => {
     const h = html(<SliderRow label="Khối lượng" unit="g" min={0} max={1} step={0.1} value={0.3} onChange={() => {}} />)
-    expect(h).toContain('type="number"'); expect(h).toContain('value="0.3"')
+    expect(h).toContain('inputMode="decimal"'); expect(h).toContain('value="0,3"')
   })
   it('SegmentedTabs có tablist và tab được chọn', () => {
     const h = html(<SegmentedTabs label="Kiểu xem" value="a" onChange={() => {}} items={[{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]} />)
