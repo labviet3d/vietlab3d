@@ -9,13 +9,16 @@ import { ProgressTab } from '../progress-tab'
 import { CalcTab, PracticeTab } from '../quiz'
 import { Steps } from '../steps'
 import { TeacherTab } from '../teacher-tab'
-import { Bench, BenchGate, BenchGuard, BENCH_ITEMS } from '../shell'
-import type { Open } from '../shell'
+import { Bench, BenchGate, BenchGuard, BENCH_ITEMS } from './bench-gate'
+import type { Open } from './bench-gate'
 import { Button, Sheet } from './index'
 import { LibraryV3 } from './library'
 import { PathTab } from './path-tab'
 import { ripple } from './press'
 import { ThemeToggle } from './theme-toggle'
+import '../tokens.css'
+import '../shell.css'
+import '../kit/kit.css'
 import './tailwind.css'
 
 const ApparatusTab = lazy(() => import('../apparatus-tab').then((m) => ({ default: m.ApparatusTab })))
@@ -65,7 +68,7 @@ export function AppV3() {
 
   const backBtn = <Button variant="ghost" onPress={() => setOpen(null)}>← {from === 'lotrinh' ? 'Về lộ trình' : 'Về thư viện'}</Button>
   const content = open
-    ? <div className="shell legacy-pane">{open.kind === 'bench'
+    ? <div>{open.kind === 'bench'
         ? <><div>{backBtn}</div><BenchGate><BenchGuard><Suspense fallback={<p role="status">Đang tải 3D…</p>}><Bench initial={open.initial} /></Suspense></BenchGuard></BenchGate></>
         : <Steps key={open.item.code} item={open.item} onClose={() => setOpen(null)} back={backBtn}
             onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}</div>

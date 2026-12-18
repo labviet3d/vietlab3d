@@ -5,6 +5,7 @@
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./**/*.tsx";
 @source "../quiz.tsx";
+@source "../steps.tsx";
 @source "../progress-tab.tsx";
 @source "../teacher-tab.tsx";
 @source "../apparatus-tab.tsx";
