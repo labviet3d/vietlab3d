@@ -40,9 +40,9 @@ const PORT = 9800 + Math.floor(Math.random() * 100), sleep = (ms) => new Promise
     out('khóa dự đoán', await click('Khóa dự đoán'));
     out('sang Quan sát', await click('2. Quan sát'));
     step = 'quan-sat'; await sleep(1500);
-    out('Stage có SVG/canvas', await ev(`!!document.querySelector('.xstage__view svg, .xstage__view canvas')`));
+    out('Stage có SVG/canvas', await ev(`!!document.querySelector('.xobserve svg, .xobserve canvas')`));
     out('bấm Bắt đầu', await click('Bắt đầu')); await sleep(1500);
-    out('thanh thời gian sau 1,5 s', await ev(`document.querySelector('.xstage__timeline input')?.value`));
+    out('thanh thời gian sau 1,5 s', await ev(`document.querySelector('.xobserve input[type=range][aria-label="Thanh thời gian"]')?.value`));
     await go('amounts', base + '/?open=DH10-005'); await ev(`(async()=>{${W}document.querySelector('input[name=predict]')?.click();await wait(100)})()`); await click('Khóa dự đoán'); await click('2. Quan sát'); await sleep(1200);
     out('ứng dụng không trắng trang (gốc có nội dung)', await ev(`document.getElementById('root').innerText.length > 200`));
     // 4 lượng chất
@@ -51,11 +51,11 @@ const PORT = 9800 + Math.floor(Math.random() * 100), sleep = (ms) => new Promise
     const after = await ev(`document.querySelector('.quantity-panel__results')?.textContent`);
     out('Lượng chất: kết quả đổi khi chỉnh ô số', before !== after && !!after);
     // 5 3D
-    step = '2d-3d'; out('Xem 3D (bình thường, máy GPU-less)', (await ev(`document.querySelectorAll('.xstage__modes button')[1]?.disabled`)) ? 'nút khóa (máy yếu), đúng thiết kế' : 'nút bật');
+    step = '2d-3d'; out('Xem 3D (bình thường, máy GPU-less)', (await ev(`document.querySelector('button[aria-label="Xem 3D"]')?.getAttribute('aria-disabled')==='true'`)) ? 'nút khóa (máy yếu), đúng thiết kế' : 'nút bật');
     await go('3d-ep-bat', base + '/?3d=1&open=DH10-005'); await ev(`(async()=>{${W}const r=document.querySelector('input[name=predict]');r?.click();await wait(100)})()`); await click('Khóa dự đoán'); await click('2. Quan sát'); await sleep(1200);
-    out('?3d=1: nút Xem 3D', (await ev(`document.querySelectorAll('.xstage__modes button')[1]?.disabled`)) ? 'khóa' : 'bật');
-    out('bấm Xem 3D', await click('Xem 3D')); await sleep(5000);
-    out('sau 5 s: có canvas 3D / báo lỗi', await ev(`JSON.stringify({canvas:!!document.querySelector('.xstage__view canvas'),alert:document.querySelector('[role=alert]')?.textContent||null,loading:document.querySelector('.xstage__loading')?.textContent||null})`));
+    out('?3d=1: nút Xem 3D', (await ev(`document.querySelector('button[aria-label="Xem 3D"]')?.getAttribute('aria-disabled')==='true'`)) ? 'khóa' : 'bật');
+    out('bấm Xem 3D', await ev(`(()=>{const b=document.querySelector('button[aria-label="Xem 3D"]');b?.click();return !!b})()`)); await sleep(5000);
+    out('sau 5 s: có canvas 3D / báo lỗi', await ev(`JSON.stringify({canvas:!!document.querySelector('.xobserve canvas'),alert:document.querySelector('[role=alert]')?.textContent||null,loading:document.querySelector('.xobserve [role=status][aria-label]')?.getAttribute('aria-label')||null})`));
     // 6 bàn thí nghiệm cũ
     await go('ban-3d', base + '/?open=HH11-NS-008'); await ev(`(async()=>{${W}document.querySelector('input[name=predict]')?.click();await wait(100)})()`); await click('Khóa dự đoán'); await click('2. Quan sát'); await sleep(800);
     out('có nút mở bàn 3D', await click('Mở bàn thí nghiệm 3D')); await sleep(4000);

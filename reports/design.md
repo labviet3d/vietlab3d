@@ -119,3 +119,10 @@ Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 
 ## UI v3 · P1 lô 2 (2026-12-18): Thư viện v3 + sửa theo research
 - Lộ trình: nút chính ưu tiên thẻ MỨC 1 chưa làm đầu tiên của lớp (hết thì thẻ chưa làm đầu tiên); LevelTag cạnh nút nếu mức ≥2; danh sách bên dưới giữ thứ tự chương–bài (test). Thanh bên: ĐO ở scrollY 900: top 57, cao 843 (= cao màn hình − 57): dính khi cuộn; ảnh toàn trang chỉ cắt ở đáy màn hình đầu. Hàng thẻ Lộ trình/Thư viện chừa 4rem bên phải ở điện thoại để nút Hỏi đáp nổi không che chữ.
 - Thư viện v3 (src/ui/v3/library.tsx): tìm kiếm, chip nhóm Acid/Base/…, chip 'Mức 1', lọc thêm (lớp, mức, loại, chương, bài), mỗi thẻ MỘT lần (nhóm chính + 'Cũng thuộc'), thẻ là nút bấm có LevelTag + StatusTag, 1 cột (điện thoại) / 2–3 cột (rộng), không còn nút chính lặp mỗi thẻ (một nút chính mỗi màn). Đo: 0 điều khiển <44 px; 0 chữ <4,5:1; không tràn ngang; 110/110 thẻ (flow-check).
+
+## UI v3 · P1 lô 3 (2026-12-18): Quan sát + Lượng chất + tối
+- Gộp integration/ui-v2 (d24181f) trước khi dựng; bỏ cờ 'đang dựng cảnh' (Suspense = spinner 28 px); sân khấu truyền size ĐO THẬT (ResizeObserver) cho cảnh.
+- Sân khấu v3 (v3/stage.tsx): ≥1024 px lưới [sân khấu | cột 22rem]; sân khấu bo 24 px; HUD kính nhẹ góc trên trái (lượng đang chọn, số do lõi); cụm nút pill ở đáy (Bắt đầu/Tạm dừng, Làm lại, 2D|3D; 3D khóa = aria-disabled + biểu tượng khóa + lý do); thanh thời gian + Trước/Trong/Sau một hàng dưới sân khấu; cột phải: Hiện tượng → Lượng chất. Điện thoại: sân khấu dính trên, thẻ cuộn dưới; Trước/Tiếp dính đáy (StepNav), 1 nút đặc.
+- Lượng chất v3: SliderRow (nhãn một dòng, ô số căn phải dấu phẩy + đơn vị, vạch min/max, chấm mặc định), thẻ chỉ số kết quả, 'Đặt lại' ở tiêu đề, hai câu chú thích gộp một dòng. File CSS cũ của sân khấu/lượng chất đã xóa.
+- Lỗi tối gốc rễ: luật `:root, .v3 {token sáng}` đặt lại token ngay trên phần tử .v3 nên đè token tối thừa kế từ :root; sửa thành `.v3[data-theme='light']`. Quét tương phản DOM tối 390/1280 cho cả 7 màn + Quan sát: 0 chữ <4,5:1.
+- Đo (1280): sân khấu cao 653 px (≥480); 390: 402 px (≈48% màn). Nút Hỏi đáp nâng khỏi thanh Trước/Tiếp (desktop) / lên góc trên (điện thoại).

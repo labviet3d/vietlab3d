@@ -10,3 +10,6 @@ Giao diện v3 (`src/ui/v3/**`) do dự án tự viết. Tài liệu tham khảo
 | `src/ui/v3/button.tsx`, `tag.tsx`, `metric.tsx`, `slider-row.tsx`, `sheet.tsx` | Không vay mượn từ Astra; theo tài liệu React Aria Components (Adobe, Apache-2.0) | Thành phần do ta thiết kế (nút chính/phụ/kính nhẹ, disabled có chữ, mức an toàn 1–4 có biểu tượng và viền riêng, thanh số liệu `role=meter`, hàng thanh trượt, ngăn kéo đáy) |
 
 Phụ thuộc mới: `tailwindcss` và `@tailwindcss/vite` 4.3.5 (MIT), chỉ nạp theme + utilities (không preflight). Phông: Be Vietnam Pro và Noto Sans như cũ (OFL); chưa thêm phông nào mới.
+
+## Bố cục Quan sát (P1 lô 3)
+Ý tưởng bố cục lấy từ khung phòng thí nghiệm của tài liệu tham khảo Astra: sân khấu lớn bên trái, cột thẻ bên phải, số liệu nổi góc sân khấu, cụm nút dạng viên ở đáy, di động dính sân khấu phía trên. Chỉ mượn ý tưởng bố trí; mã, chữ, màu, hình đều tự viết.

@@ -2,7 +2,7 @@
    nền sáng/tối hơn một bậc, không đổ bóng" tham khảo tài liệu Astra (xem NOTICE-design.md). Phạm vi: .v3 (P0 chưa đổi màn cũ). */
 @layer base {
 .v3, .v3 *, .v3 *::before, .v3 *::after { box-sizing: border-box; }
-:root, .v3 {
+:root, .v3[data-theme='light'] {
   color-scheme: light;
   /* bề mặt: s0 nền trang < s1 thẻ < s2 nâng (sáng: trắng; tối: sáng hơn một bậc); sel = đang chọn */
   --v3-s0: #EDF0F4; --v3-s1: #F6F8FA; --v3-s2: #FFFFFF; --v3-sel: #DFE7F6;
