@@ -9,13 +9,14 @@ const dyn = (o: Record<string, string>) => o as unknown as React.CSSProperties
 export function Flame({ x = 0, y = 0, size = 1, color = 'var(--sc-hot)' }: { x?: number; y?: number; size?: number; color?: string }) {
   const k = 26 * size
   return (
-    <g transform={`translate(${x} ${y})`} className="a-flick">
-      <path d={`M${-k * 0.55} 0 Q${-k * 0.75} ${-k * 1.2} 0 ${-k * 2.6} Q${k * 0.75} ${-k * 1.2} ${k * 0.55} 0 Z`} fill={color} stroke="var(--sc-ink)" strokeWidth={2.5} strokeLinejoin="round" />
-      <path d={`M${-k * 0.22} 0 Q${-k * 0.3} ${-k * 0.6} 0 ${-k * 1.15} Q${k * 0.3} ${-k * 0.6} ${k * 0.22} 0 Z`} fill="#fff6d6" fillOpacity={0.95} />
-    </g>
+    <g transform={`translate(${x} ${y})`}><g className="a-flick">
+      <ellipse cx={0} cy={-k * 1.1} rx={k * 1.3} ry={k * 1.7} fill={color} fillOpacity={0.14} stroke="none" />
+      <path d={`M${-k * 0.55} 0 Q${-k * 0.8} ${-k * 1.2} 0 ${-k * 2.6} Q${k * 0.8} ${-k * 1.2} ${k * 0.55} 0 Z`} fill={color} stroke="var(--sc-ink)" strokeOpacity={0.55} strokeWidth={1.8} strokeLinejoin="round" />
+      <path d={`M${-k * 0.36} 0 Q${-k * 0.5} ${-k * 0.9} 0 ${-k * 1.8} Q${k * 0.5} ${-k * 0.9} ${k * 0.36} 0 Z`} fill="#ffc94a" fillOpacity={0.95} />
+      <path d={`M${-k * 0.17} 0 Q${-k * 0.24} ${-k * 0.5} 0 ${-k * 0.95} Q${k * 0.24} ${-k * 0.5} ${k * 0.17} 0 Z`} fill="#fff6d6" />
+    </g></g>
   )
 }
-
 export function Heat({ g, amount }: { g: Geo; amount: number }) {
   const xs = [-0.6, -0.2, 0.2, 0.6].map((f) => f * g.hw)
   return <g fill="none" className="sc-stroke" style={{ stroke: 'var(--sc-hot)' }} strokeWidth={3} opacity={clamp(amount, 0.25, 1)}>{xs.map((x, i) => <path key={i} className="a-drift" d={`M${x} ${g.it - 8} q8 -9 0 -18 t0 -18`} style={dyn({ '--rise': '-26px', '--dx': '0px', '--dur': '2.2s', '--delay': `${-i * 0.5}s` })} />)}</g>
@@ -24,7 +25,7 @@ export function Heat({ g, amount }: { g: Geo; amount: number }) {
 export function Puffs({ g, amount, color, kind }: { g: Geo; amount: number; color: string; kind: 'steam' | 'smoke' }) { // khói/hơi: các nét lượn lên (không phải quả cầu)
   const n = Math.max(3, Math.round(amount * 6))
   const c = kind === 'smoke' && color !== 'var(--sc-glass)' && !/^#f/i.test(color) ? color : 'var(--sc-ink)'
-  return <g fill="none" strokeLinecap="round" stroke={c} strokeWidth={kind === 'smoke' ? 7 : 4} strokeOpacity={0.55}>{Array.from({ length: n }, (_, i) => <path key={i} className="a-drift" d="M0 0 q12 -14 0 -28 t0 -28" transform={`translate(${(i / Math.max(1, n - 1) - 0.5) * g.hw * 1.3} ${g.it - 4})`} style={dyn({ '--rise': `${-40 - rnd(i + 8) * 25}px`, '--dx': `${(rnd(i + 5) - 0.5) * 16}px`, '--dur': `${3 + rnd(i + 2) * 1.5}s`, '--delay': `${-i * 0.6}s` })} />)}</g>
+  return <g fill="none" strokeLinecap="round" stroke={c} strokeWidth={kind === 'smoke' ? 6 : 3.5} strokeOpacity={0.5}>{Array.from({ length: n }, (_, i) => <g key={i} transform={`translate(${(i / Math.max(1, n - 1) - 0.5) * g.hw * 1.3} ${g.it + 56})`}><g className="a-drift" style={dyn({ '--rise': `${-100 - rnd(i + 8) * 30}px`, '--dx': `${(rnd(i + 5) - 0.5) * 18}px`, '--dur': `${3 + rnd(i + 2) * 1.8}s`, '--delay': `${-i * 0.6}s` })}><path d="M0 0 q14 -16 0 -30 t0 -30" strokeWidth={kind === 'smoke' ? 16 : 9} strokeOpacity={0.14} /><path d="M0 0 q14 -16 0 -30 t0 -30" /></g></g>)}</g>
 }
 
 export function Haze({ g, amount }: { g: Geo; amount: number }) { // khí thoát ra: các mũi tên đi lên
