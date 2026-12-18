@@ -164,3 +164,8 @@ Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 
 ## Nền bàn liền + HUD (2026-12-19)
 - Nền sân khấu ≥1200: độ cao đường chân bàn ĐO từ chính SVG (rect fill var(--sc-bench)) → biến --bench-y (đo lại mỗi 250 ms tới 4 s và khi đổi cỡ); dải bàn tô token --sc-bench chạy hết bề rộng hộp ở đúng độ cao đó. Đo 6 thẻ (ống đơn, 2 ống, tủ hút, lò POL, điện phân, ống đôi) ở 1280x720: lệch 0 px (vạch bàn của nền = của SVG; trước đó ước 78% lệch 13 px ở tủ hút).
 - HUD ≥1200: một hàng chip dưới đường chân bàn (vùng sàn trống), nhãn rút gọn (bỏ ngoặc, ít từ nhất mà vẫn khác nhau; nhãn đầy đủ ở title/thẻ Lượng chất), không chạm vành ống/dụng cụ (đo: HUD nằm dưới đường chân bàn, trên dải nhãn). 640–1199 px: thẻ góc trên trái như cũ; <640: chip dưới hình.
+
+## P2 · 5 tab còn lại chuyển sang v3 (2026-12-19)
+- Luyện tập, Bài tính (QuestionView 11 dạng câu hỏi), Tiến độ, Giáo viên, Dụng cụ: bỏ `.shell.legacy-pane`, dùng lớp Tailwind + Button v3 (src/ui/v3/classes.ts chia sẻ CARD/OPT/FIELD/PAGE); tùy chọn là ô bấm ≥44 px, kết quả Đúng/Chưa đúng kèm biểu tượng, một nút chính mỗi vùng; xóa apparatus-tab.css. tailwind.css thêm @source cho 4 tệp này. Chỉ còn Steps (khung 5 bước) dùng .exp CSS cũ trong legacy-pane (đã vá tối).
+- Đo: quét tương phản DOM 390/768/1280 sáng+tối trên 5 tab: 0 lỗi; không tràn ngang. Test cập nhật (apparatus: data-card). 
+- Mép phải cảnh: mask-image 28 px làm mờ vết nối svg/nền phẳng (≥1200).

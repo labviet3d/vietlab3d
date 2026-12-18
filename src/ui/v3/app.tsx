@@ -71,8 +71,8 @@ export function AppV3() {
             onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}</div>
     : tab === 'lotrinh' ? <PathTab onOpen={openItem} onLibrary={() => go('thuvien')} />
     : tab === 'thuvien' ? <LibraryV3 onOpen={openItem} onOpenBench={() => setOpen({ kind: 'bench' })} />
-    : tab === 'dungcu' ? <Suspense fallback={<p role="status">Đang tải…</p>}><div className="shell legacy-pane"><ApparatusTab /></div></Suspense>
-    : <div className="shell legacy-pane">{tab === 'luyentap' ? <PracticeTab /> : tab === 'baitinh' ? <CalcTab /> : tab === 'tiendo' ? <ProgressTab /> : <TeacherTab onPresent={() => setPresent(true)} />}</div>
+    : tab === 'dungcu' ? <Suspense fallback={<p role="status">Đang tải…</p>}><ApparatusTab /></Suspense>
+    : tab === 'luyentap' ? <PracticeTab /> : tab === 'baitinh' ? <CalcTab /> : tab === 'tiendo' ? <ProgressTab /> : <TeacherTab onPresent={() => setPresent(true)} />
 
   return <div className="v3 min-h-dvh bg-s0 text-ink">
     <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-line bg-s1 px-4 py-2">

@@ -6,7 +6,7 @@ import { ApparatusTab } from './apparatus-tab'
 describe('ApparatusTab', () => {
   it('hiện đủ dụng cụ trong dữ liệu, mỗi cái đúng một thẻ', () => {
     const html = renderToStaticMarkup(<ApparatusTab />)
-    expect((html.match(/class="apparatus-card"/g) ?? []).length).toBe((apparatus as unknown[]).length)
+    expect((html.match(/data-card="apparatus"/g) ?? []).length).toBe((apparatus as unknown[]).length)
     expect(html).toContain('Ống nghiệm')
   })
 })
