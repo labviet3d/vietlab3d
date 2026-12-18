@@ -1,7 +1,7 @@
 // Bộ máy 3D: Canvas + camera khớp khung + nền theo token + các bình + giàn (tủ hút…). Mọi hình ảnh đọc từ kịch bản cảnh + state từ lõi.
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Component, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { Component, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { PerspectiveCamera } from 'three'
 import type { Scene } from '../../contract'
@@ -46,9 +46,24 @@ function Redraw({ deps }: { deps: unknown[] }) { // reducedMotion: vòng lặp t
   return null
 }
 
+/** Chỉ vẽ khi thấy được: tab ẩn hoặc canvas ngoài khung → dừng vòng lặp (tiết kiệm pin/GPU). */
+function useVisible() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(true), [tabOn, setTabOn] = useState(typeof document === 'undefined' || !document.hidden)
+  useEffect(() => {
+    const on = () => setTabOn(!document.hidden)
+    document.addEventListener('visibilitychange', on)
+    const el = ref.current, io = el && typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(([e]) => setInView(e.isIntersecting)) : null
+    if (el && io) io.observe(el)
+    return () => { document.removeEventListener('visibilitychange', on); io?.disconnect() }
+  }, [])
+  return { ref, visible: inView && tabOn }
+}
+
 export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const { progress, state, size, reducedMotion, onReady, onError } = props
   const bg = useSceneBg()
+  const { ref: boxRef, visible } = useVisible()
   const n = vesselCount(scene)
   const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
   const kinds = Array.from({ length: n }, (_, i) => (vesselKind(scene, i) === 'beaker' ? 'beaker' : 'tube') as 'tube' | 'beaker')
@@ -59,7 +74,8 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
   return (
     <Boundary onError={onError}>
-      <Canvas style={{ width: '100%', height: size.height || 340 }} dpr={[1, 1.5]} camera={{ position: [0, 2.75, 6.5], fov: FOV }} frameloop={reducedMotion ? 'demand' : 'always'}
+      <div ref={boxRef}>
+      <Canvas style={{ width: '100%', height: size.height || 340 }} dpr={[1, 1.5]} camera={{ position: [0, 2.75, 6.5], fov: FOV }} frameloop={!visible ? 'never' : reducedMotion ? 'demand' : 'always'}
         onCreated={({ gl }) => { gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onError?.(new Error('webglcontextlost')) }) }}>
         <color attach="background" args={[bg]} />
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
@@ -72,6 +88,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
       </Canvas>
+      </div>
     </Boundary>
   )
 }

@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
-import { BackSide, Color, MeshStandardMaterial, Object3D } from 'three'
+import { BackSide, Color, MeshStandardMaterial, Object3D, ShaderMaterial } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../contract'
 import { Thermometer } from './effects/thermometer'
@@ -17,6 +17,12 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
   const hasLamp = useMemo(() => scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object))), [scene])
   const liquidCap = useRef<Mesh>(null), precipCap = useRef<Mesh>(null)
   const liquid = useRef<Mesh>(null)
+  const inkGlass = useMemo(() => new ShaderMaterial({ // kính "viền mực": gần như trong suốt ở giữa, đậm dần ở mép theo góc nhìn (không transmission, nhẹ cho máy yếu)
+    transparent: true, depthWrite: false,
+    uniforms: { ink: { value: new Color('#24323d') } },
+    vertexShader: 'varying vec3 n; varying vec3 v; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 ink; varying vec3 n; varying vec3 v; void main(){ float f = pow(1.0 - abs(dot(normalize(n), normalize(v))), 2.2); gl_FragColor = vec4(mix(vec3(0.85,0.93,0.97), ink, f), 0.1 + 0.85 * f); }',
+  }), [])
   const liquidMaterial = useMemo(() => new MeshStandardMaterial({ transparent: true, opacity: 0.55, depthWrite: false }), [])
   const precipMaterial = useMemo(() => new MeshStandardMaterial({ roughness: 0.95 }), [])
   const solid = useRef<Mesh>(null), solidMat = useRef<MeshStandardMaterial>(null)
@@ -171,7 +177,7 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
         )}
       <mesh renderOrder={3}>
         <latheGeometry args={[profile, 32]} />
-        <meshPhysicalMaterial color="#93b4c4" roughness={0.13} clearcoat={0.65} transparent opacity={0.3} depthWrite={false} />
+        <primitive object={inkGlass} attach="material" />
       </mesh>
       {/* shortcut: dung dịch là hình trụ (đáy ống không tròn), nâng cấp khi cần đúng đáy */}
       <mesh ref={liquid} renderOrder={2} material={liquidMaterial}>
