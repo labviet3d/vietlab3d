@@ -26,7 +26,7 @@ function Card({ item, status, onOpen }: { item: LibraryItem; status: ReturnType<
       <span className="flex flex-wrap items-center gap-2"><LevelTag level={item.level} /><StatusTag status={status ?? 'moi'} /></span>
       <span className={`inline-flex flex-wrap items-center gap-2 text-[0.875rem] font-semibold ${GROUP_TEXT[main]}`}><Icon name={GROUPS[main].icon} size={18} />{GROUPS[main].label}
         {also.length > 0 && <span className="font-normal text-ink-2">· Cũng thuộc: {also.join(', ')}</span>}
-        {item.groupReviewed === false && <span className="font-normal text-ink-2">· nhóm chờ giáo viên duyệt</span>}</span>
+        {item.groupReviewed === false && <span className="font-normal text-ink-2" title="Nhóm chờ giáo viên duyệt" aria-label="nhóm chờ giáo viên duyệt">†</span>}</span>
     </button>
   </li>
 }
@@ -50,16 +50,14 @@ export function LibraryV3({ onOpen, onOpenBench }: { onOpen: (item: LibraryItem)
       <Button icon="baso" onPress={onOpenBench}>Bàn thí nghiệm</Button>
     </header>
     <section aria-label="Lọc thí nghiệm" className="grid gap-3">
-      <label className="grid gap-1 font-semibold">Tìm thí nghiệm
-        <input type="search" value={f.q} onChange={(e) => set({ q: e.currentTarget.value })} placeholder="Tên, mã hoặc phương trình" className={FIELD} />
-      </label>
+      <div className="flex flex-wrap items-center gap-2">
+        <input type="search" aria-label="Tìm thí nghiệm" value={f.q} onChange={(e) => set({ q: e.currentTarget.value })} placeholder="Tìm: tên, mã hoặc phương trình" className={`${FIELD} min-w-0 flex-1 basis-60`} />
+        <Chip isSelected={f.level === 1} onChange={() => set({ level: f.level === 1 ? undefined : 1 })}>Mức 1 · An toàn minh họa</Chip>
+        {hasFilters && <Button variant="ghost" onPress={reset}>Xóa bộ lọc</Button>}
+      </div>
       <div role="group" aria-label="Lọc theo nhóm chất" className="flex flex-wrap gap-2">
         <Chip isSelected={group === null} onChange={() => setGroup(null)}>Tất cả nhóm</Chip>
         {GROUP_ORDER.map((id) => <Chip key={id} isSelected={group === id} icon={GROUPS[id].icon} onChange={() => setGroup(group === id ? null : id)}>{GROUPS[id].label}</Chip>)}
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <Chip isSelected={f.level === 1} onChange={() => set({ level: f.level === 1 ? undefined : 1 })}>Mức 1 · An toàn minh họa</Chip>
-        {hasFilters && <Button variant="ghost" onPress={reset}>Xóa bộ lọc</Button>}
       </div>
       <details className="rounded-2xl border border-line bg-s1 p-3">
         <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{f.grade || f.level || f.kind || f.chapter ? 'Bộ lọc thêm đang áp dụng' : 'Lọc thêm: lớp, mức an toàn, loại, chương, bài'}</summary>
@@ -82,6 +80,7 @@ export function LibraryV3({ onOpen, onOpenBench }: { onOpen: (item: LibraryItem)
       </details>
     </section>
     <p role="status" aria-live="polite" className="text-ink-2">{shown.length} / {items.length} thí nghiệm</p>
+    <p className="text-[0.8125rem] text-ink-2">† Nhóm chất (Acid, Base, …) là đề xuất của nhóm tác giả, đang chờ giáo viên duyệt. Mức an toàn cũng chờ duyệt.</p>
     {shown.length === 0
       ? <div role="status" className="grid gap-2 rounded-2xl border border-line bg-s1 p-4"><h3 className="font-bold">Không có thí nghiệm khớp bộ lọc</h3><p className="text-ink-2">Thử đổi từ khóa hoặc bỏ bớt bộ lọc.</p><div><Button onPress={reset}>Xóa bộ lọc</Button></div></div>
       : (group ? [{ id: group, list: shown }] : byGroup).map(({ id, list }) => <section key={id} aria-labelledby={`g-${id}`} className="grid gap-2">

@@ -44,3 +44,8 @@
 .xstage__hint { margin: 0; color: var(--text-2); }
 
 .exp:has(.xobserve) { max-width: none; }
+
+.exp > h2 { margin: 0; font-size: 1.375rem; line-height: 1.2; }
+.exp > .exp__meta { margin: 4px 0 8px; } .exp__meta .exp__progress { margin: 0; }
+.exp .stepper { margin: 0 0 var(--s2); }
+@media (min-width: 900px) { .exp__dots { display: none; } }

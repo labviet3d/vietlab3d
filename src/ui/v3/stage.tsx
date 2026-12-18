@@ -69,8 +69,8 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
     <section className="xobserve v3-native grid min-w-0 gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_22rem] min-[1024px]:gap-x-5 min-[1024px]:[grid-template-rows:auto_auto_auto_1fr]" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
       <div className="min-w-0 min-[1024px]:col-start-1"><SafetyBlock level={item.level} /></div>
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1">
-        <div className="grid grid-rows-[1fr_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:min-h-[max(480px,60vh)]">
-          <div ref={box} className="relative grid min-h-0 place-items-center p-2 [&_svg]:max-h-[32dvh] min-[1024px]:[&_svg]:max-h-[max(440px,60vh)]" style={{ minHeight: 200 }}>
+        <div className="grid h-[clamp(300px,45dvh,420px)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(360px,calc(100dvh-380px),560px)]">
+          <div ref={box} className="relative grid min-h-0 place-items-center overflow-hidden p-2 [&_.sc2box]:flex [&_.sc2box]:h-full [&_.sc2box]:w-full [&_.sc2box]:flex-col [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
             </Suspense>

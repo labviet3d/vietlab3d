@@ -51,9 +51,8 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
     <section className="exp" aria-label={`Thí nghiệm: ${item.name}`}>
       <h2>{item.name}</h2>
       <Worksheet item={item} />
-      <p className="muted">Lớp {item.grade} · {item.lesson}</p>
+      <p className="muted exp__meta">Lớp {item.grade} · {item.lesson} · <span className="exp__progress no-print" aria-live="polite">Bước {step + 1}/{STEPS.length}: <strong>{STEPS[step]}</strong></span></p>
       {step !== 1 && <SafetyBlock level={item.level} />}
-      <p className="exp__progress no-print" aria-live="polite">Bước {step + 1}/{STEPS.length}: <strong>{STEPS[step]}</strong></p>
       <div className="exp__dots no-print" aria-hidden="true">{STEPS.map((n, i) => <span key={n} data-done={i < step} data-now={i === step} />)}</div>
       <ol className="stepper no-print">
         {STEPS.map((name, i) => (

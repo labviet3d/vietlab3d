@@ -126,3 +126,9 @@ Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 
 - Lượng chất v3: SliderRow (nhãn một dòng, ô số căn phải dấu phẩy + đơn vị, vạch min/max, chấm mặc định), thẻ chỉ số kết quả, 'Đặt lại' ở tiêu đề, hai câu chú thích gộp một dòng. File CSS cũ của sân khấu/lượng chất đã xóa.
 - Lỗi tối gốc rễ: luật `:root, .v3 {token sáng}` đặt lại token ngay trên phần tử .v3 nên đè token tối thừa kế từ :root; sửa thành `.v3[data-theme='light']`. Quét tương phản DOM tối 390/1280 cho cả 7 màn + Quan sát: 0 chữ <4,5:1.
 - Đo (1280): sân khấu cao 653 px (≥480); 390: 402 px (≈48% màn). Nút Hỏi đáp nâng khỏi thanh Trước/Tiếp (desktop) / lên góc trên (điện thoại).
+
+## UI v3 · P1 lô 4 (2026-12-18): sửa theo ảnh + Thư viện
+- Hỏi đáp (màn ≥900 px): nút ở góc dưới TRÁI trong thanh bên, hộp mở lên trên; đo 0 ô/nút bị đè ở 1280 (trước: đè hàng 'Khối lượng kẽm'). Điện thoại: góc trên phải, không đè nội dung.
+- Sân khấu: cao clamp(360px, 100dvh−380px, 560px) ở ≥1024; sc2box co theo khung. Đo 1280×900: sân khấu 396→916, nhãn dưới 850–866, nút pill 898–901 (trong khung). 1280×720: sân khấu 396→756, nhãn 763 (lệch 7 px, bị cắt), pill 741: ở 720 px phải cuộn ~40 px một lần mới thấy hết; chưa đạt 'không cuộn'. Tiêu đề + dải an toàn + stepper đã nén (tiêu đề 22 px, 'Lớp · bài · Bước n/5' một dòng, bỏ thanh chấm ở ≥900).
+- Thanh Trước/Tiếp nằm cuối luồng (không phủ ô cuối trang); ảnh chụp toàn trang hiển thị nó giữa trang do cách chụp (sticky tại đáy khung nhìn).
+- Thư viện: hàng lọc một hàng (ô tìm + chip Mức 1), 'Lọc thêm' gộp lớp/mức/loại/chương/bài; một dòng chú thích chung '† nhóm chờ giáo viên duyệt', dấu † nhỏ trên thẻ thay cho dòng lặp.

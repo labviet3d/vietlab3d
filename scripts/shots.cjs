@@ -19,8 +19,8 @@ const PORT = 9300 + Math.floor(Math.random() * 500), sleep = (ms) => new Promise
     sock.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } };
     const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); sock.send(JSON.stringify({ id: i, method, params })); });
     const ev = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text)); return r.result?.result?.value; };
-    for (const theme of ['light', 'dark']) for (const w of [390, 768, 1280]) {
-      await send('Emulation.setDeviceMetricsOverride', { width: w, height: w < 600 ? 844 : 900, deviceScaleFactor: 1, mobile: w < 600 });
+    for (const theme of ['light', 'dark']) for (const w of (process.env.WIDTHS ? process.env.WIDTHS.split(',').map(Number) : [390, 768, 1280])) {
+      await send('Emulation.setDeviceMetricsOverride', { width: w, height: Number(process.env.VH) || (w < 600 ? 844 : 900), deviceScaleFactor: 1, mobile: w < 600 });
       await send('Page.navigate', { url }); await sleep(1500);
       await ev(`localStorage.setItem('cq-theme','${theme}'); document.documentElement.dataset.theme='${theme}'; true`);
       if (script) { await ev(script); await sleep(1200); }

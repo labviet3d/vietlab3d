@@ -64,7 +64,7 @@ export function AppV3() {
   }
 
   const content = open
-    ? <div className="grid gap-3">
+    ? <div className="grid gap-1">
         <div><Button variant="ghost" onPress={() => setOpen(null)}>← {from === 'lotrinh' ? 'Về lộ trình' : 'Về thư viện'}</Button></div>
         <div className="shell legacy-pane">{open.kind === 'bench'
           ? <BenchGate><BenchGuard><Suspense fallback={<p role="status">Đang tải 3D…</p>}><Bench initial={open.initial} /></Suspense></BenchGuard></BenchGate>
