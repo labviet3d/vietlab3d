@@ -14,6 +14,7 @@
   --v3-lv1: #2D6C3C; --v3-lv2: #9A5A06; --v3-lv3: #6C47B0; --v3-lv4: #B3302A;
   --v3-radius: 14px; --v3-radius-sm: 10px;
 }
+.v3 button, .v3 input, .v3 select, .v3 textarea { font: inherit; letter-spacing: inherit; }
 .v3 { background: var(--v3-s0); color: var(--v3-ink); font-family: 'Be Vietnam Pro', 'Noto Sans', system-ui, sans-serif; }
 :root[data-theme='dark'], .v3[data-theme='dark'] {
   color-scheme: dark;
@@ -31,6 +32,10 @@
   --color-gas: var(--v3-gas); --color-organic: var(--v3-organic); --color-danger: var(--v3-danger);
   --color-lv1: var(--v3-lv1); --color-lv2: var(--v3-lv2); --color-lv3: var(--v3-lv3); --color-lv4: var(--v3-lv4);
 }
+/* đặt lại kiểu mặc định của trình duyệt chỉ cho màn v3 (không preflight; màn cũ trong .legacy-pane giữ nguyên) */
+.v3-native :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.v3-native :is(h1, h2, h3, h4, h5, h6, p, figure, dl, dd) { margin: 0; }
+.v3-native :is(h3, h4) { font-size: inherit; }
 }
 @layer components {
 /* phản hồi chạm: thu nhẹ khi nhấn + vệt sáng từ điểm chạm (tự viết; tắt khi prefers-reduced-motion) */

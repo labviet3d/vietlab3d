@@ -25,6 +25,8 @@ const PORT = 9900 + Math.floor(Math.random() * 90), sleep = (ms) => new Promise(
     console.log('đã cache:', cached.split(' ').filter((x) => /\.js$/.test(x)).join(', '));
     await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
     step = 'offline-reload'; await send('Page.navigate', { url: base + '/' }); await sleep(3000);
+    console.log('offline: Lộ trình hiện:', await ev(`document.querySelector('h2')?.textContent + ' / ' + (document.body.innerText.match(/\\d+ trên \\d+/)?.[0] ?? 'thiếu số')`));
+    await ev(`(async()=>{${W}[...document.querySelectorAll('[role=tab]')].find(t=>t.textContent.includes('Thư viện'))?.click();await wait(800)})()`);
     console.log('offline: tải lại trang:', await ev(`document.querySelectorAll('.cards li').length + ' thẻ'`));
     step = 'offline-flow'; await ev(`(async()=>{${W}document.querySelector('.cards li button, .cards li a').click();await wait(800);document.querySelector('input[name=predict]')?.click();await wait(100);[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Khóa dự đoán'))?.click();await wait(300);[...document.querySelectorAll('button')].find(b=>b.textContent.includes('2. Quan sát'))?.click();await wait(2500)})()`);
     console.log('offline: Quan sát có cảnh 2D:', await ev(`!!document.querySelector('.xstage__view svg')`), '| Lượng chất:', await ev(`!!document.querySelector('.quantity-panel')`), '| loading kẹt:', await ev(`document.querySelector('.xstage__loading')?.textContent||'không'`));

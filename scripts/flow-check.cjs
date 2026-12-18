@@ -28,6 +28,9 @@ const PORT = 9800 + Math.floor(Math.random() * 100), sleep = (ms) => new Promise
     await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     // 1 thư viện
     await go('thu-vien', base + '/');
+    out('Lộ trình là màn vào', await ev(`document.querySelector('h2')?.textContent`));
+    out('Lộ trình: có nút chính + số n trên N', await ev(`JSON.stringify({primary:[...document.querySelectorAll('main button')].some(b=>/Bắt đầu|Tiếp tục/.test(b.textContent)),count:document.body.innerText.match(/\\d+ trên \\d+/)?.[0]})`));
+    await click('Thư viện', '[role=tab]'); await sleep(800);
     out('thẻ trong Thư viện', await ev(`document.querySelectorAll('.cards li').length`));
     out('đếm "x / y thí nghiệm"', await ev(`document.querySelector('.library-count')?.textContent`));
     // 2 mở thẻ
@@ -60,7 +63,7 @@ const PORT = 9800 + Math.floor(Math.random() * 100), sleep = (ms) => new Promise
     // 7 tab khác
     for (const t of ['Dụng cụ', 'Luyện tập', 'Bài tính', 'Tiến độ', 'Giáo viên']) { step = 'tab-' + t; await go(step, base + '/'); out('tab ' + t, (await click(t, '[role=tab]')) ? await ev(`document.querySelector('main h2, main h3')?.textContent`) : 'không bấm được'); }
     // 8 theme tối + tải lại
-    step = 'theme'; await go(step, base + '/?open=DH10-005'); await ev(`document.querySelector('.kit-switch, [role=switch], input[type=checkbox]')?.click()`); await sleep(500);
+    step = 'theme'; await go(step, base + '/?open=DH10-005'); await ev(`[...document.querySelectorAll('button')].find(b=>/giao diện tối/.test(b.getAttribute('aria-label')||''))?.click()`); await sleep(500);
     const th1 = await ev(`document.documentElement.dataset.theme + '|' + localStorage.getItem('cq-theme')`); await send('Page.reload'); await sleep(2000);
     out('theme sau khi chuyển / tải lại', th1 + ' -> ' + await ev(`document.documentElement.dataset.theme`));
     sock.close();
