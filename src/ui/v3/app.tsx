@@ -5,7 +5,6 @@ import type { IconName } from '../icons'
 import { Icon } from '../icons'
 import { ChatPanel } from '../chat'
 import { getLibraryItems } from '../library-data'
-import { LibraryTab } from '../library-tab'
 import { ProgressTab } from '../progress-tab'
 import { CalcTab, PracticeTab } from '../quiz'
 import { Steps } from '../steps'
@@ -13,6 +12,7 @@ import { TeacherTab } from '../teacher-tab'
 import { Bench, BenchGate, BenchGuard, BENCH_ITEMS } from '../shell'
 import type { Open } from '../shell'
 import { Button, Sheet } from './index'
+import { LibraryV3 } from './library'
 import { PathTab } from './path-tab'
 import { ripple } from './press'
 import { ThemeToggle } from './theme-toggle'
@@ -72,7 +72,7 @@ export function AppV3() {
               onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}</div>
       </div>
     : tab === 'lotrinh' ? <PathTab onOpen={openItem} onLibrary={() => go('thuvien')} />
-    : tab === 'thuvien' ? <div className="shell legacy-pane"><LibraryTab onOpen={openItem} onOpenBench={() => setOpen({ kind: 'bench' })} /></div>
+    : tab === 'thuvien' ? <LibraryV3 onOpen={openItem} onOpenBench={() => setOpen({ kind: 'bench' })} />
     : tab === 'dungcu' ? <Suspense fallback={<p role="status">Đang tải…</p>}><div className="shell legacy-pane"><ApparatusTab /></div></Suspense>
     : <div className="shell legacy-pane">{tab === 'luyentap' ? <PracticeTab /> : tab === 'baitinh' ? <CalcTab /> : tab === 'tiendo' ? <ProgressTab /> : <TeacherTab onPresent={() => setPresent(true)} />}</div>
 

@@ -31,10 +31,10 @@ const PORT = 9800 + Math.floor(Math.random() * 100), sleep = (ms) => new Promise
     out('Lộ trình là màn vào', await ev(`document.querySelector('h2')?.textContent`));
     out('Lộ trình: có nút chính + số n trên N', await ev(`JSON.stringify({primary:[...document.querySelectorAll('main button')].some(b=>/Bắt đầu|Tiếp tục/.test(b.textContent)),count:document.body.innerText.match(/\\d+ trên \\d+/)?.[0]})`));
     await click('Thư viện', '[role=tab]'); await sleep(800);
-    out('thẻ trong Thư viện', await ev(`document.querySelectorAll('.cards li').length`));
-    out('đếm "x / y thí nghiệm"', await ev(`document.querySelector('.library-count')?.textContent`));
+    out('thẻ trong Thư viện', await ev(`document.querySelectorAll('main section ul > li > button').length`));
+    out('đếm "x / y thí nghiệm"', await ev(`[...document.querySelectorAll('main p')].map(p=>p.textContent).find(t=>/ thí nghiệm$/.test(t))`));
     // 2 mở thẻ
-    step = 'mo-the'; out('bấm thẻ đầu', await ev(`(async()=>{${W}const b=document.querySelector('.cards li button, .cards li a');if(!b)return 'không có nút';b.click();await wait(1000);return document.querySelector('h2')?.textContent})()`));
+    step = 'mo-the'; out('bấm thẻ đầu', await ev(`(async()=>{${W}const b=document.querySelector('main section ul > li > button');if(!b)return 'không có nút';b.click();await wait(1000);return document.querySelector('h2')?.textContent})()`));
     // 3 dự đoán -> khóa -> quan sát
     step = 'du-doan'; out('chọn đáp án', await ev(`(async()=>{${W}const r=document.querySelector('input[name=predict]');if(!r)return 'không có radio';r.click();await wait(200);return true})()`));
     out('khóa dự đoán', await click('Khóa dự đoán'));
