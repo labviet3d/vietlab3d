@@ -34,7 +34,6 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
   const [mode, setMode] = useState<'2d' | '3d'>('2d')
   const [progress, setProgress] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const [loading, setLoading] = useState(true)
   const [error3d, setError3d] = useState(false)
   const [notes, setNotes] = useState<Notes>(null)
   const [width, setWidth] = useState(0)
@@ -42,7 +41,7 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
   const box = useRef<HTMLDivElement>(null)
   const notesFn = useRef<((id: string, p: number) => Notes) | null>(null)
 
-  useEffect(() => { setMode('2d'); setProgress(0); setPlaying(false); setLoading(true); setError3d(false) }, [item.code])
+  useEffect(() => { setMode('2d'); setProgress(0); setPlaying(false); setError3d(false) }, [item.code])
   const amountKey = state ? JSON.stringify('initial' in state ? state.initial ?? null : null) + state.solutionColor : ''
   useEffect(() => { setProgress(0); setPlaying(false) }, [amountKey]) // đổi lượng chất → về pha đầu, dừng, hiện trạng thái ban đầu mới
   useEffect(() => { let on = true; loadNotes().then((m) => { notesFn.current = m.notesAt; if (on) setNotes(m.notesAt(item.code, progress)) }); return () => { on = false } }, [item.code]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -68,8 +67,8 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
     return () => cancelAnimationFrame(raf)
   }, [playing])
 
-  const onReady = useCallback(() => setLoading(false), [])
-  const onError = useCallback(() => { setError3d(true); setMode('2d'); setLoading(true) }, [])
+  const onReady = useCallback(() => undefined, [])
+  const onError = useCallback(() => { setError3d(true); setMode('2d') }, [])
   const size = { width: width || 700, height: Math.round((width || 700) * RATIO) }
   const Scene = mode === '3d' ? Scene3D : Scene2D
   const tip3d = !entry.has3D ? 'Thí nghiệm này chưa có cảnh 3D.' : !can3d ? '3D đang tắt để máy chạy nhẹ.' : ''
@@ -78,18 +77,17 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
     <section className="xstage" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
       <SafetyBlock level={item.level} />
       <div className="xstage__modes" role="group" aria-label="Kiểu xem cảnh">
-        <button type="button" aria-pressed={mode === '2d'} onClick={() => { setMode('2d'); setLoading(true) }}>Xem 2D</button>
+        <button type="button" aria-pressed={mode === '2d'} onClick={() => { setMode('2d') }}>Xem 2D</button>
         <button type="button" aria-pressed={mode === '3d'} disabled={!entry.has3D || !can3d} aria-describedby={tip3d ? 'xstage-no3d' : undefined}
-          onClick={() => { setError3d(false); setMode('3d'); setLoading(true) }}>Xem 3D</button>
+          onClick={() => { setError3d(false); setMode('3d') }}>Xem 3D</button>
       </div>
       {tip3d && <p id="xstage-no3d" className="xstage__tip">{tip3d}{' '}
         {entry.has3D && !can3d && <details className="xstage__why3d"><summary>Vì sao?</summary>Giáo viên: thêm <code>?3d=1</code> vào địa chỉ trang để thử 3D trên máy này.</details>}</p>}
       {error3d && <p role="alert" className="xstage__tip">Không dựng được 3D trên máy này; đã chuyển về 2D.</p>}
       <div className="xstage__view" ref={box} style={{ minHeight: size.height }}>
-        <Suspense fallback={<p role="status" className="xstage__loading">Đang tải cảnh…</p>}>
+        <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="xstage__loading" />}>
           <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
         </Suspense>
-        {loading && <p role="status" className="xstage__loading">{mode === '3d' ? 'Đang tải 3D…' : 'Đang dựng cảnh…'}</p>}
       </div>
       <div className="xstage__timeline">
         {progress === 0 && !playing && <p className="xstage__hint">Bấm “Bắt đầu” để xem phản ứng.</p>}

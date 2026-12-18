@@ -10,7 +10,9 @@
 .xstage button:focus-visible, .xstage input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .xstage__view { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: var(--r2); background: var(--scene-bg); overflow: hidden; }
 .xstage__view canvas { display: block; }
-.xstage__loading { position: absolute; inset: auto var(--s3) var(--s3) auto; margin: 0; padding: var(--s1) var(--s3); border-radius: var(--r1); background: var(--surface); color: var(--text-2); font-size: .9rem; }
+@keyframes xs-spin { to { transform: rotate(360deg) } }
+.xstage__loading { display: block; width: 28px; height: 28px; margin: 48px auto; border: 3px solid var(--border, #ccd); border-top-color: var(--text-2, #667); border-radius: 50%; animation: xs-spin .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .xstage__loading { animation: none } }
 .xstage__tip { margin: 0; color: var(--text-2); font-size: .9rem; }
 .xstage__timeline { display: grid; gap: var(--s2); }
 .xstage__timeline label { display: grid; gap: var(--s1); }

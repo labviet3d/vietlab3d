@@ -17,20 +17,13 @@ import './scene2d.css'
 const SCENES = scenes as unknown as Record<string, Scene & { rc?: string[]; rl?: string[]; pin?: boolean }>
 const VW_MAX = 760, BENCH = 380
 
-function wrap(text: string, max: number): string[] {
-  const words = text.split(' '), lines: string[] = []
-  let cur = ''
-  for (const w of words) { if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w } else cur = (cur + ' ' + w).trim() }
-  if (cur) lines.push(cur)
-  return lines
-}
-
 /** Cảnh 2D của một thí nghiệm. Không có cảnh cho itemId → null (giao diện tự xử lý). */
 export default function Scene2D({ itemId, state, progress, size, reducedMotion, onReady }: SceneProps) {
   const scene = SCENES[itemId]
   const uid = useId().replace(/:/g, '')
   const ref = useRef<SVGSVGElement>(null)
   const [w, setW] = useState(0)
+  const [open, setOpen] = useState(false)
   useEffect(() => { onReady?.() }, [onReady])
   useEffect(() => { // đo bề rộng thật để chữ luôn ≥ ~16 px trên màn hình
     const el = ref.current
@@ -42,7 +35,10 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   if (!scene) return null
   const n = vesselCount(scene)
   const wide = Boolean(scene.pin) || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k === 'reactor' || k === 'cell')
-  const VW = wide ? VW_MAX : n === 1 ? 460 : n === 2 ? 620 : VW_MAX // một-hai bình: khung hẹp để vật to hơn trên điện thoại
+  const VH = BENCH + 56 // chữ nhãn nằm NGOÀI hình (dải chú thích HTML bên dưới), hình chỉ có mặt bàn
+  const minVW = wide ? VW_MAX : n === 1 ? 460 : n === 2 ? 620 : VW_MAX
+  const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 1 // khung rộng → mở rộng cảnh theo ngang, không để dải trống hai bên
+  const VW = Math.round(clamp(VH * aspect, minVW, Math.max(minVW, wide || n > 2 ? VW_MAX : 640)))
   const k = (w > 0 ? w : size.width > 0 ? size.width : 700) / VW
   const font = clamp(17 / k, 22, 56)
   const cell = n === 1 ? VW : VW / n
@@ -62,15 +58,13 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const solo = n === 1 ? tags.filter((t) => !/^(?:Ống|Cốc|Bình)\s*\d/.test(t)).slice(0, 1) : [] // một bình: ghi hiện tượng đang diễn ra ngay trong khung
   const rcols = scene.rc ?? ['#5b7fd6', '#9aa4ad', '#2e9d62']
   const legend = (i: number) => (vesselKind(scene, i) === 'reactor' ? (scene.rl ?? []).flatMap((l, j) => (l ? [`●${j} ${l}`] : [])) : [])
-  const capLines = Array.from({ length: n }, (_, i) => [...wrap(vesselLabel(scene, i), Math.floor((cell - 24) / (font * 0.64))), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...legend(i), ...turbid(i).filter((w) => !tags.some((t) => t.toLowerCase().includes(w))), ...perVessel(i).flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3), ...(i === 0 ? solo.flatMap((t) => wrap(t, Math.floor((cell - 24) / (font * 0.64)))).slice(0, 3) : [])])
-  const VH = Math.max(500, Math.ceil(BENCH + font * 1.15 * Math.max(...capLines.map((l) => l.length)) + font + 30)) // chiều cao nới theo số dòng nhãn
+  const capLines = Array.from({ length: n }, (_, i) => [vesselLabel(scene, i), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...legend(i), ...turbid(i).filter((w) => !tags.some((t) => t.toLowerCase().includes(w))), ...perVessel(i).slice(0, 3), ...(i === 0 ? solo : [])])
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
     const room = scene.hood ? 200 : conduct ? 215 : scene.pin ? 190 : heated ? 255 : 292 // tủ hút chiếm dải trên cùng
     const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
-    const lines = capLines[i]
     const body = kind === 'reactor' ? (
       <Reactor s={s} g={g} colors={rcols} fs={Math.max(22, font / scale)} />
     ) : kind === 'burner' ? <Burner s={s} /> : null
@@ -100,13 +94,14 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
             {overlays(s, g)}
           </g>
         </g>
-        {lines.length > 0 && <rect x={-Math.max(...lines.map((l) => l.length)) * font * 0.32 - 10} y={5} width={Math.max(...lines.map((l) => l.length)) * font * 0.64 + 20} height={lines.length * font * 1.15 + 14} rx={6} fill="var(--sc-bg)" fillOpacity={0.88} />}
-        {lines.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return m ? <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}><tspan fill={rcols[Number(m[1])]} stroke="var(--sc-ink)" strokeWidth={2} fontSize={font * 1.35}>●</tspan> {m[2]}</text> : <text key={j} className="sc-cap" x={0} y={font + 14 + j * font * 1.15} textAnchor="middle" fontSize={font}>{t}</text> })}
       </g>
     )
   })
   const aria = scene.tags.map(([t]) => t).join('; ')
+  const chars = Math.max(8, Math.floor((w > 0 ? w / n : 300) / 7.6))
+  const longCap = capLines.some((l) => l.join(' · ').length > 2 * chars)
   return (
+    <div className="sc2 sc2box">
     <svg ref={ref} className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
       <defs>
         <pattern id={`${uid}h`} width={14} height={14} patternUnits="userSpaceOnUse"><path d="M-2 16 L16 -2" stroke="var(--sc-ink)" strokeOpacity={0.22} strokeWidth={2} /></pattern>
@@ -120,5 +115,10 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - Math.max(158, font * 5.4 + 8)} y={10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - Math.max(158, font * 5.4 + 8) + Math.max(150, font * 5.4) / 2} y={10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={-(BENCH - 44)} /></g>}
     </svg>
+    <div className="sc2cap" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+      {capLines.map((l, i) => <p key={i} className={open ? 'open' : undefined}>{l.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return <span key={j}>{j > 0 && ' · '}{m ? <><b style={{ color: rcols[Number(m[1])] }}>●</b> {m[2]}</> : t}</span> })}</p>)}
+      {longCap && <button type="button" className="sc2cap__more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? 'Thu gọn' : 'Xem đủ'}</button>}
+    </div>
+    </div>
   )
 }
