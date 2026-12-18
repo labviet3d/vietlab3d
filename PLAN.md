@@ -134,3 +134,34 @@ D19 coder mở PR từ tài khoản chủ dự án (ruleset 0 phê duyệt, thay
 - Hai phiên Codex (`labviet-design`, `labviet-design-2D`) báo "usage limit" (used ~99%), dùng lại được từ **16/01/2027** (sau mốc đóng băng 10/01). Các tin research gửi sau khoảng 12:35 (giờ máy) không được xử lý. Tiêu hao rất lớn: khoảng 41,7 triệu token ở phiên 2D, 19,7 triệu ở phiên thiết kế (số đọc từ nhật ký Codex, không phải hóa đơn).
 - Chủ dự án chọn chuyển sang Claude. **coder-1 nhận vai giao diện** (làm tiếp trong worktree `../vietlab3d-design`, nhánh `design/experiments-ui`, ngoại lệ ghi `src/ui/**`); **coder-2 nhận vai 2D** (worktree `../vietlab3d-design-2d`, nhánh `design/scenes-2d`, module `src/scene/2d/`); 3D tạm dừng ở 36 cảnh trên bộ máy `src/scene/3d/`. Khi Codex dùng lại được (16/01) tránh dùng chung worktree với phiên Claude.
 - Nhánh chung `integration/ui-v2` đang chứa bộ máy 3D v1 + 36 cảnh (SHA 77dbe97 tại thời điểm này). Ngưỡng CI mới đã vào `main` (#29): tải ban đầu ≤ 1.100.000 B, tổng ≤ 2.500.000 B (số đề xuất, chưa đo máy yếu).
+
+## Kế hoạch đến Demo Day (cập nhật 2026-12-18; chủ dự án duyệt làm lại giao diện v3, Tailwind, không backend)
+
+Brief: `briefs/ui-rebuild-v3.md`. Nền: nhánh chung `integration/ui-v2` (PR nháp #31 mở, kiểm tra đạt, chủ dự án chưa xem/gộp). **D24** Demo Day không có backend: mọi thứ chạy trên trình duyệt, chatbot chỉ tầng 1; B0–B6 hoãn sau Demo Day. **D25** Giao diện v3: Tailwind v4 qua plugin Vite, token `@theme`, React Aria, sáng là chính. **D26** Vay ý tưởng từ tài liệu Astra có chỉnh sửa thực chất, ghi `NOTICE-design.md`, không đưa ảnh/logo/linh vật/văn bản/mã màu nguyên bản. **D27** Lộ trình theo lớp dựng từ thẻ có sẵn, **không khóa thẻ**, không bịa kịch bản. **D28** 3D mức 4 chưa làm; mặc định mức 4 chỉ 2D + chữ + dải cảnh báo (chờ chủ dự án).
+
+### Phân chia
+| Giai đoạn | coder-1 (giao diện + lõi) | coder-2 (2D/3D) | research | chủ dự án |
+|---|---|---|---|---|
+| **P1, 22–28/12 (M2)** | token lên root + chống nháy theme; khung ứng dụng và điều hướng (mobile thấy đủ 6 mục); Thư viện v3; **Lộ trình** (màn vào chính theo lớp); khung 5 bước v3 giữ mọi quy tắc đã chốt; bước Quan sát mobile (cảnh cố định phía trên) | kính viền-mực thử 3–4 cảnh; vẽ-khi-đổi, dừng khi ẩn, DPR ≤1,5, phục hồi mất WebGL; chất lỏng 3D theo nồng độ (chỉ khi có dữ liệu màu); thanh số liệu trên cảnh; 2D nhận token v3 | đẩy nhánh chung, chạy `verify-branch.sh`, chấm độc lập (≤2 vòng/giai đoạn), rà NOTICE | xem bản demo, gộp PR #31 khi ưng; duyệt Q8 (3D thật) |
+| **P2, 29/12–05/01 (M3)** | chuyển nốt tab Dụng cụ, Luyện tập, Bài tính, Tiến độ, Giáo viên sang v3; in phiếu học tập; offline-check; đo tương phản bằng số; phiếu duyệt (nhóm, lượng, tên chất, thiếu dữ liệu hình) | 3D mức 3 còn lại (chỉ xem, cùng dải cảnh báo); 2D/3D theo token v3 hoàn chỉnh; kiểm thử chéo mỗi lần nhánh chung đổi | cập nhật báo cáo hồ sơ thi (`report/`, mô tả đúng sản phẩm); soạn câu hỏi cho giáo viên (Q4) | gửi phiếu cho cô; trả lời Q4/Q7 |
+| **P3, 06–10/01 (M4, đóng băng 10/01)** | sửa lỗi cuối, mọi màn trên token v3, flow-check + offline-check sạch | sửa lỗi 2D/3D cuối, đo FPS nếu có GPU | PR `integration/ui-v2` → `main` cuối, nhắc đóng băng 10/01 | thử với 3–5 học sinh + 1 giáo viên nếu có |
+| **11–22/01** | chỉ sửa lỗi nghiêm trọng (an toàn, trắng trang, mất dữ liệu) | cùng quy tắc | kịch bản demo, bản dự phòng (HTML cũ + video quay màn hình), checklist máy trình chiếu | tập dượt, mang máy dự phòng |
+| **23/01 Demo Day** | | | | |
+
+### Cổng nghiệm thu mỗi lô
+`verify-branch.sh` đạt; số thật trong `reports/coder-N.md`; ảnh stage thật (390/1280 sáng/tối); đo DOM (nút ≥44 px, tương phản ≥4,5:1, không tràn ngang); flow-check và offline-check chạy lại; ngưỡng JS: ban đầu ≤1.100.000 B, tổng ≤2.500.000 B, lô tăng >20 KB phải báo; mọi quy tắc an toàn giữ nguyên (dải cảnh báo mọi bước, không lượng/quy trình cho chất độc/nổ, không trộn tự do, `reviewed:false` giữ nguyên tới khi giáo viên xác nhận bằng văn bản).
+
+### Thứ tự cắt khi thiếu thời gian (từ dễ cắt đến khó cắt)
+1. 3D mức 3 mới, 3D theo nồng độ, thanh số liệu trên cảnh. 2. Lộ trình (giữ Thư viện làm màn vào). 3. Chỉnh tay 2D thêm. 4. Chuyển token v3 cho tab phụ (Luyện tập, Bài tính, Tiến độ, Giáo viên: giữ giao diện v2 nếu chạy ổn). **Không cắt:** an toàn ở mọi bước, khung 5 bước, Thư viện, lượng chất mức 1, 2D 110/110, offline, test.
+
+### Việc chờ chủ dự án (cập nhật)
+| # | Việc | Ghi chú |
+|---|---|---|
+| Q8 | Mở bản demo trên máy thật (3D, điện thoại), ghi lỗi và cảm nhận FPS | chỉ chủ dự án làm được |
+| Q4 | Giáo viên: câu hỏi và FAQ (chatbot tầng 1 mới trúng 14%) | `briefs/q4-teacher-question-set.md` |
+| Q13 | Gửi phiếu duyệt cho cô (nhóm chất, lượng chất + 6 hằng số, tên chất, bổ sung dữ liệu hình); xác nhận bằng văn bản | hiện chỉ có lời "cô đã chấp nhận" |
+| Q14 | 3D cho mức 4 hay giữ 2D + chữ (mặc định: giữ 2D + chữ) | chưa trả lời |
+| Q15 | Cho phép chỉnh lượng chất ở mức ≥2 (mặc định: không) | |
+| Q16 | Đọc điều khoản sử dụng của Astra trước khi vay thêm gì ngoài ý tưởng | hiện chỉ vay ý tưởng |
+| Q7, Q2 | Điều kiện kèm theo D8 (sandbox); 57 thẻ dạy học | S2.7 chưa làm |
+| Cố định | Nhắc **10/01/2027** đóng băng giao diện; quyết gộp PR #31 | |
