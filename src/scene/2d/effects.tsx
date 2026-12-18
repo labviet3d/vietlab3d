@@ -70,7 +70,7 @@ export function AlcoholLamp({ lit, size = 1 }: { lit: number; size?: number }) {
       <path d="M-22 -14 H22" className="sc-stroke" strokeWidth={2} strokeOpacity={0.5} />
       <rect x={-9} y={-54} width={18} height={14} rx={3} fill="var(--sc-pale-solid)" stroke="var(--sc-ink)" strokeWidth={3} />
       <path d="M0 -54 V-62" className="sc-stroke" strokeWidth={3} />
-      {lit > 0.02 && <Flame y={-62} size={0.55 + 0.45 * clamp(lit, 0, 1)} />}
+      {lit > 0.02 && <Flame y={-62} size={0.8 + 0.5 * clamp(lit, 0, 1)} />}
     </g>
   )
 }

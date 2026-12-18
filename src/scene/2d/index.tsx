@@ -16,6 +16,7 @@ import './scene2d.css'
 
 const SCENES = scenes as unknown as Record<string, Scene & { rc?: string[]; rl?: string[]; pin?: boolean }>
 const VW_MAX = 760, BENCH = 380
+const dynStyle = (o: Record<string, string>) => o as unknown as React.CSSProperties
 
 /** Cảnh 2D của một thí nghiệm. Không có cảnh cho itemId → null (giao diện tự xử lý). */
 export default function Scene2D({ itemId, state, progress, size, reducedMotion, onReady }: SceneProps) {
@@ -37,7 +38,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const n = vesselCount(scene)
   const wide = Boolean(scene.pin) || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k === 'reactor' || k === 'cell')
   const lampy = JSON.stringify(scene.ph).includes('"lamp"')
-  const hoodTop = Math.max(-(BENCH - 16), -((lampy ? 250 : 285) + 62 + (lampy ? 60 : 0))) // tủ hút thu gọn sát bình+đèn
+  const hoodTop = Math.max(-(BENCH - 16), -((lampy ? 250 : 268) + 56 + (lampy ? 60 : 0))) // tủ hút thu gọn sát bình+đèn
   const Y0 = scene.hood ? BENCH + hoodTop - 8 : lampy || JSON.stringify(scene.ph).includes('"el"') || scene.pin ? 6 : 30 // cắt khoảng trời thừa phía trên để vật chiếm ~70% chiều cao
   const VH = BENCH + 56 - Y0 // chữ nhãn nằm NGOÀI hình (dải chú thích HTML bên dưới), hình chỉ có mặt bàn
   const minVW = wide ? 560 : n === 1 ? 380 : n === 2 ? 520 : 600 // khung hẹp/cao: cảnh co lại theo bề rộng thay vì bị letterbox
@@ -66,8 +67,9 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? (heated ? 250 : 268) : conduct ? 235 : scene.pin ? 240 : heated ? 255 : 322 // tủ hút chiếm dải trên cùng
-    const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 2.3 : 2.4, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
+    const room = scene.hood ? (heated ? 250 : 268) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : 322 // tủ hút chiếm dải trên cùng
+    const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
+    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.3 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     const body = kind === 'reactor' ? (
       <Reactor s={s} g={g} colors={rcols} fs={Math.max(22, font / scale)} />
@@ -79,6 +81,15 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
         <g transform={`scale(${scale})`}>
           <defs><clipPath id={cid}><path d={g.inner} /></clipPath></defs>
           {kind === 'tube' && (n === 1 || heated ? <ClampStand g={g} lift={lift} /> : <Rack w={g.w + 54} />)}
+          {titr && (
+            <g className="sc-stroke" strokeWidth={2.6}>
+              <path d="M-9 -355 V-246 M9 -355 V-246" fill="none" />
+              <rect x={-7} y={-355 + 110 * (0.15 + 0.55 * progress)} width={14} height={110 * (0.85 - 0.55 * progress)} fill="var(--sc-water)" fillOpacity={0.6} stroke="none" />
+              <path d="M-9 -246 L-9 -236 L-3 -222 H3 L9 -236 V-246" fill="var(--sc-glass)" />
+              <path d="M-16 -238 H16" strokeWidth={5} />
+              {progress > 0.02 && progress < 0.98 && <ellipse className="a-fall" cx={0} cy={-216} rx={3.2} ry={4.5} fill="var(--sc-water)" stroke="var(--sc-ink)" strokeWidth={1.6} style={dynStyle({ '--fall': '30px', '--dur': '1.1s', '--delay': '0s' })} />}
+            </g>
+          )}
           {heated && (kind === 'beaker' || kind === 'flask') && <Tripod g={g} />}
           {heated && <g transform={`translate(0 0)`}><AlcoholLamp lit={num(s, 'lamp')} size={kind === 'tube' ? 1 : 1.1} /></g>}
           <g transform={`translate(0 ${-lift})`}>
