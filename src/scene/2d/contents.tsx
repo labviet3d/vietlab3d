@@ -61,10 +61,10 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
       : sk === 'powder' ? { x: g.hw * 0.9, y: g.ib - 14 } : { x: g.hw * 0.75, y: g.ib - 10 }
     const bcol = str(s, 'bc') && !isPale(str(s, 'bc')) ? (str(s, 'bc') as string) : '#ffffff'
     for (let i = 0; i < n; i++) {
-      const r = (i % 4 === 0 ? 2.5 + rnd(i + 2) * 2 : 4.5 + rnd(i + 7) * 8) * (0.85 + 0.5 * bb), cx = (rnd(i + 40) - 0.5) * 2 * src.x
+      const r = (i % 4 === 0 ? 2.5 + rnd(i + 2) * 2 : 4.5 + rnd(i + 7) * 8) * (0.85 + 0.5 * bb), cx = (rnd(i + 40) - 0.5) * 2 * src.x * 1.25
       const room = Math.max(24, src.y - top - 8)
       out.push(<g key={`b${i}`} className="a-rise" style={{ ['--rise' as string]: `${-Math.min(travel, room)}px`, ['--dur' as string]: `${2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }}>
-        <circle cx={cx} cy={src.y - rnd(i + 11) * 6} r={r} fill={bcol} fillOpacity={0.28} stroke={bcol === '#ffffff' ? 'var(--sc-ink)' : bcol} strokeOpacity={bcol === '#ffffff' ? 0.7 : 1} strokeWidth={2.4} />
+        <circle cx={cx} cy={src.y - rnd(i + 11) * 6} r={r} fill={bcol} fillOpacity={0.45} stroke={bcol === '#ffffff' ? 'var(--sc-ink)' : bcol} strokeOpacity={bcol === '#ffffff' ? 0.6 : 0.9} strokeWidth={1.6} />
         <circle cx={cx - r * 0.35} cy={src.y - rnd(i + 11) * 6 - r * 0.35} r={Math.max(1, r * 0.25)} fill="#fff" fillOpacity={0.9} />
       </g>)
     }

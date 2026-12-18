@@ -16,7 +16,7 @@
 }
 .sc2box { background: var(--sc-bench); overflow: hidden; }
 .sc2cap { display: grid; gap: 4px 8px; padding: 6px 10px 10px; background: var(--sc-bench); color: var(--sc-ink); font: 600 14.5px/1.3 var(--font-body, 'Noto Sans', system-ui, sans-serif); text-align: center; }
-.sc2cap p { margin: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.sc2cap p { text-wrap: balance; margin: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .sc2cap p.open { display: block; }
 .sc2cap__more { grid-column: 1 / -1; justify-self: center; min-height: 32px; padding: 2px 14px; border: 1px solid var(--sc-ink); border-radius: 999px; background: transparent; color: var(--sc-ink); font: inherit; font-size: 13px; cursor: pointer; }
 .sc2 text { font-family: var(--font-body, 'Noto Sans', system-ui, sans-serif); fill: var(--sc-ink); }

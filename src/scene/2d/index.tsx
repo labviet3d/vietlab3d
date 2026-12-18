@@ -69,7 +69,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
     const room = scene.hood ? (heated ? 250 : 268) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : 322 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
-    const scale = Math.min(kind === 'burner' ? 1.35 : kind === 'reactor' || kind === 'cell' ? 2.3 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
+    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.3 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     const body = kind === 'reactor' ? (
       <Reactor s={s} g={g} colors={rcols} fs={Math.max(22, font / scale)} />
@@ -91,7 +91,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
             </g>
           )}
           {heated && (kind === 'beaker' || kind === 'flask') && <Tripod g={g} />}
-          {heated && <g transform={`translate(0 0)`}><AlcoholLamp lit={num(s, 'lamp')} size={kind === 'tube' ? 1 : 1.1} /></g>}
+          {heated && <g transform={`translate(0 0)`}><AlcoholLamp lit={num(s, 'lamp')} size={kind === 'tube' ? 0.88 : 1} /></g>}
           <g transform={`translate(0 ${-lift})`}>
             {kind === 'reactor' || kind === 'burner' ? (
               <>
@@ -146,8 +146,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={hoodTop} fs={Math.max(22, font)} /></g>}
     </svg>
-    <div className="sc2cap" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
-      {capLines.map((l, i) => <p key={i} className={open ? 'open' : undefined}>{l.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return <span key={j}>{j > 0 && ' · '}{m ? <><b style={{ color: rcols[Number(m[1])] }}>●</b> {m[2]}</> : t}</span> })}</p>)}
+    <div className="sc2cap" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, width: w > 0 && hh > 20 ? Math.min(w, Math.round((hh * VW) / VH)) : undefined, marginInline: 'auto' }}>
+      {capLines.map((l, i) => <p key={i} className={open ? 'open' : undefined}>{l.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return <span key={j}>{j > 0 && ' · '}{m ? <><b style={{ color: rcols[Number(m[1])] }}>●</b> {m[2]}</> : t.replace(/\(([^)]{1,26})\)/g, (q) => q.replace(/ /g, '\u00a0'))}</span> })}</p>)}
       {longCap && <button type="button" className="sc2cap__more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? 'Thu gọn' : 'Xem đủ'}</button>}
     </div>
     </div>

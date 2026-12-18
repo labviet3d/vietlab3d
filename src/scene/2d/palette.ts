@@ -15,7 +15,7 @@ export const sat = (c: string) => { const [r, g, b] = [1, 3, 5].map((i) => parse
 /** Màu dung dịch hiển thị: không màu (độ bão hòa thấp) → màu nước của chủ đề; nhạt nhưng CÓ màu (hồng, vàng…) → giữ đúng sắc, chỉ pha xám để thấy được; đậm → giữ nguyên. */
 export function liquidFill(c?: string) {
   if (!isHex(c)) return 'var(--sc-water)'
-  if (!isPale(c)) return c
+  if (!isPale(c)) return sat(c) > 0.72 ? `color-mix(in srgb, ${c} 86%, #b9bcc0)` : c // màu quá gắt: giảm bão hòa nhẹ, giữ nguyên sắc
   return sat(c) < 0.12 ? `color-mix(in srgb, ${c} var(--sc-mix, 30%), var(--sc-water))` : `color-mix(in srgb, ${c} 82%, var(--sc-pale-solid))`
 }
 export function solidFill(c?: string) {

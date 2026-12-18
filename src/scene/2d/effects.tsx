@@ -58,7 +58,7 @@ export function Bulb({ g, glow }: { g: Geo; glow: number }) { // thử dẫn đi
       <path d={`M-18 ${g.it - 16} V${y + 28} H-10 M18 ${g.it - 16} V${y + 28} H10`} />
       <circle cx={0} cy={y} r={28} fill={glow > 0.02 ? '#ffd54a' : 'var(--sc-glass)'} />
       {glow > 0.02 && <path d={`M-38 ${y} h-10 M38 ${y} h10 M-28 ${y - 28} l-7 -7 M28 ${y - 28} l7 -7`} strokeWidth={3} style={{ stroke: '#c58a00' }} />}
-      <text x={0} y={y + 7} textAnchor="middle" fontSize={26} fontWeight={700} stroke="none">{glow > 0.02 ? 'Sáng' : 'Tắt'}</text>
+      <text x={0} y={y + 7} textAnchor="middle" fontSize={26} fontWeight={700} stroke="var(--sc-bg)" strokeWidth={6} paintOrder="stroke">{glow > 0.02 ? 'Sáng' : 'Tắt'}</text>
     </g>
   )
 }

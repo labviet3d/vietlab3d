@@ -66,7 +66,7 @@ export function Pin({ xs, voltage, u }: { xs: number[]; voltage: number; u: numb
       <rect x={mid - u * 2.2} y={-320 - u * 0.75} width={u * 4.4} height={u * 1.5} rx={u * 0.3} fill="var(--sc-glass)" strokeWidth={3.5} />
       <path d={`M${a} -190 V-320 H${mid - u * 2.2} M${b} -190 V-320 H${mid + u * 2.2}`} strokeWidth={3} />
       <text x={mid} y={-320 + u * 0.35} textAnchor="middle" fontSize={u} fontWeight={700} stroke="none">{voltage > 0.05 ? voltage.toFixed(2) : '0'} V</text>
-      <text x={mid} y={-248} textAnchor="middle" fontSize={Math.min(u, 44)} stroke="none">Cầu muối</text>
+      <text x={mid} y={-262} textAnchor="middle" fontSize={Math.min(u, 44)} stroke="none">Cầu muối</text>
     </g>
   )
 }
