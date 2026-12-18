@@ -157,3 +157,6 @@ Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 
 ## Đáp án nhiễu Dự đoán (2026-12-19)
 - phenChoices cũ xếp tầng theo nhóm chất + lớp rồi lấy ngẫu nhiên; nhóm lớn (Muối 28, Hữu cơ 36) nên nhiễu lệch chủ đề: ĐO bằng src/core/distractors.test.ts (nhiễu 'lạ hoàn toàn' = khác chương + khác loại hiện tượng + không chung công thức): 54/110 thẻ có ≥1 nhiễu lạ.
 - Mới: similarity() xếp theo cùng bài (+6) / cùng chương (+4) / cùng loại hiện tượng khí-kết tủa-màu-nhiệt-cháy-tan (+3 mỗi loại, tối đa 2) / chung công thức (+2) / cùng lớp, nhóm (+1), phạt công thức lạ không có trong thẻ (−3 mỗi công thức, tối đa 2); loại thẻ cùng chất phản ứng và hiện tượng trùng như cũ; hòa thì xáo theo hạt giống (ổn định). Kết quả: 4/110 thẻ còn nhiễu lạ (HH11-ROH-022, HH12-LK-010, DH11-016, DH12-011): chương quá ít thẻ gần chủ đề, cần thêm dữ liệu/ giáo viên; không bịa đáp án. phenOptions (golden) không đổi; 'Vận dụng' q2 dùng phenChoices như trước.
+
+## Cột nút che mép phải cảnh (2026-12-19)
+- Lỗi: svg chừa 7,5 rem nhưng cột nút (rộng 141 px + lề) bắt đầu ở x=708 trong khi svg kết thúc ở 741 → chồng 17 px ('ra' của sơ đồ lò POL bị che). Sửa: chừa 10,5 rem (svg & canvas), kích thước truyền cho cảnh = hộp − 168 px ở ≥1200. ĐO 1280x720 (HH12-POL-005, DH11-001, HH12-DP-008, DH10-005): svg 256→693, cột nút 708→849, chồng = false; hình cao 331 px.

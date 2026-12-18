@@ -39,7 +39,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   useEffect(() => {
     const el = box.current
     if (!el) return
-    const update = () => setDim({ width: Math.round(el.clientWidth), height: Math.round(el.clientHeight) })
+    const update = () => setDim({ width: Math.round(el.clientWidth) - (typeof matchMedia === 'function' && matchMedia('(min-width: 1200px)').matches ? 168 : 0), height: Math.round(el.clientHeight) }) // vùng nhìn thấy = hộp trừ cột nút (10,5 rem) ở ≥1200
     update()
     if (typeof ResizeObserver === 'undefined') return
     const ro = new ResizeObserver(update); ro.observe(el)
@@ -70,7 +70,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
       <div className="min-w-0 min-[1024px]:col-span-2 min-[1200px]:-order-1"><SafetyBlock level={item.level} /></div>
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1 min-[1200px]:sticky min-[1200px]:top-[69px] min-[1200px]:row-span-4 min-[1200px]:row-start-2 min-[1200px]:self-start">
         <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)] min-[1200px]:h-[clamp(320px,calc(100dvh-354px),640px)]">
-          <div ref={box} className="relative grid h-[clamp(220px,36dvh,320px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-7.5rem)]! min-[1200px]:[&_.sc2box]:bg-[linear-gradient(to_bottom,var(--sc-bg)_78%,var(--sc-bench)_78%)]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
+          <div ref={box} className="relative grid h-[clamp(220px,36dvh,320px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box]:bg-[linear-gradient(to_bottom,var(--sc-bg)_78%,var(--sc-bench)_78%)]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full min-[1200px]:[&_canvas]:max-w-[calc(100%-10.5rem)]!">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
             </Suspense>
