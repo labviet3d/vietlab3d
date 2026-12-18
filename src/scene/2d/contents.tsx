@@ -25,8 +25,8 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   if (hasLq) {
     out.push(<rect key="lq" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={fill} />)
     if (isPale(str(s, 'lq'))) out.push(<rect key="lqh" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={`url(#${pat}h)`} />) // dung dịch không màu: vân chéo nhẹ
-    out.push(<path key="lqedge" d={`M${-g.hw} ${surf} H${g.hw}`} className="sc-stroke" strokeWidth={4} />)
-    out.push(<path key="surf" d={`M${-g.hw} ${surf} q${g.hw / 2} -4 ${g.hw} 0 t${g.hw} 0`} className="sc-stroke" fill="none" strokeWidth={SW} strokeOpacity={0.7} />)
+    out.push(<rect key="lqv" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={`url(#${pat}ld)`} />, <rect key="lqh2" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={`url(#${pat}lv)`} />) // chiều sâu: tối dần xuống đáy, trụ tròn: sáng giữa-trái tối mép
+    out.push(<ellipse key="mn" cx={0} cy={surf} rx={g.hw} ry={5} fill="#fff" fillOpacity={0.4} className="sc-stroke" strokeWidth={2.2} />) // mặt cong (meniscus)
     if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75)} />)
     if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 26); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.6, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<polygon key={`ts${i}`} points={`${cx},${cy - 6} ${cx + 6},${cy} ${cx},${cy + 6} ${cx - 6},${cy}`} fill={str(s, 'tc') && isHex(str(s, 'tc')) ? (str(s, 'tc') as string) : '#ffffff'} stroke="var(--sc-ink)" strokeWidth={2.2} />) }
   }

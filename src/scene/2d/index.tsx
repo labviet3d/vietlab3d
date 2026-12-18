@@ -86,11 +86,14 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
               </>
             ) : (
               <>
-                <path d={g.outer + (kind === 'cell' || kind === 'jar' ? '' : '')} fill="var(--sc-glass)" stroke="none" />
+                <path d={g.outer} fill={`url(#${uid}gl)`} stroke="none" />
                 <Contents s={s} g={g} id={cid} pat={uid} />
                 {kind === 'cell' && <CellParts s={s} g={g} u={Math.max(24, font / scale)} />}
-                <path d={g.outer} fill="none" className="sc-stroke" strokeWidth={4} />
-                <path d={`M${-g.hw * 0.7} ${g.it + 18} V${g.ib - 40}`} stroke="#ffffff" strokeOpacity={0.75} strokeWidth={5} strokeLinecap="round" fill="none" />
+                {kind !== 'cell' && <path d={g.inner} fill="none" stroke="var(--sc-ink)" strokeOpacity={0.28} strokeWidth={2} />}{/* độ dày thành kính */}
+                <path d={g.outer} fill="none" className="sc-stroke" strokeWidth={2.8} />
+                {kind !== 'cell' && <ellipse cx={0} cy={-g.h + 1} rx={kind === 'flask' ? 27 : g.w / 2} ry={kind === 'flask' ? 6 : g.w / 11} fill="var(--sc-glass)" className="sc-stroke" strokeWidth={2.2} />}{/* vành miệng */}
+                <path d={`M${-g.hw * 0.72} ${g.it + 22} V${g.ib - 46}`} stroke="#ffffff" strokeOpacity={0.8} strokeWidth={5} strokeLinecap="round" fill="none" />
+                <path d={`M${g.hw * 0.5} ${g.it + 40} V${g.ib - 70}`} stroke="#ffffff" strokeOpacity={0.4} strokeWidth={2.5} strokeLinecap="round" fill="none" />
                 {kind === 'beaker' && [1, 2, 3, 4].map((m) => <path key={m} d={`M${g.hw - 3} ${g.it + m * 28} h${m % 2 ? 14 : 22}`} className="sc-stroke" strokeWidth={2.5} />)}
               </>
             )}
@@ -107,17 +110,26 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     <div className="sc2 sc2box">
     <svg ref={ref} className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 ${Y0} ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
       <defs>
+        <linearGradient id={`${uid}gl`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#fff" stopOpacity={0.5} /><stop offset="0.35" stopColor="#fff" stopOpacity={0.12} /><stop offset="0.8" stopColor="#fff" stopOpacity={0.08} /><stop offset="1" stopColor="#fff" stopOpacity={0.4} /></linearGradient>
+        <linearGradient id={`${uid}sky`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.35} /><stop offset="1" stopColor="#000" stopOpacity={0.05} /></linearGradient>
+        <linearGradient id={`${uid}bn`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.18} /><stop offset="1" stopColor="#000" stopOpacity={0.14} /></linearGradient>
+        <linearGradient id={`${uid}lv`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.16} /><stop offset="0.3" stopColor="#fff" stopOpacity={0.1} /><stop offset="0.7" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.2} /></linearGradient>
+        <linearGradient id={`${uid}ld`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.12} /><stop offset="1" stopColor="#000" stopOpacity={0.22} /></linearGradient>
+        <radialGradient id={`${uid}vg`} cx="0.5" cy="0.45" r="0.8"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.12} /></radialGradient>
         <pattern id={`${uid}h`} width={14} height={14} patternUnits="userSpaceOnUse"><path d="M-2 16 L16 -2" stroke="var(--sc-ink)" strokeOpacity={0.22} strokeWidth={2} /></pattern>
         <pattern id={`${uid}d`} width={12} height={12} patternUnits="userSpaceOnUse"><circle cx={3} cy={3} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /><circle cx={9} cy={9} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /></pattern>
       </defs>
       <rect width={VW} height={VH} fill="var(--sc-bg)" />
+      <rect width={VW} height={BENCH} fill={`url(#${uid}sky)`} />
       <rect y={BENCH} width={VW} height={VH - BENCH} fill="var(--sc-bench)" />
+      <rect y={BENCH} width={VW} height={VH - BENCH} fill={`url(#${uid}bn)`} />
       <rect y={BENCH} width={VW} height={22} fill="#fff" fillOpacity={0.22} />
       <rect y={BENCH + 22} width={VW} height={4} fill="#000" fillOpacity={0.12} />
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={104} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
       {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - Math.max(158, font * 5.4 + 8)} y={10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - Math.max(158, font * 5.4 + 8) + Math.max(150, font * 5.4) / 2} y={10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
+      <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={-(BENCH - 44)} /></g>}
     </svg>
     <div className="sc2cap" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
