@@ -5,6 +5,7 @@ import { calcBank as B } from '../core/legacy/calcBank'
 import { addRecord } from './progress'
 import { Icon } from './icons'
 import { Button } from './v3/button'
+import { NativeSelect } from './v3/native-select'
 import { CARD, FIELD, OPT, PAGE, RADIO } from './v3/classes'
 
 // Câu hỏi sinh bởi mã legacy đã chuyển (src/core/legacy). Chuỗi HTML chỉ có <sub>/<sup>/<b>/<br>, nguồn nội bộ đã đóng gói.
@@ -31,8 +32,8 @@ export function QuestionView({ q, onGraded }: { q: any; onGraded?: (score: numbe
     case 'fill': body = q.blanks.map((_: any, i: number) => (
       <label key={i} className="flex flex-wrap items-center gap-2">Chỗ trống {i + 1}<input type="text" className={`${FIELD} w-44`} disabled={lock} value={resp[i] ?? ''} onChange={(e) => set(i, e.currentTarget.value)} /></label>)); break
     case 'match': body = q.left.map((l: any, i: number) => (
-      <label key={i} className="flex flex-wrap items-center gap-2"><H html={l.text} /><select className={FIELD} disabled={lock} value={resp[i] ?? ''} onChange={(e) => set(i, e.currentTarget.value === '' ? undefined : Number(e.currentTarget.value))}>
-        <option value="">—</option>{q.right.map((r: string, j: number) => <option key={j} value={j}>{r.replace(/<[^>]+>/g, '')}</option>)}</select></label>)); break
+      <label key={i} className="flex flex-wrap items-center gap-2"><H html={l.text} /><NativeSelect className="min-w-48" disabled={lock} value={resp[i] ?? ''} onChange={(v) => set(i, v === '' ? undefined : Number(v))}>
+        <option value="">—</option>{q.right.map((r: string, j: number) => <option key={j} value={j}>{r.replace(/<[^>]+>/g, '')}</option>)}</NativeSelect></label>)); break
     case 'writeEq': body = <input type="text" aria-label="Phương trình" className={`${FIELD} w-full`} disabled={lock} value={resp} onChange={(e) => setResp(e.currentTarget.value)} />; break
     case 'balance': body = <p>{q.skeleton.terms.map((t: any, i: number) => (
       <span key={i}>{i > 0 && (t.side === 'R' && q.skeleton.terms[i - 1].side === 'L' ? ' → ' : ' + ')}
@@ -68,8 +69,8 @@ export function PracticeTab() {
   return (
     <section aria-label="Luyện tập" className={PAGE}>
       <h2 className="text-2xl font-bold">Luyện tập</h2>
-      <label className="grid gap-1 font-semibold">Dạng câu hỏi <select className={FIELD} value={type} onChange={(e) => { setType(e.currentTarget.value); next(e.currentTarget.value) }}>
-        {PRACTICE_TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
+      <label className="grid gap-1 font-semibold">Dạng câu hỏi <NativeSelect value={type} onChange={(v) => { setType(v); next(v) }}>
+        {PRACTICE_TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</NativeSelect></label>
       <QuestionView key={n} q={q} onGraded={(s) => void addRecord({ type: 'practice', code: 'practice', name: q.group ?? 'Luyện tập', score: s, total: 1, ts: Date.now() })} />
       <div><Button onPress={() => next()}>Câu mới</Button></div>
     </section>
@@ -86,8 +87,8 @@ export function CalcTab() {
   return (
     <section aria-label="Bài tính" className={PAGE}>
       <h2 className="text-2xl font-bold">Bài tính</h2>
-      <label className="grid gap-1 font-semibold">Dạng bài <select className={FIELD} value={id} onChange={(e) => { const i = Number(e.currentTarget.value); setId(i); next(i) }}>
-        {forms.map((x) => <option key={x.id} value={x.id}>{x.id}. {x.title}</option>)}</select></label>
+      <label className="grid gap-1 font-semibold">Dạng bài <NativeSelect value={id} onChange={(v) => { const i = Number(v); setId(i); next(i) }}>
+        {forms.map((x) => <option key={x.id} value={x.id}>{x.id}. {x.title}</option>)}</NativeSelect></label>
       <details className="rounded-3xl bg-s1 px-4"><summary className="flex min-h-11 cursor-pointer items-center font-semibold text-accent">Lý thuyết và phương pháp</summary>
         <div className="grid gap-2 pb-3"><H tag="p" html={f.theory} />
         <ol className="grid list-decimal gap-1 pl-5">{f.method.map((m, i) => <li key={i}><H html={m} /></li>)}</ol>

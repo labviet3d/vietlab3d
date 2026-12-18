@@ -7,6 +7,7 @@ import type { GroupId } from '../groups'
 import { Icon } from '../icons'
 import { getLibraryItems } from '../library-data'
 import { Button, Chip, LevelTag, StatusTag } from './index'
+import { NativeSelect } from './native-select'
 import { ripple } from './press'
 import { useExplored } from './use-explored'
 
@@ -62,12 +63,12 @@ export function LibraryV3({ onOpen, onOpenBench }: { onOpen: (item: LibraryItem)
       <details className="rounded-2xl border border-line bg-s1 p-3">
         <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{f.grade || f.level || f.kind || f.chapter ? 'Bộ lọc thêm đang áp dụng' : 'Lọc thêm: lớp, mức an toàn, loại, chương, bài'}</summary>
         <div className="mt-2 grid gap-3 min-[900px]:grid-cols-3">
-          <label className="grid gap-1">Lớp<select className={FIELD} value={f.grade ?? ''} onChange={(e) => set({ grade: num(e.currentTarget.value), chapter: undefined, lesson: undefined })}>
-            <option value="">Tất cả lớp</option>{[10, 11, 12].map((g) => <option key={g} value={g}>Lớp {g}</option>)}</select></label>
-          <label className="grid gap-1">Mức an toàn<select className={FIELD} value={f.level ?? ''} onChange={(e) => set({ level: num(e.currentTarget.value) })}>
-            <option value="">Tất cả mức</option>{Object.entries(LEVELS).map(([k, v]) => <option key={k} value={k}>Mức {k} · {v.label}</option>)}</select></label>
-          <label className="grid gap-1">Loại<select className={FIELD} value={f.kind ?? ''} onChange={(e) => set({ kind: (e.currentTarget.value || undefined) as LibraryFilter['kind'] })}>
-            <option value="">Tất cả loại</option>{Object.entries(KIND_VI).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+          <label className="grid gap-1">Lớp<NativeSelect value={f.grade ?? ''} onChange={(v) => set({ grade: num(v), chapter: undefined, lesson: undefined })}>
+            <option value="">Tất cả lớp</option>{[10, 11, 12].map((g) => <option key={g} value={g}>Lớp {g}</option>)}</NativeSelect></label>
+          <label className="grid gap-1">Mức an toàn<NativeSelect value={f.level ?? ''} onChange={(v) => set({ level: num(v) })}>
+            <option value="">Tất cả mức</option>{Object.entries(LEVELS).map(([k, v]) => <option key={k} value={k}>Mức {k} · {v.label}</option>)}</NativeSelect></label>
+          <label className="grid gap-1">Loại<NativeSelect value={f.kind ?? ''} onChange={(v) => set({ kind: (v || undefined) as LibraryFilter['kind'] })}>
+            <option value="">Tất cả loại</option>{Object.entries(KIND_VI).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</NativeSelect></label>
         </div>
         <div className="mt-3 grid gap-2">{Object.entries(curriculum).map(([g, chapters]) => <details key={g} open={f.grade === Number(g)}>
           <summary className="flex min-h-11 cursor-pointer items-center font-semibold">Lớp {g}</summary>

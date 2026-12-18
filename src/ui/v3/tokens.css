@@ -15,7 +15,9 @@
   --v3-radius: 14px; --v3-radius-sm: 10px;
 }
 .v3 button, .v3 input, .v3 select, .v3 textarea { font: inherit; letter-spacing: inherit; }
-.v3 { background: var(--v3-s0); color: var(--v3-ink); font-family: 'Be Vietnam Pro', 'Noto Sans', system-ui, sans-serif; }
+.v3 { background: var(--v3-s0); color: var(--v3-ink); font-family: 'Noto Sans', system-ui, sans-serif; }
+/* Be Vietnam Pro chỉ có đậm vừa (600) và đậm (700): chỉ dùng cho tiêu đề, nhãn và nút; chữ thường dùng Noto Sans 400 */
+.v3 :is(h1, h2, h3, h4, strong, b, th, dt, legend, summary, caption, button, label.font-semibold) { font-family: 'Be Vietnam Pro', 'Noto Sans', system-ui, sans-serif; }
 :root[data-theme='dark'], .v3[data-theme='dark'] {
   color-scheme: dark;
   --v3-s0: #0D1117; --v3-s1: #141A22; --v3-s2: #1C242E; --v3-sel: #27344D;
