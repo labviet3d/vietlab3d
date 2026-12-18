@@ -63,14 +63,14 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const Scene = mode === '3d' ? Scene3D : Scene2D
   const reason3d = !entry.has3D ? 'Thí nghiệm này chưa có cảnh 3D.' : !can3d ? '3D đang tắt để máy chạy nhẹ. Giáo viên: thêm ?3d=1 vào địa chỉ trang để thử.' : ''
   const sec = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(progress * SECONDS)
-  const MODE = 'inline-flex min-h-11 min-w-14 cursor-pointer items-center justify-center gap-1 rounded-full px-3 text-ink-2 outline-none focus-visible:outline-3 focus-visible:outline-focus aria-pressed:bg-sel aria-pressed:font-bold aria-pressed:text-ink aria-disabled:cursor-not-allowed aria-disabled:border aria-disabled:border-dashed aria-disabled:border-ink-2'
+  const MODE = 'v3-press bg-transparent inline-flex min-h-11 min-w-14 cursor-pointer items-center justify-center gap-1 rounded-full px-3 text-ink-2 outline-none focus-visible:outline-3 focus-visible:outline-focus aria-pressed:bg-sel aria-pressed:font-bold aria-pressed:text-ink aria-disabled:cursor-not-allowed aria-disabled:border aria-disabled:border-dashed aria-disabled:border-ink-2'
 
   return (
-    <section className="xobserve v3-native grid min-w-0 gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_22rem] min-[1024px]:gap-x-5 min-[1024px]:[grid-template-rows:auto_auto_auto_1fr]" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
-      <div className="min-w-0 min-[1024px]:col-span-2"><SafetyBlock level={item.level} /></div>
-      <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1">
-        <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)]">
-          <div ref={box} className="relative grid h-[clamp(200px,28dvh,300px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
+    <section className="xobserve v3-native grid min-w-0 gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_22rem] min-[1024px]:gap-x-5 min-[1024px]:[grid-template-rows:auto_auto_auto_1fr] min-[1200px]:[grid-template-rows:auto_auto_auto_auto_1fr] min-[1200px]:[&>.xs-right>*]:col-start-2 min-[1200px]:[&>.xs-right>*:nth-child(2)]:order-2" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
+      <div className="min-w-0 min-[1024px]:col-span-2 min-[1200px]:-order-1"><SafetyBlock level={item.level} /></div>
+      <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1 min-[1200px]:sticky min-[1200px]:top-[69px] min-[1200px]:row-span-4 min-[1200px]:row-start-2 min-[1200px]:self-start">
+        <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)] min-[1200px]:h-[clamp(320px,calc(100dvh-354px),640px)]">
+          <div ref={box} className="relative grid h-[clamp(200px,28dvh,300px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto min-[1200px]:pr-[7.5rem] [&_.sc2box]:absolute min-[1200px]:[&_.sc2box]:w-[calc(100%-7.5rem)]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
             </Suspense>
@@ -78,7 +78,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
           {hud.length > 0 && <dl className="absolute top-3 left-3 z-10 grid max-w-[60%] gap-0.5 rounded-2xl border border-line bg-s2 px-3 py-2 text-[0.8125rem] max-[639px]:static max-[639px]:flex max-[639px]:max-w-none max-[639px]:flex-wrap max-[639px]:gap-1.5 max-[639px]:rounded-none max-[639px]:border-0 max-[639px]:bg-transparent max-[639px]:px-3 max-[639px]:py-1" aria-label="Số liệu hiện tại">
             {hud.map((h) => <div key={h.label} className="flex justify-between gap-3 whitespace-nowrap max-[639px]:gap-1.5 max-[639px]:rounded-full max-[639px]:border max-[639px]:border-line max-[639px]:bg-s2 max-[639px]:px-2.5 max-[639px]:py-0.5"><dt className="truncate text-ink-2 max-[639px]:overflow-visible">{h.label}</dt><dd className="font-semibold tabular-nums text-ink">{h.value}</dd></div>)}
           </dl>}
-          <div className="flex flex-wrap items-center justify-center gap-2 px-3 pb-3">
+          <div className="flex flex-wrap items-center justify-center gap-2 px-3 pb-3 min-[1200px]:absolute min-[1200px]:top-3 min-[1200px]:right-3 min-[1200px]:z-10 min-[1200px]:flex-col min-[1200px]:items-stretch min-[1200px]:rounded-3xl min-[1200px]:bg-s2/70 min-[1200px]:p-1.5 min-[1200px]:backdrop-blur-sm">
             <Button variant="primary" onPress={() => { if (playing) { setPlaying(false); return } if (progress >= 1) setProgress(0); setPlaying(true) }}>
               {playing ? 'Tạm dừng' : progress > 0 && progress < 1 ? 'Tiếp tục' : 'Bắt đầu'}</Button>
             <Button onPress={() => { setProgress(0); setPlaying(true) }}>Làm lại</Button>
@@ -93,7 +93,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
           {!why && reason3d && <p id="xstage-no3d" className="sr-only">{reason3d}</p>}
         </div>
       </div>
-      <div className="grid min-w-0 gap-1 min-[1024px]:col-start-1">
+      <div className="grid min-w-0 gap-1 min-[1024px]:col-start-1 min-[1200px]:order-1 min-[1200px]:col-start-2 min-[1200px]:rounded-3xl min-[1200px]:bg-s1 min-[1200px]:p-4">
         <label className="flex flex-wrap items-baseline justify-between gap-x-3 text-[0.875rem] text-ink-2">
           <span>Thời gian: <strong className="text-ink">{notes?.stageName ?? '…'}</strong> · {sec} giây</span>
           {progress === 0 && !playing && <span>Bấm “Bắt đầu” để xem phản ứng.</span>}
@@ -102,7 +102,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
         </label>
         <div className="flex justify-between text-[0.8125rem] text-ink-2" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} className={notes?.stage === i ? 'font-bold text-ink' : ''}>{m}</span>)}</div>
       </div>
-      <div className="grid min-w-0 content-start gap-3 min-[1024px]:col-start-2 min-[1024px]:row-start-2 min-[1024px]:row-span-3">{children}</div>
+      <div className="xs-right grid min-w-0 content-start gap-3 min-[1200px]:contents min-[1024px]:col-start-2 min-[1024px]:row-start-2 min-[1024px]:row-span-3">{children}</div>
     </section>
   )
 }

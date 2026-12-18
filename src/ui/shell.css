@@ -1,8 +1,8 @@
 .shell { display: grid; grid-template: auto 1fr / 14rem minmax(0, 1fr); font: 1rem/1.5 var(--font-body); color: var(--text); background: var(--bg); min-height: 100dvh; }
 .shell h1, .shell h2, .shell h3, .shell strong { font-family: var(--font-head); }
-.shell button, .shell input, .shell select, .shell textarea { font-family: inherit; color: inherit; }
+.shell button:where(:not(.v3-press)), .shell input, .shell select, .shell textarea { font-family: inherit; color: inherit; }
 .shell select, .shell input, .shell textarea { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r1); padding: var(--s1) var(--s2); }
-.shell button { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r1); padding: var(--s1) var(--s3); cursor: pointer; }
+.shell button:where(:not(.v3-press)) { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r1); padding: var(--s1) var(--s3); cursor: pointer; }
 .shell > header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 0.75rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .shell__brand p { margin: 0; color: var(--text-2); font-size: .9rem; }
 .shell__header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: var(--s3); }
