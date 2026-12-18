@@ -42,12 +42,16 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
     const pf = white ? (pcc as string) : darken(solidFill(pcc), isPale(pcc) ? 8 : 25) // kết tủa trắng vẽ TRẮNG (viền đậm + chấm) đúng nhãn, ph = 8 + pa * 46
     out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeWidth={SW} />)
     if (isPale(str(s, 'pc'))) out.push(<path key="preh" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={`url(#${pat}d)`} />)
-    if (hasLq) for (let i = 0; i < 5; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.4, cy = surf + 12; out.push(<polygon key={`pd${i}`} className="a-fall" points={`${cx},${cy - 7} ${cx + 7},${cy} ${cx},${cy + 7} ${cx - 7},${cy}`} fill={pf} stroke="var(--sc-ink)" strokeWidth={1.8} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.9}s`, ['--dur' as string]: '4.5s' }} />) }
+    if (hasLq) { // hạt kết tủa hình thành lơ lửng (nhiều nhất giữa tiến trình, pa≈0,5) rồi lắng xuống đống
+      const sus = Math.round(4 + 12 * Math.sin(Math.min(1, pa) * Math.PI))
+      for (let i = 0; i < sus; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.5, cy = surf + 10 + rnd(i + 25) * 14, q = 4 + rnd(i + 5) * 4; out.push(<polygon key={`pd${i}`} className="a-fall" points={`${cx},${cy - q} ${cx + q},${cy} ${cx},${cy + q} ${cx - q},${cy}`} fill={pf} stroke="var(--sc-ink)" strokeWidth={1.6} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.45}s`, ['--dur' as string]: `${3.4 + rnd(i) * 1.6}s` }} />) }
+    }
+    for (let i = 0; i < Math.round(6 + pa * 12); i++) out.push(<circle key={`pg${i}`} cx={(rnd(i + 80) - 0.5) * g.hw * 1.5} cy={g.ib - 2 - rnd(i + 81) * ph * 0.8} r={1.8} fill="var(--sc-ink)" fillOpacity={0.45} />) // hạt trong đống lắng
   }
   out.push(...solids(s, g, surf, hasLq, pat))
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
-    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 24), travel = g.ib - top - 14
+    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 30), travel = g.ib - top - 14
     const sk = str(s, 'sk'), sa = clamp(num(s, 'sa'), 0, 1), sp = str(s, 'sp') ?? 'bottom'
     const lr = Math.min(g.hw * 0.85, 14 + 30 * sa ** 0.6) // bán kính khối kim loại (khớp solids)
     // bọt sinh ra TỪ BỀ MẶT chất rắn (nếu có), rồi bay lên và nở dần; số bọt tăng theo bb
@@ -56,7 +60,7 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
       : sk === 'powder' ? { x: g.hw * 0.9, y: g.ib - 14 } : { x: g.hw * 0.75, y: g.ib - 10 }
     const bcol = str(s, 'bc') && !isPale(str(s, 'bc')) ? (str(s, 'bc') as string) : '#ffffff'
     for (let i = 0; i < n; i++) {
-      const r = 4.5 + rnd(i + 7) * 5.5, cx = (rnd(i + 40) - 0.5) * 2 * src.x
+      const r = (4.5 + rnd(i + 7) * 6) * (0.85 + 0.5 * bb), cx = (rnd(i + 40) - 0.5) * 2 * src.x
       const room = Math.max(24, src.y - top - 8)
       out.push(<g key={`b${i}`} className="a-rise" style={{ ['--rise' as string]: `${-Math.min(travel, room)}px`, ['--dur' as string]: `${2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }}>
         <circle cx={cx} cy={src.y - rnd(i + 11) * 6} r={r} fill={bcol} fillOpacity={0.28} stroke={bcol === '#ffffff' ? 'var(--sc-ink)' : bcol} strokeOpacity={bcol === '#ffffff' ? 0.7 : 1} strokeWidth={2.4} />

@@ -128,8 +128,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={BENCH} width={VW} height={22} fill="#fff" fillOpacity={0.22} />
       <rect y={BENCH + 22} width={VW} height={4} fill="#000" fillOpacity={0.12} />
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
-      {!scene.hood && !scene.pin && (n === 1 ? VW > 600 : n === 2 && VW > 900) && !xs.some((_, i) => ['reactor', 'cell', 'burner'].includes(vesselKind(scene, i))) && [-1, 1].map((sd) => ( // đạo cụ nền mờ (giá ống nghiệm rỗng) lấp khoảng trống ngang khi khung rộng
-        <g key={`bgp${sd}`} opacity={0.2} transform={`translate(${VW / 2 + sd * VW * 0.34} ${BENCH}) scale(1.25)`} pointerEvents="none">
+      {!scene.hood && !scene.pin && (n === 1 ? VW > 600 : n === 2 && VW > 900) && !xs.some((_, i) => ['reactor', 'cell', 'burner'].includes(vesselKind(scene, i))) && [-1, 1].filter(() => VW / 2 - (n === 1 ? 0 : ((n - 1) * VW) / n / 2) - 112 > 310).map((sd) => ( // đạo cụ nền mờ (chỉ khi còn ≥120 px trống mỗi bên ngoài vật chính) (giá ống nghiệm rỗng) lấp khoảng trống ngang khi khung rộng
+        <g key={`bgp${sd}`} opacity={0.2} transform={`translate(${VW / 2 + sd * (VW / 2 - 100 - 100)} ${BENCH}) scale(1.25)`} pointerEvents="none">
           {[-44, 0, 44].map((dx) => <path key={dx} d={`M${dx - 17} -150 V-22 A17 17 0 0 0 ${dx + 17} -22 V-150`} fill="var(--sc-glass)" className="sc-stroke" strokeWidth={2.4} />)}
           <path d="M-70 -62 H70 M-70 -56 H70" className="sc-stroke" strokeWidth={3} />
         </g>))}
