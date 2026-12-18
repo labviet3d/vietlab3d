@@ -47,8 +47,23 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   out.push(...solids(s, g, surf, hasLq, pat))
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
-    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 18), travel = g.ib - top - 14
-    for (let i = 0; i < n; i++) out.push(<circle key={`b${i}`} className="a-rise" cx={(rnd(i + 40) - 0.5) * g.hw * 1.5} cy={g.ib - 10} r={4 + rnd(i + 7) * 4} fill={str(s, 'bc') ?? '#ffffff'} fillOpacity={0.22} stroke={str(s, 'bc') && !isPale(str(s, 'bc')) ? str(s, 'bc') : '#ffffff'} strokeWidth={3} style={{ ['--rise' as string]: `${-travel}px`, ['--dur' as string]: `${2.2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }} />)
+    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 24), travel = g.ib - top - 14
+    const sk = str(s, 'sk'), sa = clamp(num(s, 'sa'), 0, 1), sp = str(s, 'sp') ?? 'bottom'
+    const lr = Math.min(g.hw * 0.85, 14 + 30 * sa ** 0.6) // bán kính khối kim loại (khớp solids)
+    // bọt sinh ra TỪ BỀ MẶT chất rắn (nếu có), rồi bay lên và nở dần; số bọt tăng theo bb
+    const src = sk === 'lump' && sa > 0.01 ? { x: lr * 0.9, y: (sp === 'bottom' ? g.ib - 4 - lr * 0.7 : sp === 'mid' ? (surf + g.ib) / 2 : g.ib - 20) - lr * 0.4 }
+      : (sk === 'wire' || sk === 'strip') && sa > 0.01 ? { x: 10, y: Math.min(g.ib - 24, (surf + g.ib) / 2) }
+      : sk === 'powder' ? { x: g.hw * 0.9, y: g.ib - 14 } : { x: g.hw * 0.75, y: g.ib - 10 }
+    const bcol = str(s, 'bc') && !isPale(str(s, 'bc')) ? (str(s, 'bc') as string) : '#ffffff'
+    for (let i = 0; i < n; i++) {
+      const r = 4.5 + rnd(i + 7) * 5.5, cx = (rnd(i + 40) - 0.5) * 2 * src.x
+      const room = Math.max(24, src.y - top - 8)
+      out.push(<g key={`b${i}`} className="a-rise" style={{ ['--rise' as string]: `${-Math.min(travel, room)}px`, ['--dur' as string]: `${2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }}>
+        <circle cx={cx} cy={src.y - rnd(i + 11) * 6} r={r} fill={bcol} fillOpacity={0.28} stroke={bcol === '#ffffff' ? 'var(--sc-ink)' : bcol} strokeOpacity={bcol === '#ffffff' ? 0.7 : 1} strokeWidth={2.4} />
+        <circle cx={cx - r * 0.35} cy={src.y - rnd(i + 11) * 6 - r * 0.35} r={Math.max(1, r * 0.25)} fill="#fff" fillOpacity={0.9} />
+      </g>)
+    }
+    if (sk === 'lump' && sa > 0.01) for (let i = 0; i < Math.round(bb * 6); i++) out.push(<circle key={`cb${i}`} cx={Math.cos(i * 1.7) * lr * 0.9} cy={src.y + lr * 0.4 - Math.abs(Math.sin(i * 2.3)) * lr * 0.9} r={2 + (i % 2)} fill="#fff" fillOpacity={0.75} stroke="var(--sc-ink)" strokeOpacity={0.4} strokeWidth={1.2} />) // bọt bám trên bề mặt kim loại
   }
   if (num(s, 'gl') > 0.02) out.push(<circle key="gl" cx={0} cy={g.ib - 22} r={26 + num(s, 'gl') * 26} fill={str(s, 'glc') ?? 'var(--sc-hot)'} fillOpacity={0.45 * num(s, 'gl')} />)
   if (num(s, 'fs') > 0.02) for (let i = 0; i < 10; i++) out.push(<circle key={`fs${i}`} cx={(rnd(i + 60) - 0.5) * g.hw * 1.7} cy={(hasLq ? surf : g.it + 20) + 4 - rnd(i + 2) * 22 * num(s, 'fs')} r={6 + rnd(i) * 5} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={2} fillOpacity={0.9} />)
