@@ -14,6 +14,7 @@ const PATHS: Record<string, ReactNode> = {
   khoa: <><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></>,
   cam: <><circle cx="12" cy="12" r="8.5" /><path d="M6 6l12 12" /></>,
   mui: <path d="M6 9l6 6 6-6" />,
+  chevron: <path d="M6 9l6 6 6-6" />,
   lotrinh: <><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5" /></>,
   thuvien: <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>,
   luyentap: <path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1ZM14 7l3 3" />,

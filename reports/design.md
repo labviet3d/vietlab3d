@@ -160,3 +160,20 @@ Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 
 
 ## Cột nút che mép phải cảnh (2026-12-19)
 - Lỗi: svg chừa 7,5 rem nhưng cột nút (rộng 141 px + lề) bắt đầu ở x=708 trong khi svg kết thúc ở 741 → chồng 17 px ('ra' của sơ đồ lò POL bị che). Sửa: chừa 10,5 rem (svg & canvas), kích thước truyền cho cảnh = hộp − 168 px ở ≥1200. ĐO 1280x720 (HH12-POL-005, DH11-001, HH12-DP-008, DH10-005): svg 256→693, cột nút 708→849, chồng = false; hình cao 331 px.
+
+## Nền bàn liền + HUD (2026-12-19)
+- Nền sân khấu ≥1200: độ cao đường chân bàn ĐO từ chính SVG (rect fill var(--sc-bench)) → biến --bench-y (đo lại mỗi 250 ms tới 4 s và khi đổi cỡ); dải bàn tô token --sc-bench chạy hết bề rộng hộp ở đúng độ cao đó. Đo 6 thẻ (ống đơn, 2 ống, tủ hút, lò POL, điện phân, ống đôi) ở 1280x720: lệch 0 px (vạch bàn của nền = của SVG; trước đó ước 78% lệch 13 px ở tủ hút).
+- HUD ≥1200: một hàng chip dưới đường chân bàn (vùng sàn trống), nhãn rút gọn (bỏ ngoặc, ít từ nhất mà vẫn khác nhau; nhãn đầy đủ ở title/thẻ Lượng chất), không chạm vành ống/dụng cụ (đo: HUD nằm dưới đường chân bàn, trên dải nhãn). 640–1199 px: thẻ góc trên trái như cũ; <640: chip dưới hình.
+
+## P2 · 5 tab còn lại chuyển sang v3 (2026-12-19)
+- Luyện tập, Bài tính (QuestionView 11 dạng câu hỏi), Tiến độ, Giáo viên, Dụng cụ: bỏ `.shell.legacy-pane`, dùng lớp Tailwind + Button v3 (src/ui/v3/classes.ts chia sẻ CARD/OPT/FIELD/PAGE); tùy chọn là ô bấm ≥44 px, kết quả Đúng/Chưa đúng kèm biểu tượng, một nút chính mỗi vùng; xóa apparatus-tab.css. tailwind.css thêm @source cho 4 tệp này. Chỉ còn Steps (khung 5 bước) dùng .exp CSS cũ trong legacy-pane (đã vá tối).
+- Đo: quét tương phản DOM 390/768/1280 sáng+tối trên 5 tab: 0 lỗi; không tràn ngang. Test cập nhật (apparatus: data-card). 
+- Mép phải cảnh: mask-image 28 px làm mờ vết nối svg/nền phẳng (≥1200).
+
+## P2 · lô 2 (2026-12-19): Steps v3, xóa khung cũ, a11y, SW, hiệu năng
+- Steps: tiêu đề/meta/thanh bước (SegmentedTabs, bước chưa mở bị khóa; điện thoại dùng thanh chấm)/dải an toàn/Worksheet trên v3; XÓA Shell, ?ui=old, LibraryTab + library.css, kit/showcase, ThemeSwitch, steps.css, .legacy-pane. Còn giữ: tokens.css/shell.css/kit.css/controls.css (cảnh 2D dùng --scene-* của tokens cũ, hỏi đáp, bàn 3D cũ, SafetyBanner) — chưa thể xóa token cũ mà không đổi cảnh/hỏi đáp/bàn 3D; sẽ gộp dần.
+- In phiếu học tập: print.css + scripts/print-check.cjs (giả lập media print: chỉ còn .worksheet, 554 ký tự, 0 phần tử khác hiện; màn hình thì ẩn) đạt.
+- Chữ: Be Vietnam Pro chỉ có 600/700 nên chữ thường (400) rơi về 600 (nhìn như đậm): nay chữ thường Noto Sans 400, Be Vietnam Pro chỉ cho tiêu đề/nhãn/nút. NativeSelect (viền, mũi tên, ≥44 px) cho mọi select; PAGE có pt-3/pt-6.
+- A11y (scripts/a11y-check.cjs, DOM thật, không cài axe; axe-core ≈0,5 MB devDependency nếu muốn, chưa cài): 7 màn + 2 thẻ × 5 bước × sáng/tối: tên truy cập đủ, không id trùng, không tabindex>0, đúng 1 h1, không nhảy cấp tiêu đề, landmark có nhãn; vòng focus khi Tab: 35 điểm dừng, 0 thiếu (≥2 px, ≥3:1) sáng+tối; skip-link 'Bỏ qua tới nội dung chính' hiện khi focus và Enter đưa focus vào vùng nội dung. Phát hiện+sửa: skip-link nền accent làm vòng focus 1,1–1,4:1. Chế độ trình chiếu nay thật sự áp dụng (chữ 125%, ẩn hỏi đáp); trước đó AppV3 chỉ đổi nhãn nút.
+- SW cập nhật lần 2 (scripts/sw-update-check.cjs): phục vụ bản A rồi B cùng cổng: còn đúng 1 cache (của B), SW chạy là B, tắt mạng tải lại vẫn chạy B, trang dùng entry B: đạt.
+- Hiệu năng (scripts/perf-check.cjs, 3 lần, trung vị, 390x844, cache lạnh, Chromium headless trên máy dev): không giới hạn FCP/LCP 256 ms; CPU 4x + 4G chậm (1,6 Mb/s, 150 ms) FCP/LCP ≈1,96 s, load ≈1,67 s; CPU 6x + 3G nhanh (0,75 Mb/s, 300 ms) FCP/LCP ≈3,7 s. Mở thẻ → cảnh Quan sát 0,18 / 0,33 / 0,47 s. Không phải điện thoại thật; số KB tải đo theo thời điểm (chunk tải trễ) nên chỉ tham khảo. JS đầu 788,8 → 763,0 KB sau khi xóa khung cũ.

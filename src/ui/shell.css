@@ -31,15 +31,8 @@
 .shell table { border-collapse: collapse; margin: 0.5rem 0; }
 .shell th, .shell td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: left; }
 .muted { color: var(--text-2); }
-.worksheet { display: none; }
-.ws-line { border-bottom: 1px dotted #000; height: 1.8rem; }
 .present { font-size: 1.4rem; }
 .present .curriculum-filter, .present .library-filters { display: none; }
-@media print {
-  .shell > header, .tabs, .back, .exp > :not(.worksheet) { display: none !important; }
-  .worksheet { display: block; color: #000; }
-  .shell { font-size: 12pt; background: #fff; color: #000; }
-}
 .vessels { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; background: var(--bg); border: 1px solid var(--line); padding: 0.5rem; }
 .vessels figure { margin: 0; text-align: center; max-width: 100%; }
 .vessels canvas { max-width: 100%; height: auto; }
@@ -89,7 +82,6 @@
 @media (max-width: 600px) { .stepper {  } }
 [data-theme='dark'] .tabs [aria-selected='true'] { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); color: var(--text); border-color: var(--accent); }
 
-.shell.legacy-pane { display: block; min-height: 0; background: transparent; }
 @media (max-width: 899px) { .v3 .chat { top: .5rem; bottom: auto; right: 4.25rem; z-index: 40; } .v3 .chat-toggle { min-height: 44px; } .v3 .chat-log { max-height: 50dvh; } .exp > .muted { display: none; } }
 /* Hỏi đáp: ở màn rộng nằm góc dưới trái (trong thanh bên), mở lên phía trên; không bao giờ đè nội dung chính */
 @media (min-width: 900px) { .v3 .chat { left: .75rem; right: auto; bottom: .75rem; display: flex; flex-direction: column-reverse; max-width: min(26rem, calc(100vw - 1.5rem)); z-index: 40; } .v3 .chat-box { margin: 0 0 .4rem; } }
@@ -99,3 +91,8 @@
   .xobserve .kit-safety strong { margin: 0; font-size: 1rem; line-height: 1.3; } .xobserve .kit-safety > div > div { font-size: .9rem; line-height: 1.3; }
   .xobserve .kit-safety > svg { width: 22px; height: 22px; }
 }
+
+/* Vòng focus rõ cho mọi phần tử tương tác trong app v3 (sáng/tối); chế độ trình chiếu: chữ to hơn, ẩn hỏi đáp */
+.v3 :focus-visible { outline: 3px solid var(--v3-focus); outline-offset: 2px; }
+html:has(.v3.present) { font-size: 125%; }
+.v3.present .chat { display: none; }

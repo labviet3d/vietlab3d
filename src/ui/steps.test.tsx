@@ -53,3 +53,17 @@ describe('mức an toàn hiện ở bước Dự đoán (không chỉ ở Quan s
     }
   })
 })
+
+import { STEPS } from './steps'
+import { Worksheet } from './worksheet'
+describe('Steps · tải hồ sơ và phiếu học tập', () => {
+  it('5 bước; hiện trạng thái tải khi tài liệu chưa nạp', () => {
+    expect(STEPS).toHaveLength(5)
+    expect(renderToStaticMarkup(<Steps item={getLibraryItems()[0]} />)).toContain('Đang tải hồ sơ thí nghiệm')
+  })
+  it('phiếu học tập có đủ 4 phần, ẩn khỏi trình đọc màn hình, in qua .worksheet', () => {
+    const html = renderToStaticMarkup(<Worksheet item={getLibraryItems()[0]} />)
+    expect(html).toContain('class="worksheet"'); expect(html).toContain('aria-hidden="true"')
+    for (const h of ['1. Dự đoán', '2. Quan sát', '3. Giải thích', '4. Kết nối và vận dụng']) expect(html).toContain(h)
+  })
+})
