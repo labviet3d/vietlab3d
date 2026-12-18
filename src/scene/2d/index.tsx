@@ -40,9 +40,9 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const hoodTop = Math.max(-(BENCH - 16), -((lampy ? 250 : 285) + 62 + (lampy ? 60 : 0))) // tủ hút thu gọn sát bình+đèn
   const Y0 = scene.hood ? BENCH + hoodTop - 8 : lampy || JSON.stringify(scene.ph).includes('"el"') || scene.pin ? 6 : 30 // cắt khoảng trời thừa phía trên để vật chiếm ~70% chiều cao
   const VH = BENCH + 56 - Y0 // chữ nhãn nằm NGOÀI hình (dải chú thích HTML bên dưới), hình chỉ có mặt bàn
-  const minVW = wide ? VW_MAX : n === 1 ? 460 : n === 2 ? 620 : VW_MAX
+  const minVW = wide ? 560 : n === 1 ? 380 : n === 2 ? 520 : 600 // khung hẹp/cao: cảnh co lại theo bề rộng thay vì bị letterbox
   const aspect = w > 0 && hh > 20 ? w / hh : size.width > 0 && size.height > 0 ? size.width / size.height : 1 // khung rộng → mở rộng cảnh theo ngang, không để dải trống hai bên
-  const VW = Math.round(clamp(VH * aspect, minVW, Math.max(minVW, 1500)))
+  const VW = Math.round(clamp(VH * aspect, minVW, scene.hood ? 900 : Math.max(minVW, 1500)))
   const k = (w > 0 ? w : size.width > 0 ? size.width : 700) / VW
   const font = clamp(17 / k, 22, 56)
   const cell = n === 1 ? VW : VW / n
@@ -135,7 +135,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
         </g>))}
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
-      {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - Math.max(158, font * 5.4 + 8)} y={Y0 + 10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - Math.max(158, font * 5.4 + 8) + Math.max(150, font * 5.4) / 2} y={Y0 + 10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
+      {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={10} y={Y0 + 10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={10 + Math.max(150, font * 5.4) / 2} y={Y0 + 10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={hoodTop} fs={Math.max(22, font)} /></g>}
     </svg>
