@@ -50,6 +50,7 @@ export function adjustables(it: LibraryItem): Adjustable[] | null {
   return amountSupport(it).supported ? paramsOf(CARDS[it.code]).map((a) => ({ ...a })) : null
 }
 
+const pos = (a: Adjustable, x: number) => (a.max > a.min ? (x - a.min) / (a.max - a.min) : 0.5) // vị trí trong khoảng cho phép, 0–1
 const clampTo = (a: Adjustable, v: unknown) => {
   const x = typeof v === 'number' && Number.isFinite(v) ? v : a.default
   return Math.min(a.max, Math.max(a.min, x))
@@ -130,6 +131,7 @@ export function computeWith(it: LibraryItem, values: Record<string, number> = {}
     precipitateFrac: pre && nColored > 0 ? Math.min(1, pre.mol / nColored) : 0,
     liquidFrac: volIn ? v[volIn.id] / volIn.max : 0,
     phenomena: [],
+    initial: { liquidFrac: volIn ? v[volIn.id] / volIn.max : 0, ...(sol?.mass ? { solidFrac: pos(sol.mass, v[sol.mass.id]) } : {}), ...(col && c.inputs.find((i) => i.f === col)?.conc ? { concFrac: pos(c.inputs.find((i) => i.f === col)!.conc!, v[c.inputs.find((i) => i.f === col)!.conc!.id]) } : {}) },
   }
   const ph = visual.phenomena
   if (results.gasMl) ph.push(`Sủi bọt khí ${gas!.f}: khoảng ${results.gasMl.toFixed(1)} mL (25 °C).`)

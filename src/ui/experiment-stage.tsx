@@ -43,6 +43,8 @@ export function ExperimentStage({ item, state, children }: { item: LibraryItem; 
   const notesFn = useRef<((id: string, p: number) => Notes) | null>(null)
 
   useEffect(() => { setMode('2d'); setProgress(0); setPlaying(false); setLoading(true); setError3d(false) }, [item.code])
+  const amountKey = state ? JSON.stringify('initial' in state ? state.initial ?? null : null) + state.solutionColor : ''
+  useEffect(() => { setProgress(0); setPlaying(false) }, [amountKey]) // đổi lượng chất → về pha đầu, dừng, hiện trạng thái ban đầu mới
   useEffect(() => { let on = true; loadNotes().then((m) => { notesFn.current = m.notesAt; if (on) setNotes(m.notesAt(item.code, progress)) }); return () => { on = false } }, [item.code]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (notesFn.current) setNotes(notesFn.current(item.code, progress)) }, [item.code, progress])
   useEffect(() => {
