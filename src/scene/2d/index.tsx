@@ -70,6 +70,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     ) : kind === 'burner' ? <Burner s={s} /> : null
     return (
       <g key={i} transform={`translate(${xs[i]} ${BENCH})`}>
+        {kind !== 'burner' && <ellipse cx={0} cy={6} rx={(kind === 'cell' || kind === 'reactor' ? g.w + 40 : g.w + 30) * scale * 0.5} ry={8} fill="#000" fillOpacity={0.2} />}
         <g transform={`scale(${scale})`}>
           <defs><clipPath id={cid}><path d={g.inner} /></clipPath></defs>
           {kind === 'tube' && (n === 1 || heated ? <ClampStand g={g} lift={lift} /> : <Rack w={g.w + 54} />)}
@@ -109,6 +110,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       </defs>
       <rect width={VW} height={VH} fill="var(--sc-bg)" />
       <rect y={BENCH} width={VW} height={VH - BENCH} fill="var(--sc-bench)" />
+      <rect y={BENCH} width={VW} height={22} fill="#fff" fillOpacity={0.22} />
+      <rect y={BENCH + 22} width={VW} height={4} fill="#000" fillOpacity={0.12} />
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={104} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
