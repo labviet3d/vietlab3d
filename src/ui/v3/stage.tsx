@@ -69,15 +69,15 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
     <section className="xobserve v3-native grid min-w-0 gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_22rem] min-[1024px]:gap-x-5 min-[1024px]:[grid-template-rows:auto_auto_auto_1fr]" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
       <div className="min-w-0 min-[1024px]:col-span-2"><SafetyBlock level={item.level} /></div>
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1">
-        <div className="grid h-[clamp(300px,45dvh,420px)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)]">
-          <div ref={box} className="relative grid min-h-0 place-items-center overflow-hidden p-2 [&_.sc2box]:absolute [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
+        <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)]">
+          <div ref={box} className="relative grid h-[clamp(200px,28dvh,300px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
             </Suspense>
-            {hud.length > 0 && <dl className="absolute top-3 left-3 grid max-w-[60%] gap-0.5 rounded-2xl border border-line bg-s2 px-3 py-2 text-[0.8125rem]" aria-label="Số liệu hiện tại">
-              {hud.map((h) => <div key={h.label} className="flex justify-between gap-3"><dt className="truncate text-ink-2">{h.label}</dt><dd className="font-semibold tabular-nums text-ink">{h.value}</dd></div>)}
-            </dl>}
           </div>
+          {hud.length > 0 && <dl className="absolute top-3 left-3 z-10 grid max-w-[60%] gap-0.5 rounded-2xl border border-line bg-s2 px-3 py-2 text-[0.8125rem] max-[639px]:static max-[639px]:flex max-[639px]:max-w-none max-[639px]:flex-wrap max-[639px]:gap-1.5 max-[639px]:rounded-none max-[639px]:border-0 max-[639px]:bg-transparent max-[639px]:px-3 max-[639px]:py-1" aria-label="Số liệu hiện tại">
+            {hud.map((h) => <div key={h.label} className="flex justify-between gap-3 whitespace-nowrap max-[639px]:gap-1.5 max-[639px]:rounded-full max-[639px]:border max-[639px]:border-line max-[639px]:bg-s2 max-[639px]:px-2.5 max-[639px]:py-0.5"><dt className="truncate text-ink-2 max-[639px]:overflow-visible">{h.label}</dt><dd className="font-semibold tabular-nums text-ink">{h.value}</dd></div>)}
+          </dl>}
           <div className="flex flex-wrap items-center justify-center gap-2 px-3 pb-3">
             <Button variant="primary" onPress={() => { if (playing) { setPlaying(false); return } if (progress >= 1) setProgress(0); setPlaying(true) }}>
               {playing ? 'Tạm dừng' : progress > 0 && progress < 1 ? 'Tiếp tục' : 'Bắt đầu'}</Button>
