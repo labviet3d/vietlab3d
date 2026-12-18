@@ -36,7 +36,9 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   if (!scene) return null
   const n = vesselCount(scene)
   const wide = Boolean(scene.pin) || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k === 'reactor' || k === 'cell')
-  const Y0 = scene.hood ? 0 : JSON.stringify(scene.ph).includes('"lamp"') ? 12 : 44 // cắt khoảng trời thừa phía trên để vật chiếm ~70% chiều cao
+  const lampy = JSON.stringify(scene.ph).includes('"lamp"')
+  const hoodTop = Math.max(-(BENCH - 16), -((lampy ? 250 : 285) + 62 + (lampy ? 60 : 0))) // tủ hút thu gọn sát bình+đèn
+  const Y0 = scene.hood ? BENCH + hoodTop - 8 : lampy || JSON.stringify(scene.ph).includes('"el"') || scene.pin ? 6 : 30 // cắt khoảng trời thừa phía trên để vật chiếm ~70% chiều cao
   const VH = BENCH + 56 - Y0 // chữ nhãn nằm NGOÀI hình (dải chú thích HTML bên dưới), hình chỉ có mặt bàn
   const minVW = wide ? VW_MAX : n === 1 ? 460 : n === 2 ? 620 : VW_MAX
   const aspect = w > 0 && hh > 20 ? w / hh : size.width > 0 && size.height > 0 ? size.width / size.height : 1 // khung rộng → mở rộng cảnh theo ngang, không để dải trống hai bên
@@ -64,8 +66,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? 200 : conduct ? 215 : scene.pin ? 190 : heated ? 255 : 292 // tủ hút chiếm dải trên cùng
-    const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 1.5 : 2, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
+    const room = scene.hood ? (heated ? 250 : 268) : conduct ? 235 : scene.pin ? 240 : heated ? 255 : 322 // tủ hút chiếm dải trên cùng
+    const scale = Math.min(kind === 'reactor' || kind === 'cell' ? 2.3 : 2.4, room / (g.h + (kind === 'cell' ? 100 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     const body = kind === 'reactor' ? (
       <Reactor s={s} g={g} colors={rcols} fs={Math.max(22, font / scale)} />
@@ -126,11 +128,16 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={BENCH} width={VW} height={22} fill="#fff" fillOpacity={0.22} />
       <rect y={BENCH + 22} width={VW} height={4} fill="#000" fillOpacity={0.12} />
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
-      {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={104} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
+      {!scene.hood && !scene.pin && (n === 1 ? VW > 600 : n === 2 && VW > 900) && !xs.some((_, i) => ['reactor', 'cell', 'burner'].includes(vesselKind(scene, i))) && [-1, 1].map((sd) => ( // đạo cụ nền mờ (giá ống nghiệm rỗng) lấp khoảng trống ngang khi khung rộng
+        <g key={`bgp${sd}`} opacity={0.2} transform={`translate(${VW / 2 + sd * VW * 0.34} ${BENCH}) scale(1.25)`} pointerEvents="none">
+          {[-44, 0, 44].map((dx) => <path key={dx} d={`M${dx - 17} -150 V-22 A17 17 0 0 0 ${dx + 17} -22 V-150`} fill="var(--sc-glass)" className="sc-stroke" strokeWidth={2.4} />)}
+          <path d="M-70 -62 H70 M-70 -56 H70" className="sc-stroke" strokeWidth={3} />
+        </g>))}
+      {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
       {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={VW - Math.max(158, font * 5.4 + 8)} y={Y0 + 10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={VW - Math.max(158, font * 5.4 + 8) + Math.max(150, font * 5.4) / 2} y={Y0 + 10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
-      {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={-(BENCH - 44)} fs={Math.max(22, font)} /></g>}
+      {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={hoodTop} fs={Math.max(22, font)} /></g>}
     </svg>
     <div className="sc2cap" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
       {capLines.map((l, i) => <p key={i} className={open ? 'open' : undefined}>{l.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return <span key={j}>{j > 0 && ' · '}{m ? <><b style={{ color: rcols[Number(m[1])] }}>●</b> {m[2]}</> : t}</span> })}</p>)}

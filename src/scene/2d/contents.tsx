@@ -24,7 +24,7 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   if (num(s, 'ga') > 0.02) for (let i = 0; i < 9; i++) out.push(<circle key={`gd${i}`} cx={(rnd(i + 30) - 0.5) * g.hw * 1.6} cy={gasTop + 14 + rnd(i + 31) * Math.max(10, gasBot - gasTop - 24)} r={3} fill="var(--sc-ink)" fillOpacity={0.4} />) // hạt khí
   if (hasLq) {
     out.push(<rect key="lq" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={fill} />)
-    if (isPale(str(s, 'lq'))) out.push(<rect key="lqh" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={`url(#${pat}h)`} />) // dung dịch không màu: vân chéo nhẹ
+    if (isPale(str(s, 'lq'))) for (let i = 0; i < 4; i++) out.push(<circle key={`sp${i}`} cx={(rnd(i + 70) - 0.5) * g.hw * 1.4} cy={surf + 10 + rnd(i + 71) * Math.max(8, g.ib - surf - 20)} r={2} fill="#fff" fillOpacity={0.55} />) // dung dịch không màu: gradient mịn + vài điểm lấp lánh (không vân chéo)
     out.push(<rect key="lqv" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={`url(#${pat}ld)`} />, <rect key="lqh2" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={`url(#${pat}lv)`} />) // chiều sâu: tối dần xuống đáy, trụ tròn: sáng giữa-trái tối mép
     out.push(<ellipse key="mn" cx={0} cy={surf} rx={g.hw} ry={5} fill="#fff" fillOpacity={0.4} className="sc-stroke" strokeWidth={2.2} />) // mặt cong (meniscus)
     if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75)} />)
