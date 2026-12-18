@@ -32,7 +32,7 @@
 .shell .btn-secondary { min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: var(--r1); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
 .shell .btn-secondary:disabled { color: var(--text-2); cursor: not-allowed; }
 .exp .opt input:disabled { opacity: 1; } .exp .opt:has(input:disabled) { color: var(--text); }
-.exp { max-width: 70ch; } .experiment-shell .exp:has(.experiment-observe) { max-width: none; }
+.exp { max-width: 48rem; } .experiment-shell .exp:has(.experiment-observe) { max-width: none; }
 
 .shell .btn-secondary:disabled { border-style: dashed; opacity: .75; }
 .xstage__why3d summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--accent); border-radius: var(--r1); }

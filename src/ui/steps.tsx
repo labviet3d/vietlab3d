@@ -1,16 +1,14 @@
-import { withSubscripts } from './formula'
-import { Icon } from './icons'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LibraryItem } from '../contract'
 import { adjustables, amountSupport, computeWith } from '../core/amounts'
-import { docOf, loadDocs } from '../data/docs'
-import { gradeLib, LEVELS, phenChoices, questions } from '../core/library'
-import type { LibQuestion } from '../core/library'
+import { loadDocs } from '../data/docs'
+import { phenChoices } from '../core/library'
 import { ExperimentStage, SafetyBlock } from './experiment-stage'
 import { getLibraryItems } from './library-data'
 import { QuantityPanel } from './quantity-panel'
 import { Button } from './v3/button'
 import { StepNav } from './v3/step-nav'
+import { ApplyBody, ConnectBody, ExplainBody, PredictBody } from './v3/step-bodies'
 import { addRecord } from './progress'
 import { Worksheet } from './worksheet'
 import './steps.css'
@@ -59,26 +57,14 @@ export function Steps({ item, onBench, onClose, back }: { item: LibraryItem; onB
           <li key={name}><button type="button" ref={i === step ? activeRef : undefined} aria-current={i === step ? 'step' : undefined} disabled={!reachable(i)} onClick={() => setStep(i)}>{i + 1}. {name}</button></li>
         ))}
       </ol>
-      {step === 0 && (
-        <form onSubmit={(e) => {
-          e.preventDefault()
-          if (choice === null) return
-          setLocked(true); setStep(1)
-          void addRecord({ type: 'predict', code: item.code, name: item.name, choice: options[choice].text, correct: options[choice].ok, ts: Date.now() })
-        }}>
-          <fieldset disabled={locked}>
-            <legend>Em dự đoán hiện tượng nào xảy ra trong “{item.name}”?</legend>
-            {options.map((o, i) => <label key={o.text} className="opt"><input type="radio" name="predict" checked={choice === i} onChange={() => setChoice(i)} /> {o.text}</label>)}
-          </fieldset>
-          {locked ? <p role="status">Đã khóa dự đoán. Chuyển sang bước Quan sát.</p> : <><button type="submit" className="btn-primary" disabled={choice === null}>Khóa dự đoán</button><p className="muted">Chọn một đáp án, bấm “Khóa dự đoán”, rồi em sẽ xem thí nghiệm để so sánh.</p></>}
-        </form>
-      )}
+      {step === 0 && <PredictBody item={item} options={options} choice={choice} locked={locked} onChoice={setChoice}
+        onLock={() => { setLocked(true); setStep(1); void addRecord({ type: 'predict', code: item.code, name: item.name, choice: options[choice!].text, correct: options[choice!].ok, ts: Date.now() }) }} />}
       {step === 1 && <Observe item={item} onBench={onBench} predicted={!locked || choice === null ? null : options[choice].ok} correctText={options.find((o) => o.ok)?.text ?? ''}
         supported={support.supported} reason={support.reason} parameters={parameters} output={amountOutput}
         onAmountChange={(id, value) => setAmountValues((old) => ({ ...old, [id]: value }))} onAmountReset={() => setAmountValues({})} />}
-      {step === 2 && <Explain item={item} />}
-      {step === 3 && <Connect item={item} />}
-      {step === 4 && <Apply item={item} onClose={onClose} />}
+      {step === 2 && <ExplainBody item={item} />}
+      {step === 3 && <ConnectBody item={item} />}
+      {step === 4 && <ApplyBody item={item} lib={LIB} onClose={onClose} />}
       <StepNav onBack={() => setStep(step - 1)} backDisabled={step === 0} nextPrimary={!(step === 1 || !reachable(step + 1))}
         onNext={step < STEPS.length - 1 ? () => setStep(step + 1) : undefined} nextDisabled={!reachable(step + 1)}
         nextLabel={`Tiếp: ${STEPS[step + 1]}${reachable(step + 1) ? ' →' : ' (chưa mở)'}`} />
@@ -108,63 +94,5 @@ export function Observe({ item, predicted, onBench, supported, reason, parameter
       </section>
       <QuantityPanel supported={supported} reason={reason} parameters={parameters} output={output} onChange={onAmountChange} onReset={onAmountReset} />
     </ExperimentStage>
-  )
-}
-
-const Field = ({ label, text }: { label: string; text: string }) => text ? <p><strong>{label}:</strong> {text}</p> : null
-
-function Explain({ item }: { item: LibraryItem }) {
-  const d = docOf(item)
-  return (<div>
-    {item.eqs.length > 0 && <p><strong>Phương trình:</strong> {withSubscripts(item.eqs.join(' ; '))}</p>}
-    <Field label="Vĩ mô" text={d.macro} /><Field label="Vi mô (mô hình hạt)" text={d.micro} />
-    <Field label="Biểu diễn bằng ký hiệu" text={d.symbol} /><Field label="Oxi hóa – khử" text={d.redox} />
-  </div>)
-}
-
-function Connect({ item }: { item: LibraryItem }) {
-  const d = docOf(item)
-  return (<div>
-    <Field label="Ứng dụng và liên hệ" text={d.use} />
-    <p><strong>An toàn ({LEVELS[item.level].name}):</strong> {LEVELS[item.level].vi}</p>
-    {d.risk.length > 0 && <ul>{d.risk.map((r) => <li key={r}>{r}</li>)}</ul>}
-    <p className="muted">{item.ghs.replace('SDS', 'phiếu an toàn hóa chất (SDS)')}</p>
-  </div>)
-}
-
-function Apply({ item, onClose }: { item: LibraryItem; onClose?: () => void }) {
-  // Câu hiện tượng (q2) dùng cùng bộ đáp án nhiễu gần chủ đề với bước Dự đoán; các câu còn lại giữ nguyên (đều gắn với thẻ).
-  const qs = useMemo(() => questions(item, LIB).map((q) => {
-    if (!q.id.endsWith('-q2')) return q
-    const po = phenChoices(item, LIB)
-    return { ...q, options: po.map((o, i) => ({ id: `o${i}`, text: o.text })), answer: `o${po.findIndex((o) => o.ok)}` }
-  }), [item])
-  const [vals, setVals] = useState<Record<string, string>>({})
-  const [scores, setScores] = useState<Record<string, 0 | 1>>({})
-  const done = Object.keys(scores).length === qs.length
-  const right = Object.values(scores).filter((x) => x === 1).length
-  const pending = qs.filter((q) => scores[q.id] === undefined && (vals[q.id] ?? '') !== '')
-  const checkAll = () => setScores((o) => ({ ...o, ...Object.fromEntries(pending.map((q) => [q.id, gradeLib(q, vals[q.id])])) }))
-  return <div>
-    {qs.map((q) => <LibQ key={q.id} q={q} v={vals[q.id] ?? ''} score={scores[q.id] ?? null} onChange={(v) => setVals((o) => ({ ...o, [q.id]: v }))} />)}
-    <div className="exp__summary" role="status">{done ? <p><strong>Em làm đúng {right}/{qs.length} câu.</strong></p> : <p>Chọn đáp án cho từng câu rồi bấm “Kiểm tra”. Đã chọn {Object.values(vals).filter(Boolean).length}/{qs.length}; đã kiểm tra {Object.keys(scores).length}/{qs.length}.</p>}</div>
-    <div className="exp__nav no-print">
-      <button type="button" className="btn-secondary" onClick={onClose}>Về thư viện</button>
-      {done
-        ? <button type="button" className="btn-primary" onClick={() => { void addRecord({ type: 'practice', code: item.code, name: item.name, score: right, total: qs.length, ts: Date.now() }); onClose?.() }}>Hoàn thành</button>
-        : <button type="button" className="btn-primary" disabled={pending.length === 0} onClick={checkAll}>{pending.length === 0 ? 'Kiểm tra (chọn đáp án trước)' : `Kiểm tra ${pending.length > 1 ? `${pending.length} câu đã chọn` : 'câu đã chọn'}`}</button>}
-    </div>
-  </div>
-}
-
-function LibQ({ q, v, score, onChange }: { q: LibQuestion; v: string; score: 0 | 1 | null; onChange: (v: string) => void }) {
-  return (
-    <div className="q">
-      {q.html ? <p dangerouslySetInnerHTML={{ __html: q.prompt }} /> : <p>{q.prompt}</p>}
-      {q.type === 'mcq'
-        ? q.options!.map((o) => <label key={o.id} className="opt"><input type="radio" name={q.id} disabled={score !== null} checked={v === o.id} onChange={() => onChange(o.id)} /> {o.text}</label>)
-        : <input type="text" inputMode="numeric" aria-label="Đáp số" disabled={score !== null} value={v} onChange={(e) => onChange(e.currentTarget.value)} />}
-      {score !== null && <div className="res" role="status"><p className={score ? 'ok' : 'bad'}>{score ? 'Đúng' : 'Chưa đúng'}</p>{!score && <p><strong>Đáp án đúng:</strong> {q.type === 'mcq' ? q.options!.find((o) => o.id === String(q.answer))?.text : String(q.answer)}</p>}<p>{q.explain}</p></div>}
-    </div>
   )
 }
