@@ -100,3 +100,12 @@ Tên khí cụ thể: chỉ có trong chữ tag/nhãn hiện có; không có tr�
 
 ## Lô I9 · 2026-12-17
 Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 B; mục tiêu ≤ 746 KB chưa đạt, hụt ~1 KB do các tính năng thêm trong cùng lô). Phiếu duyệt tên chất: scripts/names-sheet.cjs (gen/apply, không lưu tên cô; có test). D2: dòng 'Bước n/5: tên' + nút Bước trước/Bước tiếp (Bước tiếp khóa tới khi khóa dự đoán). Thư viện 390 px chụp đầu trang (MAX_H trong shots.cjs): không tràn ngang; chưa chấm độc lập.
+
+## UI v3 · P0 (2026-12-18)
+- Tailwind v4.3.5 + @tailwindcss/vite (MIT) tương thích Vite 8 / Node 22 / TS 7 (tsc 0 lỗi, build đạt). Chỉ nạp theme + utilities (KHÔNG preflight, source(none) + @source riêng cho src/ui/v3) nên màn cũ không đổi; tailwind.css chỉ được import từ trang mẫu tải trễ: CSS entry không chứa token Tailwind (grep 0), CSS trang mẫu 13,6 kB (gzip 3,4 kB) nằm riêng.
+- JS: initial +0,5 KB (chỉ phần gọi lazy ?kit3); chunk trang mẫu 12,9 kB (gzip 4,3 kB) tải trễ.
+- Token sáng/tối tự đặt (src/ui/v3/tokens.css). Tương phản đo bằng số (WCAG): chữ chính/phụ/accent trên cả 4 bề mặt (s0, s1, s2, sel) đều ≥ 4,5:1 ở cả hai theme; chữ trên nút chính 7,01:1 (sáng) và 9,23:1 (tối); màu nhóm chất và mức an toàn trên bề mặt thấp nhất 4,78–6,14:1 (sáng), 7,06–8,13:1 (tối).
+- Thành phần: Button (chính/phụ/kính/ghost; disabled nét đứt + chữ), IconButton 44 px, Chip (có dấu chọn), SegmentedTabs (tấm trượt), StatusTag, LevelTag (mức 1–4: biểu tượng + kiểu viền + màu), MetricBar (role=meter), SliderRow (nhãn, ô số, đơn vị, thanh), Sheet (ngăn kéo đáy/hộp giữa, React Aria Modal), phản hồi chạm tự viết (tắt khi prefers-reduced-motion). 8 test mới.
+- Đo thật: quét DOM trang mẫu 390/1280: 0 chữ < 4,5:1 (một báo giả "Kính nhẹ 1,88" do bộ đo đọc nhầm màu oklab; chữ ink trên bề mặt trong suốt 70% thực tế > 12:1); mở ngăn kéo ở theme tối: nền rgb(28,36,46), chữ rgb(233,237,243). Không tràn ngang ở 390/768/1280. Ảnh: reports/v3-shots/ (?kit3 sáng/tối cạnh nhau).
+- Lỗi tự gặp: (1) TabList của React Aria rỗng khi có phần tử lạ làm con (tấm trượt phải nằm ngoài TabList); (2) px-0 thua px-4 do thứ tự CSS của Tailwind nên biểu tượng co còn 10 px (tách padding khỏi lớp nền). Cả hai thấy được nhờ ảnh/đo thật.
+- NOTICE-design.md: ghi nguồn từng tệp (ý tưởng bề mặt, phản hồi chạm, tab trượt; không dán mã/giá trị).
