@@ -54,3 +54,19 @@ describe('scene2d', () => {
     expect(renderToStaticMarkup(createElement(Scene2D, { itemId: 'KHONG-CO', progress: 0, size: { width: 700, height: 340 }, reducedMotion: false }))).toBe('')
   })
 })
+
+describe('lượng chất đổi → cảnh pha đầu đổi ngay', () => {
+  it('khối lượng Zn, thể tích, nồng độ làm đổi lv/sa/lq ở progress 0 (DH10-005)', async () => {
+    const { phaseAt } = await import('./phase')
+    const { default: sc } = await import('../data/scenes.json')
+    const scene = (sc as any)['DH10-005']
+    const base = { finished: true, occurs: true, solidRemainingFrac: 0.5, gasMl: 0, solutionColor: '#3b82c4', precipitateFrac: 0, liquidFrac: 0.5, phenomena: [] } as any
+    const at = (initial: any) => phaseAt(scene, 0, 0, { ...base, initial }) as any
+    const lo = at({ liquidFrac: 0.2, solidFrac: 0, concFrac: 0 }), hi = at({ liquidFrac: 1, solidFrac: 1, concFrac: 1 })
+    expect(hi.lv).toBeGreaterThan(lo.lv)
+    expect(hi.sa).toBeGreaterThan(lo.sa)
+    expect(hi.lq).not.toBe(lo.lq)
+    expect(hi.lv).toBeLessThanOrEqual(0.9)
+    expect(hi.sa).toBeLessThanOrEqual(1)
+  })
+})
