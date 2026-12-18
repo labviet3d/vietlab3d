@@ -160,3 +160,7 @@ Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 
 
 ## Cột nút che mép phải cảnh (2026-12-19)
 - Lỗi: svg chừa 7,5 rem nhưng cột nút (rộng 141 px + lề) bắt đầu ở x=708 trong khi svg kết thúc ở 741 → chồng 17 px ('ra' của sơ đồ lò POL bị che). Sửa: chừa 10,5 rem (svg & canvas), kích thước truyền cho cảnh = hộp − 168 px ở ≥1200. ĐO 1280x720 (HH12-POL-005, DH11-001, HH12-DP-008, DH10-005): svg 256→693, cột nút 708→849, chồng = false; hình cao 331 px.
+
+## Nền bàn liền + HUD (2026-12-19)
+- Nền sân khấu ≥1200: độ cao đường chân bàn ĐO từ chính SVG (rect fill var(--sc-bench)) → biến --bench-y (đo lại mỗi 250 ms tới 4 s và khi đổi cỡ); dải bàn tô token --sc-bench chạy hết bề rộng hộp ở đúng độ cao đó. Đo 6 thẻ (ống đơn, 2 ống, tủ hút, lò POL, điện phân, ống đôi) ở 1280x720: lệch 0 px (vạch bàn của nền = của SVG; trước đó ước 78% lệch 13 px ở tủ hút).
+- HUD ≥1200: một hàng chip dưới đường chân bàn (vùng sàn trống), nhãn rút gọn (bỏ ngoặc, ít từ nhất mà vẫn khác nhau; nhãn đầy đủ ở title/thẻ Lượng chất), không chạm vành ống/dụng cụ (đo: HUD nằm dưới đường chân bàn, trên dải nhãn). 640–1199 px: thẻ góc trên trái như cũ; <640: chip dưới hình.

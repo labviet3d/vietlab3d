@@ -13,6 +13,15 @@ const SECONDS = 12 // thời gian chạy hết một lượt (hoạt ảnh, khô
 const prefersReduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 type Notes = { stage: number; stageName: string; tags: string[] } | null
 export interface HudItem { label: string; value: string }
+/** Nhãn HUD rút gọn (bỏ phần trong ngoặc, giữ ít từ nhất mà vẫn khác nhau) để vừa một hàng; nhãn đầy đủ nằm trong title và thẻ Lượng chất. */
+function shortHud(hud: HudItem[]): HudItem[] {
+  const base = hud.map((h) => h.label.replace(/\s*\(.*?\)/g, '').trim().split(/\s+/))
+  for (let n = 2; n <= 6; n++) {
+    const cut = base.map((w) => w.slice(0, n).join(' '))
+    if (new Set(cut).size === cut.length) return hud.map((h, i) => ({ ...h, label: cut[i] }))
+  }
+  return hud
+}
 
 /** SÂN KHẤU thí nghiệm: dải an toàn (trên cùng, một nơi duy nhất), khung cảnh bo 24 px có HUD số liệu (kính nhẹ) và cụm nút pill ở đáy,
  *  thanh thời gian một hàng bên dưới. `children` là cột thẻ bên phải (≥1024 px) / các thẻ cuộn bên dưới (điện thoại: sân khấu dính phía trên).
@@ -57,6 +66,20 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
     return () => cancelAnimationFrame(raf)
   }, [playing])
 
+  useEffect(() => { // đường chân bàn thật của svg (px trong hộp) → nền bàn của sân khấu chạy hết bề rộng đúng độ cao đó
+    const el = box.current
+    if (!el) return
+    const measure = () => {
+      const r = el.querySelector<SVGRectElement>('svg rect[fill="var(--sc-bench)"]')
+      if (!r) { el.parentElement?.style.removeProperty('--bench-y'); return }
+      el.parentElement?.style.setProperty('--bench-y', `${Math.round(r.getBoundingClientRect().top - el.getBoundingClientRect().top)}px`)
+    }
+    measure()
+    const t = setInterval(measure, 250), stop = setTimeout(() => clearInterval(t), 4000) // cảnh tải trễ (lazy) và đổi cỡ: đo lại tới khi ổn định
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    ro?.observe(el)
+    return () => { clearInterval(t); clearTimeout(stop); ro?.disconnect() }
+  }, [item.code, mode, dim.width, dim.height])
   const onReady = useCallback(() => undefined, []) // không giữ cờ 'đang dựng cảnh': Suspense lo phần tải chunk
   const onError = useCallback(() => { setError3d(true); setMode('2d') }, [])
   const size = { width: dim.width || 700, height: dim.height || 480 }
@@ -70,13 +93,13 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
       <div className="min-w-0 min-[1024px]:col-span-2 min-[1200px]:-order-1"><SafetyBlock level={item.level} /></div>
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1 min-[1200px]:sticky min-[1200px]:top-[69px] min-[1200px]:row-span-4 min-[1200px]:row-start-2 min-[1200px]:self-start">
         <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)] min-[1200px]:h-[clamp(320px,calc(100dvh-354px),640px)]">
-          <div ref={box} className="relative grid h-[clamp(220px,36dvh,320px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box]:bg-[linear-gradient(to_bottom,var(--sc-bg)_78%,var(--sc-bench)_78%)]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full min-[1200px]:[&_canvas]:max-w-[calc(100%-10.5rem)]!">
+          <div ref={box} className="relative grid h-[clamp(220px,36dvh,320px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box]:bg-[linear-gradient(to_bottom,var(--sc-bg)_var(--bench-y,78%),var(--sc-bench)_var(--bench-y,78%))]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full min-[1200px]:[&_canvas]:max-w-[calc(100%-10.5rem)]!">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
             </Suspense>
           </div>
-          {hud.length > 0 && <dl className="absolute top-3 left-3 z-10 grid max-w-[60%] gap-0.5 rounded-2xl border border-line bg-s2 px-3 py-2 text-[0.8125rem] max-[639px]:static max-[639px]:flex max-[639px]:max-w-none max-[639px]:flex-wrap max-[639px]:gap-1.5 max-[639px]:rounded-none max-[639px]:border-0 max-[639px]:bg-transparent max-[639px]:px-3 max-[639px]:py-1" aria-label="Số liệu hiện tại">
-            {hud.map((h) => <div key={h.label} className="flex justify-between gap-3 whitespace-nowrap max-[639px]:gap-1.5 max-[639px]:rounded-full max-[639px]:border max-[639px]:border-line max-[639px]:bg-s2 max-[639px]:px-2.5 max-[639px]:py-0.5"><dt className="truncate text-ink-2 max-[639px]:overflow-visible">{h.label}</dt><dd className="font-semibold tabular-nums text-ink">{h.value}</dd></div>)}
+          {hud.length > 0 && <dl className="absolute top-3 left-3 z-10 grid max-w-[60%] gap-0.5 min-[1200px]:top-[calc(var(--bench-y,78%)+6px)] min-[1200px]:flex min-[1200px]:max-w-[calc(100%-12rem)] min-[1200px]:flex-nowrap min-[1200px]:gap-1.5 min-[1200px]:overflow-hidden min-[1200px]:rounded-none min-[1200px]:border-0 min-[1200px]:bg-transparent min-[1200px]:p-0 rounded-2xl border border-line bg-s2 px-3 py-2 text-[0.8125rem] max-[639px]:static max-[639px]:flex max-[639px]:max-w-none max-[639px]:flex-wrap max-[639px]:gap-1.5 max-[639px]:rounded-none max-[639px]:border-0 max-[639px]:bg-transparent max-[639px]:px-3 max-[639px]:py-1" aria-label="Số liệu hiện tại">
+            {shortHud(hud).map((h) => <div key={h.label} className="flex justify-between gap-3 whitespace-nowrap min-[1200px]:shrink-0 min-[1200px]:gap-1.5 min-[1200px]:rounded-full min-[1200px]:border min-[1200px]:border-line min-[1200px]:bg-s2 min-[1200px]:px-2.5 min-[1200px]:py-0.5 min-[1200px]:text-[0.75rem] max-[639px]:gap-1.5 max-[639px]:rounded-full max-[639px]:border max-[639px]:border-line max-[639px]:bg-s2 max-[639px]:px-2.5 max-[639px]:py-0.5"><dt className="truncate text-ink-2 max-[639px]:overflow-visible min-[1200px]:overflow-visible" title={h.label}>{h.label}</dt><dd className="font-semibold tabular-nums text-ink">{h.value}</dd></div>)}
           </dl>}
           <div className="flex flex-wrap items-center justify-center gap-2 px-3 pb-3 min-[1200px]:absolute min-[1200px]:top-3 min-[1200px]:right-3 min-[1200px]:z-10 min-[1200px]:flex-col min-[1200px]:items-stretch min-[1200px]:rounded-3xl min-[1200px]:bg-s2/70 min-[1200px]:p-1.5 min-[1200px]:backdrop-blur-sm">
             <Button variant="primary" onPress={() => { if (playing) { setPlaying(false); return } if (progress >= 1) setProgress(0); setPlaying(true) }}>
