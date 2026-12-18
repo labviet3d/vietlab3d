@@ -71,12 +71,12 @@ export function Pin({ xs, voltage, u }: { xs: number[]; voltage: number; u: numb
   )
 }
 
-export function HoodFrame({ w, top }: { w: number; top: number }): ReactNode {
+export function HoodFrame({ w, top, fs = 22 }: { w: number; top: number; fs?: number }): ReactNode {
   return (
     <g>
       <path d={`M${-w / 2} 0 V${top} H${w / 2} V0`} fill="none" stroke="var(--sc-warn)" strokeWidth={6} strokeLinejoin="round" />
-      <rect x={-w / 2 + 30} y={top - 2} width={w - 60} height={44} rx={6} fill="var(--sc-bg)" stroke="var(--sc-warn)" strokeWidth={3} />
-      <text x={0} y={top + 30} textAnchor="middle" fontSize={22} fontWeight={700} style={{ fill: 'var(--sc-warn)' }}>Tủ hút – giáo viên thực hiện</text>
+      <rect x={-w / 2 + 30} y={top - 2} width={w - 60} height={fs * 2} rx={6} fill="var(--sc-bg)" stroke="var(--sc-warn)" strokeWidth={3} />
+      <text x={0} y={top + fs * 1.35} textAnchor="middle" fontSize={fs} fontWeight={700} style={{ fill: 'var(--sc-warn)' }}>Tủ hút – giáo viên thực hiện</text>
     </g>
   )
 }
