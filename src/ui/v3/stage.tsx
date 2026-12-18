@@ -67,10 +67,10 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
 
   return (
     <section className="xobserve v3-native grid min-w-0 gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_22rem] min-[1024px]:gap-x-5 min-[1024px]:[grid-template-rows:auto_auto_auto_1fr]" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
-      <div className="min-w-0 min-[1024px]:col-start-1"><SafetyBlock level={item.level} /></div>
+      <div className="min-w-0 min-[1024px]:col-span-2"><SafetyBlock level={item.level} /></div>
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1">
-        <div className="grid h-[clamp(300px,45dvh,420px)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(360px,calc(100dvh-380px),560px)]">
-          <div ref={box} className="relative grid min-h-0 place-items-center overflow-hidden p-2 [&_.sc2box]:flex [&_.sc2box]:h-full [&_.sc2box]:w-full [&_.sc2box]:flex-col [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
+        <div className="grid h-[clamp(300px,45dvh,420px)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)]">
+          <div ref={box} className="relative grid min-h-0 place-items-center overflow-hidden p-2 [&_.sc2box]:absolute [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
             </Suspense>
@@ -102,7 +102,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
         </label>
         <div className="flex justify-between text-[0.8125rem] text-ink-2" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} className={notes?.stage === i ? 'font-bold text-ink' : ''}>{m}</span>)}</div>
       </div>
-      <div className="grid min-w-0 content-start gap-3 min-[1024px]:col-start-2 min-[1024px]:row-start-1 min-[1024px]:row-span-4">{children}</div>
+      <div className="grid min-w-0 content-start gap-3 min-[1024px]:col-start-2 min-[1024px]:row-start-2 min-[1024px]:row-span-3">{children}</div>
     </section>
   )
 }

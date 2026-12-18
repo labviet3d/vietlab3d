@@ -63,14 +63,12 @@ export function AppV3() {
     go(TABS[n].id); refs.current[n]?.focus()
   }
 
+  const backBtn = <Button variant="ghost" onPress={() => setOpen(null)}>← {from === 'lotrinh' ? 'Về lộ trình' : 'Về thư viện'}</Button>
   const content = open
-    ? <div className="grid gap-1">
-        <div><Button variant="ghost" onPress={() => setOpen(null)}>← {from === 'lotrinh' ? 'Về lộ trình' : 'Về thư viện'}</Button></div>
-        <div className="shell legacy-pane">{open.kind === 'bench'
-          ? <BenchGate><BenchGuard><Suspense fallback={<p role="status">Đang tải 3D…</p>}><Bench initial={open.initial} /></Suspense></BenchGuard></BenchGate>
-          : <Steps key={open.item.code} item={open.item} onClose={() => setOpen(null)}
-              onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}</div>
-      </div>
+    ? <div className="shell legacy-pane">{open.kind === 'bench'
+        ? <><div>{backBtn}</div><BenchGate><BenchGuard><Suspense fallback={<p role="status">Đang tải 3D…</p>}><Bench initial={open.initial} /></Suspense></BenchGuard></BenchGate></>
+        : <Steps key={open.item.code} item={open.item} onClose={() => setOpen(null)} back={backBtn}
+            onBench={BENCH_ITEMS[open.item.code] ? () => setOpen({ kind: 'bench', initial: BENCH_ITEMS[open.item.code] }) : undefined} />}</div>
     : tab === 'lotrinh' ? <PathTab onOpen={openItem} onLibrary={() => go('thuvien')} />
     : tab === 'thuvien' ? <LibraryV3 onOpen={openItem} onOpenBench={() => setOpen({ kind: 'bench' })} />
     : tab === 'dungcu' ? <Suspense fallback={<p role="status">Đang tải…</p>}><div className="shell legacy-pane"><ApparatusTab /></div></Suspense>
@@ -91,7 +89,7 @@ export function AppV3() {
             ref={(el) => { refs.current[i] = el }} onClick={() => go(t.id)} onKeyDown={(e) => onKey(e, i)} onPointerDown={ripple} className={NAV_ITEM}><Icon name={t.icon} size={20} />{t.label}</button>)}
         </div>
       </nav>
-      <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-w-0 p-4 pb-28 min-[900px]:p-6">{content}</main>
+      <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-w-0 p-4 pb-28 min-[900px]:px-6 min-[900px]:pt-3 min-[900px]:pb-6">{content}</main>
     </div>
     <nav aria-label="Điều hướng chính" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-s1 min-[900px]:hidden">
       {TABS.filter((t) => t.main).map((t) => <button key={t.id} type="button" aria-current={tab === t.id ? 'page' : undefined} onClick={() => go(t.id)} onPointerDown={ripple}

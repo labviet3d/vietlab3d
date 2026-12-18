@@ -18,7 +18,7 @@ import './steps.css'
 const LIB = getLibraryItems()
 export const STEPS = ['Dự đoán', 'Quan sát', 'Giải thích', 'Kết nối', 'Vận dụng'] as const
 
-export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?: () => void; onClose?: () => void }) {
+export function Steps({ item, onBench, onClose, back }: { item: LibraryItem; onBench?: () => void; onClose?: () => void; back?: React.ReactNode }) {
   const [step, setStep] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
   const [locked, setLocked] = useState(false)
@@ -49,7 +49,7 @@ export function Steps({ item, onBench, onClose }: { item: LibraryItem; onBench?:
 
   return (
     <section className="exp" aria-label={`Thí nghiệm: ${item.name}`}>
-      <h2>{item.name}</h2>
+      <div className="exp__head"><h2>{item.name}</h2>{back}</div>
       <Worksheet item={item} />
       <p className="muted exp__meta">Lớp {item.grade} · {item.lesson} · <span className="exp__progress no-print" aria-live="polite">Bước {step + 1}/{STEPS.length}: <strong>{STEPS[step]}</strong></span></p>
       {step !== 1 && <SafetyBlock level={item.level} />}

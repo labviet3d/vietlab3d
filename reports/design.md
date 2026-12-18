@@ -132,3 +132,8 @@ Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 
 - Sân khấu: cao clamp(360px, 100dvh−380px, 560px) ở ≥1024; sc2box co theo khung. Đo 1280×900: sân khấu 396→916, nhãn dưới 850–866, nút pill 898–901 (trong khung). 1280×720: sân khấu 396→756, nhãn 763 (lệch 7 px, bị cắt), pill 741: ở 720 px phải cuộn ~40 px một lần mới thấy hết; chưa đạt 'không cuộn'. Tiêu đề + dải an toàn + stepper đã nén (tiêu đề 22 px, 'Lớp · bài · Bước n/5' một dòng, bỏ thanh chấm ở ≥900).
 - Thanh Trước/Tiếp nằm cuối luồng (không phủ ô cuối trang); ảnh chụp toàn trang hiển thị nó giữa trang do cách chụp (sticky tại đáy khung nhìn).
 - Thư viện: hàng lọc một hàng (ô tìm + chip Mức 1), 'Lọc thêm' gộp lớp/mức/loại/chương/bài; một dòng chú thích chung '† nhóm chờ giáo viên duyệt', dấu † nhỏ trên thẻ thay cho dòng lặp.
+
+## UI v3 · P1 lô 5 (2026-12-18): nén đầu trang Quan sát cho 1280x720
+- 'Về lộ trình' vào hàng tiêu đề; dải an toàn mức 1 một dòng, trải hai cột (≥1024), cao 48 px (mức 2-4 giữ dải đầy đủ); main pt 12 px ở ≥900.
+- Gốc rễ cảnh bị cắt: scene2d.css (không layer) đè tiện ích Tailwind (có layer) → dùng `!` cho display/height của .sc2box/svg; .sc2box absolute inset-0 trong ô cảnh.
+- Đo (DH10-005): 1280x720 sân khấu 342→652, hình 342–555, nhãn 555–590, pill kết thúc 637, thanh Trước/Tiếp bắt đầu 659 → toàn bộ trong khung nhìn, không cuộn. 1280x900: sân khấu 342→832, pill 817, nav 839. 390x844: sân khấu 431→810 (sticky), pill 795 vì tiêu đề+dải an toàn chiếm ~370 px phía trên; lúc chưa cuộn pill nằm dưới thanh Trước/Tiếp, cuộn ~60 px là thấy (sân khấu dính trên cùng khi cuộn). Chưa đạt 'không cuộn' trên điện thoại.
