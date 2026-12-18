@@ -9,7 +9,7 @@ import { tagsAt, vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Contents, isColourlessGas } from './contents'
 import { AlcoholLamp, ClampStand, overlays, Rack, Tripod } from './effects'
 import { geoOf } from './geometry'
-import { clamp, isPale, num } from './palette'
+import { clamp, isPale, liquidFill, num } from './palette'
 import type { Phase } from './palette'
 import { Burner, CellParts, HoodFrame, Pin, Reactor } from './special'
 import './scene2d.css'
@@ -74,7 +74,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     ) : kind === 'burner' ? <Burner s={s} /> : null
     return (
       <g key={i} transform={`translate(${xs[i]} ${BENCH})`}>
-        {kind !== 'burner' && <ellipse cx={0} cy={6} rx={(kind === 'cell' || kind === 'reactor' ? g.w + 40 : g.w + 30) * scale * 0.5} ry={8} fill="#000" fillOpacity={0.2} />}
+        {kind !== 'burner' && <ellipse cx={0} cy={6} rx={(kind === 'cell' || kind === 'reactor' ? g.w + 40 : g.w + 30) * scale * 0.5} ry={11} fill="#000" fillOpacity={0.3} />}
+        {kind !== 'burner' && typeof s.lq === 'string' && num(s, 'lv') > 0.02 && <ellipse cx={0} cy={22} rx={g.w * scale * 0.32} ry={9} fill={liquidFill(s.lq)} fillOpacity={0.22} />}
         <g transform={`scale(${scale})`}>
           <defs><clipPath id={cid}><path d={g.inner} /></clipPath></defs>
           {kind === 'tube' && (n === 1 || heated ? <ClampStand g={g} lift={lift} /> : <Rack w={g.w + 54} />)}
@@ -90,7 +91,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
               <>
                 <path d={g.outer} fill={`url(#${uid}gl)`} stroke="none" />
                 <Contents s={s} g={g} id={cid} pat={uid} />
-                {kind === 'cell' && <CellParts s={s} g={g} u={Math.max(24, font / scale)} />}
+                {kind === 'cell' && <CellParts s={s} g={g} u={Math.max(18, font / scale)} />}
                 {kind !== 'cell' && <path d={g.inner} fill="none" stroke="var(--sc-ink)" strokeOpacity={0.28} strokeWidth={2} />}{/* độ dày thành kính */}
                 <path d={g.outer} fill="none" className="sc-stroke" strokeWidth={2.8} />
                 {kind !== 'cell' && <ellipse cx={0} cy={-g.h + 1} rx={kind === 'flask' ? 27 : g.w / 2} ry={kind === 'flask' ? 6 : g.w / 11} fill="var(--sc-glass)" className="sc-stroke" strokeWidth={2.2} />}{/* vành miệng */}
@@ -114,9 +115,9 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <defs>
         <linearGradient id={`${uid}gl`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#fff" stopOpacity={0.5} /><stop offset="0.35" stopColor="#fff" stopOpacity={0.12} /><stop offset="0.8" stopColor="#fff" stopOpacity={0.08} /><stop offset="1" stopColor="#fff" stopOpacity={0.4} /></linearGradient>
         <linearGradient id={`${uid}sky`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.35} /><stop offset="1" stopColor="#000" stopOpacity={0.05} /></linearGradient>
-        <linearGradient id={`${uid}bn`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.18} /><stop offset="1" stopColor="#000" stopOpacity={0.14} /></linearGradient>
+        <linearGradient id={`${uid}bn`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.3} /><stop offset="0.45" stopColor="#fff" stopOpacity={0.05} /><stop offset="1" stopColor="#000" stopOpacity={0.2} /></linearGradient>
         <linearGradient id={`${uid}lv`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.16} /><stop offset="0.3" stopColor="#fff" stopOpacity={0.1} /><stop offset="0.7" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.2} /></linearGradient>
-        <linearGradient id={`${uid}ld`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.12} /><stop offset="1" stopColor="#000" stopOpacity={0.22} /></linearGradient>
+        <linearGradient id={`${uid}ld`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.12} /><stop offset="1" stopColor="#000" stopOpacity={0.36} /></linearGradient>
         <radialGradient id={`${uid}vg`} cx="0.5" cy="0.45" r="0.8"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.12} /></radialGradient>
         <pattern id={`${uid}h`} width={14} height={14} patternUnits="userSpaceOnUse"><path d="M-2 16 L16 -2" stroke="var(--sc-ink)" strokeOpacity={0.22} strokeWidth={2} /></pattern>
         <pattern id={`${uid}d`} width={12} height={12} patternUnits="userSpaceOnUse"><circle cx={3} cy={3} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /><circle cx={9} cy={9} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /></pattern>
@@ -128,11 +129,6 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={BENCH} width={VW} height={22} fill="#fff" fillOpacity={0.22} />
       <rect y={BENCH + 22} width={VW} height={4} fill="#000" fillOpacity={0.12} />
       <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
-      {!scene.hood && !scene.pin && (n === 1 ? VW > 600 : n === 2 && VW > 900) && !xs.some((_, i) => ['reactor', 'cell', 'burner'].includes(vesselKind(scene, i))) && [-1, 1].filter(() => VW / 2 - (n === 1 ? 0 : ((n - 1) * VW) / n / 2) - 112 > 310).map((sd) => ( // đạo cụ nền mờ (chỉ khi còn ≥120 px trống mỗi bên ngoài vật chính) (giá ống nghiệm rỗng) lấp khoảng trống ngang khi khung rộng
-        <g key={`bgp${sd}`} opacity={0.2} transform={`translate(${VW / 2 + sd * (VW / 2 - 100 - 100)} ${BENCH}) scale(1.25)`} pointerEvents="none">
-          {[-44, 0, 44].map((dx) => <path key={dx} d={`M${dx - 17} -150 V-22 A17 17 0 0 0 ${dx + 17} -22 V-150`} fill="var(--sc-glass)" className="sc-stroke" strokeWidth={2.4} />)}
-          <path d="M-70 -62 H70 M-70 -56 H70" className="sc-stroke" strokeWidth={3} />
-        </g>))}
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
       {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={10} y={Y0 + 10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={10 + Math.max(150, font * 5.4) / 2} y={Y0 + 10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}

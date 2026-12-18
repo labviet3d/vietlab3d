@@ -10,9 +10,9 @@
   --sc-hot: #e0702f;
   display: block; width: 100%; height: auto;
 }
-:root[data-theme='dark'] .sc2 { --sc-bg: var(--scene-bg, #1b2530); --sc-bench: var(--scene-bench, #5b4d3d); --sc-glass: var(--scene-surface, rgba(255, 255, 255, 0.14)); --sc-water: #3f7fa6; --sc-pale-solid: #c6cfd6; --sc-hot: #f08a54; --sc-mix: 50%; }
+:root[data-theme='dark'] .sc2 { --sc-bg: var(--scene-bg, #1b2530); --sc-bench: var(--scene-bench, #4e4741); --sc-glass: var(--scene-surface, rgba(255, 255, 255, 0.14)); --sc-water: #3f7fa6; --sc-pale-solid: #c6cfd6; --sc-hot: #f08a54; --sc-mix: 50%; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .sc2 { --sc-bg: var(--scene-bg, #1b2530); --sc-bench: var(--scene-bench, #5b4d3d); --sc-glass: var(--scene-surface, rgba(255, 255, 255, 0.14)); --sc-water: #3f7fa6; --sc-pale-solid: #c6cfd6; --sc-hot: #f08a54; --sc-mix: 50%; }
+  :root:not([data-theme='light']) .sc2 { --sc-bg: var(--scene-bg, #1b2530); --sc-bench: var(--scene-bench, #4e4741); --sc-glass: var(--scene-surface, rgba(255, 255, 255, 0.14)); --sc-water: #3f7fa6; --sc-pale-solid: #c6cfd6; --sc-hot: #f08a54; --sc-mix: 50%; }
 }
 .sc2box { background: var(--sc-bench); overflow: hidden; }
 .sc2cap { display: grid; gap: 4px 8px; padding: 6px 10px 10px; background: var(--sc-bench); color: var(--sc-ink); font: 600 14.5px/1.3 var(--font-body, 'Noto Sans', system-ui, sans-serif); text-align: center; }

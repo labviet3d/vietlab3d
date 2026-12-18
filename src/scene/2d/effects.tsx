@@ -44,7 +44,7 @@ export function Thermometer({ g, tp }: { g: Geo; tp: number }) {
       <rect x={x - 2.5} y={bot - h * f} width={5} height={h * f} fill="#d9342b" />
       <circle cx={x} cy={bot + 4} r={8} fill="#d9342b" stroke="var(--sc-ink)" strokeWidth={2.5} />
       <rect x={x - 82} y={g.it + 6} width={66} height={32} rx={4} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} />
-      <text x={x - 49} y={g.it + 29} textAnchor="middle" fontSize={20} fontWeight={700}>{Math.round(tp)} °C</text>
+      <text x={x - 49} y={g.it + 29} textAnchor="middle" fontSize={26} fontWeight={700}>{Math.round(tp)} °C</text>
     </g>
   )
 }
@@ -57,7 +57,7 @@ export function Bulb({ g, glow }: { g: Geo; glow: number }) { // thử dẫn đi
       <path d={`M-18 ${g.it - 16} V${y + 28} H-10 M18 ${g.it - 16} V${y + 28} H10`} />
       <circle cx={0} cy={y} r={28} fill={glow > 0.02 ? '#ffd54a' : 'var(--sc-glass)'} />
       {glow > 0.02 && <path d={`M-38 ${y} h-10 M38 ${y} h10 M-28 ${y - 28} l-7 -7 M28 ${y - 28} l7 -7`} strokeWidth={3} style={{ stroke: '#c58a00' }} />}
-      <text x={0} y={y + 7} textAnchor="middle" fontSize={20} fontWeight={700} stroke="none">{glow > 0.02 ? 'Sáng' : 'Tắt'}</text>
+      <text x={0} y={y + 7} textAnchor="middle" fontSize={26} fontWeight={700} stroke="none">{glow > 0.02 ? 'Sáng' : 'Tắt'}</text>
     </g>
   )
 }
