@@ -77,7 +77,8 @@ export function AppV3() {
     : tab === 'dungcu' ? <Suspense fallback={<p role="status">Đang tải…</p>}><ApparatusTab /></Suspense>
     : tab === 'luyentap' ? <PracticeTab /> : tab === 'baitinh' ? <CalcTab /> : tab === 'tiendo' ? <ProgressTab /> : <TeacherTab onPresent={() => setPresent(true)} />
 
-  return <div className="v3 min-h-dvh bg-s0 text-ink">
+  return <div className={`v3 min-h-dvh bg-s0 text-ink${present ? ' present' : ''}`}>
+    <a href="#panel" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:border-2 focus:border-accent focus:bg-s2 focus:px-4 focus:py-3 focus:font-bold focus:text-ink">Bỏ qua tới nội dung chính</a>
     <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-line bg-s1 px-4 py-2">
       <div className="min-w-0"><h1 className="truncate text-xl leading-tight font-bold">ChemQuest 3D</h1><p className="hidden text-[0.8125rem] text-ink-2 min-[900px]:block">Phòng thí nghiệm Hóa học · lớp 10–12</p></div>
       <div className="flex items-center gap-2">
@@ -92,7 +93,7 @@ export function AppV3() {
             ref={(el) => { refs.current[i] = el }} onClick={() => go(t.id)} onKeyDown={(e) => onKey(e, i)} onPointerDown={ripple} className={NAV_ITEM}><Icon name={t.icon} size={20} />{t.label}</button>)}
         </div>
       </nav>
-      <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-w-0 p-4 pb-28 min-[900px]:px-6 min-[900px]:pt-3 min-[900px]:pb-6">{content}</main>
+      <main id="panel" tabIndex={-1} role="tabpanel" aria-labelledby={`tab-${tab}`} className="min-w-0 p-4 pb-28 min-[900px]:px-6 min-[900px]:pt-3 min-[900px]:pb-6">{content}</main>
     </div>
     <nav aria-label="Điều hướng chính" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-s1 min-[900px]:hidden">
       {TABS.filter((t) => t.main).map((t) => <button key={t.id} type="button" aria-current={tab === t.id ? 'page' : undefined} onClick={() => go(t.id)} onPointerDown={ripple}
