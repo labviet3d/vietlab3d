@@ -137,3 +137,8 @@ Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 
 - 'Về lộ trình' vào hàng tiêu đề; dải an toàn mức 1 một dòng, trải hai cột (≥1024), cao 48 px (mức 2-4 giữ dải đầy đủ); main pt 12 px ở ≥900.
 - Gốc rễ cảnh bị cắt: scene2d.css (không layer) đè tiện ích Tailwind (có layer) → dùng `!` cho display/height của .sc2box/svg; .sc2box absolute inset-0 trong ô cảnh.
 - Đo (DH10-005): 1280x720 sân khấu 342→652, hình 342–555, nhãn 555–590, pill kết thúc 637, thanh Trước/Tiếp bắt đầu 659 → toàn bộ trong khung nhìn, không cuộn. 1280x900: sân khấu 342→832, pill 817, nav 839. 390x844: sân khấu 431→810 (sticky), pill 795 vì tiêu đề+dải an toàn chiếm ~370 px phía trên; lúc chưa cuộn pill nằm dưới thanh Trước/Tiếp, cuộn ~60 px là thấy (sân khấu dính trên cùng khi cuộn). Chưa đạt 'không cuộn' trên điện thoại.
+
+## UI v3 · P1 lô 6 (2026-12-18): HUD điện thoại + dải an toàn mức 2-4 gọn
+- Gộp integration/ui-v2 (85710e1). HUD: ≥640 px vẫn thẻ nổi góc trên trái; <640 px thành hàng chip ngang NẰM DƯỚI hình (không đè vật), mỗi cặp nhãn+số+đơn vị white-space:nowrap. Ô cảnh điện thoại cao clamp(200px,28dvh,300px); sân khấu = ô cảnh + chip + pill.
+- Dải an toàn mức 2-4 ở ≥1024 trong Quan sát: tiêu đề + một câu, 48-56 px (mức 3 viền đôi 4 px). Đầu trang điện thoại: nút 'Về lộ trình' xếp trên tiêu đề (tiêu đề 18 px).
+- Đo 1280x720 (hàng pill kết thúc / thanh Trước-Tiếp bắt đầu 659): DH10-005 mức 1: 637; DH11-001: 640; HH10-HAL-004 mức 3: 644 → thấy trọn không cuộn. 390x844 DH10-005: sân khấu 403→797, pill 782 (dưới thanh Trước/Tiếp 727, cuộn ~60 px), tràn ngang 0. Tương phản DOM 390/1280 sáng/tối: 0 lỗi.

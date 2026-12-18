@@ -51,3 +51,4 @@
 @media (min-width: 900px) { .exp__dots { display: none; } }
 
 .exp__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); } .exp__head > :not(h2) { flex: none; }
+@media (max-width: 640px) { .exp__head { flex-direction: column-reverse; align-items: flex-start; gap: 0; } .exp > h2 { font-size: 1.125rem; } }
