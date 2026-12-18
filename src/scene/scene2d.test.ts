@@ -35,12 +35,12 @@ describe('scene2d', () => {
   it('kết xuất SVG (bộ vẽ mới src/scene/2d) cho cả 110 cảnh ở mọi mức tiến trình, có nhãn từng bình', () => {
     for (const [code, s] of all) for (const p of [0, 0.25, 0.5, 0.75, 1]) {
       const markup = renderToStaticMarkup(createElement(Scene2D, { itemId: code, progress: p, size: { width: 390, height: 300 }, reducedMotion: false }))
-      expect(markup, code).toMatch(/viewBox="0 0 (460|620|760) \d+"/)
+      expect(markup, code).toMatch(/viewBox="0 0 (4[6-9]\d|[5-9]\d\d) 436"/)
       expect(markup, code).toContain('class="sc2"')
       for (let i = 0; i < vesselCount(s); i++) expect(markup, `${code} nhãn bình ${i}`).toContain(String(vesselLabel(s, i)).split(' ')[0])
     }
   })
-  it('thẻ nhiều ống có phenomena pH → chú giải pH ngay trong khung SVG', () => {
+  it('thẻ nhiều ống có phenomena pH → chú giải pH ngay trong dải chú thích dưới cảnh', () => {
     const st = { phenomena: ['HCl 0,1 M: pH ≈ 1.00.', 'CH3COOH: pH ≈ 2.88.', 'Nước: pH ≈ 7.00.'] } as never
     const m = renderToStaticMarkup(createElement(Scene2D, { itemId: 'DH10-016', progress: 1, state: st, size: { width: 390, height: 300 }, reducedMotion: true }))
     expect(m).toContain('pH ≈ 1.00')

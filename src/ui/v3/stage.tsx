@@ -23,7 +23,6 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const [mode, setMode] = useState<'2d' | '3d'>('2d')
   const [progress, setProgress] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const [loading, setLoading] = useState(true)
   const [error3d, setError3d] = useState(false)
   const [why, setWhy] = useState(false)
   const [notes, setNotes] = useState<Notes>(null)
@@ -32,7 +31,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const box = useRef<HTMLDivElement>(null)
   const notesFn = useRef<((id: string, p: number) => Notes) | null>(null)
 
-  useEffect(() => { setMode('2d'); setProgress(0); setPlaying(false); setLoading(true); setError3d(false); setWhy(false) }, [item.code])
+  useEffect(() => { setMode('2d'); setProgress(0); setPlaying(false); setError3d(false); setWhy(false) }, [item.code])
   const amountKey = state ? JSON.stringify('initial' in state ? state.initial ?? null : null) + state.solutionColor : ''
   useEffect(() => { setProgress(0); setPlaying(false) }, [amountKey]) // đổi lượng chất → về pha đầu, dừng, hiện trạng thái ban đầu mới
   useEffect(() => { let on = true; loadNotes().then((m) => { notesFn.current = m.notesAt; if (on) setNotes(m.notesAt(item.code, progress)) }); return () => { on = false } }, [item.code]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -58,8 +57,8 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
     return () => cancelAnimationFrame(raf)
   }, [playing])
 
-  const onReady = useCallback(() => setLoading(false), [])
-  const onError = useCallback(() => { setError3d(true); setMode('2d'); setLoading(true) }, [])
+  const onReady = useCallback(() => undefined, []) // không giữ cờ 'đang dựng cảnh': Suspense lo phần tải chunk
+  const onError = useCallback(() => { setError3d(true); setMode('2d') }, [])
   const size = { width: dim.width || 700, height: dim.height || 480 }
   const Scene = mode === '3d' ? Scene3D : Scene2D
   const reason3d = !entry.has3D ? 'Thí nghiệm này chưa có cảnh 3D.' : !can3d ? '3D đang tắt để máy chạy nhẹ. Giáo viên: thêm ?3d=1 vào địa chỉ trang để thử.' : ''
@@ -72,10 +71,9 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1">
         <div className="grid grid-rows-[1fr_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:min-h-[max(480px,60vh)]">
           <div ref={box} className="relative grid min-h-0 place-items-center p-2 [&_svg]:max-h-[32dvh] min-[1024px]:[&_svg]:max-h-[max(440px,60vh)]" style={{ minHeight: 200 }}>
-            <Suspense fallback={<p role="status" className="text-ink-2">Đang tải cảnh…</p>}>
+            <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
             </Suspense>
-            {loading && <p role="status" className="absolute inset-0 grid place-items-center bg-s1/80 text-ink-2">{mode === '3d' ? 'Đang tải 3D…' : 'Đang dựng cảnh…'}</p>}
             {hud.length > 0 && <dl className="absolute top-3 left-3 grid max-w-[60%] gap-0.5 rounded-2xl border border-line bg-s2/75 px-3 py-2 text-[0.8125rem] backdrop-blur-sm" aria-label="Số liệu hiện tại">
               {hud.map((h) => <div key={h.label} className="flex justify-between gap-3"><dt className="truncate text-ink-2">{h.label}</dt><dd className="font-semibold tabular-nums text-ink">{h.value}</dd></div>)}
             </dl>}
@@ -85,9 +83,9 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
               {playing ? 'Tạm dừng' : progress > 0 && progress < 1 ? 'Tiếp tục' : 'Bắt đầu'}</Button>
             <Button onPress={() => { setProgress(0); setPlaying(true) }}>Làm lại</Button>
             <div role="group" aria-label="Kiểu xem cảnh" className="inline-flex rounded-full border border-line bg-s2 p-0.5">
-              <button type="button" aria-label="Xem 2D" aria-pressed={mode === '2d'} className={MODE} onClick={() => { setMode('2d'); setLoading(true) }}>2D</button>
+              <button type="button" aria-label="Xem 2D" aria-pressed={mode === '2d'} className={MODE} onClick={() => { setMode('2d') }}>2D</button>
               <button type="button" aria-label="Xem 3D" aria-pressed={mode === '3d'} aria-disabled={!can3d || undefined} aria-describedby={reason3d ? 'xstage-no3d' : undefined} className={MODE}
-                onClick={() => { if (!can3d) { setWhy((w) => !w); return } setError3d(false); setMode('3d'); setLoading(true) }}>
+                onClick={() => { if (!can3d) { setWhy((w) => !w); return } setError3d(false); setMode('3d') }}>
                 {!can3d && <Icon name="khoa" size={16} />}3D</button>
             </div>
           </div>
