@@ -12,7 +12,7 @@ const PORT = 9600 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
     let id = 0; const pend = new Map();
     sock.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id) } };
     const send = (method, params = {}) => new Promise((r) => { const i = ++id; pend.set(i, r); sock.send(JSON.stringify({ id: i, method, params })) });
-    const ev = async (e) => (await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true })).result?.result?.value;
+    const ev = async (e) => { const x = (await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true })).result; if (x?.exceptionDetails && process.env.DEBUG) console.log('EXC', JSON.stringify(x.exceptionDetails).slice(0, 300)); return x?.result?.value };
     const M = `(()=>{const sy=scrollY,T=e=>e?Math.round(e.getBoundingClientRect().top+sy):null,B=e=>e?Math.round(e.getBoundingClientRect().bottom):null;
       const sec=document.querySelector('.xobserve'),txt=(sel,re)=>[...document.querySelectorAll(sel)].find(e=>re.test(e.textContent)&&e.children.length<4);
       const nav=document.querySelector('nav[aria-label="Chuyển bước"]'),prev=[...document.querySelectorAll('button')].find(b=>/Bước trước/.test(b.textContent)),next=[...document.querySelectorAll('button')].find(b=>/^Tiếp:/.test(b.textContent.trim()));
@@ -22,12 +22,15 @@ const PORT = 9600 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
     const rows = []; let worst = 0;
     for (const sz of sizes.split(',')) for (const code of codes.split(',')) {
       const [w, h] = sz.split('x').map(Number);
+      let a, b; for (let t = 0; t < 3 && !(a && b); t++) { // đo lại cả thẻ tối đa 3 lần (swiftshader đôi khi treo trang)
       await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
       await send('Page.navigate', { url: `${base}/?3d=1&open=${code}` }); await sleep(1500);
-      await ev(`localStorage.setItem('cq-3d','2d');(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(100);document.querySelector('form button[type=submit]')?.click();await w(900);return 1})()`); await sleep(1500);
-      await ev('scrollTo(0,0)'); await sleep(300); const a = await ev(M);
+      await ev(`localStorage.setItem('cq-3d','2d');localStorage.setItem('cq-theme','${process.env.THEME || 'light'}');document.documentElement.dataset.theme='${process.env.THEME || 'light'}';(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(100);document.querySelector('form button[type=submit]')?.click();await w(900);return 1})()`); await sleep(1500);
+      await ev('scrollTo(0,0)'); await sleep(300); a = await ev(M);
       await ev(`document.querySelector('button[aria-label="Xem 3D"]')?.click()`); await sleep(3200);
-      await ev('scrollTo(0,0)'); await sleep(300); const b = await ev(M);
+      await ev('scrollTo(0,0)'); await sleep(300); b = await ev(M);
+      }
+      if (!(a && b)) { console.log(sz, code, 'ev lỗi (không đo được sau 3 lần)'); continue }
       const d = Object.fromEntries(['safety', 'frameTop', 'time', 'phen', 'prev', 'next', 'docH'].map((k) => [k, a[k] == null || b[k] == null ? null : b[k] - a[k]]));
       worst = Math.max(worst, ...Object.values(d).filter((v) => v != null).map(Math.abs));
       console.log(`${sz}\t${code}\tdịch(3D−2D) px ${JSON.stringify(d)}\tkhung ${a.frameH}→${b.frameH}\tTrước/Tiếp trong màn hình (2D|3D): ${a.prevInView}/${a.nextInView} | ${b.prevInView}/${b.nextInView}`);
