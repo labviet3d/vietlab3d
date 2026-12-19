@@ -157,7 +157,6 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     return (
       <g key={i} transform={`translate(${xs[i]} ${BENCH})`}>
         {kind !== 'burner' && <ellipse data-shadow="" cx={0} cy={6} rx={(kind === 'cell' || kind === 'reactor' ? g.w + 40 : g.w + 30) * scale * 0.5} ry={11} fill="#000" fillOpacity={0.3} />}
-        {kind !== 'burner' && typeof s.lq === 'string' && num(s, 'lv') > 0.02 && <ellipse data-shadow="" cx={0} cy={22} rx={g.w * scale * 0.32} ry={9} fill={liquidFill(s.lq)} fillOpacity={0.22} />}
         <g transform={`scale(${scale})`}>
           <defs><clipPath id={cid}><path d={g.inner} /></clipPath></defs>
           {kind === 'tube' && (n === 1 || heated) && <ClampStand g={g} lift={lift} />}

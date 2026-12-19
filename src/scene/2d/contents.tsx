@@ -54,7 +54,7 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
     if (fx?.drip !== undefined) { // nhỏ giọt: ĐỤC (mây) hình thành từ chỗ giọt rơi, lan ra, rồi bông mịn lắng xuống đáy
       const pg = fx.drip, spread = clamp(pg / 0.45, 0, 1), settle = clamp((pg - 0.45) / 0.4, 0, 1), A = clamp(pa / 0.8, 0, 1)
       const hh = ph * settle * 0.9
-      for (let i = 0; i < 9; i++) out.push(<ellipse key={`cl${i}`} cx={(rnd(i + 130) - 0.5) * g.hw * 1.9 * (0.3 + spread)} cy={surf + 12 + rnd(i + 131) * Math.max(10, g.ib - surf - hh - 24) * clamp(pg / 0.3, 0, 1)} rx={(20 + rnd(i + 132) * 26) * (0.4 + spread)} ry={14 + rnd(i + 133) * 18} fill={pf} fillOpacity={0.42 * A * (1 - settle * 0.7)} />)
+      for (let i = 0; i < 9; i++) out.push(<ellipse key={`cl${i}`} cx={(rnd(i + 130) - 0.5) * g.hw * 1.3 * (0.3 + spread)} cy={surf + 12 + rnd(i + 131) * Math.max(10, g.ib - surf - hh - 24) * clamp(pg / 0.3, 0, 1)} rx={Math.min(g.hw * 0.7, (14 + rnd(i + 132) * 16) * (0.4 + spread))} ry={14 + rnd(i + 133) * 18} fill={pf} fillOpacity={0.42 * A * (1 - settle * 0.7)} />)
       if (settle > 0.02) out.push(<path key="flo" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - hh * 0.8} 0 ${g.ib - hh} Q${g.hw * 0.5} ${g.ib - hh * 0.8} ${g.hw} ${g.ib + 4} Z`} fill={pf} fillOpacity={0.85 * A} stroke={pf} strokeOpacity={0.4} strokeWidth={1.2} />)
     } else {
     const pk = fx?.pk ?? 'floc', amp = pk === 'floc' ? 0.38 : pk === 'curd' ? 0.3 : 0.12, pale = isPale(pcc), edge = white ? '#587b96' : pale ? darken(solidFill(pcc), 48) : darken(solidFill(pcc), 40)
@@ -126,11 +126,11 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   const sink = falling && hasLq && (fx?.fall ?? 1) > ta ? [0, 1, 2, 3].map((k) => <circle key={`tb${k}`} cx={(k % 2 ? 1 : -1) * (5 + k * 2)} cy={yr + dy - 18 - k * 11} r={2 + (k % 2)} fill="#fff" fillOpacity={0.7} stroke="var(--sc-ink)" strokeOpacity={0.3} strokeWidth={0.7} />) : null
   return <>
     <g clipPath={`url(#${id})`}>{out}</g>
-    {sprNode}
+    {sprNode && <g data-sub="">{sprNode}</g>}
     {fx?.spr !== undefined && <Spoon g={g} p={fx.spr} color={solidFill(str(s, 'sc') ?? '#d8d8d8')} />}
-    {falling && <g transform={`translate(0 ${dy})`}>{solidNodes}</g>}
+    {falling && <g data-sub="" transform={`translate(0 ${dy})`}>{solidNodes}</g>}
     {falling && str(s, 'sk') === 'lump' && !fx?.holder && <g transform={`translate(0 ${dy})`}><Tongs y={yr - 36} f={fx?.fall ?? 0} ta={ta} rise={150} /></g>}
-    {fx?.fizz && sink}
+    {fx?.fizz && sink && <g data-sub="">{sink}</g>}
     {fx?.pour !== undefined && hasLq && <Pour g={g} surf={surf} p={fx.pour} color="var(--sc-water)" />}
     {falling && fx?.holder && <path d={`M0 ${g.it - 150} V${g.it - 46} M-8 ${g.it - 46} h16`} className="sc-stroke" strokeWidth={3} fill="none" />}
     {fx?.drip !== undefined && hasLq && <Dropper g={g} surf={surf} p={fx.drip} color="var(--sc-water)" />}
@@ -164,7 +164,7 @@ function solids(s: Phase, g: Geo, surf: number, hasLq: boolean, pat: string): Re
     const bottom = g.ib - 22, top = sp === 'mid' ? y - 34 : g.it - 38
     const ck = clamp(num(s, 'ck'), 0, 1)
     if (sp === 'mid') { // dây xoắn nằm giữa dung dịch
-      const d = Array.from({ length: 7 }, (_, i) => `${i ? 'L' : 'M'}${i % 2 ? 16 : -16} ${y - 34 + i * 11}`).join(' ')
+      const amp = Math.max(3, Math.min(16, g.hw - (wide + 3) / 2 - 4)), d = Array.from({ length: 7 }, (_, i) => `${i ? 'L' : 'M'}${i % 2 ? amp : -amp} ${y - 34 + i * 11}`).join(' ') // biên độ xoắn nằm TRONG lòng ống (trừ nét vẽ)
       return [<path key="coil" d={d} fill="none" stroke={edge} strokeWidth={wide + 3} strokeLinecap="round" />, <path key="coil2" d={d} fill="none" stroke={fillC} strokeWidth={wide - 1} strokeLinecap="round" />]
     }
     return [

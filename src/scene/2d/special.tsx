@@ -36,6 +36,7 @@ const Electrons = ({ pts, p, n = 5, u }: { pts: number[][]; p: number; n?: numbe
   <g>{Array.from({ length: n }, (_, i) => { const [x, y] = along(pts, (i / n + p * 1.5) % 1); return <circle key={i} cx={x} cy={y} r={Math.max(7, u * 0.3)} fill="#2f6fe0" stroke="#fff" strokeWidth={1.5} /> })}</g>
 )
 export function CellParts({ s, g, u, p = 0 }: { s: Phase; g: Geo; u: number; p?: number }) {
+  const hw = Math.min(u * 1.7, 56) // nửa bề rộng hộp Nguồn: không rộng hơn khoảng giữa hai dây (tránh đè dây ở khung hẹp)
   const e = num(s, 'e') > 0.1, ck = clamp(num(s, 'ck'), 0, 1)
   const bubbles = (n: number, x: number, c: string) => Array.from({ length: Math.round(clamp(n, 0, 1) * 8) }, (_, i) => (
     <circle key={`${x}${i}`} className="a-rise" cx={x + (rnd(i + x) - 0.5) * 22} cy={-30} r={5} fill={c} stroke="var(--sc-ink)" strokeWidth={2} style={dyn({ '--rise': '-110px', '--dur': '2.6s', '--delay': `${-i * 0.35}s` })} />
@@ -48,11 +49,11 @@ export function CellParts({ s, g, u, p = 0 }: { s: Phase; g: Geo; u: number; p?:
       {e && bubbles(num(s, 'b1'), 78, str(s, 'b1c') ?? '#ffffff')}
       {e && bubbles(num(s, 'b2'), -78, str(s, 'b2c') ?? '#ffffff')}
       {num(s, 'mb') > 0.5 && <path d="M0 -168 V-6" className="sc-stroke" strokeWidth={4} strokeDasharray="10 8" />}
-      <g className="sc-stroke" fill="none" strokeWidth={3}><path d={`M-78 -210 V${-238 - u * 0.5 + u * 0.625} H${-u * 1.7} M78 -210 V${-238 - u * 0.5 + u * 0.625} H${u * 1.7}`} /><rect x={-u * 1.7} y={-238 - u * 0.5} width={u * 3.4} height={u * 1.25} rx={6} fill="var(--sc-glass)" /></g>
-      <text x={0} y={-238 - u * 0.5 + u * 0.625 + u * 0.35} textAnchor="middle" fontSize={u} fontWeight={700}>Nguồn</text>
+      <g className="sc-stroke" fill="none" strokeWidth={3}><path d={`M-78 -210 V${-238 - u * 0.5 + u * 0.625} H${-hw} M78 -210 V${-238 - u * 0.5 + u * 0.625} H${hw}`} /><rect x={-hw} y={-238 - u * 0.5} width={hw * 2} height={u * 1.25} rx={6} fill="var(--sc-glass)" /></g>
+      <text x={0} y={-238 - u * 0.5 + u * 0.625 + u * 0.35} textAnchor="middle" fontSize={Math.min(u, hw * 0.62)} fontWeight={700}>Nguồn</text>
       {e && <>
-        <Electrons pts={[[-u * 1.7, -238 - u * 0.5 + u * 0.625], [-78, -238 - u * 0.5 + u * 0.625], [-78, -210]]} p={p} n={4} u={u} />
-        <Electrons pts={[[78, -210], [78, -238 - u * 0.5 + u * 0.625], [u * 1.7, -238 - u * 0.5 + u * 0.625]]} p={p} n={4} u={u} />
+        <Electrons pts={[[-hw, -238 - u * 0.5 + u * 0.625], [-78, -238 - u * 0.5 + u * 0.625], [-78, -210]]} p={p} n={4} u={u} />
+        <Electrons pts={[[78, -210], [78, -238 - u * 0.5 + u * 0.625], [hw, -238 - u * 0.5 + u * 0.625]]} p={p} n={4} u={u} />
         {Array.from({ length: 5 }, (_, i) => { const f = (i / 5 + p * 0.8) % 1, y = -170 + ((i * 37) % 100) * 1.2; return <g key={`io${i}`} fill="none" strokeWidth={2.4} strokeLinecap="round"><g transform={`translate(${60 - 120 * f} ${y})`} stroke="#c0392b" opacity={0.9}><circle r={7} fill="#fff" fillOpacity={0.8} /><path d="M-3.5 0 H3.5 M0 -3.5 V3.5" /></g><g transform={`translate(${-60 + 120 * f} ${y + 18})`} stroke="#2f6fe0" opacity={0.9}><circle r={7} fill="#fff" fillOpacity={0.8} /><path d="M-3.5 0 H3.5" /></g></g> })}
       </>}
       {e && <g fontSize={u * 0.8} fontWeight={600} stroke="none"><circle cx={-u * 5.4} cy={26 - u * 0.2} r={Math.max(6, u * 0.2)} fill="#2f6fe0" /><text x={-u * 5} y={26 + u * 0.05}>e⁻ dây · ⊕ → (−) · ⊖ → (+)</text></g>}
@@ -89,8 +90,8 @@ export function Pin({ xs, voltage, u, p = 0 }: { xs: number[]; voltage: number; 
       <text x={mid} y={-246} textAnchor="middle" fontSize={Math.min(u, 46)} stroke="none">Cầu muối</text>
       <path d={`M${a - 14} -262 L${a} -286 L${a + 14} -262 Z`} fill="var(--sc-ink)" stroke="none" />
       <path d={`M${b - 14} -286 L${b} -262 L${b + 14} -286 Z`} fill="var(--sc-ink)" stroke="none" />
-      <text x={a - 20} y={-262} textAnchor="end" fontSize={u * 0.8} fontWeight={700} stroke="none">(−) Zn</text>
-      <text x={b + 20} y={-262} textAnchor="start" fontSize={u * 0.8} fontWeight={700} stroke="none">(+) Cu</text>
+      <text x={a + 24} y={-176} textAnchor="start" fontSize={u * 0.8} fontWeight={700} stroke="none">(−) Zn</text>
+      <text x={b - 24} y={-176} textAnchor="end" fontSize={u * 0.8} fontWeight={700} stroke="none">(+) Cu</text>
     </g>
   )
 }
@@ -100,8 +101,8 @@ export function HoodFrame({ w, top, fs = 22 }: { w: number; top: number; fs?: nu
   return (
     <g>
       <path d={`M${-w / 2} 0 V${top} H${w / 2} V0`} fill="none" stroke="var(--sc-warn)" strokeWidth={6} strokeLinejoin="round" />
-      <rect x={px} y={top + 15} width={pw} height={fs * 1.6} rx={6} fill="var(--sc-bg)" stroke="var(--sc-warn)" strokeWidth={3} />
-      <text x={px + pw / 2} y={top + 15 + fs * 1.1} textAnchor="middle" fontSize={fs} fontWeight={700} style={{ fill: 'var(--sc-warn)' }}>Tủ hút – giáo viên thực hiện</text>
+      <rect x={px} y={top + 15 + fs * 1.1} width={pw} height={fs * 1.6} rx={6} fill="var(--sc-bg)" stroke="var(--sc-warn)" strokeWidth={3} />
+      <text x={px + pw / 2} y={top + 15 + fs * 2.2} textAnchor="middle" fontSize={fs} fontWeight={700} style={{ fill: 'var(--sc-warn)' }}>Tủ hút – giáo viên thực hiện</text>
     </g>
   )
 }

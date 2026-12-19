@@ -9,7 +9,11 @@ export type SceneState = VisualState | AmountVisual
 
 export interface SceneSize { width: number; height: number } // px CSS của khung vẽ; bộ vẽ tự khớp khung (không cố định kích thước)
 
+/** Kiểu máy quay 3D: cả bàn / cả giàn / cận ống / cận lửa. Chỉ đổi cách XEM (camera), không đổi nội dung thí nghiệm. */
+export type ShotId = 'bench' | 'apparatus' | 'tube' | 'flame'
 export interface SceneProps {
+  /** Kiểu máy quay (mặc định 'bench'); chuyển có easing. Giao diện điều khiển làm ở 3D-9. */
+  shot?: ShotId
   /** Mã thí nghiệm trong thư viện (vd 'DH10-012'). Bộ vẽ lấy kịch bản giai đoạn từ dữ liệu cảnh theo mã này. */
   itemId: string
   /** Trạng thái từ lõi. Không có → bộ vẽ chạy theo kịch bản giai đoạn của dữ liệu cảnh (hành vi hiện tại). Có → các trường dưới đây ghi đè kịch bản (xác nhận bởi coder-1):

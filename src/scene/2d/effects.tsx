@@ -143,10 +143,14 @@ export function overlays(s: Phase, g: Geo, ink: ReactNode[] = [], u = 0): ReactN
   const out = [...ink]
   if (num(s, 'ht') > 0.02) out.push(<Heat key="ht" g={g} amount={num(s, 'ht')} />)
   if (num(s, 'st') > 0.02) out.push(<Puffs key="st" g={g} amount={num(s, 'st')} color="var(--sc-glass)" kind="steam" />)
-  if (num(s, 'sm') > 0.01) out.push(<Puffs key="sm" g={g} amount={num(s, 'sm')} color={str(s, 'smc') ?? '#e6e6e6'} kind="smoke" />)
+  if (num(s, 'sm') > 0.01) out.push(<Puffs key="sm" g={g} amount={num(s, 'sm') * (num(s, 'fl') > 0.02 && str(s, 'flp') !== 'mouth' ? 0.6 : 1)} color={str(s, 'smc') ?? '#e6e6e6'} kind="smoke" />)
   if (num(s, 'gz') > 0.02) out.push(<Haze key="gz" g={g} amount={num(s, 'gz')} />)
   if (num(s, 'spk') > 0.02) out.push(<Spark key="spk" g={g} />)
-  if (num(s, 'fl') > 0.02) out.push(<Flame key="fl" y={flameBase(s, g)} size={0.6 + 0.9 * clamp(num(s, 'fl'), 0, 1)} color={str(s, 'flc') ?? 'var(--sc-hot)'} />)
+  if (num(s, 'fl') > 0.02) {
+    const base = flameBase(s, g), size = 0.6 + 0.9 * clamp(num(s, 'fl'), 0, 1), mouth = str(s, 'flp') === 'mouth'
+    const hF = mouth ? undefined : Math.max(14, Math.min(52 * size, 0.28 * (g.ib - g.it), base - g.it - 28)) // ngọn lửa trên mẫu/mặt chất lỏng: nhỏ, không quá ½ chiều cao bình, không vượt miệng
+    out.push(<Flame key="fl" y={base} size={size} h={hF} w={hF ? 14 * size * (hF / (52 * size)) * 0.85 : undefined} color={str(s, 'flc') ?? 'var(--sc-hot)'} />)
+  }
   if ('tp' in s) out.push(<Thermometer key="tp" g={g} tp={num(s, 'tp')} />)
   if (num(s, 'el') > 0.5) out.push(<Bulb key="el" g={g} glow={num(s, 'bu')} f={clamp((u * 0.85) / 26, 1, 2.2)} />)
   return out
