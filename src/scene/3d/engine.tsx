@@ -3,14 +3,15 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Component, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { PerspectiveCamera } from 'three'
+import { PerspectiveCamera, Vector3 } from 'three'
 import type { Scene } from '../../contract'
-import type { SceneProps } from '../contract'
+import type { SceneProps, ShotId } from '../contract'
 import { planOf } from '../plan'
 import { vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Hood } from './rig'
 import { phaseAt } from './state'
 import { useSceneBg } from './theme'
+import { ContactShadows } from './effects/shadow'
 import { Tag } from './effects/tag'
 import { Vessel } from './vessel'
 
@@ -23,16 +24,28 @@ class Boundary extends Component<{ onError?: (e: unknown) => void; children: Rea
   render() { return this.state.failed ? null : this.props.children }
 }
 
-/** Đặt khoảng cách camera sao cho cảnh (cao H, rộng W theo đơn vị cảnh) vừa khung theo tỉ lệ thực của khung. */
-function FitCamera({ w, h, aspect }: { w: number; h: number; aspect: number }) {
-  const camera = useThree((s) => s.camera)
-  useLayoutEffect(() => {
+/** Máy quay: 'bench' = vừa khung cả bàn (như trước); các kiểu khác gần hơn, đổi có easing (vài khung hình). Camera luôn nhìn vào `target` của OrbitControls (xoay trong giới hạn). */
+const SHOTS: Record<ShotId, { zoom: number; dy: number }> = { bench: { zoom: 1, dy: 0 }, apparatus: { zoom: 0.8, dy: 0.1 }, tube: { zoom: 0.58, dy: 0.55 }, flame: { zoom: 0.55, dy: -0.3 } }
+function CameraRig({ w, h, aspect, shot, ty, frozen }: { w: number; h: number; aspect: number; shot: ShotId; ty: number; frozen: boolean }) {
+  const camera = useThree((s) => s.camera), controls = useThree((s) => s.controls) as { target: Vector3; update: () => void } | null
+  const invalidate = useThree((s) => s.invalidate)
+  const goal = useMemo(() => {
+    const t = Math.tan((FOV * Math.PI) / 360), sh = SHOTS[shot]
+    const dist = Math.max(h / 2 / t, w / 2 / (t * aspect)) * 1.12 * sh.zoom
+    return { pos: new Vector3(0, h * 0.42 - h * 0.17 + (shot === 'bench' ? 0 : sh.dy * 0.5), Math.max(shot === 'bench' ? 4.5 : 2.6, dist)), target: new Vector3(0, ty + sh.dy, 0) }
+  }, [w, h, aspect, shot, ty])
+  const first = useRef(true)
+  useLayoutEffect(() => { // lần đầu (và khi cỡ khung đổi) đặt ngay; đổi kiểu quay thì chạy easing trong useFrame
     if (!(camera instanceof PerspectiveCamera)) return
-    const t = Math.tan((FOV * Math.PI) / 360)
-    const dist = Math.max(h / 2 / t, w / 2 / (t * aspect)) * 1.12
-    camera.position.set(0, h * 0.42 - h * 0.17, Math.max(4.5, dist))
-    camera.updateProjectionMatrix()
-  }, [camera, w, h, aspect])
+    if (!controls) { camera.position.copy(goal.pos); return } // OrbitControls chưa gắn: đặt vị trí, đợi lần sau đặt đích nhìn
+    if (first.current || frozen) { camera.position.copy(goal.pos); controls.target.copy(goal.target); controls.update(); camera.updateProjectionMatrix(); first.current = false }
+    invalidate()
+  }, [camera, controls, goal, frozen, invalidate])
+  useFrame((_, dt) => {
+    if (frozen || !controls) return
+    const k = 1 - Math.exp(-5 * dt)
+    camera.position.lerp(goal.pos, k); controls.target.lerp(goal.target, k); controls.update()
+  })
   return null
 }
 
@@ -77,7 +90,7 @@ function useFx(ref: React.RefObject<HTMLElement | null>) {
 }
 
 export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
-  const { progress, state, size, reducedMotion, onReady, onError } = props
+  const { progress, state, size, reducedMotion, onReady, onError, shot = 'bench' } = props
   const bg = useSceneBg()
   const { ref: boxRef, visible } = useVisible()
   const q = useFx(boxRef)
@@ -100,12 +113,14 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <color attach="background" args={[bg]} />
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
-        <FitCamera w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 4.9) : tall ? 3.45 : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} />
+        <directionalLight position={[-3.5, 3, -4]} intensity={0.9} color="#b9cbff" />{/* đèn viền (rim) từ phía sau: tách thành kính khỏi nền */}
+        <CameraRig w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? 3.45 : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} shot={shot} frozen={Boolean(reducedMotion)} ty={(hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
+        <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
         {scene.hood && <Hood />}
         {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
         {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
-        <OrbitControls target={[0, (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42), 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
+        <OrbitControls makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
       </Canvas>
