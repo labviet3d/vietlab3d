@@ -19,12 +19,12 @@ const PORT = 9900 + Math.floor(Math.random() * 90), sleep = (ms) => new Promise(
     // lấy mã thẻ từ Thư viện (nút trong danh sách) khi không import được module nguồn
     await ev(`[...document.querySelectorAll('[role=tab]')].find(t=>t.textContent.includes('Thư viện'))?.click()`); await sleep(800);
     const list = codes || await ev(`[...document.querySelectorAll('main section ul > li > button')].map(b=>b.textContent.match(/([A-Z]{2}\\d+-[A-Z0-9-]+)/)?.[1]).filter(Boolean)`);
-    console.log('mã thẻ,hộp rộng,hộp cao,hình cao,nhãn trong khung,tràn ngang,pill thấp nhất,nav bắt đầu');
+    console.log('mã thẻ,hộp rộng,hộp cao,hình cao,nhãn trong khung,tràn ngang,pill thấp nhất,nav bắt đầu,hộp trên,dải nhãn dưới,dải nhãn bị nav che');
     for (const c of list) {
       await send('Page.navigate', { url: `${base}/?open=${c}` }); await sleep(1100);
       const r = await ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(80);document.querySelector('form button[type=submit]')?.click();await w(900);
-        const q=s=>document.querySelector(s),R=e=>e&&e.getBoundingClientRect();const box=R(q('.xobserve .sc2box'))||R(q('.xobserve canvas')),svg=R(q('.sc2box svg')),cap=R(q('.sc2cap')),pill=R([...document.querySelectorAll('.xobserve button')].find(b=>b.textContent==='Bắt đầu')),nav=R(q('nav[aria-label="Chuyển bước"]'));
-        return [Math.round(box?.width||0),Math.round(box?.height||0),Math.round(svg?.height||0),cap&&box?(cap.bottom<=box.bottom+1):'',document.documentElement.scrollWidth-innerWidth>0,Math.round(pill?.bottom||0),Math.round(nav?.top||0)].join(',')})()`);
+        const q=s=>document.querySelector(s),R=e=>e&&e.getBoundingClientRect();const box=R(q('.xobserve .sc2box'))||R(q('.xobserve canvas')),svg=R(q('.sc2box svg')),cap=R(q('.sc2cap')),pill=R([...document.querySelectorAll('.xobserve button')].find(b=>b.textContent==='Bắt đầu')),nav=innerWidth<900?R(q('nav[aria-label="Điều hướng chính"]')):R(q('nav[aria-label="Chuyển bước"]'));
+        return [Math.round(box?.width||0),Math.round(box?.height||0),Math.round(svg?.height||0),cap&&box?(cap.bottom<=box.bottom+1):'',document.documentElement.scrollWidth-innerWidth>0,Math.round(pill?.bottom||0),Math.round(nav?.top||0),Math.round(box?.top||0),Math.round(cap?.bottom||0),cap&&nav?cap.bottom>nav.top+1:''].join(',')})()`);
       console.log(`${c},${r}`);
     }
   } finally { proc.kill() }
