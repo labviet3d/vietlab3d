@@ -16,4 +16,4 @@ export const load2D = (): Promise<{ default: SceneComponent }> => import('./2d')
 export const loadNotes = () => import('./2d/notes')
 
 /** Máy có dùng được 3D không (máy yếu → 2D; `?3d=1` ép bật). */
-export { canUse3D } from './capability'
+export { canUse3D, canTry3D, slowHint, logCapability } from './capability'

@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { LibraryItem } from '../contract'
 import { computeWith } from '../core/amounts'
 import libraryLite from '../data/library-lite.json'
@@ -12,6 +12,7 @@ const by = (code: string) => items.find((i) => i.code === code)!
 const html = (item: LibraryItem) => renderToStaticMarkup(<ExperimentStage item={item} />)
 
 describe('ExperimentStage', () => {
+  afterEach(() => { vi.unstubAllGlobals() })
   it('dải cảnh báo an toàn: đúng MỘT dải cho mức ≥2, không có cho mức 1', () => {
     for (const it of items) {
       const n = (html(it).match(/class="kit-safety"/g) ?? []).length
@@ -28,6 +29,15 @@ describe('ExperimentStage', () => {
       expect(h, it.code).toContain('Xem 3D'); expect(h).toContain('Xem 2D')
       if (!entryOf(it.code).has3D) expect(h, it.code).toContain('chưa có cảnh 3D')
     }
+  })
+  it('nút 3D chỉ khóa khi không có WebGL: có WebGL (hoặc ?3d=1) thì bấm được, kể cả máy yếu', () => {
+    const has3D = items.find((i) => entryOf(i.code).has3D)!
+    expect(html(has3D)).toContain('aria-disabled="true"') // môi trường test không có WebGL
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => ({ getExtension: () => ({}), getParameter: () => 'SwiftShader' }) }) })
+    vi.stubGlobal('location', { search: '' })
+    const h = html(has3D)
+    expect(h).not.toContain('aria-disabled="true"')
+    expect(h).not.toContain('không có WebGL')
   })
   it('thanh thời gian và nút điều khiển có nhãn', () => {
     const h = html(by('DH10-005'))
