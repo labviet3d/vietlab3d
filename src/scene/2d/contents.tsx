@@ -3,13 +3,13 @@ import type { ReactNode } from 'react'
 import type { Geo } from './geometry'
 import { clamp, darken, isHex, isPale, lum, sat, liquidFill, num, rnd, solidFill, str } from './palette'
 import type { Phase } from './palette'
-import { Dropper, Ripples } from './motion'
+import { Dropper, Pour, Ripples } from './motion'
 
 const SW = 2.5
 export const isColourlessGas = (s: Phase) => num(s, 'ga') > 0.02 && (!str(s, 'gc') || (isHex(str(s, 'gc')) && lum(str(s, 'gc') as string) > 0.9))
 const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'var(--sc-pale-solid)')
 
-export type Fx = { fall?: number; tc?: number; rip?: number; drip?: number }
+export type Fx = { fall?: number; tc?: number; rip?: number; drip?: number; pour?: number; holder?: boolean }
 export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; pat: string; fx?: Fx }) {
   const span = g.ib - g.it
   const hasLq = Boolean(str(s, 'lq')) && num(s, 'lv') > 0.005
@@ -32,8 +32,8 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   // mặt thoáng phát sáng + đốm sáng lơ lửng
     out.push(<ellipse key="mn" cx={0} cy={surf} rx={g.hw} ry={5} fill="#fff" fillOpacity={0.35} stroke="#fff" strokeOpacity={0.95} strokeWidth={1.8} />, <ellipse key="mn2" cx={0} cy={surf} rx={g.hw} ry={9} fill="#fff" fillOpacity={0.12} />)
     for (let i = 0; i < 9; i++) out.push(<circle key={`sk${i}`} className="a-drift" cx={(rnd(i + 90) - 0.5) * g.hw * 1.5} cy={surf + 14 + rnd(i + 91) * Math.max(10, g.ib - surf - 30)} r={1.4 + rnd(i + 92) * 2.2} fill="#fff" fillOpacity={0.6} style={{ ['--rise' as string]: '-12px', ['--dx' as string]: '6px', ['--dur' as string]: `${6 + rnd(i) * 4}s`, ['--delay' as string]: `${-rnd(i + 3) * 8}s` }} />)
-    if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75)} />)
-    if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 30); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.7, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<ellipse key={`ts${i}`} cx={cx} cy={cy} rx={2.5 + rnd(i + 3) * 4} ry={2.2 + rnd(i + 4) * 3.5} fill={str(s, 'tc') && isHex(str(s, 'tc')) ? (str(s, 'tc') as string) : '#ffffff'} stroke="var(--sc-ink)" strokeOpacity={0.6} strokeWidth={1.4} />) }
+    if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75) * (fx?.drip !== undefined ? 0.35 + 0.65 * clamp(fx.drip / 0.45, 0, 1) : 1)} />)
+    if (num(s, 'ta') > 0.1 && fx?.drip === undefined && fx?.pour === undefined) for (let i = 0; i < Math.round(num(s, 'ta') * 30); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.7, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<ellipse key={`ts${i}`} cx={cx} cy={cy} rx={2.5 + rnd(i + 3) * 4} ry={2.2 + rnd(i + 4) * 3.5} fill={str(s, 'tc') && isHex(str(s, 'tc')) ? (str(s, 'tc') as string) : '#ffffff'} stroke="var(--sc-ink)" strokeOpacity={0.6} strokeWidth={1.4} />) }
   }
   if (l2h > 2) {
     out.push(<rect key="l2" x={-g.w} y={l2top} width={g.w * 2} height={l2h} fill={isPale(str(s, 'l2')) ? darken(liquidFill(str(s, 'l2')), 28) : liquidFill(str(s, 'l2'))} />)
@@ -48,7 +48,7 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
     if (fx?.drip !== undefined) { // nhỏ giọt: ĐỤC (mây) hình thành từ chỗ giọt rơi, lan ra, rồi bông mịn lắng xuống đáy
       const pg = fx.drip, spread = clamp(pg / 0.45, 0, 1), settle = clamp((pg - 0.45) / 0.4, 0, 1), A = clamp(pa / 0.8, 0, 1)
       const hh = ph * settle * 0.9
-      for (let i = 0; i < 9; i++) out.push(<ellipse key={`cl${i}`} cx={(rnd(i + 130) - 0.5) * g.hw * 1.5 * spread} cy={surf + 12 + rnd(i + 131) * Math.max(10, g.ib - surf - hh - 24) * clamp(pg / 0.3, 0, 1)} rx={(12 + rnd(i + 132) * 16) * (0.4 + spread)} ry={9 + rnd(i + 133) * 12} fill={pf} fillOpacity={0.3 * A * (1 - settle * 0.75)} />)
+      for (let i = 0; i < 9; i++) out.push(<ellipse key={`cl${i}`} cx={(rnd(i + 130) - 0.5) * g.hw * 1.9 * (0.3 + spread)} cy={surf + 12 + rnd(i + 131) * Math.max(10, g.ib - surf - hh - 24) * clamp(pg / 0.3, 0, 1)} rx={(20 + rnd(i + 132) * 26) * (0.4 + spread)} ry={14 + rnd(i + 133) * 18} fill={pf} fillOpacity={0.42 * A * (1 - settle * 0.7)} />)
       if (settle > 0.02) out.push(<path key="flo" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - hh * 0.8} 0 ${g.ib - hh} Q${g.hw * 0.5} ${g.ib - hh * 0.8} ${g.hw} ${g.ib + 4} Z`} fill={pf} fillOpacity={0.85 * A} stroke={pf} strokeOpacity={0.4} strokeWidth={1.2} />)
     } else {
     out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeOpacity={0.35} strokeWidth={SW} />)
@@ -63,7 +63,7 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   const solidNodes = solids(s, g, surf, hasLq, pat)
   const falling = fx?.fall !== undefined && fx.fall < 1 && solidNodes.length > 0
   if (!falling) out.push(...solidNodes)
-  if (fx?.rip !== undefined && fx.rip > 0 && hasLq) out.push(<Ripples key="rip" g={g} surf={surf} u={fx.rip} />)
+  if (fx?.rip !== undefined && fx.rip > 0 && hasLq) out.push(<Ripples key="rip" g={g} surf={surf} u={fx.rip} plume={isHex(str(s, 'lq')) ? darken(str(s, 'lq') as string, 14) : undefined} />)
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
     const top = hasLq ? surf : g.it, n = Math.ceil(bb * 38), travel = g.ib - top - 14
@@ -94,6 +94,8 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   return <>
     <g clipPath={`url(#${id})`}>{out}</g>
     {falling && <g transform={`translate(0 ${-(1 - e) * H})`}>{solidNodes}</g>}
+    {fx?.pour !== undefined && hasLq && <Pour g={g} surf={surf} p={fx.pour} color="var(--sc-water)" />}
+    {falling && fx?.holder && <path d={`M0 ${g.it - 150} V${g.it - 46} M-8 ${g.it - 46} h16`} className="sc-stroke" strokeWidth={3} fill="none" />}
     {fx?.drip !== undefined && hasLq && <Dropper g={g} surf={surf} p={fx.drip} color="var(--sc-water)" />}
   </>
 }

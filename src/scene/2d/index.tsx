@@ -71,12 +71,13 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind)
     let s = phaseAt(scene, progress, i, state)
-    const plan = planOf(scene, i, String(vesselLabel(scene, i)), itemId)
+    const plan = planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind)
     const fx: Fx = {}
     let lampX = 0
     if (plan?.solid) { // thả chất rắn từ trên xuống (rơi tự do → chạm mặt → gợn sóng → bọt bắt đầu sau khi chạm)
       const { w0, len, k } = plan.solid, tgt = phaseAt(scene, Math.min(1, k / Math.max(1, scene.ph.length - 1)), i, state)
-      s = { ...s, sk: tgt.sk, sc: tgt.sc, sp: tgt.sp, sa: progress < w0 ? 0 : tgt.sa }
+      s = { ...s, sk: s.sk ?? tgt.sk, sc: s.sc ?? tgt.sc, sp: s.sp ?? tgt.sp, sa: progress < w0 ? 0 : progress < k / Math.max(1, scene.ph.length - 1) ? Math.max(num(s, 'sa'), num(tgt, 'sa')) : s.sa }
+      fx.holder = k === 0
       const span = g.ib - g.it, surf0 = g.ib - clamp(num(s, 'lv'), 0, 1) * span, H = span + 8, yr = str(s, 'sp') === 'mid' ? (surf0 + g.ib) / 2 : g.ib - 20
       fx.fall = clamp((progress - w0) / len, 0, 1)
       fx.tc = Math.sqrt(clamp(1 - (yr - surf0) / H, 0, 1))
@@ -84,11 +85,12 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       if (progress > tHit) fx.rip = clamp((progress - tHit) / 0.2, 0, 1)
       if (typeof s.bb === 'number') s = { ...s, bb: s.bb * clamp((progress - (w0 + len)) / 0.12, 0, 1) }
     }
+    if (plan?.pour) fx.pour = progress
     if (plan?.drip) {
       fx.drip = progress
     }
     if (plan?.lamp) lampX = -(1 - clamp(num(s, 'lamp') / 0.5, 0, 1)) * 105 // đèn đặt xa ống lúc đầu, trượt vào khi bắt đầu đun
-    const res = plan?.solid ? 24 : plan?.drip ? 100 : 0
+    const res = plan?.solid ? 60 : plan?.drip ? 100 : plan?.pour ? 90 : 0
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
     const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình

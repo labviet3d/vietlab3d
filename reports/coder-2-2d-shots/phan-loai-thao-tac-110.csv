@@ -1,0 +1,111 @@
+mã thẻ,dụng cụ,nhãn,thao tác suy từ dữ liệu,thiếu dữ liệu
+HH10-HAL-001,jar,Bình khí Cl₂ có nước,khí/bọt,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH10-HAL-002,jar,Bình khí Cl₂ + dung dịch NaOH,đun; khí/bọt,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH10-HAL-003,jar,Bình khí Cl₂ (làm trong tủ hút),rắn-thả:wire; đun; khí/bọt; kết tủa; tủ hút,
+HH10-HAL-004,jar,Bình khí Cl₂ (làm trong tủ hút),rắn-thả:lump; đun; khí/bọt; kết tủa; tủ hút; lửa,
+HH10-HAL-005,jar,Hỗn hợp H₂ + Cl₂ (mô phỏng sơ đồ),đun; khí/bọt; tủ hút,
+HH10-HAL-006,beaker,F₂ + nước (mô phỏng sơ đồ),đun; khí/bọt; tủ hút,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH10-HAL-007,tube,Thủy tinh + HF (mô phỏng sơ đồ),tủ hút,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH10-HAL-008,tube,NaCl rắn + H₂SO₄ đặc,rắn-bột; đun; khí/bọt; tủ hút,
+HH10-HAL-009,tube,NaI + H₂SO₄ đặc,rắn-bột; khí/bọt; kết tủa; tủ hút,
+HH10-HAL-010,flask,KMnO₄ + HCl đặc,khí/bọt; tủ hút,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH10-HAL-011,tube,Dung dịch NaBr + nước chlorine,,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH10-NLH-012,burner,Khí butane cháy,đun; lửa,
+HH10-NLH-013,tube,CaCO₃ nung,rắn-thả:lump; đun,
+HH10-TDPU-014,tube,Na₂S₂O₃ + H₂SO₄ loãng,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH11-CBHH-001,reactor,Tháp tổng hợp NH₃ (sơ đồ công nghiệp),đun,
+HH11-CBHH-002,tube+tube,Ngâm nước đá (hạ nhiệt) / Ngâm nước nóng (tăng nhiệt),khí/bọt,
+HH11-NS-003,jar,N₂ + O₂ (tia lửa điện),khí/bọt,
+HH11-NS-004,jar,NO gặp không khí,khí/bọt,
+HH11-NS-005,jar,NO₂ + O₂ + nước,khí/bọt,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH11-NS-006,tube+tube,NH₃ đặc (hơi bay) / HCl đặc (hơi bay),kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH11-NS-007,tube,NH₃ + O₂ qua xúc tác Pt nóng,rắn-thả:wire; khí/bọt,
+HH11-NS-008,tube,Cu + HNO₃ đặc,rắn-thả:lump; khí/bọt; tủ hút,
+HH11-NS-009,tube,Cu + HNO₃ loãng,rắn-thả:lump; khí/bọt,
+HH11-NS-010,jar,S cháy trong O₂,rắn-thả:lump; đun; tủ hút; lửa,
+HH11-NS-011,reactor,Bộ chuyển hóa SO₂ → SO₃ (sơ đồ công nghiệp),đun,
+HH11-NS-012,beaker,SO₃ gặp ẩm (mô phỏng sơ đồ),đun; tủ hút,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH11-NS-013,tube,"Cu + H₂SO₄ đặc, đun nóng",rắn-thả:lump; đun; khí/bọt; tủ hút,
+HH11-NS-014,beaker,Đường + H₂SO₄ đặc,rắn-bột; đun; tủ hút,
+HH11-HC-015,burner,Khí methane cháy,đun; lửa,
+HH11-HC-016,beaker,CaC₂ + nước,rắn-thả:lump; khí/bọt,
+HH11-HC-017,tube,Dung dịch AgNO₃/NH₃ + C₂H₂,khí/bọt; kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH11-HC-018,tube,Nước bromine + C₂H₄,khí/bọt,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH11-HC-019,tube,Benzene + Br₂ (xúc tác Fe),rắn-bột; khí/bọt; tủ hút,
+HH11-HC-020,tube,Benzene + hỗn hợp acid (mô phỏng sơ đồ),đun; tủ hút,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH11-ROH-021,tube,Ethanol + H₂SO₄ đặc (mô phỏng sơ đồ),đun; khí/bọt; tủ hút,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH11-ROH-022,tube,Phenol + nước bromine,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH11-CAR-023,tube,Thuốc thử Tollens + CH₃CHO,đun,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH12-EST-001,tube,"Acid + alcohol, H₂SO₄ đặc xúc tác",đun; khí/bọt,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH12-EST-002,beaker,Chất béo + dung dịch kiềm,đun,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH12-CAB-003,beaker,Bông + hỗn hợp acid (mô phỏng sơ đồ),tủ hút,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH12-NIT-004,tube,Aniline + nước bromine,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH12-POL-005,reactor,Trùng hợp ethylene (sơ đồ công nghiệp),đun,
+HH12-POL-006,reactor,Trùng hợp vinyl chloride (sơ đồ công nghiệp),đun,
+HH12-POL-007,reactor,Trùng ngưng phenol – formaldehyde (sơ đồ),đun,
+HH12-DP-008,cell,Điện phân NaCl nóng chảy (sơ đồ),đun; điện/pin; kết tủa,
+HH12-DP-009,cell,Điện phân dung dịch NaCl (có màng ngăn),điện/pin,
+HH12-LK-010,cell,Điện phân Al₂O₃ nóng chảy trong criolit (sơ đồ),đun; điện/pin; kết tủa,
+HH12-IA-011,beaker,Na + nước,rắn-thả:lump; đun; khí/bọt; tủ hút,
+HH12-IIA-012,beaker,CaO + nước (tôi vôi),rắn-thả:lump; đun; khí/bọt; kết tủa,
+HH12-KLCT-013,tube,Cân bằng chromate ⇌ dichromate,rót/thêm (tag),
+HH12-KLCT-014,tube,Fe²⁺ + MnO₄⁻ (môi trường acid),,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH12-KLCT-015,tube,Cu²⁺ + NH₃,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+HH12-LK-016,reactor,Lò cao luyện gang (sơ đồ công nghiệp),rắn-thả:lump; đun; kết tủa,
+DH10-001,tube,Mg + nước nóng + phenolphthalein,rắn-thả:wire; đun; khí/bọt,
+DH10-002,tube+tube,Ống 1: thêm acid / Ống 2: thêm base dư,giọt (nhãn); kết tủa,
+DH10-003,tube+tube,Nước / Hexane,rắn-bột,
+DH10-004,beaker+beaker+beaker,Nước cất / Dung dịch NaCl / Dung dịch đường,điện/pin,
+DH10-005,tube,Zn + dung dịch CuSO₄,rắn-thả:lump,
+DH10-006,tube,Dây Cu + dung dịch AgNO₃,rắn-thả:wire,
+DH10-007,tube,KMnO₄ + H₂SO₄ + H₂O₂,khí/bọt,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH10-008,tube,KI + H₂SO₄ + H₂O₂ + hồ tinh bột,,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH10-009,beaker,Hòa tan NH₄NO₃,rắn-bột,
+DH10-010,beaker,Citric acid + NaHCO₃,khí/bọt,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH10-011,beaker,HCl + NaOH,đun,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH10-012,tube+tube,HCl loãng / HCl nồng độ lớn hơn,rắn-thả:lump; khí/bọt,
+DH10-013,beaker+beaker,Nước lạnh / Nước ấm,rắn-thả:lump; khí/bọt,
+DH10-014,tube+tube,CaCO₃ dạng cục / CaCO₃ dạng bột,rắn-thả:lump; rắn-bột; khí/bọt,
+DH10-015,tube+tube,Chỉ có H₂O₂ / H₂O₂ + MnO₂,rắn-bột; khí/bọt,
+DH10-016,tube+tube+tube,NaCl / NaBr / NaI,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-001,tube+tube+tube,Ống 1: đối chứng / Ống 2: thêm FeCl₃ / Ống 3: thêm KSCN,giọt (nhãn),
+DH11-002,tube,Nước có gas + quỳ tím,đun; khí/bọt,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-003,tube+tube+tube,Ống 1: HCl / Ống 2: nước cất / Ống 3: NaOH,,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-004,tube+tube+tube,"HCl 0,1 M / CH₃COOH 0,1 M / Nước cất",,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-005,tube+tube+tube,Na₂CO₃ / NH₄Cl / NaCl,,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-006,flask,Chuẩn độ HCl bằng NaOH,chuẩn độ,
+DH11-007,tube+tube+tube,Ống 1: CuSO₄ / Ống 2: FeCl₃ / Ống 3: MgCl₂,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-008,tube,"NH₄Cl + NaOH, đun nhẹ",rắn-thả:strip; đun; khí/bọt,
+DH11-009,tube,NH₃ + phenolphthalein + HCl,,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-010,tube,"Fe + S, nung",rắn-bột; đun,
+DH11-011,tube,Na₂SO₄ + BaCl₂ + HCl,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-012,tube,Nhiệt phân NH₄Cl,rắn-bột; đun,
+DH11-013,tube,C₂H₄ + dung dịch KMnO₄,khí/bọt; kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-014,beaker,Ethanol cháy (chén sứ minh họa),đun; lửa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-015,tube,Ethanol + Na,rắn-thả:lump; khí/bọt,
+DH11-016,tube,CuSO₄ + NaOH + glycerol,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-017,tube,"CH₃CHO + Cu(OH)₂, đun cách thủy",đun; kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH11-018,tube,CH₃COOH + CaCO₃,rắn-bột; khí/bọt,
+DH11-019,tube,CH₃COOH + quỳ + Mg,rắn-thả:wire; khí/bọt,
+DH12-001,tube,Ethyl acetate + NaOH + phenolphthalein,đun,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-002,tube+tube,Ống 1: nước cất / Ống 2: nước cứng,khí/bọt; kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-003,tube,"Glucose + Cu(OH)₂, đun cách thủy",đun; kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-004,tube,"Glucose + thuốc thử Tollens, đun cách thủy",đun,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-005,tube,Thủy phân saccharose,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-006,tube,Hồ tinh bột + dung dịch iodine,đun,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-007,tube+tube+tube,Ống 1: glycine / Ống 2: glutamic acid / Ống 3: lysine,,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-008,tube,Lòng trắng trứng + NaOH + CuSO₄ (biuret),rót/thêm (tag),
+DH12-009,tube+tube,Ống 1: đun nhẹ / Ống 2: thêm acetic acid,giọt (nhãn); đun,
+DH12-010,beaker,PVA + borax: slime,rắn-thả:lump; rót/thêm (tag),
+DH12-011,beaker+beaker,Cốc 1: Zn | ZnSO₄ / Cốc 2: Cu | CuSO₄,rót/thêm (tag); điện/pin,
+DH12-012,cell,Điện phân dung dịch CuSO₄,rót/thêm (tag); điện/pin,
+DH12-013,cell,Mạ đồng bằng điện phân,điện/pin,
+DH12-014,tube+tube,Ống 1: đinh Fe quấn Cu / Ống 2: đinh Fe quấn Zn,rắn-thả:wire,
+DH12-015,tube,Đinh sắt + dung dịch CuSO₄,rắn-thả:wire,
+DH12-016,tube,Al + dung dịch NaOH,rắn-thả:lump; khí/bọt,
+DH12-017,burner,Thử màu ngọn lửa,đun; lửa,
+DH12-018,tube,CO₂ + nước vôi trong,,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-019,tube+tube,Ống 1: đun sôi / Ống 2: thêm Na₂CO₃,giọt (nhãn); đun; khí/bọt; kết tủa,
+DH12-020,tube+tube,Ống 1: FeSO₄ / Ống 2: FeCl₃,kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-021,tube,"CuSO₄ + NaOH, rồi đun",đun; kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
+DH12-022,tube,"CuSO₄ + NH₃ (ít, rồi dư)",kết tủa,dữ liệu chưa nói cách thêm chất (mặc định rót nhẹ nhất)
