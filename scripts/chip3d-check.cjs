@@ -21,9 +21,9 @@ const PORT = 9500 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
       const fr=R(cv.closest('.rounded-3xl')),labs=[...sec.querySelectorAll('.sc3cap p,.sc3chip')].filter(vis).map(R),hudR=hud&&vis(hud)?R(hud):null,btnR=btn.map(R),chR=chips.map(R);
       const labBtn=labs.reduce((a,l)=>a+btnR.reduce((b,x)=>b+I(l,x),0),0),labHud=hudR?labs.reduce((a,l)=>a+I(l,hudR),0):0,labChip=labs.reduce((a,l)=>a+chR.reduce((b,x)=>b+I(l,x),0),0),labOut=labs.filter(l=>l[0]<fr[0]-1||l[2]>fr[2]+1||l[1]<fr[1]-1||l[3]>fr[3]+1).length;
       return {nLab:labs.length,labBtn,labHud,labChip,labOut,canvas:c.map(Math.round),chip:chips.reduce((a,e)=>a+I(R(e),c),0),nChip:chips.length,hud:hud&&vis(hud)?I(R(hud),c):0,nHud:hud?1:0,btn:btn.reduce((a,e)=>a+I(R(e),c),0),over:document.documentElement.scrollWidth-innerWidth}})()`;
-    let bad = 0, n = 0; const sum = {};
+    let bad = 0, n = 0, retried = 0; const sum = {};
     for (const w of ws.split(',').map(Number)) for (const code of codes.split(',')) {
-      let r, h2; for (let t = 0; t < 3 && !r; t++) { // đo lại cả thẻ tối đa 3 lần: swiftshader đôi khi treo trang (ev trả undefined)
+      let r, h2; for (let t = 0; t < 3 && !r; t++) { if (t) { retried++; console.log('thử lại', w, code) } // đo lại cả thẻ tối đa 3 lần: swiftshader đôi khi treo trang (ev trả undefined)
       await send('Emulation.setDeviceMetricsOverride', { width: w, height: w < 600 ? 844 : 800, deviceScaleFactor: 1, mobile: w < 600 });
       await send('Page.navigate', { url: `${base}/?3d=1&open=${code}` }); await sleep(1500);
       await ev(`localStorage.setItem('cq-3d','2d');localStorage.setItem('cq-theme','${process.env.THEME || 'light'}');document.documentElement.dataset.theme='${process.env.THEME || 'light'}';(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(100);document.querySelector('form button[type=submit]')?.click();await w(900);return 1})()`); await sleep(1300);
@@ -38,6 +38,6 @@ const PORT = 9500 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
       if (process.env.SHOT && process.env.SHOT.split(',').includes(code)) { const s = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); fs.writeFileSync(path.join(out, `${code}-${w}.jpg`), Buffer.from(s.result.data, 'base64')) }
     }
     for (const w in sum) console.log(`tỉ lệ cao canvas 3D / cao hộp 2D @${w}: min ${Math.min(...sum[w])}% TB ${Math.round(sum[w].reduce((a, b) => a + b, 0) / sum[w].length)}%`);
-    console.log(`TỔNG ${n} lượt đo, ${bad} lỗi`);
+    console.log(`TỔNG ${n} lượt đo, ${bad} lỗi, ${retried} lần đo lại`);
   } finally { proc.kill(); try { fs.rmSync(prof, { recursive: true, force: true }) } catch {} }
 })();
