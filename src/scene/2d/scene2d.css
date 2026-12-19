@@ -38,6 +38,7 @@
 .sc2 { --sc-edge: rgba(72, 100, 128, 0.78); --sc-cb1: #eaf2f7; --sc-cb2: #bccdd9; }
 :root[data-theme='dark'] .sc2 { --sc-edge: rgba(214, 228, 246, 0.82); --sc-cb1: #2d3f5a; --sc-cb2: #121a28; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .sc2 { --sc-edge: rgba(214, 228, 246, 0.82); --sc-cb1: #2d3f5a; --sc-cb2: #121a28; } }
-.sc2.sc2box.sc2box.sc2box { background: var(--sc-cb2) !important; }
 .sc2cap { background: transparent; }
 .sc2cap p { justify-self: center; padding: 3px 12px; border-radius: 14px; background: color-mix(in srgb, var(--sc-cb2) 62%, transparent); backdrop-filter: blur(6px); }
+
+.sc2 { --cb1: var(--sc-cb1); --cb2: var(--sc-cb2); } /* sân khấu đọc để tô cùng gradient cho cả hộp */

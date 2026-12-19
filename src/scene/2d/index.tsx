@@ -124,7 +124,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const longCap = capLines.some((l) => l.join(' · ').length > 2 * chars)
   return (
     <div className="sc2 sc2box">
-    <svg ref={ref} className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 ${Y0} ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
+    <svg ref={ref} data-closeup="" className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 ${Y0} ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id={`${uid}gl`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#fff" stopOpacity={0.5} /><stop offset="0.35" stopColor="#fff" stopOpacity={0.12} /><stop offset="0.8" stopColor="#fff" stopOpacity={0.08} /><stop offset="1" stopColor="#fff" stopOpacity={0.4} /></linearGradient>
         <linearGradient id={`${uid}sky`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.35} /><stop offset="1" stopColor="#000" stopOpacity={0.05} /></linearGradient>
@@ -132,12 +132,14 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
         <linearGradient id={`${uid}lv`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.16} /><stop offset="0.3" stopColor="#fff" stopOpacity={0.1} /><stop offset="0.7" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.2} /></linearGradient>
         <linearGradient id={`${uid}ld`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.12} /><stop offset="1" stopColor="#000" stopOpacity={0.36} /></linearGradient>
         <radialGradient id={`${uid}vg`} cx="0.5" cy="0.45" r="0.8"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.12} /></radialGradient>
-        <radialGradient id={`${uid}cb`} cx="0.5" cy="0.4" r="0.8"><stop offset="0" stopColor="var(--sc-cb1)" /><stop offset="1" stopColor="var(--sc-cb2)" /></radialGradient>
+        <linearGradient id={`${uid}cb`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="var(--sc-cb1)" /><stop offset="1" stopColor="var(--sc-cb2)" /></linearGradient>
+        <radialGradient id={`${uid}cr`} cx="0.5" cy="0.4" r="0.7"><stop offset="0" stopColor="#fff" stopOpacity={0.28} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></radialGradient>
         <linearGradient id={`${uid}cf`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="var(--sc-cb2)" stopOpacity={0} /><stop offset="0.35" stopColor="var(--sc-cb2)" stopOpacity={0.55} /><stop offset="1" stopColor="var(--sc-cb2)" stopOpacity={0.9} /></linearGradient>
         <pattern id={`${uid}h`} width={14} height={14} patternUnits="userSpaceOnUse"><path d="M-2 16 L16 -2" stroke="var(--sc-ink)" strokeOpacity={0.22} strokeWidth={2} /></pattern>
         <pattern id={`${uid}d`} width={12} height={12} patternUnits="userSpaceOnUse"><circle cx={3} cy={3} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /><circle cx={9} cy={9} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /></pattern>
       </defs>
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}cb)`} />
+      <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}cr)`} />
       <rect y={BENCH - 30} width={VW} height={VH - BENCH + 30} fill={`url(#${uid}cf)`} />
       <rect y={BENCH} width={VW} height={1} fill="var(--sc-bench)" opacity={0} />{/* mốc đo cho sân khấu (HUD); không vẽ */}
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
