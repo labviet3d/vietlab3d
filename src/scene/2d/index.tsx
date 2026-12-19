@@ -60,6 +60,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     return ta > 0.15 ? ['đục'] : peak && ta < 0.05 && pa < 0.05 && isPale(typeof cur.lq === 'string' ? cur.lq : undefined) ? ['trong'] : []
   }
   const stage = Math.min(scene.ph.length - 1, Math.round(progress * (scene.ph.length - 1)))
+  const ptxt = JSON.stringify([scene.lab, scene.tags.map((t) => t[0])]) // chọn kiểu kết tủa theo tên chất trong dữ liệu (không có → bông)
   const tags = tagsAt(scene, stage).map((t) => t.text)
   const perVessel = (i: number) => tags.flatMap((t) => { const m = t.match(/^(?:Ống|Cốc|Bình)\s*(\d+)\s*:\s*(.+)$/); return m && Number(m[1]) === i + 1 ? [m[2]] : [] }) // nhãn riêng từng bình lấy từ dữ liệu
   const solo = n === 1 ? tags.filter((t) => !/^(?:Ống|Cốc|Bình)\s*\d/.test(t)).slice(0, 1) : [] // một bình: ghi hiện tượng đang diễn ra ngay trong khung
@@ -90,6 +91,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       if (typeof s.bb === 'number') s = { ...s, bb: s.bb * clamp((progress - (w0 + (plan.solid.pw ? 0.2 : 0.45) * len)) / 0.12, 0, 1) }
     }
     if (plan?.pour) fx.pour = progress
+    { const pa1 = num(phaseAt(scene, clamp(progress + 0.04, 0, 1), i, state), 'pa'), pa0 = num(phaseAt(scene, clamp(progress - 0.04, 0, 1), i, state), 'pa'); fx.rate = Math.abs(pa1 - pa0) * 6 // hạt lắng chỉ khi kết tủa đang thay đổi
+      fx.pk = /Ag(Cl|Br|I)|AgNO/i.test(ptxt) ? 'curd' : /BaSO|BaCl|Ba²|CaCO|BaCO|PbSO|SO₄²|nước vôi/i.test(ptxt) ? 'fine' : 'floc' }
     if (plan?.gas) fx.gas = progress
     if (plan?.drip) {
       fx.drip = progress
@@ -97,7 +100,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     if (plan?.lamp) lampX = -(1 - clamp(num(s, 'lamp') / 0.5, 0, 1)) * 105 // đèn đặt xa ống lúc đầu, trượt vào khi bắt đầu đun
     const lsize = kind === 'tube' ? 0.7 : 0.85, liftFull = heated ? 62 * lsize + 34 : 0 // đáy bình nằm trên chân ngọn lửa ~40 đơn vị (lửa vừa chạm đáy)
     const lift = heated ? (kind === 'tube' ? liftFull * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : liftFull) : 0 // ống lên dần trên giá; cốc/bình đặt sẵn trên kiềng
-    const res = Math.max(plan?.gas ? 90 : plan?.solid ? (plan.solid.pw ? 95 : 60) : plan?.drip ? 100 : plan?.pour ? 90 : 0, liftFull)
+    const res = Math.max(plan?.gas ? 90 : plan?.solid ? (plan.solid.pw ? 95 : 60) : plan?.drip ? 114 : plan?.pour ? 130 : 0, liftFull)
     const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? (kind === 'tube' ? 372 : 340) : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
     const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : res)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
@@ -130,7 +133,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
               <rect x={-7} y={-355 + 110 * (0.15 + 0.55 * progress)} width={14} height={110 * (0.85 - 0.55 * progress)} fill="var(--sc-water)" fillOpacity={0.6} stroke="none" />
               <path d="M-9 -246 L-9 -236 L-3 -222 H3 L9 -236 V-246" fill="var(--sc-glass)" />
               <path d="M-16 -238 H16" strokeWidth={5} />
-              {progress > 0.02 && progress < 0.98 && <ellipse className="a-fall" cx={0} cy={-216} rx={3.2} ry={4.5} fill="var(--sc-water)" stroke="var(--sc-ink)" strokeWidth={1.6} style={dynStyle({ '--fall': '30px', '--dur': '1.1s', '--delay': '0s' })} />}
+              {progress > 0.02 && progress < 0.98 && [0, 0.5].map((off) => { const f = (progress * 14 + off) % 1, sf = g.ib - clamp(num(s, 'lv'), 0, 1) * (g.ib - g.it), y = -216 + f * (sf + 216 - 6); return <ellipse key={off} cx={0} cy={y} rx={3.2 + (f < 0.15 ? f * 8 : 0)} ry={4.5} fill="var(--sc-water)" stroke="var(--sc-ink)" strokeWidth={1.2} strokeOpacity={0.6} /> })}
             </g>
           )}
           {heated && (kind === 'beaker' || kind === 'flask') && <Tripod g={g} h={liftFull} />}

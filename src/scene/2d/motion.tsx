@@ -59,7 +59,7 @@ export function Pour({ g, surf, p, color }: { g: Geo; surf: number; p: number; c
   if (p > win + 0.1) return null // chai rút đi sau khi rót xong
   const mx = g.hw * 0.55, my = g.it - 20, sx = Math.max(-g.hw + 8, mx - 14), up = 1 - tilt / 64 // miệng chai nằm trên miệng ống, chai nghiêng quanh miệng
   return <g>
-    <g transform={`translate(${mx + 30 * up} ${my - 26 * up}) rotate(${tilt} 0 0) scale(0.85)`} stroke="var(--sc-edge)" strokeWidth={1.8}>
+    <g transform={`translate(${mx + 30 * up} ${my - 26 * up}) rotate(${tilt} 0 0) scale(1.02)`} stroke="var(--sc-edge)" strokeWidth={1.8}>
       <path d="M-5 0 V-22 Q-5 -26 -16 -32 Q-19 -36 -19 -44 V-86 Q-19 -92 -13 -92 H13 Q19 -92 19 -86 V-44 Q19 -36 16 -32 Q5 -26 5 -22 V0 Z" fill="var(--sc-glass)" />
       <path d="M-17 -44 V-84 H17 V-44 Q17 -40 14 -38 L-14 -38 Q-17 -40 -17 -44 Z" fill={color} fillOpacity={0.55} stroke="none" />
       <rect x={-12} y={-76} width={24} height={20} rx={3} fill="#fff" fillOpacity={0.85} stroke="none" />

@@ -10,7 +10,7 @@ export const isColourlessGas = (s: Phase) => num(s, 'ga') > 0.02 && (!str(s, 'gc
 const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'var(--sc-pale-solid)')
 
 export type Fx = {
-  gas?: number; spr?: number; dis?: boolean; fizz?: boolean
+  gas?: number; spr?: number; pk?: 'floc' | 'curd' | 'fine'; rate?: number; dis?: boolean; fizz?: boolean
   fall?: number; tc?: number; rip?: number; drip?: number; pour?: number; holder?: boolean }
 export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; pat: string; fx?: Fx }) {
   const span = g.ib - g.it
@@ -54,13 +54,18 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
       for (let i = 0; i < 9; i++) out.push(<ellipse key={`cl${i}`} cx={(rnd(i + 130) - 0.5) * g.hw * 1.9 * (0.3 + spread)} cy={surf + 12 + rnd(i + 131) * Math.max(10, g.ib - surf - hh - 24) * clamp(pg / 0.3, 0, 1)} rx={(20 + rnd(i + 132) * 26) * (0.4 + spread)} ry={14 + rnd(i + 133) * 18} fill={pf} fillOpacity={0.42 * A * (1 - settle * 0.7)} />)
       if (settle > 0.02) out.push(<path key="flo" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - hh * 0.8} 0 ${g.ib - hh} Q${g.hw * 0.5} ${g.ib - hh * 0.8} ${g.hw} ${g.ib + 4} Z`} fill={pf} fillOpacity={0.85 * A} stroke={pf} strokeOpacity={0.4} strokeWidth={1.2} />)
     } else {
-    out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeOpacity={0.35} strokeWidth={SW} />)
-    if (isPale(str(s, 'pc'))) out.push(<path key="preh" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={`url(#${pat}d)`} />)
-    if (hasLq) { // hạt kết tủa hình thành lơ lửng (nhiều nhất giữa tiến trình, pa≈0,5) rồi lắng xuống đống
-      const sus = Math.round(8 + 14 * Math.sin(Math.min(1, pa) * Math.PI))
-      for (let i = 0; i < sus; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.6, cy = surf + 8 + rnd(i + 25) * 16; out.push(<ellipse key={`pd${i}`} className="a-fall" cx={cx} cy={cy} rx={1.8 + rnd(i + 5) * 3.2} ry={1.6 + rnd(i + 6) * 2.6} fill={pf} fillOpacity={0.8} stroke="var(--sc-ink)" strokeOpacity={0.3} strokeWidth={1} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.4}s`, ['--dur' as string]: `${3.2 + rnd(i) * 1.8}s` }} />) }
+    const pk = fx?.pk ?? 'floc', amp = pk === 'floc' ? 0.38 : pk === 'curd' ? 0.3 : 0.12, pale = isPale(pcc), edge = pale ? '#6f8fa8' : darken(solidFill(pcc), 40)
+    const yT = (k: number) => g.ib - ph * (0.75 + amp * Math.sin(k * 1.7)), xk = (k: number) => -g.hw + (g.hw * 2 * k) / 12
+    const prof = Array.from({ length: 13 }, (_, k) => `${xk(k).toFixed(1)} ${yT(k).toFixed(1)}`).join(' L')
+    out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} L${prof} L${g.hw} ${g.ib + 4} Z`} fill={pf} fillOpacity={0.92} />)
+    if (pale || pk === 'fine') out.push(<path key="preh" d={`M${prof}`} fill="none" stroke={edge} strokeOpacity={0.7} strokeWidth={1.5} />)
+    if (pk === 'floc') for (let k = 0; k < 14; k++) out.push(<ellipse key={`fl${k}`} cx={-g.hw + 6 + rnd(k + 40) * (g.hw * 2 - 12)} cy={yT(k * 0.9) + 2} rx={8 + (k % 3) * 2.5} ry={5 + (k % 2) * 2.5} fill={pf} fillOpacity={0.95} stroke={edge} strokeOpacity={0.45} strokeWidth={0.9} />) // bông: cụm xốp mềm, viền mờ
+    else if (pk === 'curd') for (let k = 0; k < 10; k++) { const cx = -g.hw + 6 + rnd(k + 50) * (g.hw * 2 - 12), r = 4 + (k % 4) * 1.6; out.push(<g key={`cu${k}`}><circle cx={cx} cy={yT(k) + 1} r={r} fill={pf} stroke={edge} strokeOpacity={0.7} strokeWidth={0.9} /><circle cx={cx - r * 0.3} cy={yT(k) - r * 0.3} r={r * 0.3} fill="#fff" fillOpacity={0.9} /></g>) } // vón cục: hạt tròn đặc có điểm sáng
+    else for (let k = 0; k < 14; k++) out.push(<circle key={`fi${k}`} cx={-g.hw + 6 + rnd(k + 60) * (g.hw * 2 - 12)} cy={g.ib - 4 - rnd(k + 61) * ph * 0.7} r={1.5} fill={edge} fillOpacity={0.5} />) // mịn: hạt nhỏ, mặt lắng phẳng
+    if (hasLq) { // hạt lơ lửng/lắng CHỈ khi lượng kết tủa đang thay đổi (đang phản ứng)
+      const sus = Math.round(clamp(fx?.rate ?? 0, 0, 1) * 18)
+      for (let i = 0; i < sus; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.6, cy = surf + 8 + rnd(i + 25) * 16, rr = pk === 'fine' ? 1.4 + rnd(i + 5) : pk === 'curd' ? 2.4 + rnd(i + 5) * 1.2 : 3 + rnd(i + 5) * 3; out.push(<ellipse key={`pd${i}`} className="a-fall" cx={cx} cy={cy} rx={rr} ry={pk === 'floc' ? rr * 0.7 : rr} fill={pf} fillOpacity={0.85} stroke={edge} strokeOpacity={0.5} strokeWidth={0.9} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.4}s`, ['--dur' as string]: `${3.2 + rnd(i) * 1.8}s` }} />) }
     }
-    for (let i = 0; i < Math.round(6 + pa * 14); i++) { const q = rnd(i + 81) ** 2, rr = 1.6 + rnd(i + 82) * 2.4; out.push(<ellipse key={`pg${i}`} cx={(rnd(i + 80) - 0.5) * g.hw * 1.7 * (1 - q * 0.6)} cy={g.ib - 2 - q * ph * 0.95} rx={rr} ry={rr * 0.8} fill={pf} fillOpacity={0.85} stroke="var(--sc-ink)" strokeOpacity={0.3} strokeWidth={1} />) } // hạt tròn không đều, dày ở đáy
     }
   }
   const solidNodes = solids(s, g, surf, hasLq, pat)
