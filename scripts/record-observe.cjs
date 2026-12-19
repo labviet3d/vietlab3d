@@ -1,6 +1,7 @@
 // Quay video bước "2. Quan sát" (2D, theme sáng, 1280×720) cho giáo viên kiểm. Cần Node ≥22, ffmpeg, Chromium của ms-playwright, và vite build + vite preview đang chạy.
 //   node scripts/record-observe.cjs <url gốc> [--out <thư-mục>] [--lop 10|11|12] [--tu N --den M] [--ma <mã>]… [--csv]
 //   Thứ tự = lớp rồi mã (110 thẻ). --tu/--den: chỉ số 1-based, gồm cả hai đầu (lớp 10 = 1–30, lớp 11 = 31–72, lớp 12 = 73–110). Không chọn gì = cả 110 thẻ.
+//   --csv: thêm --base-build <sha> (bản dựng mặc định của các dòng) và --build <sha>=<mã,mã…> (lặp được) để ghi bản dựng từng dòng.
 //   --out mặc định exports/2d-quan-sat/ (gốc repo). --csv: chỉ ghi phiếu phieu-gop-y-2D.csv (110 dòng, không quay).
 // Ra: <mã>_<tên-ngắn-không-dấu>.mp4 (H.264 yuv420p 25 fps, chỉ khung thí nghiệm + cột "Hiện tượng", 1 s tiêu đề cuối) và phieu-gop-y-2D.csv (UTF-8 BOM, cột "Bản dựng" = SHA git).
 // Thư mục ra phải NẰM NGOÀI git (ví dụ exports/, đã .gitignore). Không nhập dữ liệu cá nhân: chỉ chọn đáp án dự đoán đầu tiên để sang bước 2.
@@ -19,6 +20,8 @@ function shortName(it) { // chất tham gia (vế trái các phương trình), t
   return ascii(sub(it.name)).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
 }
 const sha = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: __dirname }).toString().trim() + (execFileSync('git', ['status', '--porcelain', '--', 'src'], { cwd: __dirname }).toString().trim() ? '+sửa-chưa-commit' : '');
+const sup = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' }, subs = '₀₁₂₃₄₅₆₇₈₉';
+const pretty = (e) => e.replace(/\^([0-9]*[+-])/g, (_, c) => [...c].map((x) => sup[x]).join('')).replace(/([A-Za-z)\]])(\d+)/g, (_, a, n) => a + [...n].map((d) => subs[d]).join('')).replace('<=>', '⇌').replace('->', '→');
 const fileOf = (it) => `${it.code}_${shortName(it)}.mp4`;
 
 async function record(page, it, file) {
@@ -72,8 +75,11 @@ async function record(page, it, file) {
   } finally { proc.kill(); try { fs.rmSync(prof, { recursive: true, force: true }) } catch {} }
 })().catch((e) => { console.error(e); process.exit(1) });
 function writeCsv() {
+  const baseB = flag('--base-build')[0] || sha, per = {};
+  for (const b of flag('--build')) { const [h, list] = b.split('='); for (const c of (list || '').split(',')) per[c] = h }
   const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
-  const head = ['Mã thẻ', 'Lớp', 'Tên thí nghiệm', 'Tên file video', 'Mức nguy hiểm', 'Đúng hiện tượng? (Đúng/Sai/Cần sửa)', 'Điểm cần sửa cụ thể (màu, thao tác, dụng cụ, thứ tự, khí, kết tủa…)', 'Ghi chú giáo viên', 'Bản dựng'];
-  fs.writeFileSync(path.join(out, 'phieu-gop-y-2D.csv'), '﻿' + [head, ...lib.map((i) => [i.code, i.grade, i.name, fileOf(i), i.label, '', '', '', sha])].map((r) => r.map(q).join(',')).join('\r\n') + '\r\n');
-  console.log(`Bản dựng: ${sha}; CSV ${lib.length} dòng`);
+  const head = ['Mã thẻ', 'Lớp', 'Tên thí nghiệm', 'Tên file video', 'Mức nguy hiểm', 'Đúng hiện tượng? (Đúng/Sai/Cần sửa)', 'Điểm cần sửa cụ thể (màu, thao tác, dụng cụ, thứ tự, khí, kết tủa…)', 'Ghi chú giáo viên', 'Bản dựng', 'Phương trình (viết đầy đủ)'];
+  const rows = lib.map((i) => [i.code, i.grade, i.name, fileOf(i), i.label, '', '', '', per[i.code] || baseB, (i.eqs || []).map(pretty).join(' ; ')]);
+  fs.writeFileSync(path.join(out, 'phieu-gop-y-2D.csv'), '\ufeff' + [head, ...rows].map((r) => r.map(q).join(',')).join('\r\n') + '\r\n');
+  console.log(`CSV ${rows.length} dòng; bản dựng mặc định ${baseB}, riêng ${Object.keys(per).length} thẻ`);
 }

@@ -46,6 +46,6 @@ with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("xl/workbook.xml", '<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Phiếu" sheetId="1" r:id="rId1"/><sheet name="Hướng dẫn" sheetId="2" r:id="rId2"/></sheets></workbook>')
     z.writestr("xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')
     z.writestr("xl/styles.xml", styles)
-    z.writestr("xl/worksheets/sheet1.xml", sheet(rows, [12, 6, 50, 38, 14, 18, 45, 30, 12]))
+    z.writestr("xl/worksheets/sheet1.xml", sheet(rows, [12, 6, 50, 38, 14, 18, 45, 30, 12, 50]))
     z.writestr("xl/worksheets/sheet2.xml", sheet([[g] for g in GUIDE], [140]))
 print(f"{dst}: {len(rows) - 1} dòng phiếu + sheet Hướng dẫn")
