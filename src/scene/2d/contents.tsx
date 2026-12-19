@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { Geo } from './geometry'
 import { clamp, darken, isHex, isPale, lum, sat, liquidFill, num, rnd, solidFill, str } from './palette'
 import type { Phase } from './palette'
-import { Dropper, GasBubbles, Pour, Ripples } from './motion'
+import { Dropper, GasBubbles, Pour, Ripples, Spoon, Tongs } from './motion'
 
 const SW = 2.5
 export const isColourlessGas = (s: Phase) => num(s, 'ga') > 0.02 && (!str(s, 'gc') || (isHex(str(s, 'gc')) && lum(str(s, 'gc') as string) > 0.9))
@@ -119,7 +119,9 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   return <>
     <g clipPath={`url(#${id})`}>{out}</g>
     {sprNode}
+    {fx?.spr !== undefined && <Spoon g={g} p={fx.spr} color={solidFill(str(s, 'sc') ?? '#d8d8d8')} />}
     {falling && <g transform={`translate(0 ${dy})`}>{solidNodes}</g>}
+    {falling && str(s, 'sk') === 'lump' && !fx?.holder && <g transform={`translate(0 ${dy})`}><Tongs y={yr - 36} f={fx?.fall ?? 0} ta={ta} rise={150} /></g>}
     {fx?.fizz && sink}
     {fx?.pour !== undefined && hasLq && <Pour g={g} surf={surf} p={fx.pour} color="var(--sc-water)" />}
     {falling && fx?.holder && <path d={`M0 ${g.it - 150} V${g.it - 46} M-8 ${g.it - 46} h16`} className="sc-stroke" strokeWidth={3} fill="none" />}
