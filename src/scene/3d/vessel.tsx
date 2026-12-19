@@ -57,7 +57,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
     fill(liquidCap.current, liquid.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R, BOTTOM)
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01
     const ta = Math.min(1, num(s, 'ta'))
-    liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.8).multiplyScalar(0.72) // ánh sáng cảnh mạnh: hạ để chất lỏng không cháy sáng thành trắng
+    liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.8).multiplyScalar(0.62) // ánh sáng cảnh mạnh: hạ để chất lỏng không cháy sáng thành trắng
     liquidMaterial.opacity = 0.9 + 0.08 * ta // cap dùng chung vật liệu
     const sk = str(s, 'sk'), sa = Math.min(1, num(s, 'sa')), sp = str(s, 'sp'), on = Boolean(sk) && sa > 0.02
     const col = str(s, 'sc') ?? '#888888'
@@ -158,7 +158,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
       if (puffMat.current) { puffMat.current.color.set(sm >= Math.max(st, gz) ? readable(str(s, 'smc') ?? '#dddddd', 0.82) : st >= gz ? '#ffffff' : '#6f808f'); puffMat.current.opacity = 0.3 + 0.35 * pf }
     }
     const lamp = Math.min(1, num(s, 'lamp')), ht = Math.min(1, num(s, 'ht'))
-    rise.current += (lamp * (kind === 'tube' ? 0.7 : 0.62) - rise.current) * (frozen ? 1 : 1 - Math.exp(-6 * delta)) // bình nâng lên khi hơ (ống nghiệm lên kẹp, cốc lên kiềng)
+    rise.current += (lamp * (kind === 'tube' ? 0.9 : 0.62) - rise.current) * (frozen ? 1 : 1 - Math.exp(-6 * delta)) // bình nâng lên khi hơ (ống nghiệm lên kẹp, cốc lên kiềng)
     if (lift.current) lift.current.position.y = rise.current
     if (lampBody.current) { lampBody.current.visible = lamp > 0.02; lampBody.current.position.x = (1 - Math.min(1, lamp * 2)) * 1.1 } // đèn đưa vào từ xa (như 2D), tới chỗ rồi mới có lửa
     if (flame.current) {

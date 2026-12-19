@@ -28,8 +28,8 @@ function FitCamera({ w, h, aspect }: { w: number; h: number; aspect: number }) {
   useLayoutEffect(() => {
     if (!(camera instanceof PerspectiveCamera)) return
     const t = Math.tan((FOV * Math.PI) / 360)
-    const dist = Math.max(h / 2 / t, w / 2 / (t * aspect)) * 1.25
-    camera.position.set(0, h * 0.42 - h * 0.1, Math.max(4.5, dist))
+    const dist = Math.max(h / 2 / t, w / 2 / (t * aspect)) * 1.12
+    camera.position.set(0, h * 0.42 - h * 0.17, Math.max(4.5, dist))
     camera.updateProjectionMatrix()
   }, [camera, w, h, aspect])
   return null
@@ -73,6 +73,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const stateRef = useRef({ progress, state })
   stateRef.current = { progress, state }
   const getState = useMemo(() => (i: number) => phaseAt(scene, stateRef.current.progress, i, stateRef.current.state), [scene])
+  const SP = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25 // khoảng cách giữa các bình
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
   return (
     <Boundary onError={onError}>
@@ -82,11 +83,11 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <color attach="background" args={[bg]} />
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
-        <FitCamera w={Math.max(4.4, n * 1.5 + 1)} h={(hasLamp ? 4.2 : tall ? 3.1 : 2.6) + (tools ? 0.45 : 0)} aspect={aspect} />
+        <FitCamera w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 4.5) : tall ? 3.1 : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         {scene.hood && <Hood />}
-        {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * 1.5} getState={getState} frozen={reducedMotion} kind={kind} />)}
-        <OrbitControls target={[0, (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.42 : tall ? 0.32 : 0.27), 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
+        {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} />)}
+        <OrbitControls target={[0, (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42), 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
       </Canvas>
