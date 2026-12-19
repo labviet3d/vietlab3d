@@ -7,7 +7,7 @@ import type { SceneProps } from '../contract'
 import { phaseAt } from '../phase'
 import { tagsAt, vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Contents, isColourlessGas } from './contents'
-import { planOf } from './motion'
+import { GasTube, planOf } from './motion'
 import type { Fx } from './contents'
 import { AlcoholLamp, ClampStand, overlays, Rack, Tripod } from './effects'
 import { geoOf } from './geometry'
@@ -80,17 +80,19 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       fx.holder = k === 0
       const span = g.ib - g.it, surf0 = g.ib - clamp(num(s, 'lv'), 0, 1) * span, H = span + 8, yr = str(s, 'sp') === 'mid' ? (surf0 + g.ib) / 2 : g.ib - 20
       fx.fall = clamp((progress - w0) / len, 0, 1)
-      fx.tc = Math.sqrt(clamp(1 - (yr - surf0) / H, 0, 1))
-      const tHit = w0 + fx.tc * len
-      if (progress > tHit) fx.rip = clamp((progress - tHit) / 0.2, 0, 1)
+      if (plan.solid.pw) { fx.spr = fx.fall; fx.fall = undefined; s = { ...s, sa: num(s, 'sa') * fx.spr } } // bột: rắc từ trên xuống, lớp bột dày dần
+      if (!plan.solid.pw) fx.tc = Math.sqrt(clamp(1 - (yr - surf0) / H, 0, 1))
+      const tHit = w0 + (fx.tc ?? 1) * len
+      if (!plan.solid.pw && progress > tHit) fx.rip = clamp((progress - tHit) / 0.2, 0, 1)
       if (typeof s.bb === 'number') s = { ...s, bb: s.bb * clamp((progress - (w0 + len)) / 0.12, 0, 1) }
     }
     if (plan?.pour) fx.pour = progress
+    if (plan?.gas) fx.gas = progress
     if (plan?.drip) {
       fx.drip = progress
     }
     if (plan?.lamp) lampX = -(1 - clamp(num(s, 'lamp') / 0.5, 0, 1)) * 105 // đèn đặt xa ống lúc đầu, trượt vào khi bắt đầu đun
-    const res = plan?.solid ? 60 : plan?.drip ? 100 : plan?.pour ? 90 : 0
+    const res = plan?.gas ? 90 : plan?.solid ? 60 : plan?.drip ? 100 : plan?.pour ? 90 : 0
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
     const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
@@ -139,6 +141,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
               <>
                 <path d={g.outer} fill={`url(#${uid}gl)`} stroke="none" />
                 <Contents s={s} g={g} id={cid} pat={uid} fx={fx} />
+                {plan?.gas && <GasTube g={g} surf={g.ib - clamp(num(s, 'lv'), 0, 1) * (g.ib - g.it)} p={progress} />}
                 {kind === 'cell' && <CellParts s={s} g={g} u={Math.max(18, font / scale)} />}
                     {kind !== 'cell' && <path d={g.inner} fill="none" stroke="#fff" strokeOpacity={0.45} strokeWidth={3.5} />}
                     <path d={g.outer} fill="none" stroke="var(--sc-edge)" strokeWidth={2} strokeLinejoin="round" />

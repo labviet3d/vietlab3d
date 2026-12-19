@@ -3,13 +3,15 @@ import type { ReactNode } from 'react'
 import type { Geo } from './geometry'
 import { clamp, darken, isHex, isPale, lum, sat, liquidFill, num, rnd, solidFill, str } from './palette'
 import type { Phase } from './palette'
-import { Dropper, Pour, Ripples } from './motion'
+import { Dropper, GasBubbles, Pour, Ripples } from './motion'
 
 const SW = 2.5
 export const isColourlessGas = (s: Phase) => num(s, 'ga') > 0.02 && (!str(s, 'gc') || (isHex(str(s, 'gc')) && lum(str(s, 'gc') as string) > 0.9))
 const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'var(--sc-pale-solid)')
 
-export type Fx = { fall?: number; tc?: number; rip?: number; drip?: number; pour?: number; holder?: boolean }
+export type Fx = {
+  gas?: number; spr?: number
+  fall?: number; tc?: number; rip?: number; drip?: number; pour?: number; holder?: boolean }
 export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; pat: string; fx?: Fx }) {
   const span = g.ib - g.it
   const hasLq = Boolean(str(s, 'lq')) && num(s, 'lv') > 0.005
@@ -32,6 +34,7 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   // mặt thoáng phát sáng + đốm sáng lơ lửng
     out.push(<ellipse key="mn" cx={0} cy={surf} rx={g.hw} ry={5} fill="#fff" fillOpacity={0.35} stroke="#fff" strokeOpacity={0.95} strokeWidth={1.8} />, <ellipse key="mn2" cx={0} cy={surf} rx={g.hw} ry={9} fill="#fff" fillOpacity={0.12} />)
     for (let i = 0; i < 9; i++) out.push(<circle key={`sk${i}`} className="a-drift" cx={(rnd(i + 90) - 0.5) * g.hw * 1.5} cy={surf + 14 + rnd(i + 91) * Math.max(10, g.ib - surf - 30)} r={1.4 + rnd(i + 92) * 2.2} fill="#fff" fillOpacity={0.6} style={{ ['--rise' as string]: '-12px', ['--dx' as string]: '6px', ['--dur' as string]: `${6 + rnd(i) * 4}s`, ['--delay' as string]: `${-rnd(i + 3) * 8}s` }} />)
+    if (num(s, 'ta') > 0.3 && /^#f[0-9a-f]f/i.test(str(s, 'tc') ?? '#ffffff')) out.push(<rect key="tab" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill="#8aa2b4" fillOpacity={0.55 * num(s, 'ta')} />) // đục trắng trên nền sáng: lót xám xanh để thấy được sữa đục
     if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75) * (fx?.drip !== undefined ? 0.35 + 0.65 * clamp(fx.drip / 0.45, 0, 1) : 1)} />)
     if (num(s, 'ta') > 0.1 && fx?.drip === undefined && fx?.pour === undefined) for (let i = 0; i < Math.round(num(s, 'ta') * 30); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.7, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<ellipse key={`ts${i}`} cx={cx} cy={cy} rx={2.5 + rnd(i + 3) * 4} ry={2.2 + rnd(i + 4) * 3.5} fill={str(s, 'tc') && isHex(str(s, 'tc')) ? (str(s, 'tc') as string) : '#ffffff'} stroke="var(--sc-ink)" strokeOpacity={0.6} strokeWidth={1.4} />) }
   }
@@ -90,9 +93,16 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   if (num(s, 'mir') > 0.02) { const r = g.hw - 5, y0 = g.ib - 120, d = g.kind === 'tube' ? `M${-r} ${y0} V${g.ib - 38} A${r} ${r} 0 0 0 ${r} ${g.ib - 38} V${y0}` : `M${-r} ${y0} V${g.ib - 12} H${r} V${y0}`
     out.push(<g key="mir" fill="none" strokeLinecap="round" opacity={clamp(num(s, 'mir') + 0.25, 0.4, 1)}><path d={d} stroke="var(--sc-ink)" strokeWidth={12} /><path d={d} stroke="#eef2f6" strokeWidth={7} strokeDasharray="22 7" /></g>) }
   if (num(s, 'et') > 0.02) out.push(<path key="et" d={`M${-g.hw + 4} ${g.it + 40} l9 4 M${g.hw - 4} ${g.it + 54} l-9 4 M${-g.hw + 4} ${g.it + 80} l9 4`} className="sc-stroke" strokeWidth={2} strokeOpacity={num(s, 'et')} />)
+  if (fx?.gas !== undefined && hasLq) out.push(<GasBubbles key="gas" g={g} surf={surf} p={fx.gas} pat={pat} />)
+  let sprNode: ReactNode = null
+  if (fx?.spr !== undefined && fx.spr > 0 && fx.spr < 1) { // hạt bột rơi từ muỗng phía trên (vị trí tất định theo progress)
+    const c = solidFill(str(s, 'sc') ?? '#d8d8d8'), y0 = g.it - 70, y1 = hasLq ? surf : g.ib - 14
+    sprNode = (<g key="spr">{Array.from({ length: 22 }, (_, i) => { const t = clamp(fx.spr! * 1.5 - rnd(i + 5) * 0.5, 0, 1); return t > 0 && t < 1 ? <circle key={i} cx={(rnd(i) - 0.5) * g.hw * 0.9 * (0.4 + t)} cy={y0 + (y1 - y0) * t} r={2 + rnd(i + 9) * 2} fill={c} stroke="var(--sc-ink)" strokeOpacity={0.5} strokeWidth={0.8} /> : null })}</g>)
+  }
   const H = g.ib - g.it + 8, e = (fx?.fall ?? 1) ** 2
   return <>
     <g clipPath={`url(#${id})`}>{out}</g>
+    {sprNode}
     {falling && <g transform={`translate(0 ${-(1 - e) * H})`}>{solidNodes}</g>}
     {fx?.pour !== undefined && hasLq && <Pour g={g} surf={surf} p={fx.pour} color="var(--sc-water)" />}
     {falling && fx?.holder && <path d={`M0 ${g.it - 150} V${g.it - 46} M-8 ${g.it - 46} h16`} className="sc-stroke" strokeWidth={3} fill="none" />}

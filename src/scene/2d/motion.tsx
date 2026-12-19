@@ -8,12 +8,16 @@ import type { Phase } from './palette'
 
 export const M1_CARDS = new Set(['DH10-001', 'DH10-002', 'DH10-005', 'DH12-010']) // M1 thử 3 thẻ; M2 sẽ mở rộng theo nhóm
 
-export type Plan = { solid?: { w0: number; len: number; k: number }; drip?: boolean; lamp?: boolean; pour?: boolean }
+export const ALL = true // M2: mở cho cả 110 thẻ
+export type Plan = { gas?: boolean; solid?: { w0: number; len: number; k: number; pw?: boolean }; drip?: boolean; lamp?: boolean; pour?: boolean }
 export const planOf = (scene: Scene, i: number, label: string, itemId: string, kind = ''): Plan | null => {
-  if (!M1_CARDS.has(itemId)) return null
-  const last = scene.ph.length - 1, plan: Plan = {}
-  const kAdd = scene.ph.findIndex((p) => { const v = (Array.isArray(p) ? p[i] ?? p[0] : p) as Phase | undefined; return v && str(v, 'sk') && num(v, 'sa') > 0.1 && ['lump', 'wire', 'strip'].includes(str(v, 'sk') as string) })
-  if (kAdd >= 0 && kAdd <= 1) plan.solid = { w0: kAdd === 0 ? 0 : (kAdd - 1) / Math.max(1, last), len: 0.22, k: kAdd }
+  const gas = kind === 'tube' && scene.tags.some(([t]) => /sục|dẫn khí|thổi khí/i.test(String(t))) // dữ liệu nói 'sục/dẫn/thổi khí' → ống dẫn khí
+  if (!M1_CARDS.has(itemId) && !ALL) return gas ? { gas } : null
+  const last = scene.ph.length - 1, plan: Plan = gas ? { gas } : {}
+  const kAdd = scene.ph.findIndex((p) => { const v = (Array.isArray(p) ? p[i] ?? p[0] : p) as Phase | undefined; return v && str(v, 'sk') && num(v, 'sa') > 0.1 && ['lump', 'wire', 'strip', 'powder'].includes(str(v, 'sk') as string) })
+  const v1 = ((Array.isArray(scene.ph[kAdd]) ? (scene.ph[kAdd] as Phase[])[i] ?? (scene.ph[kAdd] as Phase[])[0] : scene.ph[kAdd]) ?? {}) as Phase
+  const v0 = (Array.isArray(scene.ph[0]) ? (scene.ph[0] as Phase[])[i] ?? (scene.ph[0] as Phase[])[0] : scene.ph[0]) as Phase, wet0 = Boolean(str(v0, 'lq')) && num(v0, 'lv') > 0.1 // chất rắn có mặt từ pha đầu chỉ coi là 'thả vào' khi pha đầu đã có chất lỏng (không phải xúc tác/chất nung sẵn)
+  if (kAdd >= 0 && kAdd <= 1 && (kAdd === 1 || wet0 || M1_CARDS.has(itemId))) plan.solid = { w0: kAdd === 0 ? 0 : (kAdd - 1) / Math.max(1, last), len: 0.22, k: kAdd, pw: str(v1, 'sk') === 'powder' }
   if (/thêm|nhỏ|giọt/i.test(label)) plan.drip = true
   if (!plan.solid && !plan.drip && kind === 'beaker' && scene.tags.some(([t]) => /^thêm /i.test(String(t)))) plan.pour = true // tag nói 'Thêm …' nhưng không nói cách thêm: mặc định nhẹ nhất = rót (ghi du-lieu-thieu.csv)
   if (JSON.stringify(scene.ph).includes('"lamp"')) plan.lamp = true
@@ -59,4 +63,33 @@ export function Pour({ g, surf, p, color }: { g: Geo; surf: number; p: number; c
     {flow && <path d={`M${lipX} ${lipY} Q${lipX - 4} ${(lipY + surf) / 2} ${Math.max(-g.hw + 8, lipX - 12)} ${surf}`} stroke={color} strokeWidth={5} strokeLinecap="round" fill="none" strokeOpacity={0.8} />}
     {p >= 0.06 && p < win + 0.12 && <Ripples g={g} surf={surf} u={clamp((p - 0.06) / (win + 0.06), 0, 1)} cx={Math.max(-g.hw + 8, lipX - 12)} big={0.6} plume={color} />}
   </g>
+}
+
+/** Cường độ dòng khí theo progress: tăng dần → ổn định → giảm. */
+export const gasEnv = (p: number) => { const a = clamp((p - 0.04) / 0.2, 0, 1), b = clamp((1 - p) / 0.2, 0, 1); return Math.min(a, b) }
+export const gasTip = (g: Geo, surf: number) => Math.min(g.ib - 18, surf + 30) // đầu ống ngập sâu hơn mặt thoáng ~30 đơn vị, không chạm đáy
+
+/** Chuỗi bọt thoát ra từ đầu ống rồi nổi lên mặt (vẽ trong ống, sau lớp chất lỏng). */
+export function GasBubbles({ g, surf, p, pat }: { g: Geo; surf: number; p: number; pat: string }) {
+  const env = gasEnv(p), tip = gasTip(g, surf), N = 8, n = Math.ceil(env * N)
+  if (n === 0 || tip <= surf + 6) return null
+  return <g>{Array.from({ length: n }, (_, i) => {
+    const u = (i / N + p * 2.4) % 1, y = tip - u * (tip - surf), r = 2.5 + u * 4.5, x = -6 + Math.sin(u * 11 + i * 2.1) * (3 + 5 * u)
+    return <circle key={i} cx={x} cy={y} r={r} fill={`url(#${pat}bu)`} stroke="#fff" strokeOpacity={0.9} strokeWidth={1.2} opacity={0.35 + 0.65 * env} />
+  })}</g>
+}
+
+/** Ống dẫn khí chữ L: từ bên cạnh/phía trên qua nút cao su, đầu ống ngập trong chất lỏng. */
+export function GasTube({ g, surf, p }: { g: Geo; surf: number; p: number }) {
+  const tip = gasTip(g, surf), top = g.it - 62, env = gasEnv(p)
+  const d = `M-6 ${tip} V${top + 14} Q-6 ${top} 8 ${top} H58 V${top - 26}`
+  return (
+    <g>
+      <path d={d} fill="none" stroke="var(--sc-edge)" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke="var(--sc-glass)" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M-6 ${tip - 6} V${top + 16}`} fill="none" stroke="#fff" strokeOpacity={0.7} strokeWidth={1.6} />
+      <path d={`M-23 ${g.it - 14} H11 L8 ${g.it + 12} H-20 Z`} fill="#8b5e3c" stroke="var(--sc-ink)" strokeWidth={2.2} strokeLinejoin="round" />
+      {env > 0.05 && [0, 1, 2].map((j) => { const u = (j / 3 + p * 2.4) % 1; return <path key={j} d="M-5 -5 L5 0 L-5 5" fill="none" stroke="var(--sc-ink)" strokeWidth={2.2} strokeLinecap="round" strokeOpacity={0.7 * env} transform={`translate(${6 + u * 50} ${top})`} /> })}
+    </g>
+  )
 }
