@@ -33,7 +33,7 @@ export function CellRig({ scene, xs, getState, frozen }: { scene: { pin?: boolea
   const wires = useMemo(() => {
     const V = (x: number, y: number) => new Vector3(x, y, 0), w: Vector3[][] = []
     if (pin) { w.push([V(xs[0], 1.8), V(xs[0], 2.35), V(xm - 0.4, 2.35)], [V(xs[n - 1], 1.8), V(xs[n - 1], 2.35), V(xm + 0.4, 2.35)]) }
-    else if (conduct) xs.forEach((x) => w.push([V(x - 0.2, 1.8), V(x - 0.2, 2.35), V(x - 0.1, 2.55)], [V(x + 0.2, 1.8), V(x + 0.2, 2.35), V(x + 0.1, 2.55)]))
+    else if (conduct) xs.forEach((x) => w.push([V(x - 0.2, 1.8), V(x - 0.2, 2.05), V(x - 0.1, 2.25)], [V(x + 0.2, 1.8), V(x + 0.2, 2.05), V(x + 0.1, 2.25)]))
     else w.push([V(xs[0] - 0.2, 1.8), V(xs[0] - 0.2, 2.35), V(xs[0] - 0.4, 2.35)], [V(xs[0] + 0.2, 1.8), V(xs[0] + 0.2, 2.35), V(xs[0] + 0.4, 2.35)])
     return w
   }, [pin, conduct, xs, n, xm])
@@ -82,7 +82,7 @@ export function CellRig({ scene, xs, getState, frozen }: { scene: { pin?: boolea
       {!conduct && <Tag text={pin ? `${String(num(s0, 'vo') || num(s1, 'vo') ? (num(s0, 'vo') || num(s1, 'vo')).toString().replace('.', ',') + ' V' : 'Vôn kế')}` : 'Nguồn'} position={[xm, 2.6, 0.2]} h={0.3} />}
       {!pin && !conduct && <><Tag text="−" position={[xs[0] - 0.2, 2.0, 0.25]} h={0.26} /><Tag text="+" position={[xs[0] + 0.2, 2.0, 0.25]} h={0.26} /></>}
       {conduct && xs.map((x, i) => (
-        <mesh key={i} ref={(m) => { if (m) bulb.current[i] = m }} position={[x, 2.8, 0]}><sphereGeometry args={[0.22, 16, 12]} /><meshStandardMaterial color="#fff3b0" emissive="#ffd23a" emissiveIntensity={0.1} transparent opacity={0.55} /></mesh>
+        <mesh key={i} ref={(m) => { if (m) bulb.current[i] = m }} position={[x, 2.4, 0]}><sphereGeometry args={[0.22, 16, 12]} /><meshStandardMaterial color="#fff3b0" emissive="#ffd23a" emissiveIntensity={0.1} transparent opacity={0.55} /></mesh>
       ))}
       {bridge && <mesh><tubeGeometry args={[bridge, 24, 0.06, 8]} /><meshStandardMaterial color="#e8edf2" transparent opacity={0.7} /></mesh>}
       {!pin && !conduct && num(s0, 'mb') > 0.5 && <mesh position={[xs[0], 0.85, 0]}><boxGeometry args={[0.03, 1.1, 0.9]} /><meshBasicMaterial color="#8a97a3" transparent opacity={0.45} depthWrite={false} /></mesh>}
