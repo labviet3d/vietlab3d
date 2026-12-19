@@ -32,9 +32,12 @@ for (const code of codes) {
 }
 // rò bộ nhớ: bật/tắt 3D 20 lần trên một thẻ, đo JSHeapUsedSize sau GC mỗi lần
 await open(codes[0]); const heap = []
+const memB = await ev(`(()=>{const i=window.__gl?.info;return i?JSON.stringify([i.memory.geometries,i.memory.textures,i.programs?.length??0]):null})()`) // trước vòng bật/tắt
 const metric = async () => { await send('HeapProfiler.collectGarbage'); const m = (await send('Performance.getMetrics')).result.metrics; return Math.round(m.find((x) => x.name === 'JSHeapUsedSize').value / 1024) }
 const N = Number(process.env.N || 20), STEP = Number(process.env.STEP || 5) // N lần bật/tắt, đo mỗi STEP lần
 for (let k = 0; k < N; k++) { await click('2D'); await sleep(250); await click('3D'); await sleep(900); if (k % STEP === STEP - 1) heap.push(await metric()) }
+const mem0 = await ev(`(()=>{const i=window.__gl?.info;return i?JSON.stringify([i.memory.geometries,i.memory.textures,i.programs?.length??0]):null})()`)
+const live = await ev(`(()=>{const g=window.__gls||[];return JSON.stringify([g.length,g.filter(x=>{const r=x.deref();return r&&!r.getContext().isContextLost()}).length])})()`) // [số renderer đã tạo, số còn sống]
 const canv = await ev('document.querySelectorAll("canvas").length')
-rows.push([], ['rò bộ nhớ (' + N + ' lần bật/tắt 3D)', 'JSHeapUsedSize KB sau mỗi ' + STEP + ' lần:', ...heap, 'canvas còn lại:', canv])
+rows.push([], ['rò bộ nhớ (' + N + ' lần bật/tắt 3D)', 'JSHeapUsedSize KB sau mỗi ' + STEP + ' lần:', ...heap, 'canvas còn lại:', canv], ['renderer.info.memory [geometries, textures, programs] trước:', memB, 'sau:', mem0, 'renderer đã tạo/còn sống:', live])
 writeFileSync(out, rows.map((r) => r.join(',')).join('\n') + '\n'); console.log(rows.slice(-2).map((r) => r.join(' ')).join('\n')); ws.close()

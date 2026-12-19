@@ -33,7 +33,7 @@ class Boundary extends Component<{ onError?: (e: unknown) => void; children: Rea
 
 /** Máy quay: 'bench' = vừa khung cả bàn (như trước); các kiểu khác gần hơn, đổi có easing (vài khung hình). Camera luôn nhìn vào `target` của OrbitControls (xoay trong giới hạn). */
 const SHOTS: Record<ShotId, { zoom: number; dy: number }> = { bench: { zoom: 1, dy: 0 }, apparatus: { zoom: 0.8, dy: 0.1 }, tube: { zoom: 0.58, dy: 0.55 }, flame: { zoom: 0.55, dy: -0.3 } }
-function CameraRig({ w, h, aspect, shot, ty, frozen, reserve }: { w: number; h: number; aspect: number; shot: ShotId; ty: number; frozen: boolean; reserve: number }) {
+function CameraRig({ w, h, aspect, shot, ty, frozen, reserve, viewReset }: { w: number; h: number; aspect: number; shot: ShotId; ty: number; frozen: boolean; reserve: number; viewReset?: number }) {
   const camera = useThree((s) => s.camera), controls = useThree((s) => s.controls) as { target: Vector3; update: () => void } | null
   const invalidate = useThree((s) => s.invalidate)
   const goal = useMemo(() => {
@@ -42,17 +42,23 @@ function CameraRig({ w, h, aspect, shot, ty, frozen, reserve }: { w: number; h: 
     const lift = 2 * dist * t * reserve / 2 // dời cảnh lên nửa dải nhãn
     return { pos: new Vector3(0, h * 0.42 - h * 0.17 + (shot === 'bench' ? 0 : sh.dy * 0.5) - lift, Math.max(shot === 'bench' ? 4.5 : 2.6, dist)), target: new Vector3(0, ty + sh.dy - lift, 0) }
   }, [w, h, aspect, shot, ty, reserve])
-  const first = useRef(true)
+  const first = useRef(true), easing = useRef(0) // easing (giây còn lại) chỉ chạy khi đích đổi (kiểu quay/cỡ khung): không kéo camera về lại khi người dùng xoay
+  useEffect(() => { if (controls && /[?&]r3info\b/.test(location.search)) (window as unknown as { __ctl?: unknown }).__ctl = controls }, [controls]) // đo giới hạn xoay bằng scripts/drag-check.mjs
   useLayoutEffect(() => { // lần đầu (và khi cỡ khung đổi) đặt ngay; đổi kiểu quay thì chạy easing trong useFrame
     if (!(camera instanceof PerspectiveCamera)) return
     if (!controls) { camera.position.copy(goal.pos); return } // OrbitControls chưa gắn: đặt vị trí, đợi lần sau đặt đích nhìn
     if (first.current || frozen) { camera.position.copy(goal.pos); controls.target.copy(goal.target); controls.update(); camera.updateProjectionMatrix(); first.current = false }
-    invalidate()
+    easing.current = 1.2; invalidate()
   }, [camera, controls, goal, frozen, invalidate])
+  useEffect(() => { // viewReset đổi: về góc ban đầu (easing; 'Giảm hiệu ứng' thì đặt ngay)
+    if (viewReset === undefined) return
+    if (frozen && controls) { camera.position.copy(goal.pos); controls.target.copy(goal.target); controls.update(); invalidate() } else easing.current = 1.2
+  }, [viewReset]) // eslint-disable-line react-hooks/exhaustive-deps // nút 'đặt lại góc nhìn' (giao diện tăng viewReset): easing về góc ban đầu
   useFrame((_, dt) => {
-    if (frozen || !controls) return
+    if (frozen || !controls || easing.current <= 0) return
     const k = 1 - Math.exp(-5 * dt)
     camera.position.lerp(goal.pos, k); controls.target.lerp(goal.target, k); controls.update()
+    easing.current -= dt // tối đa 1,2 s: đích có thể nằm ngoài giới hạn xoay (nghiêng ≤ π/2) nên không bao giờ 'tới' hẳn
   })
   return null
 }
@@ -132,14 +138,14 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
     <Boundary onError={onError}>
       <div ref={boxRef} className="sc3box" style={{ width: "100%" }}>
       <Canvas style={{ width: '100%', height: size.height || 340 }} dpr={q === 0 ? 1 : [1, q === 2 ? 2 : 1.5]} camera={{ position: [0, 2.75, 6.5], fov: FOV }} frameloop={!visible ? 'never' : reducedMotion ? 'demand' : 'always'}
-        onCreated={({ gl }) => { if (/[?&]r3info\b/.test(location.search)) (window as unknown as { __gl?: unknown }).__gl = gl // đo renderer.info bằng scripts/r3-info.mjs
+        onCreated={({ gl }) => { if (/[?&]r3info\b/.test(location.search)) { const w = window as unknown as { __gl?: unknown; __gls?: unknown[] }; w.__gl = gl; (w.__gls ??= []).push(new WeakRef(gl)) } // đo renderer.info bằng scripts/r3-info.mjs
            gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onError?.(new Error('webglcontextlost')) }) }}>
         <color attach="background" args={[bg]} />
         <EnvProvider>
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
         <directionalLight position={[-3.5, 3, -4]} intensity={0.9} color="#b9cbff" />{/* đèn viền (rim) từ phía sau: tách thành kính khỏi nền */}
-        <CameraRig w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(reactor ? 0.55 : burners.some(Boolean) ? 0.84 : cellMode ? 0.97 : 0) + (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
+        <CameraRig viewReset={props.viewReset} w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(reactor ? 0.55 : burners.some(Boolean) ? 0.84 : cellMode ? 0.97 : 0) + (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
         {cellMode && <CellRig scene={scene as unknown as { pin?: boolean; ph: unknown[] }} xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} getState={getState} frozen={Boolean(reducedMotion)} />}
@@ -147,7 +153,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
         {reactor && <Reactor3D colors={(scene as unknown as { rc?: string[] }).rc ?? []} getState={getState} frozen={Boolean(reducedMotion)} />}
         {!reactor && kinds.map((kind, i) => burners[i] ? <Burner3D key={i} x={(i - (n - 1) / 2) * SP} i={i} getState={getState} frozen={Boolean(reducedMotion)} /> : <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
-        <OrbitControls makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
+        <OrbitControls makeDefault minDistance={3.6} maxDistance={10} minPolarAngle={Math.PI / 2 - 0.55} maxPolarAngle={Math.PI / 2} minAzimuthAngle={-0.9} maxAzimuthAngle={0.9} enablePan={false} enableDamping dampingFactor={0.12} autoRotate={false} />
         </EnvProvider>
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
