@@ -2,7 +2,7 @@
 // Mọi vị trí là hàm tất định của progress (tua được); không dùng thời gian thực làm trạng thái.
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
-import { Color, DoubleSide, Object3D } from 'three'
+import { BackSide, Color, DoubleSide, Object3D } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../../contract'
 import { handle, planOf, travelled } from '../../plan'
@@ -27,7 +27,7 @@ export function Handling({ scene, i, kind, itemId, getState, getP }: { scene: Sc
   const col = useMemo(() => new Color(), [])
   const grains = useRef<InstancedMesh>(null), spoon = useRef<Group>(null), tongs = useRef<Group>(null), tongMat = useRef<MeshBasicMaterial>(null)
   const ring = useRef<Mesh>(null), ringMat = useRef<MeshBasicMaterial>(null), ring2 = useRef<Mesh>(null), ring2Mat = useRef<MeshBasicMaterial>(null)
-  const gbub = useRef<InstancedMesh>(null), gtube = useRef<Group>(null)
+  const gring = useRef<InstancedMesh>(null), gbub = useRef<InstancedMesh>(null), gtube = useRef<Group>(null)
   const bottle = useRef<Group>(null), stream = useRef<InstancedMesh>(null), pip = useRef<Group>(null), bulb = useRef<Mesh>(null), drops = useRef<InstancedMesh>(null)
   const rim = B + IN * (kind === 'tube' ? 1 : 0.985)
 
@@ -83,13 +83,13 @@ export function Handling({ scene, i, kind, itemId, getState, getP }: { scene: Sc
       const env = gasEnv(p), tip = Math.max(B + 0.2, surf - 0.3)
       gtube.current.visible = true; gtube.current.position.set(0, 0, 0)
       gtube.current.children[0].scale.y = rim + 0.35 - tip; gtube.current.children[0].position.y = (rim + 0.35 + tip) / 2
-      const n = Math.ceil(env * GB); gbub.current.count = n
+      const n = Math.ceil(env * GB); gbub.current.count = n; if (gring.current) gring.current.count = n
       for (let k = 0; k < n; k++) {
         const f = (k / GB + p * 2.4) % 1
         dummy.position.set(Math.sin(k * 2.1 + f * 5) * 0.03, tip + f * Math.max(0.05, surf - tip - 0.02), 0)
-        dummy.scale.setScalar(0.05 + 0.015 * (k % 3)); dummy.updateMatrix(); gbub.current.setMatrixAt(k, dummy.matrix)
+        dummy.scale.setScalar((0.05 + 0.015 * (k % 3)) * 1.3); dummy.updateMatrix(); gbub.current.setMatrixAt(k, dummy.matrix); dummy.scale.multiplyScalar(1.4); dummy.updateMatrix(); gring.current?.setMatrixAt(k, dummy.matrix)
       }
-      gbub.current.instanceMatrix.needsUpdate = true
+      gbub.current.instanceMatrix.needsUpdate = true; if (gring.current) gring.current.instanceMatrix.needsUpdate = true
     }
     // --- rót: chai nghiêng quanh miệng + dòng chảy nét đứt (hạt chạy dọc cung), rút đi sau khi rót
     const pour = plan.pour ? p : -1, win = 0.3
@@ -145,6 +145,7 @@ export function Handling({ scene, i, kind, itemId, getState, getP }: { scene: Sc
             <mesh position={[0.2, rim + 0.35, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.045, 0.045, 0.4, 8]} /><meshStandardMaterial color="#9fb4c2" transparent opacity={0.85} /></mesh>
             <mesh position={[0, rim - 0.02, 0]}><cylinderGeometry args={[R * 0.9, R * 0.75, 0.14, 16]} /><meshStandardMaterial color="#8b5e3c" /></mesh>
           </group>
+          <instancedMesh ref={gring} args={[undefined, undefined, GB]} count={0} frustumCulled={false} renderOrder={4}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#24323d" side={BackSide} transparent opacity={0.8} depthWrite={false} /></instancedMesh>
           <instancedMesh ref={gbub} args={[undefined, undefined, GB]} count={0} frustumCulled={false} renderOrder={4}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.9} /></instancedMesh>
         </group>
       )}
