@@ -113,7 +113,7 @@ export function Handling({ scene, i, kind, itemId, getState, getP, q }: { q: num
     const dr = plan.drip ? p - off : -1, dwin = ADD_WIN
     if (pip.current && drops.current) {
       pip.current.visible = dr >= -0.01 && dr < dwin + 0.08 // pipet vào lượt của bình, rút đi sau khi nhỏ xong
-      pip.current.position.set(0, rim + 0.3, 0)
+      pip.current.position.set(0, rim + 0.48, 0); pip.current.scale.setScalar(1.5) // pipet to gấp 1,5; đầu pipet vẫn ở rim − 0,06
       if (bulb.current) bulb.current.scale.y = dr >= 0 && dr < dwin ? 1 - 0.14 * Math.abs(Math.sin(Math.min(4, (dr / dwin) * 4) * Math.PI)) : 1
       drops.current.visible = dr >= 0 && dr < dwin
       if (drops.current.visible) {

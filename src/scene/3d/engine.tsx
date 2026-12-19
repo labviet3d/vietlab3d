@@ -15,7 +15,8 @@ import { useSceneBg } from './theme'
 import { ContactShadows } from './effects/shadow'
 import { Tag } from './effects/tag'
 import { EnvProvider } from './env'
-import { Labels3D } from './labels3d'
+import { tagTexts } from '../labels'
+import { buildLabels, Labels3D } from './labels3d'
 import { Vessel } from './vessel'
 
 const FOV = 40
@@ -94,7 +95,7 @@ function useFx(ref: React.RefObject<HTMLElement | null>) {
 }
 
 export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
-  const { progress, state, size, reducedMotion, onReady, onError, shot = 'bench' } = props
+  const { progress, state, size, reducedMotion, onReady, onError, onPhaseText, shot = 'bench' } = props
   const bg = useSceneBg()
   const { ref: boxRef, visible } = useVisible()
   const q = useFx(boxRef)
@@ -110,12 +111,16 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const getState = useMemo(() => (i: number, p?: number) => phaseAt(scene, p ?? stateRef.current.progress, i, stateRef.current.state), [scene])
   const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
-  const reserve = Math.min(0.34, (n === 1 ? 44 : n === 2 ? 62 : 72) / Math.max(200, size.height || 340)) // dải nhãn dưới bình (px) / chiều cao khung
-  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.8 : 3.2) : 2.1) + (tools ? 0.3 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const simple = n === 1 && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
+  const room0 = (size.width || 600) / 2 - 0.75 * ((size.height || 340) / (hUnits * 1.12)) - 14 // ước lượng lề trái cho chip (trước khi biết dải nhãn cao bao nhiêu)
+  const phaseText = tagTexts(scene, progress).join('; ') // cùng chuỗi và cùng nguồn với 2D: báo cho khối 'Đang xảy ra' của sân khấu
+  useEffect(() => { if (phaseText) onPhaseText?.(phaseText) }, [phaseText, onPhaseText])
+  const model = buildLabels(scene, progress, state, n, adding, size.width || 600, room0, simple)
+  const reserve = Math.min(0.4, (model.lines * 17 + 12) / Math.max(200, size.height || 340)) // dải nhãn dưới bình (px) / chiều cao khung: đủ cho số dòng ước lượng
   const SP = n > 1 ? Math.min(3.2, Math.max(SP0, (hUnits / (1 - reserve)) * 1.12 * aspect / n)) : SP0 // trải các bình theo bề ngang để mỗi bình nằm trên đúng cột nhãn của nó (như 2D)
   const wUnits = Math.max(3.4, n * SP)
   const pxPerUnit = (size.height || 340) / (Math.max(hUnits / (1 - reserve), wUnits / aspect) * 1.12), halfPx = ((n - 1) / 2 * SP + 0.75) * pxPerUnit // chiều ngang bình ngoài cùng → lề trống cho chip
-  const simple = n === 1 && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
   return (
     <Boundary onError={onError}>
       <div ref={boxRef} className="sc3box" style={{ width: "100%" }}>
@@ -138,7 +143,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
       </Canvas>
-      <Labels3D adding={adding} scene={scene} progress={progress} state={state} n={n} widthPx={size.width || 600} heightPx={size.height || 340} colPx={0} halfPx={halfPx} simple={simple} />
+      <Labels3D model={model} scene={scene} progress={progress} widthPx={size.width || 600} room={(size.width || 600) / 2 - halfPx - 14} />
       </div>
     </Boundary>
   )
