@@ -16,7 +16,6 @@ import './scene2d.css'
 
 const SCENES = scenes as unknown as Record<string, Scene & { rc?: string[]; rl?: string[]; pin?: boolean }>
 const VW_MAX = 760, BENCH = 380
-const CLOSEUP = new Set(['DH10-005', 'DH10-012', 'DH11-001', 'HH11-HC-016', 'HH10-HAL-004', 'DH12-011']) // lô A: thử khung cận cảnh + kính sáng mảnh (chờ duyệt trước khi áp 110 thẻ)
 const dynStyle = (o: Record<string, string>) => o as unknown as React.CSSProperties
 
 /** Cảnh 2D của một thí nghiệm. Không có cảnh cho itemId → null (giao diện tự xử lý). */
@@ -37,11 +36,10 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   }, [scene])
   if (!scene) return null
   const n = vesselCount(scene)
-  const cu = CLOSEUP.has(itemId)
   const wide = Boolean(scene.pin) || Array.from({ length: n }, (_, i) => vesselKind(scene, i)).some((k) => k === 'reactor' || k === 'cell')
   const lampy = JSON.stringify(scene.ph).includes('"lamp"')
   const hoodTop = Math.max(-(BENCH - 16), -((lampy ? 250 : 268) + 56 + (lampy ? 60 : 0))) // tủ hút thu gọn sát bình+đèn
-  const Y0 = scene.hood ? BENCH + hoodTop - 8 : lampy || JSON.stringify(scene.ph).includes('"el"') || scene.pin ? 6 : cu ? 14 : 30 // cắt khoảng trời thừa phía trên để vật chiếm ~70% chiều cao
+  const Y0 = scene.hood ? BENCH + hoodTop - 52 : lampy || JSON.stringify(scene.ph).includes('"el"') || scene.pin ? -34 : -8 // (chừa ~40 đơn vị phía trên cho chip phương trình của sân khấu) // cắt khoảng trời thừa phía trên để vật chiếm ~70% chiều cao
   const VH = BENCH + 56 - Y0 // chữ nhãn nằm NGOÀI hình (dải chú thích HTML bên dưới), hình chỉ có mặt bàn
   const minVW = wide ? 560 : n === 1 ? 380 : n === 2 ? 520 : 600 // khung hẹp/cao: cảnh co lại theo bề rộng thay vì bị letterbox
   const aspect = w > 0 && hh > 20 ? w / hh : size.width > 0 && size.height > 0 ? size.width / size.height : 1 // khung rộng → mở rộng cảnh theo ngang, không để dải trống hai bên
@@ -69,7 +67,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? (heated ? 250 : 268) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : cu ? 352 : 322 // tủ hút chiếm dải trên cùng
+    const room = scene.hood ? (heated ? 250 : 268) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
     const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.3 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
@@ -103,10 +101,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
             ) : (
               <>
                 <path d={g.outer} fill={`url(#${uid}gl)`} stroke="none" />
-                <Contents s={s} g={g} id={cid} pat={uid} cu={cu} />
+                <Contents s={s} g={g} id={cid} pat={uid} />
                 {kind === 'cell' && <CellParts s={s} g={g} u={Math.max(18, font / scale)} />}
-                {cu ? (
-                  <>
                     {kind !== 'cell' && <path d={g.inner} fill="none" stroke="#fff" strokeOpacity={0.45} strokeWidth={3.5} />}
                     <path d={g.outer} fill="none" stroke="var(--sc-edge)" strokeWidth={2} strokeLinejoin="round" />
                     {kind !== 'cell' && <ellipse cx={0} cy={-g.h + 1} rx={kind === 'flask' ? 27 : g.w / 2} ry={kind === 'flask' ? 6 : g.w / 11} fill="#fff" fillOpacity={0.14} stroke="var(--sc-edge)" strokeWidth={1.8} />}
@@ -114,16 +110,6 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
                     <path d={`M${-g.hw * 0.62} ${g.it + 26} V${g.ib - 60}`} stroke="#fff" strokeOpacity={0.5} strokeWidth={13} strokeLinecap="round" fill="none" />
                     <path d={`M${-g.hw * 0.62} ${g.it + 26} V${g.ib - 60}`} stroke="#fff" strokeOpacity={0.55} strokeWidth={4} strokeLinecap="round" fill="none" />
                     <path d={`M${g.hw * 0.72} ${g.it + 40} V${g.ib - 80}`} stroke="#fff" strokeOpacity={0.4} strokeWidth={2.4} strokeLinecap="round" fill="none" />
-                  </>
-                ) : (
-                  <>
-                {kind !== 'cell' && <path d={g.inner} fill="none" stroke="var(--sc-ink)" strokeOpacity={0.28} strokeWidth={2} />}{/* độ dày thành kính */}
-                <path d={g.outer} fill="none" className="sc-stroke" strokeWidth={2.8} />
-                {kind !== 'cell' && <ellipse cx={0} cy={-g.h + 1} rx={kind === 'flask' ? 27 : g.w / 2} ry={kind === 'flask' ? 6 : g.w / 11} fill="var(--sc-glass)" className="sc-stroke" strokeWidth={2.2} />}{/* vành miệng */}
-                <path d={`M${-g.hw * 0.72} ${g.it + 22} V${g.ib - 46}`} stroke="#ffffff" strokeOpacity={0.8} strokeWidth={5} strokeLinecap="round" fill="none" />
-                <path d={`M${g.hw * 0.5} ${g.it + 40} V${g.ib - 70}`} stroke="#ffffff" strokeOpacity={0.4} strokeWidth={2.5} strokeLinecap="round" fill="none" />
-                  </>
-                )}
                 {kind === 'beaker' && [1, 2, 3, 4].map((m) => <path key={m} d={`M${g.hw - 3} ${g.it + m * 28} h${m % 2 ? 14 : 22}`} className="sc-stroke" strokeWidth={2.5} />)}
               </>
             )}
@@ -137,7 +123,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const chars = Math.max(8, Math.floor((w > 0 ? w / n : 300) / 7.6))
   const longCap = capLines.some((l) => l.join(' · ').length > 2 * chars)
   return (
-    <div className={`sc2 sc2box${cu ? " cu" : ""}`}>
+    <div className="sc2 sc2box">
     <svg ref={ref} className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 ${Y0} ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id={`${uid}gl`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#fff" stopOpacity={0.5} /><stop offset="0.35" stopColor="#fff" stopOpacity={0.12} /><stop offset="0.8" stopColor="#fff" stopOpacity={0.08} /><stop offset="1" stopColor="#fff" stopOpacity={0.4} /></linearGradient>
@@ -151,22 +137,9 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
         <pattern id={`${uid}h`} width={14} height={14} patternUnits="userSpaceOnUse"><path d="M-2 16 L16 -2" stroke="var(--sc-ink)" strokeOpacity={0.22} strokeWidth={2} /></pattern>
         <pattern id={`${uid}d`} width={12} height={12} patternUnits="userSpaceOnUse"><circle cx={3} cy={3} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /><circle cx={9} cy={9} r={1.6} fill="var(--sc-ink)" fillOpacity={0.55} /></pattern>
       </defs>
-      {cu ? (
-        <>
-          <rect width={VW} height={VH} fill={`url(#${uid}cb)`} />
-          <rect y={BENCH - 30} width={VW} height={VH - BENCH + 30} fill={`url(#${uid}cf)`} />
-        </>
-      ) : (
-        <>
-          <rect width={VW} height={VH} fill="var(--sc-bg)" />
-          <rect width={VW} height={BENCH} fill={`url(#${uid}sky)`} />
-          <rect y={BENCH} width={VW} height={VH - BENCH} fill="var(--sc-bench)" />
-          <rect y={BENCH} width={VW} height={VH - BENCH} fill={`url(#${uid}bn)`} />
-          <rect y={BENCH} width={VW} height={22} fill="#fff" fillOpacity={0.22} />
-          <rect y={BENCH + 22} width={VW} height={4} fill="#000" fillOpacity={0.12} />
-          <path d={`M0 ${BENCH} H${VW}`} className="sc-stroke" strokeWidth={4} />
-        </>
-      )}
+      <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}cb)`} />
+      <rect y={BENCH - 30} width={VW} height={VH - BENCH + 30} fill={`url(#${uid}cf)`} />
+      <rect y={BENCH} width={VW} height={1} fill="var(--sc-bench)" opacity={0} />{/* mốc đo cho sân khấu (HUD); không vẽ */}
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
       {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={10} y={Y0 + 10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={10 + Math.max(150, font * 5.4) / 2} y={Y0 + 10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
