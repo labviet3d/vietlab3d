@@ -6,7 +6,8 @@ import scenes from '../../data/scenes.json'
 import type { SceneProps } from '../contract'
 import { phaseAt } from '../phase'
 import { tagsAt, vesselCount, vesselKind, vesselLabel } from '../scene2d'
-import { Contents, isColourlessGas } from './contents'
+import { Contents, GASP, isColourlessGas } from './contents'
+import gasMap from './gas-map.json'
 import { GasTube, planOf } from './motion'
 import type { Fx } from './contents'
 import { AlcoholLamp, ClampStand, overlays, Rack, Tripod } from './effects'
@@ -94,6 +95,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     { const pa1 = num(phaseAt(scene, clamp(progress + 0.04, 0, 1), i, state), 'pa'), pa0 = num(phaseAt(scene, clamp(progress - 0.04, 0, 1), i, state), 'pa'); fx.rate = Math.abs(pa1 - pa0) * 6 // hạt lắng chỉ khi kết tủa đang thay đổi
       fx.pk = /Ag(Cl|Br|I)|AgNO/i.test(ptxt) ? 'curd' : /BaSO|BaCl|Ba²|CaCO|BaCO|PbSO|SO₄²|nước vôi/i.test(ptxt) ? 'fine' : 'floc' }
     if (plan?.gas) fx.gas = progress
+    fx.gp = GASP[(gasMap as Record<string, string>)[itemId]] // khí không xác định → bọt mặc định
     if (plan?.drip) {
       fx.drip = progress
     }

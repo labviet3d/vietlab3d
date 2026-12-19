@@ -9,8 +9,11 @@ const SW = 2.5
 export const isColourlessGas = (s: Phase) => num(s, 'ga') > 0.02 && (!str(s, 'gc') || (isHex(str(s, 'gc')) && lum(str(s, 'gc') as string) > 0.9))
 const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'var(--sc-pale-solid)')
 
+/** Đặc điểm bọt theo loại khí (lấy ý từ bản HTML phát thảo): n số lượng, r cỡ, v tốc độ nổi, grow độ phình khi nổi. */
+export type Gp = { n: number; r: number; v: number; grow: number }
+export const GASP: Record<string, Gp> = { H2: { n: 1.4, r: 0.6, v: 1.5, grow: 0.12 }, CO2: { n: 0.9, r: 1.15, v: 0.8, grow: 0.3 }, O2: { n: 0.7, r: 0.8, v: 0.9, grow: 0.15 }, Cl2: { n: 0.8, r: 0.85, v: 0.8, grow: 0.2 }, NH3: { n: 1.1, r: 0.7, v: 1.1, grow: 0.2 }, SO2: { n: 0.9, r: 0.9, v: 0.9, grow: 0.2 }, NO2: { n: 0.9, r: 1, v: 0.9, grow: 0.2 }, NO: { n: 0.8, r: 0.9, v: 1, grow: 0.2 }, H2S: { n: 0.8, r: 0.8, v: 0.9, grow: 0.2 }, N2: { n: 0.7, r: 0.8, v: 0.9, grow: 0.15 } }
 export type Fx = {
-  gas?: number; spr?: number; pk?: 'floc' | 'curd' | 'fine'; rate?: number; dis?: boolean; fizz?: boolean
+  gas?: number; gp?: Gp; spr?: number; pk?: 'floc' | 'curd' | 'fine'; rate?: number; dis?: boolean; fizz?: boolean
   fall?: number; tc?: number; rip?: number; drip?: number; pour?: number; holder?: boolean }
 export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; pat: string; fx?: Fx }) {
   const span = g.ib - g.it
@@ -74,7 +77,7 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   if (fx?.rip !== undefined && fx.rip > 0 && hasLq) out.push(<Ripples key="rip" g={g} surf={surf} u={fx.rip} plume={isHex(str(s, 'lq')) ? darken(str(s, 'lq') as string, 14) : undefined} />)
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
-    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 38), travel = g.ib - top - 14
+    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 38 * (fx?.gp?.n ?? 1)), travel = g.ib - top - 14
     const sk = str(s, 'sk'), sa = clamp(num(s, 'sa'), 0, 1), sp = str(s, 'sp') ?? 'bottom'
     const lr = Math.min(g.hw * 0.85, 14 + 30 * sa ** 0.6) // bán kính khối kim loại (khớp solids)
     // bọt sinh ra TỪ BỀ MẶT chất rắn (nếu có), rồi bay lên và nở dần; số bọt tăng theo bb
@@ -83,9 +86,9 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
       : sk === 'powder' ? { x: g.hw * 0.9, y: g.ib - 14 } : { x: g.hw * 0.75, y: g.ib - 10 }
     const bcol = str(s, 'bc') && !isPale(str(s, 'bc')) ? (str(s, 'bc') as string) : '#ffffff'
     for (let i = 0; i < n; i++) {
-      const r = (i % 4 === 0 ? 2.5 + rnd(i + 2) * 2 : 4.5 + rnd(i + 7) * 8) * (0.85 + 0.5 * bb), cx = (rnd(i + 40) - 0.5) * 2 * src.x * 1.25
+      const r = (i % 4 === 0 ? 2.5 + rnd(i + 2) * 2 : 4.5 + rnd(i + 7) * 8) * (0.85 + 0.5 * bb) * (fx?.gp?.r ?? 1), cx = (rnd(i + 40) - 0.5) * 2 * src.x * 1.25
       const room = Math.max(24, src.y - top - 8)
-      out.push(<g key={`b${i}`} className="a-rise" style={{ ['--rise' as string]: `${-Math.min(travel, room)}px`, ['--dur' as string]: `${2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }}>
+      out.push(<g key={`b${i}`} className="a-rise" style={{ ['--rise' as string]: `${-Math.min(travel, room)}px`, ['--dur' as string]: `${(2 + rnd(i) * 1.6) / (fx?.gp?.v ?? 1)}s`, ['--end' as string]: `${1 + (fx?.gp?.grow ?? 0.2) * 1.5}`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }}>
         <circle cx={cx} cy={src.y - rnd(i + 11) * 6} r={r} fill={bcol === '#ffffff' ? `url(#${pat}bu)` : bcol} fillOpacity={bcol === '#ffffff' ? 1 : 0.4} stroke={bcol === '#ffffff' ? '#fff' : bcol} strokeOpacity={bcol === '#ffffff' ? 0.85 : 0.9} strokeWidth={1.3} />
         <circle cx={cx - r * 0.35} cy={src.y - rnd(i + 11) * 6 - r * 0.35} r={Math.max(1, r * 0.25)} fill="#fff" fillOpacity={0.9} />
       </g>)
