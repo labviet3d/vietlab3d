@@ -13,3 +13,6 @@ Phụ thuộc mới: `tailwindcss` và `@tailwindcss/vite` 4.3.5 (MIT), chỉ n�
 
 ## Bố cục Quan sát (P1 lô 3)
 Ý tưởng bố cục lấy từ khung phòng thí nghiệm của tài liệu tham khảo Astra: sân khấu lớn bên trái, cột thẻ bên phải, số liệu nổi góc sân khấu, cụm nút dạng viên ở đáy, di động dính sân khấu phía trên. Chỉ mượn ý tưởng bố trí; mã, chữ, màu, hình đều tự viết.
+
+## Cảnh 3D (3D-6, 20/12/2026)
+Ý tưởng lấy từ ghi chú `notes/3d-glassware-liquids.md` về Astra: đèn chính + đèn viền (rim) tách kính khỏi nền, bóng tiếp xúc mềm dưới bình, kính viền mực (ink), các "kiểu máy quay" (bàn / giàn / cận ống / cận lửa) đổi có easing. Mọi mã (`src/scene/3d/**`) do ta tự viết: bóng tiếp xúc là đĩa alpha 64×64 sinh bằng mã (`effects/shadow.tsx`), kính là shader tự viết, máy quay là `CameraRig` tự viết. Không chép GLSL, thông số số học nguyên văn, hình ảnh hay văn bản của Astra (điều khoản của họ chưa được đọc).
