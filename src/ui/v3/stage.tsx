@@ -77,7 +77,9 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
       const cb1 = cs?.getPropertyValue('--cb1').trim(), cb2 = cs?.getPropertyValue('--cb2').trim()
       if (svg && (svg.hasAttribute('data-closeup') || cb1)) {
         el.style.setProperty('--stage-bg', `linear-gradient(to bottom, ${cb1 || 'var(--sc-bg)'}, ${cb2 || cb1 || 'var(--sc-bg)'})`)
-        el.parentElement?.style.setProperty('--bench-y', `${Math.max(0, Math.round(el.getBoundingClientRect().height - 44))}px`) // HUD nằm sát đáy hộp
+        const box0 = el.getBoundingClientRect(), cap = el.querySelector('.sc2cap')?.getBoundingClientRect()
+        // HUD nằm ngay trên dải nhãn .sc2cap của cảnh (nếu có), không thì sát đáy hộp
+        el.parentElement?.style.setProperty('--bench-y', `${Math.max(0, Math.round(cap ? cap.top - box0.top - 34 : box0.height - 44))}px`)
         return
       }
       el.style.removeProperty('--stage-bg')
