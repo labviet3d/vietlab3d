@@ -10,11 +10,11 @@ Hướng dẫn cho Claude Code khi làm việc trong repo này. File này **tóm
 
 | Phiên | Vai trò |
 |---|---|
-| `labviet-research` | Nghiên cứu, hỏi ý kiến chủ dự án, lập kế hoạch. **Không đọc mã**; chỉ đọc `reports/coder-*.md`. Ghi `PLAN.md`, `SYSTEM_DESIGN.md`, `CLAUDE.md`, `AGENTS.md`, `briefs/`, `README.md`. |
-| `coder-1` | Lõi, dữ liệu, chatbot, hạ tầng (`src/core`, `src/data`, `src/chat`, `supabase`, `scripts`, cấu hình). |
-| `coder-2` | Giao diện, cảnh 2D/3D, vi mô, offline (`src/ui`, `src/scene`, `src/micro`, `src/main.tsx`, `public`). |
+| `labviet-research` | Nghiên cứu, hỏi ý kiến chủ dự án, lập kế hoạch; **kiêm cố vấn thiết kế từ 19/12** (UI/UX, đồ họa 2D/3D, sư phạm trực quan hóa, thiết kế cho AI). **Không đọc mã `src/`**; đọc `reports/coder-*.md`, ảnh chụp, và tài liệu tham chiếu trong `docs/` (kể cả HTML phát thảo). Ghi `PLAN.md`, `SYSTEM_DESIGN.md`, `CLAUDE.md`, `AGENTS.md`, `briefs/`, `README.md`. Quyết định thẩm mỹ lớn/đổi hướng: hỏi chủ dự án. |
+| `coder-1` | Từ 17/12: **giao diện** (`src/ui/**`, ngoại lệ ghi) + lõi, dữ liệu, chatbot, scripts, cấu hình. Worktree `../vietlab3d-design`, nhánh `design/experiments-ui`. |
+| `coder-2` | Từ 17/12: **2D** (`src/scene/2d/**`) và 3D (`src/scene/3d/**`), vi mô, offline. Worktree `../vietlab3d-design-2d`, nhánh `design/scenes-2d`. |
 
-Mỗi coder một nhánh và một git worktree; chủ dự án duyệt PR; commit không có dòng Co-Authored-By.
+Mỗi coder một nhánh và một git worktree; hai coder gộp `origin/integration/ui-v2` rồi báo SHA; **research đẩy** và đưa `integration/ui-v2` tiến lên (chỉ khi là con cháu); coder không push/PR; chủ dự án duyệt PR (admin bypass, 0 phê duyệt); commit không có dòng Co-Authored-By. Hai phiên Codex (`labviet-design`, `labviet-design-2D`) hết hạn mức tới 16/01/2027, không dùng.
 
 ## Lệnh
 
@@ -25,6 +25,9 @@ npm test                        # Vitest
 npx tsc --noEmit
 npm run build                   # tsc + vite build
 python3 -I scripts/import-catalog.py   # nhập danh mục từ docx (đọc docs/)
+bash scripts/verify-branch.sh origin/main   # tsc + test + build + size-guard + check-no-full-library
+node scripts/flow-check.cjs http://127.0.0.1:4173    # luồng 5 bước (Chromium headless, sau build + vite preview)
+node scripts/offline-check.cjs http://127.0.0.1:4173 # service worker, tắt mạng tải lại
 ```
 
 ## Đã làm (tóm tắt)
@@ -50,6 +53,25 @@ Hướng B: chuyển bản HTML sang React + TS trong repo này, giữ HTML làm
 
 **Cập nhật 2026-12-15 (sau Sprint 1):** coder-1 xong T1.1–T1.6 (`src/core`, `src/data/library.json` 110 mục, lớp `Substance` + luật `MetalAcid`; 66 test), coder-2 xong khung 6 tab, 5 bước, tab Thư viện (60 test); hai nhánh chưa hợp nhất. D7: mô hình chuẩn là bản HTML (khối lượng mol nguyên SGK). D8: giữ phòng thí nghiệm tự do (điều kiện kèm theo chờ duyệt). 134 phương trình của bản HTML = 127 cân bằng + 7 bỏ qua + 0 sai (số "134/134" từng ghi là sai).
 
+## Đã làm: trạng thái đến 2026-12-18 (số do coder tự báo, research chạy lại `verify-branch.sh` trên nhánh chung)
+
+**Nhánh chung `integration/ui-v2`** (PR nháp #31 vào `main`, mọi kiểm tra tự động đạt; chủ dự án chưa duyệt). Lần chạy lại gần nhất: tsc sạch, 349 test đạt (+1 skipped), build đạt, JS tải ban đầu 751 KB (trần 1.100.000 B), tổng 2,05 MB (trần 2.500.000 B), `check-no-full-library` đạt. Trần JS là số research đề xuất, chưa đo máy yếu.
+
+- **Lõi** (`src/core`): `computeReactionCore` + `VisualState`; thư viện 110 thẻ (`library-lite.json` tải ngay + `library-docs.json` tải trễ); `src/core/amounts.ts`: thanh trượt lượng chất cho **18/18 thẻ mức 1** (16 định lượng, 2 định tính "mức" 0–1), mức ≥2 khóa; `AmountVisual` có trạng thái cuối và `initial` (cảnh pha đầu đổi ngay khi kéo). 6 hằng số tham chiếu (Ka CH₃COOH, Kb CO₃²⁻, Ka NH₄⁺, E° Zn/Cu, 0,0592 V) **chưa đối chiếu SGK**, cần giáo viên.
+- **Dữ liệu:** nhóm chất cho 110 thẻ (`groups`, nhãn "Acid"/"Base" theo danh pháp dự án; 71/110 mơ hồ; **mọi mục `reviewed:false`**); bảng tên chất 40 công thức (`substance-names.json`, từ trường hazard của thẻ, `reviewed:false`); phiếu duyệt CSV cho giáo viên: `scripts/review-sheet.cjs` (nhóm), `amounts-sheet.cjs` (43 tham số + 6 hằng số), `names-sheet.cjs` (tên chất); chỉ nạp ngược bằng tay, không lưu tên giáo viên vào repo.
+- **Sổ đăng ký cảnh** (`src/scene/contract.ts`, `registry.ts`, `phase.ts`; test ranh giới cấm `src/scene` import `src/ui`): **2D** SVG cho 110/110 thẻ (`src/scene/2d`, ~20 thẻ chỉnh tay mức 1; nhãn ≥17 px; kết tủa trắng/hạt đặc/bọt rỗng; màu giữ sắc); **3D** 39 cảnh mức 1–3, tải trễ, tự rơi về 2D khi không có WebGL hoặc máy yếu (`canUse3D`, `?3d=1` ép bật), mức 4 **chưa làm**; **Bàn thí nghiệm 3D cũ** còn sau một lớp bảo vệ lỗi.
+- **Giao diện v2** (`src/ui`, React Aria Components 1.23.0): Thư viện (một thẻ một lần + "Cũng thuộc"), `ExperimentStage` (một nơi duy nhất cho dải an toàn, 2D/3D, thời gian, lượng chất), khung 5 bước (dự đoán → quan sát → giải thích → kết nối → vận dụng) với **SafetyBlock ở mọi bước**, mỗi bước đúng một nút đặc, đáp án nhiễu cùng nhóm/lớp (`phenChoices`), không báo khớp trước khi khóa, tab Dụng cụ (33 dụng cụ), Luyện tập, Bài tính, Tiến độ, Giáo viên; sáng là chính + công tắc tối; offline bằng service worker viết tay (17/17 tệp cache; tắt mạng vẫn chạy 110 thẻ, Quan sát, Lượng chất, chat tầng 1).
+- **UI v3 P0 (c016ab5):** Tailwind CSS v4.3.5 (MIT, chủ dự án duyệt) + token sáng/tối tự đặt (`src/ui/v3/tokens.css`), thành phần nền trên React Aria, trang mẫu `/?kit3` tải trễ; `NOTICE-design.md` ghi nguồn tham khảo. Các màn cũ chưa chuyển sang token v3 (P1).
+- **CI** (`ci.yml`, CodeQL, dependency-review, Dependabot; ruleset `main-ci`): size-guard ban đầu ≤1,1 MB / tổng ≤2,5 MB; allowlist `reports/`: `coder-N[-name].md`, `design*.md`, `*-shots/**`.
+- **Chatbot tầng 1** (FAQ + BM25 cục bộ): bộ held-out 73 câu: trúng 14%, sai 0 (D18: ưu tiên từ chối hơn trả lời sai); mục tiêu 70% **chưa đạt**, cần FAQ do giáo viên viết (Q4). Tầng 2 và mọi backend **không** làm cho Demo Day (D24).
+- **Phương pháp kiểm giao diện:** 8 vòng chấm "khó tính" bằng subagent trên ảnh (mô phỏng AI, **không phải người dùng thật**); lỗi bố cục/kiểu nút phải **đo trong trình duyệt** (getComputedStyle/getBoundingClientRect), không chỉ nhìn ảnh (một lỗi đặc hiệu CSS làm mọi nút chính nền trắng chỉ đo mới thấy).
+
+### Chưa làm / chưa kiểm chứng
+FPS 3D (không GPU thật), 3D mức 4, giáo viên chưa duyệt gì (nhóm chất, mức nguy hiểm, khoảng giá trị, hằng số, tên chất, tên chương/bài lớp 11–12), người dùng thật (3–5 học sinh + 1 giáo viên), thiết bị/trình duyệt khác, trình đọc màn hình, tải lần đầu khi mạng chập chờn, cập nhật service worker. Tài liệu tham khảo Astra (`docs/frontend-design/`, ngoài git) có điều khoản **chưa đọc**: chỉ vay ý tưởng, ghi `NOTICE-design.md`, không đưa ảnh/logo/linh vật/văn bản/mã màu nguyên bản, không commit thư mục đó. Các thẻ 2D chỉ khác nhau bằng nhãn vì dữ liệu thiếu hiện tượng hình: danh sách `reports/coder-2-2d-shots/du-lieu-thieu.csv`.
+
+### Quyết định chủ dự án 2026-12-17/18
+Một giao diện, mã tách module (`briefs/integration-ui-v2.md`); ưu tiên giao diện > 2D > lượng chất > 3D; làm lại toàn bộ giao diện v3, giữ lõi (`briefs/ui-rebuild-v3.md`); Tailwind v4 được dùng; sáng là chính; **không backend cho Demo Day**; quy ước bản quyền nêu trên. Mốc **đóng băng giao diện 10/01/2027** (research nhắc chủ dự án ngày đó; đưa việc này lên đầu khi mở phiên vào hoặc sau 10/01).
+
 ## Ràng buộc thiết kế (giữ nguyên)
 - **AI không tạo kết quả hóa học.** Số mol, chất dư, thể tích khí, màu, tốc độ, hiện tượng do mã tất định tính; chatbot chỉ diễn giải.
 - Mô hình tốc độ phản ứng là **định tính**, không trình bày như số đo.
@@ -67,6 +89,9 @@ Hướng B: chuyển bản HTML sang React + TS trong repo này, giữ HTML làm
 
 ## Ghi chú vận hành
 - WSL2: Vite phải chạy với `--host 0.0.0.0` để mở từ trình duyệt Windows.
-- Chụp màn hình headless: `~/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome` với swiftshader (không có GPU nên không đo được FPS 3D thật).
+- Chụp màn hình headless: `~/.cache/ms-playwright/chromium-1259 (kiểm `ls ~/.cache/ms-playwright`; số bản đổi theo lần cài)/chrome-linux64/chrome` với swiftshader (không có GPU nên không đo được FPS 3D thật).
 - Build báo cáo: `xelatex -interaction=nonstopmode -halt-on-error` hai lượt trong `report/`.
 - Repo tham khảo cũ `Chemistry-lab-01` không có giấy phép: chỉ lấy ý tưởng, không chép mã.
+
+## Cập nhật 2026-12-19 (2D hoàn thiện, 3D đồng bộ)
+Nhánh chung `integration/ui-v2` = `eccd52e` (verify-branch đạt: 358 test, JS đầu 767.575 B, tổng 2.090.935 B). **2D:** cận cảnh kiểu Astra (ý tưởng, không chép), hiệu ứng động tất định theo `pa` (rắn thả/kẹp, bột/thìa, pipet bóp, chai rót, sục khí chữ L, lửa/đèn cồn, khói, bọt theo khí `gas-map.json`, kết tủa 3 kiểu, pin/điện phân), chú thích theo pha (chip ngoài vật, `onPhaseText` → dòng "Đang xảy ra"), công tắc "Giảm hiệu ứng" + lời khuyên mạng (`data-fx` 0/1/2). Đo 2D (coder-2): 1280 sáng 105/110, 390 sáng 96/110; chip-check 0 lỗi; contrast-all 0/440. **3D:** 3D-1..3D-3 + 3D-5 xong (thao tác như 2D, khí/kết tủa, lửa, quality theo `data-fx`; 39 cảnh: calls ≤25, triangles ≤9.816; không rò heap JS khi bật/tắt 3D 20 lần); 3D-4 (pin/điện phân) bỏ, các thẻ đó rơi về 2D. **Chưa làm:** FPS (không GPU), tương phản chất lỏng nhạt 1,7–3,1:1 (đã chấp nhận, biên kính ≥3,5:1), vật/khung cảnh đèn/cốc đôi ~50%, giáo viên duyệt bảng kiểu kết tủa/khí/hướng điện, người dùng thật, Q8. Quyết định: D29 thí nghiệm tự do chỉ sau khi xong mọi thẻ mặc định; D30 chú thích pha; D31 công tắc Giảm hiệu ứng. Briefs: `briefs/2d-design-from-html.md`, `briefs/3d-sync-v1.md`, `briefs/2d-motion-v1.md`.

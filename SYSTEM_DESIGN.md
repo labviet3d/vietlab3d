@@ -1,4 +1,4 @@
-# VietLab3D: Thiết kế hệ thống tổng thể (cập nhật 2026-12-15)
+# VietLab3D: Thiết kế hệ thống tổng thể (cập nhật 2026-12-18)
 
 Vai trò file: kế hoạch **tổng thể**, chia theo **module**, **giai đoạn** và **nhiệm vụ**. Kế hoạch ngắn hạn đang chạy nằm ở `PLAN.md`. Phần đã làm xong nằm ở `CLAUDE.md`. Quy ước phiên và vùng ghi nằm ở `AGENTS.md`.
 
@@ -24,6 +24,10 @@ Trạng thái: `ĐÃ CÓ` · `MỘT PHẦN` · `CHƯA` · `MỞ` (cần chủ d�
 | D14 | **Đề xuất.** Không dùng LangChain/LangGraph ở runtime. LangChain Text Splitters chỉ được xét trong script ingestion (P1). LangGraph chỉ khi có luồng nhiều bước thật (chấm báo cáo có giáo viên duyệt, tạm dừng/tiếp tục) | 2026-12-15 |
 | D15 | **Đề xuất, cần xác nhận.** Không dùng Gemini API cho app học sinh (điều khoản hiệu lực 23/03/2026 theo bản đã đọc: từ 18 tuổi, cấm app hướng tới người dưới 18). Nhà cung cấp embedding chọn bằng benchmark trên dữ liệu VietLab3D | 2026-12-15 |
 | D16 | **Đề xuất.** DeepSeek sau giao diện `complete()`, tên model trong cấu hình; không streaming ở MVP; rủi ro dữ liệu học sinh chờ chủ dự án duyệt (D6) | 2026-12-15 |
+| D24 | **Chốt (chủ dự án 2026-12-18).** Demo Day không có backend: toàn bộ chạy trên trình duyệt (lõi tất định, dữ liệu tĩnh, offline bằng service worker, chatbot tầng 1 cục bộ). D9–D16 và B0–B6 hoãn sau Demo Day; tầng 2 (LLM) không có ở Demo Day | 2026-12-18 |
+| D25 | **Chốt.** Giao diện làm lại toàn bộ (v3), giữ lõi; Tailwind CSS v4 (plugin Vite, token `@theme`) trên React Aria; sáng là chính + công tắc tối | 2026-12-18 |
+| D26 | **Chốt.** Tài liệu tham khảo Astra (ngoài git): vay ý tưởng có chỉnh sửa, ghi `NOTICE-design.md`; không đưa ảnh/logo/linh vật/văn bản/mã màu nguyên bản; điều khoản của Astra chưa đọc | 2026-12-18 |
+| D27 | **Chốt.** Một giao diện, mã tách module (lõi / sân khấu thí nghiệm / Scene2D SVG / Scene3D / sổ đăng ký cảnh); nhánh chung `integration/ui-v2`; ưu tiên giao diện > 2D > lượng chất > 3D | 2026-12-17 |
 
 Các mục D9–D16 là **Proposed**: chưa được chủ dự án phê duyệt từng mục. Cơ sở sự kiện và nguồn ở mục 8. D9–D14 cũ (Workers, Durable Object, P0 không database) đã bị thay thế.
 
@@ -388,3 +392,36 @@ Chi phí AI trội hơn chi phí hạ tầng ở mọi quy mô; tầng 1 trúng 
 5. Pilot khi nào, quy mô bao nhiêu học sinh, nhà trường có yêu cầu dữ liệu lưu trong nước không?
 6. Ngân sách tiền mặt tối đa mỗi tháng, và ai giữ tài khoản thanh toán?
 7. Duyệt D9–D16.
+
+## 12. Giao diện v3 và kiến trúc đến Demo Day (2026-12-18)
+
+### 12.1 Kiến trúc hiện hành (không đổi lõi)
+```
+src/data  (library-lite.json, library-docs.json lazy, scenes/procs/apparatus, amounts.json, groups, substance-names.json)
+   ↓
+src/core  (computeReactionCore → VisualState; amounts.ts: adjustables/amountSupport/computeWith → AmountVisual{cuối, initial})
+   ↓                                              [tất định; AI không tạo kết quả hóa học]
+src/scene/contract.ts · registry.ts · phase.ts   (SceneProps; entryOf/load2D/load3D/canUse3D; phaseAt dùng chung 2D và 3D)
+   ├─ src/scene/2d  (SVG theo tham số, 110/110 thẻ, nhãn ≥17 px)
+   └─ src/scene/3d  (three.js, 39 cảnh mức 1–3, tải trễ, rơi về 2D khi không có WebGL/máy yếu)
+   ↓                                              [test ranh giới: src/scene không import src/ui]
+src/ui    (ExperimentStage = chỗ duy nhất cho dải an toàn, 2D/3D, thời gian, lượng chất; khung 5 bước; Thư viện; tab phụ)
+   └─ src/ui/v3  (token, Button, Tabs, MetricBar, SliderRow, Sheet… Tailwind v4 + React Aria)
+```
+Tuyến an toàn: mọi bước của khung 5 bước và mọi cảnh có đúng một SafetyBlock (mức ≥2: dải cảnh báo riêng biểu tượng/viền; mức 1: nhãn xanh + "Vì sao?"); whitelist 3D theo mức; hồ sơ nguy hiểm không lượng/quy trình.
+
+### 12.2 Giao diện v3
+- **Token:** CSS custom properties `--v3-*` trong `@theme`; bề mặt s0<s1<s2 + chọn; bề mặt nâng bằng nền sáng/tối hơn một bậc, không đổ bóng; màu chỉ ở nội dung, nút chính, nhóm chất, mức an toàn; tương phản ≥4,5:1 đo bằng số; mức an toàn 1–4 có biểu tượng + viền riêng; Tailwind chỉ nạp theme + utilities (không preflight), `source(none)` + `@source` giới hạn thư mục v3 để không lẫn class cũ.
+- **Màn:** Lộ trình (vào chính, theo lớp, `n trên N đã khám phá`, không khóa) → Thư viện → khung 5 bước (Dự đoán, Quan sát, Giải thích, Kết nối, Vận dụng) → Quan sát (cảnh 2D/3D + thanh số liệu + lượng chất; mobile: cảnh cố định phía trên) → tab phụ (Dụng cụ, Luyện tập, Bài tính, Tiến độ, Giáo viên).
+- **Quy tắc bất biến của khung 5 bước:** an toàn hiện ở mọi bước; mỗi bước đúng một nút đặc ở trạng thái dùng được; nút khóa nét đứt + chữ "(chưa mở)"; không báo khớp/không khớp trước khi khóa dự đoán; không chọn sẵn đáp án; đáp án nhiễu cùng nhóm/lớp, loại thẻ cùng chất phản ứng; vùng bấm ≥44 px; thập phân dấu phẩy.
+- **Cảnh phản ánh giá trị ngay (sửa 18/12):** `AmountVisual.initial` lấy từ giá trị người dùng chọn: mức lỏng theo thể tích, cỡ chất rắn theo khối lượng (đơn điệu, có chặn), độ đậm theo nồng độ (giữ sắc, tối đa làm nhạt 35%; dữ liệu không có màu theo nồng độ). Đổi giá trị khi đang chạy → về pha 0, dừng.
+- **3D (ý tưởng vay, tự viết):** kính vật liệu tối + viền theo góc nhìn không dùng truyền sáng; chỉ vẽ khi có thay đổi (khóa bẩn), dừng khi tab ẩn/ngoài khung, DPR ≤1,5, phục hồi mất WebGL; chất lỏng theo nồng độ chỉ khi dữ liệu có màu; không tệp mô hình ngoài (hình học dựng bằng mã). Chưa đo FPS trên GPU thật.
+
+### 12.3 Vì sao không làm lại từ đầu bằng Next.js (ghi lại để không bàn lại)
+Còn ~5 tuần đến Demo Day; đang có 349 test, lõi tất định, ngoại tuyến, CI, 110 thẻ đã qua nhiều vòng kiểm. Next.js (SSR/route) không giúp chạy ngoại tuyến trên máy trường học; chi phí chuyển lớn hơn lợi. Làm lại sau Demo Day nếu có lý do (tài khoản, lớp học).
+
+### 12.4 Backend sau Demo Day (hoãn, D9–D16 vẫn là đề xuất)
+Tham chiếu Astra dùng tRPC + better-auth + Stripe + Sentry/OTel + công cụ theo dõi quảng cáo; ta **không** theo (trẻ vị thành niên, mạng trường học, dữ liệu trong nước). Nếu cần sau Demo Day: B0 spike Supabase, đăng nhập ẩn danh → tài khoản giáo viên/lớp học, lưu tiến độ, thu câu hỏi chatbot trượt (`faq_misses`), tầng 2 sau giao diện `complete()`; mọi dịch vụ ngoài cần chủ dự án duyệt (Q9, Q11, Q3, Q12).
+
+### 12.5 Lộ trình đến Demo Day
+Xem `PLAN.md` mục "Kế hoạch đến Demo Day": M1 21/12 (có), M2 28/12 (P1), M3 05/01 (P2), M4 10/01 (đóng băng), 11–22/01 chỉ sửa lỗi nghiêm trọng, 23/01 Demo Day. Thứ tự cắt: 3D mới > Lộ trình > chỉnh tay 2D > token cho tab phụ; không cắt an toàn, khung 5 bước, Thư viện, lượng chất mức 1, 2D 110/110, offline, test.
