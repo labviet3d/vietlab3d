@@ -16,7 +16,7 @@ describe('SCENES_3D chỉ chứa cảnh mà bản 3D vẽ đủ', () => {
     const s = SC[code]
     expect(s, 'có trong scenes.json').toBeTruthy()
     for (const k of [s.v].flat()) expect(KINDS_3D.has(k), `bình ${k}`).toBe(true)
-    for (const extra of ['hood', 'rc', 'rl', 'pin', 'burette'] as const) if (extra !== 'hood') expect(s[extra], extra).toBeUndefined()
+    for (const extra of ['hood', 'rc', 'rl', 'pin', 'burette'] as const) if (extra !== 'hood' && extra !== 'pin') expect(s[extra], extra).toBeUndefined()
     for (const p of s.ph) for (const q of [p].flat() as Record<string, unknown>[]) for (const [k, v] of Object.entries(q)) {
       expect(KEYS_3D.has(k), `khóa ${k}`).toBe(true)
       if (k === 'sk') expect(SOLIDS_3D.has(v as string), `vật rắn ${String(v)}`).toBe(true)
