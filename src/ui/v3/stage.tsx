@@ -41,6 +41,8 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const [playing, setPlaying] = useState(false)
   const [error3d, setError3d] = useState(false)
   const [why, setWhy] = useState(false)
+  const [vr, setVr] = useState(0) // tăng 1 → camera 3D về góc ban đầu (SceneProps.viewReset)
+  const resetView = <Button className="w-full" onPress={() => setVr((v) => v + 1)}>Đặt lại góc nhìn</Button>
   const [notes, setNotes] = useState<Notes>(null)
   const [dim, setDim] = useState({ width: 0, height: 0 })
   const [strip, setStrip] = useState({ top: 0, bot: 0 }) // 3D: dải chừa cho chip phương trình (trên) và hàng chip số liệu (dưới) để KHÔNG đè vật
@@ -131,7 +133,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
         <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[calc(clamp(300px,calc(100dvh-410px),560px)+var(--r3-top,0px))] min-[1200px]:h-[calc(clamp(320px,calc(100dvh-354px),640px)+var(--r3-top,0px)+var(--r3-bot,0px))]"> {/* 3D: khung cao thêm đúng bằng dải chip, canvas giữ nguyên chiều cao như hộp 2D */}
           <div ref={box} className="relative grid h-[calc(clamp(190px,27dvh,320px)+var(--r3-top,0px))] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute [&_.sc3box]:absolute [&_.sc3box]:inset-0 [&_.sc3box]:top-[var(--r3-top,0px)]! [&_.sc3box]:bottom-[var(--r3-bot,0px)]! [&_.sc3box>div]:h-full! [&_.sc3box>div]:w-full! min-[1200px]:[&_.sc3box>div]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] min-[1200px]:[&_.sc2box]:bg-[image:linear-gradient(to_bottom,var(--sc-bg)_var(--bench-y,78%),var(--sc-bench)_var(--bench-y,78%))]! min-[1200px]:[&_.sc2box:has(>svg[data-closeup])]:bg-[image:linear-gradient(to_bottom,var(--cb1),var(--cb2))]! [&_.sc2box]:inset-0 max-[1199px]:[&_.sc2box]:top-[var(--r3-top,0px)]! [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
-              <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onPhaseText={onPhaseText} onReady={onReady} onError={onError} />
+              <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onPhaseText={onPhaseText} viewReset={vr} onReady={onReady} onError={onError} />
             </Suspense>
           </div>
           <EquationChip item={item} />
@@ -148,10 +150,11 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
                 onClick={() => { if (!can3d) { setWhy((w) => !w); return } setError3d(false); setMode('3d'); save3d('3d') }}>
                 {!can3d && <Icon name="khoa" size={16} />}3D</button>
             </div>
+            {mode === '3d' && !error3d && <div className="hidden w-0 min-w-full min-[1200px]:block">{resetView}</div>}
             {mode === '3d' && !error3d && <p className="m-0 hidden w-0 min-w-full px-1 text-[0.875rem] text-ink-2 min-[1200px]:block">{reason3d}</p>}
           </div>
-          {(why || error3d || mode === '3d') && <p id="xstage-no3d" role={error3d ? 'alert' : 'status'} className={`px-4 pb-3 text-[0.875rem] text-ink-2${mode === '3d' && !error3d && !why ? ' min-[1200px]:hidden' : ''}`}>{error3d ? 'Không dựng được 3D trên máy này; đã chuyển về 2D.' : reason3d}</p>}
-          {mode === '2d' && can3d && <div aria-hidden className="h-8 min-[1200px]:hidden" />}
+          {(why || error3d || mode === '3d') && <div className="flex min-h-11 items-center justify-between gap-2 pr-3 min-[1200px]:contents"><p id="xstage-no3d" role={error3d ? 'alert' : 'status'} className={`px-4 pb-3 text-[0.875rem] text-ink-2${mode === '3d' && !error3d && !why ? ' min-[1200px]:hidden' : ''}`}>{error3d ? 'Không dựng được 3D trên máy này; đã chuyển về 2D.' : reason3d}</p>{mode === '3d' && !error3d && <span className="min-[1200px]:hidden">{resetView}</span>}</div>}
+          {mode === '2d' && can3d && <div aria-hidden className="h-11 min-[1200px]:hidden" />}
           {!why && !error3d && mode !== '3d' && reason3d && <p id="xstage-no3d" className="sr-only">{reason3d}</p>}
         </div>
       </div>
