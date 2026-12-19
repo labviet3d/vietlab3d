@@ -7,9 +7,11 @@ import type { SceneProps } from '../contract'
 import { phaseAt } from '../phase'
 import { tagsAt, vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Contents, isColourlessGas } from './contents'
+import { planOf } from './motion'
+import type { Fx } from './contents'
 import { AlcoholLamp, ClampStand, overlays, Rack, Tripod } from './effects'
 import { geoOf } from './geometry'
-import { clamp, isPale, liquidFill, num } from './palette'
+import { clamp, isPale, liquidFill, num, str } from './palette'
 import type { Phase } from './palette'
 import { Burner, CellParts, HoodFrame, Pin, Reactor } from './special'
 import './scene2d.css'
@@ -67,19 +69,38 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const chips: ReactNode[] = [] // nhãn dụng cụ dạng chip có đường dẫn (tối đa 3 mỗi cảnh)
   const rackLayer: ReactNode[] = [] // giá ống vẽ TRƯỚC mọi ống (thanh đi sau thân kính, không cắt ống bên cạnh)
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
-    const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
+    const kind = vesselKind(scene, i), g = geoOf(kind)
+    let s = phaseAt(scene, progress, i, state)
+    const plan = planOf(scene, i, String(vesselLabel(scene, i)), itemId)
+    const fx: Fx = {}
+    let lampX = 0
+    if (plan?.solid) { // thả chất rắn từ trên xuống (rơi tự do → chạm mặt → gợn sóng → bọt bắt đầu sau khi chạm)
+      const { w0, len, k } = plan.solid, tgt = phaseAt(scene, Math.min(1, k / Math.max(1, scene.ph.length - 1)), i, state)
+      s = { ...s, sk: tgt.sk, sc: tgt.sc, sp: tgt.sp, sa: progress < w0 ? 0 : tgt.sa }
+      const span = g.ib - g.it, surf0 = g.ib - clamp(num(s, 'lv'), 0, 1) * span, H = span + 8, yr = str(s, 'sp') === 'mid' ? (surf0 + g.ib) / 2 : g.ib - 20
+      fx.fall = clamp((progress - w0) / len, 0, 1)
+      fx.tc = Math.sqrt(clamp(1 - (yr - surf0) / H, 0, 1))
+      const tHit = w0 + fx.tc * len
+      if (progress > tHit) fx.rip = clamp((progress - tHit) / 0.2, 0, 1)
+      if (typeof s.bb === 'number') s = { ...s, bb: s.bb * clamp((progress - (w0 + len)) / 0.12, 0, 1) }
+    }
+    if (plan?.drip) {
+      fx.drip = progress
+    }
+    if (plan?.lamp) lampX = -(1 - clamp(num(s, 'lamp') / 0.5, 0, 1)) * 105 // đèn đặt xa ống lúc đầu, trượt vào khi bắt đầu đun
+    const res = plan?.solid ? 24 : plan?.drip ? 100 : 0
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
     const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
-    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
+    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : res)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     if (i === 0 && chips.length === 0) {
       const chip = (key: string, text: string, tx: number, ty: number, cx: number, cy: number, left: boolean) => { // (tx,ty) điểm đầu đường dẫn trên dụng cụ; chip nằm lệch trái/phải
-        const fs = font * 0.85, w = text.length * fs * 0.56 + 22, x = left ? cx - w : cx
+        const fs = font * 0.85, w = text.length * fs * 0.56 + 22, x = Math.max(6, left ? cx - w : cx)
         chips.push(<g key={key} pointerEvents="none"><path d={`M${tx} ${ty} L${left ? cx : cx} ${cy}`} stroke="var(--sc-edge)" strokeWidth={1.6} fill="none" /><circle cx={tx} cy={ty} r={3.2} fill="var(--sc-edge)" /><rect x={x} y={cy - fs * 0.95} width={w} height={fs * 1.9} rx={fs} fill="var(--sc-glass)" stroke="var(--sc-edge)" strokeWidth={1.4} /><text x={x + w / 2} y={cy + fs * 0.35} textAnchor="middle" fontSize={fs} fontWeight={600}>{text}</text></g>)
       }
       if (heated && (kind === 'tube' || kind === 'beaker' || kind === 'flask')) {
-        chip('c1', 'Đèn cồn', xs[0] - 22 * scale, BENCH - 22 * scale, xs[0] - 58 * scale, BENCH - 22 * scale, true)
+        chip('c1', 'Đèn cồn', xs[0] + (lampX - 22) * scale, BENCH - 22 * scale, xs[0] + (lampX - 58) * scale, BENCH - 22 * scale, true)
         if (kind === 'tube') chip('c2', 'Giá đỡ', xs[0] + 66 * scale, BENCH - 200 * scale, xs[0] + 86 * scale, BENCH - 200 * scale, false)
       }
       if (titr) chip('c3', 'Burette', xs[0] + 9 * scale, BENCH - 300 * scale, xs[0] + 40 * scale, BENCH - 300 * scale, false)
@@ -105,7 +126,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
             </g>
           )}
           {heated && (kind === 'beaker' || kind === 'flask') && <Tripod g={g} />}
-          {heated && <g transform={`translate(0 0)`}><AlcoholLamp lit={num(s, 'lamp')} size={kind === 'tube' ? 0.88 : 1} /></g>}
+          {heated && <g transform={`translate(${lampX} 0)`}><AlcoholLamp lit={num(s, 'lamp')} size={kind === 'tube' ? 0.88 : 1} /></g>}
           <g transform={`translate(0 ${-lift})`}>
             {kind === 'reactor' || kind === 'burner' ? (
               <>
@@ -115,7 +136,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
             ) : (
               <>
                 <path d={g.outer} fill={`url(#${uid}gl)`} stroke="none" />
-                <Contents s={s} g={g} id={cid} pat={uid} />
+                <Contents s={s} g={g} id={cid} pat={uid} fx={fx} />
                 {kind === 'cell' && <CellParts s={s} g={g} u={Math.max(18, font / scale)} />}
                     {kind !== 'cell' && <path d={g.inner} fill="none" stroke="#fff" strokeOpacity={0.45} strokeWidth={3.5} />}
                     <path d={g.outer} fill="none" stroke="var(--sc-edge)" strokeWidth={2} strokeLinejoin="round" />
