@@ -47,7 +47,6 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const { fx, reduced: fxReduced } = useFx()
   const reduced = useMemo(prefersReduced, []) || fxReduced
   const [phase, setPhase] = useState('')
-  const phaseEl = useRef<HTMLParagraphElement>(null), phaseH = useRef(0) // chiều cao khối 'Đang xảy ra' lần cuối thấy ở 2D: giữ chỗ khi sang 3D (3D chưa phát chú thích) để cột Hiện tượng không nhảy
   const phaseTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const onPhaseText = useCallback((t: string) => { clearTimeout(phaseTimer.current); phaseTimer.current = setTimeout(() => setPhase(t), 700) }, []) // debounce: kéo thanh trượt không gây ồn
   useEffect(() => { setPhase(''); return () => clearTimeout(phaseTimer.current) }, [item.code, mode])
@@ -166,8 +165,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
         <div className="flex justify-between text-[0.8125rem] text-ink-2" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} className={notes?.stage === i ? 'font-bold text-ink' : ''}>{m}</span>)}</div>
       </div>
       <div className="xs-right grid min-w-0 content-start gap-3 min-[1200px]:contents min-[1024px]:col-start-2 min-[1024px]:row-start-2 min-[1024px]:row-span-3">{children}
-        {!phase && mode === '3d' && phaseH.current > 0 && <p aria-hidden style={{ height: phaseH.current }} className="m-0" />}
-        {phase && <p ref={(e) => { phaseEl.current = e; if (e && e.offsetHeight) phaseH.current = e.offsetHeight }} aria-live="polite" className="v3-native m-0 rounded-3xl bg-s1 px-4 py-3 text-ink"><strong>Đang xảy ra: </strong>{phase}</p>}
+        {phase && <p aria-live="polite" className="v3-native m-0 rounded-3xl bg-s1 px-4 py-3 text-ink"><strong>Đang xảy ra: </strong>{phase}</p>}
       </div>
     </section>
   )

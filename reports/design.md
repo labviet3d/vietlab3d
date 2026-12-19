@@ -226,3 +226,6 @@ Vòng 1 làm canvas 3D thấp (TB 333/415 px ở 1280). Sửa: khung sân khấu
 
 ## Nhãn 3D (coder-2) không đè chip/HUD/nút (20/12)
 `scripts/chip3d-check.cjs` đo thêm `section.sc3cap p` và `p.sc3chip`: giao với nút, HUD, chip phương trình = 0 và nằm trong khung; `shift-check.cjs` đo dịch 2D→3D; `THEME=dark` cho chế độ tối. 12 thẻ × 3 cỡ × (sáng, tối) = 72 lượt: 0 lỗi; canvas/hộp 2D = 100%; dịch 2D→3D tối đa 0 px (1280), 28 px (1000), 5 px (390) cả sáng lẫn tối.
+
+## Bỏ giữ chỗ 'Đang xảy ra' ở 3D (20/12)
+3D đã phát phase text (coder-2, 1f56910), nên bỏ phần giữ chỗ chiều cao ở `stage.tsx`. Đo lại trên integration/ui-v2 = 3ac6f44 (12 thẻ × 3 cỡ × sáng/tối = 72 lượt mỗi script): chip3d-check 0 lỗi (nhãn/chip/nút/canvas không giao, nhãn trong khung, canvas/hộp 2D = 100%); shift-check tối đa 0 px (1280×720), 28 px (1000×800), 5 px (390×844) cả hai theme, kể cả DH10-001 (trước đó lệch 68–81 px). Hai script nay đo lại cả thẻ tối đa 3 lần khi swiftshader treo trang.
