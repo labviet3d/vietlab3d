@@ -101,8 +101,8 @@ export function HoodFrame({ w, top, fs = 22 }: { w: number; top: number; fs?: nu
   return (
     <g>
       <path d={`M${-w / 2} 0 V${top} H${w / 2} V0`} fill="none" stroke="var(--sc-warn)" strokeWidth={6} strokeLinejoin="round" />
-      <rect x={px} y={top + 15} width={pw} height={fs * 1.6} rx={6} fill="var(--sc-bg)" stroke="var(--sc-warn)" strokeWidth={3} />
-      <text x={px + pw / 2} y={top + 15 + fs * 1.1} textAnchor="middle" fontSize={fs} fontWeight={700} style={{ fill: 'var(--sc-warn)' }}>Tủ hút – giáo viên thực hiện</text>
+      <rect x={px} y={top + 15 + fs * 1.1} width={pw} height={fs * 1.6} rx={6} fill="var(--sc-bg)" stroke="var(--sc-warn)" strokeWidth={3} />
+      <text x={px + pw / 2} y={top + 15 + fs * 2.2} textAnchor="middle" fontSize={fs} fontWeight={700} style={{ fill: 'var(--sc-warn)' }}>Tủ hút – giáo viên thực hiện</text>
     </g>
   )
 }
