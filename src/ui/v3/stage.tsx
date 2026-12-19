@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import type { ReactNode } from 'react'
 import type { LibraryItem } from '../../contract'
 import type { SceneComponent, SceneState } from '../../scene/contract'
-import { canUse3D, entryOf, load2D, load3D, loadNotes } from '../../scene/registry'
+import { canTry3D, logCapability, entryOf, load2D, load3D, loadNotes } from '../../scene/registry'
 import { Icon } from '../icons'
 import { Button } from './button'
 import { SafetyBlock } from './safety'
@@ -25,12 +25,17 @@ function shortHud(hud: HudItem[]): HudItem[] {
   return hud
 }
 
+const KEY3D = 'cq-3d'
+const pref3d = () => { try { return typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY3D) } catch { return null } }
+const save3d = (m: '2d' | '3d') => { try { localStorage.setItem(KEY3D, m) } catch { /* bỏ qua: không lưu được thì lần sau mở lại 2D */ } }
+
 /** SÂN KHẤU thí nghiệm: dải an toàn (trên cùng, một nơi duy nhất), khung cảnh bo 24 px có HUD số liệu (kính nhẹ) và cụm nút pill ở đáy,
  *  thanh thời gian một hàng bên dưới. `children` là cột thẻ bên phải (≥1024 px) / các thẻ cuộn bên dưới (điện thoại: sân khấu dính phía trên).
  *  Bộ vẽ trong khung (2D/3D) thuộc src/scene; ở đây chỉ cấp khung và kích thước đo thật. */
 export function ExperimentStage({ item, state, hud = [], children }: { item: LibraryItem; state?: SceneState; hud?: HudItem[]; children?: ReactNode }) {
   const entry = useMemo(() => entryOf(item.code), [item.code])
-  const can3d = useMemo(() => entry.has3D && canUse3D(), [entry.has3D])
+  const can3d = useMemo(() => entry.has3D && canTry3D(), [entry.has3D]) // chỉ khóa khi không có WebGL (hoặc thẻ chưa có 3D); máy yếu vẫn tự bấm được
+  useEffect(logCapability, [])
   const [mode, setMode] = useState<'2d' | '3d'>('2d')
   const [progress, setProgress] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -47,7 +52,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const box = useRef<HTMLDivElement>(null)
   const notesFn = useRef<((id: string, p: number) => Notes) | null>(null)
 
-  useEffect(() => { setMode('2d'); setProgress(0); setPlaying(false); setError3d(false); setWhy(false) }, [item.code])
+  useEffect(() => { setMode(can3d && pref3d() === '3d' ? '3d' : '2d'); setProgress(0); setPlaying(false); setError3d(false); setWhy(false) }, [item.code, can3d])
   const amountKey = state ? JSON.stringify('initial' in state ? state.initial ?? null : null) + state.solutionColor : ''
   useEffect(() => { setProgress(0); setPlaying(false) }, [amountKey]) // đổi lượng chất → về pha đầu, dừng, hiện trạng thái ban đầu mới
   useEffect(() => { let on = true; loadNotes().then((m) => { notesFn.current = m.notesAt; if (on) setNotes(m.notesAt(item.code, progress)) }); return () => { on = false } }, [item.code]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -97,10 +102,10 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
     return () => { clearInterval(t); clearTimeout(stop); ro?.disconnect() }
   }, [item.code, mode, dim.width, dim.height])
   const onReady = useCallback(() => undefined, []) // không giữ cờ 'đang dựng cảnh': Suspense lo phần tải chunk
-  const onError = useCallback(() => { setError3d(true); setMode('2d') }, [])
+  const onError = useCallback(() => { setError3d(true); setMode('2d'); save3d('2d') }, [])
   const size = { width: dim.width || 700, height: dim.height || 480 }
   const Scene = mode === '3d' ? Scene3D : Scene2D
-  const reason3d = !entry.has3D ? 'Thí nghiệm này chưa có cảnh 3D.' : !can3d ? '3D đang tắt để máy chạy nhẹ. Giáo viên: thêm ?3d=1 vào địa chỉ trang để thử.' : ''
+  const reason3d = !entry.has3D ? 'Thí nghiệm này chưa có cảnh 3D.' : !can3d ? 'Máy này không có WebGL nên chưa xem được 3D. Em vẫn xem được cảnh 2D.' : mode === '3d' ? 'Có thể chậm trên máy yếu.' : ''
   const sec = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(progress * SECONDS)
   const MODE = 'v3-press bg-transparent inline-flex min-h-11 min-w-14 cursor-pointer items-center justify-center gap-1 rounded-full px-3 text-ink-2 outline-none focus-visible:outline-3 focus-visible:outline-focus aria-pressed:bg-sel aria-pressed:font-bold aria-pressed:text-ink aria-disabled:cursor-not-allowed aria-disabled:border aria-disabled:border-dashed aria-disabled:border-ink-2'
 
@@ -124,14 +129,14 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
               {playing ? 'Tạm dừng' : progress > 0 && progress < 1 ? 'Tiếp tục' : 'Bắt đầu'}</Button>
             <Button onPress={() => { setProgress(0); setPlaying(true) }}>Làm lại</Button>
             <div role="group" aria-label="Kiểu xem cảnh" className="inline-flex rounded-full border border-line bg-s2 p-0.5">
-              <button type="button" aria-label="Xem 2D" aria-pressed={mode === '2d'} className={MODE} onClick={() => { setMode('2d') }}>2D</button>
+              <button type="button" aria-label="Xem 2D" aria-pressed={mode === '2d'} className={MODE} onClick={() => { setMode('2d'); save3d('2d') }}>2D</button>
               <button type="button" aria-label="Xem 3D" aria-pressed={mode === '3d'} aria-disabled={!can3d || undefined} aria-describedby={reason3d ? 'xstage-no3d' : undefined} className={MODE}
-                onClick={() => { if (!can3d) { setWhy((w) => !w); return } setError3d(false); setMode('3d') }}>
+                onClick={() => { if (!can3d) { setWhy((w) => !w); return } setError3d(false); setMode('3d'); save3d('3d') }}>
                 {!can3d && <Icon name="khoa" size={16} />}3D</button>
             </div>
           </div>
-          {(why || error3d) && <p id="xstage-no3d" role={error3d ? 'alert' : 'status'} className="px-4 pb-3 text-[0.875rem] text-ink-2">{error3d ? 'Không dựng được 3D trên máy này; đã chuyển về 2D.' : reason3d}</p>}
-          {!why && reason3d && <p id="xstage-no3d" className="sr-only">{reason3d}</p>}
+          {(why || error3d || mode === '3d') && <p id="xstage-no3d" role={error3d ? 'alert' : 'status'} className="px-4 pb-3 text-[0.875rem] text-ink-2">{error3d ? 'Không dựng được 3D trên máy này; đã chuyển về 2D.' : reason3d}</p>}
+          {!why && !error3d && mode !== '3d' && reason3d && <p id="xstage-no3d" className="sr-only">{reason3d}</p>}
         </div>
       </div>
       <div className="grid min-w-0 gap-1 min-[1024px]:col-start-1 min-[1200px]:order-1 min-[1200px]:col-start-2 min-[1200px]:rounded-3xl min-[1200px]:bg-s1 min-[1200px]:p-4">
