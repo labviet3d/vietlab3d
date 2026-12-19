@@ -16,6 +16,7 @@ import { LibraryV3 } from './library'
 import { PathTab } from './path-tab'
 import { ripple } from './press'
 import { ThemeToggle } from './theme-toggle'
+import { FxAdvice, FxProvider, FxToggle } from './fx'
 import '../tokens.css'
 import '../shell.css'
 import '../kit/kit.css'
@@ -77,15 +78,17 @@ export function AppV3() {
     : tab === 'dungcu' ? <Suspense fallback={<p role="status">Đang tải…</p>}><ApparatusTab /></Suspense>
     : tab === 'luyentap' ? <PracticeTab /> : tab === 'baitinh' ? <CalcTab /> : tab === 'tiendo' ? <ProgressTab /> : <TeacherTab onPresent={() => setPresent(true)} />
 
-  return <div className={`v3 min-h-dvh bg-s0 text-ink${present ? ' present' : ''}`}>
+  return <FxProvider><div className={`v3 min-h-dvh bg-s0 text-ink${present ? ' present' : ''}`}>
     <a href="#panel" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-xl focus:border-2 focus:border-accent focus:bg-s2 focus:px-4 focus:py-3 focus:font-bold focus:text-ink">Bỏ qua tới nội dung chính</a>
     <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-line bg-s1 px-4 py-2">
       <div className="min-w-0"><h1 className="truncate text-xl leading-tight font-bold">ChemQuest 3D</h1><p className="hidden text-[0.8125rem] text-ink-2 min-[900px]:block">Phòng thí nghiệm Hóa học · lớp 10–12</p></div>
       <div className="flex items-center gap-2">
         <span className="hidden min-[900px]:inline"><Button onPress={() => setPresent(!present)}>{present ? 'Thoát trình chiếu (Esc)' : 'Chế độ trình chiếu'}</Button></span>
+        <span className="hidden min-[900px]:inline"><FxToggle /></span>
         <ThemeToggle />
       </div>
     </header>
+    <FxAdvice />
     <div className="min-[900px]:grid min-[900px]:grid-cols-[14rem_minmax(0,1fr)]">
       <nav aria-label="Khu vực học tập" className="hidden border-r border-line bg-s1 p-3 min-[900px]:block min-[900px]:sticky min-[900px]:top-[57px] min-[900px]:h-[calc(100dvh-57px)]">
         <div role="tablist" aria-orientation="vertical" className="grid gap-1">
@@ -102,8 +105,9 @@ export function AppV3() {
     </nav>
     <Sheet isOpen={more} onOpenChange={setMore} title="Thêm" theme={typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'}>
       <div className="grid gap-2">{TABS.filter((t) => !t.main).map((t) => <Button key={t.id} icon={t.icon} onPress={() => go(t.id)}>{t.label}</Button>)}
-        <span className="min-[900px]:hidden"><Button onPress={() => { setMore(false); setPresent(!present) }}>Chế độ trình chiếu</Button></span></div>
+        <span className="min-[900px]:hidden"><Button onPress={() => { setMore(false); setPresent(!present) }}>Chế độ trình chiếu</Button></span>
+        <span className="min-[900px]:hidden"><FxToggle /></span></div>
     </Sheet>
     <ChatPanel onOpenItem={openItem} onOpenLibrary={() => go('thuvien')} />
-  </div>
+  </div></FxProvider>
 }
