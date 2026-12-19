@@ -16,6 +16,7 @@ import { ContactShadows } from './effects/shadow'
 import { Tag } from './effects/tag'
 import { EnvProvider } from './env'
 import { tagTexts } from '../labels'
+import { Burner3D } from './burner'
 import { buildLabels, Labels3D } from './labels3d'
 import { Vessel } from './vessel'
 
@@ -102,7 +103,8 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const n = vesselCount(scene)
   const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
   const kinds = Array.from({ length: n }, (_, i) => (['beaker', 'jar', 'flask'].includes(vesselKind(scene, i)) ? vesselKind(scene, i) : 'tube') as K3)
-  const tall = hasLamp || Boolean(scene.hood) || kinds.some((k) => k !== 'beaker') // ống nghiệm, lọ, bình tam giác cao hơn cốc
+  const burners = Array.from({ length: n }, (_, i) => vesselKind(scene, i) === 'burner') // đèn Bunsen: dụng cụ không có kính (3D-8)
+  const tall = hasLamp || Boolean(scene.hood) || kinds.some((k, i) => k !== 'beaker' && !burners[i]) // ống nghiệm, lọ, bình tam giác cao hơn cốc
   const plans = useMemo(() => kinds.map((k, i) => planOf(scene, i, String(vesselLabel(scene, i)), props.itemId, k, true)), [scene, props.itemId]) // eslint-disable-line react-hooks/exhaustive-deps
   const tools = plans.some((pl) => Boolean(pl && (pl.solid || pl.drip || pl.pour || pl.gas)))
   const adding = plans.map((pl, i) => Boolean(pl && (pl.drip || pl.pour)) && progress >= addOffset(scene, i) && progress < addOffset(scene, i) + ADD_WIN) // đang nhỏ/rót vào bình i
@@ -111,7 +113,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const getState = useMemo(() => (i: number, p?: number) => phaseAt(scene, p ?? stateRef.current.progress, i, stateRef.current.state), [scene])
   const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
-  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : burners.some(Boolean) ? 3.1 : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
   const simple = n === 1 && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
   const room0 = (size.width || 600) / 2 - 0.75 * ((size.height || 340) / (hUnits * 1.12)) - 14 // ước lượng lề trái cho chip (trước khi biết dải nhãn cao bao nhiêu)
   const phaseText = tagTexts(scene, progress).join('; ') // cùng chuỗi và cùng nguồn với 2D: báo cho khối 'Đang xảy ra' của sân khấu
@@ -132,12 +134,12 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
         <directionalLight position={[-3.5, 3, -4]} intensity={0.9} color="#b9cbff" />{/* đèn viền (rim) từ phía sau: tách thành kính khỏi nền */}
-        <CameraRig w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
+        <CameraRig w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(burners.some(Boolean) ? 0.5 : 0) + (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
         {scene.hood && <Hood />}
         {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
-        {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
+        {kinds.map((kind, i) => burners[i] ? <Burner3D key={i} x={(i - (n - 1) / 2) * SP} i={i} getState={getState} frozen={Boolean(reducedMotion)} /> : <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
         <OrbitControls makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
         </EnvProvider>
         <ReadyOnce onReady={onReady} />

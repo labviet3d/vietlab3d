@@ -14,6 +14,7 @@ const LIVE_3D = new Set([
   'DH12-007', 'DH12-010', // 3D-6: mức 1
   'HH10-HAL-011', 'HH11-HC-018', 'HH12-EST-001', 'HH12-KLCT-014', 'HH12-KLCT-015', 'DH10-003', 'DH10-007', 'DH11-001', 'DH11-003', 'DH11-009', 'DH11-013', 'DH11-016', 'DH11-017', // 3D-6: mức 2
   'DH11-014', 'HH11-CAR-023', 'DH12-004', // 3D-7: mức 2 (lửa trong bình, gương bạc). DH11-006 (chuẩn độ có burette) cần mô hình burette: giữ 2D
+  'HH10-NLH-012', 'HH11-HC-015', 'DH12-017', // 3D-8: đèn Bunsen (mức 2)
   'DH12-001', 'DH12-003', 'DH12-005', 'DH12-009', 'DH12-016', 'DH12-019', 'DH12-021', 'DH12-022',
 ])
 /** Cảnh mức 3–4 đã dựng sẵn nhưng CHƯA bật: chờ chủ dự án xác nhận cách hiểu "tự điều chỉnh = chỉ cách xem" (research, 20/12). Đổi cờ khi được duyệt. */
