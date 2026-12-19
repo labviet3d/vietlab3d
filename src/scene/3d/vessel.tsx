@@ -61,8 +61,8 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01
     if (surfLine.current) { surfLine.current.visible = h > 0.01; surfLine.current.position.y = BOTTOM + h + 0.002; surfLine.current.scale.setScalar(R) } // vòng mực: thấy rõ mực nước ở dung dịch nhạt
     const ta = Math.min(1, num(s, 'ta'))
-    liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.8).multiplyScalar(0.85) // ánh sáng cảnh mạnh: hạ để chất lỏng không cháy sáng thành trắng
-    liquidMaterial.opacity = 0.74 + 0.1 * ta // cap dùng chung vật liệu
+    liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).multiplyScalar(0.85).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.97) // vẩn đục: kéo hẳn về màu đục (trắng sữa) theo ta, không bị hạ sáng // ánh sáng cảnh mạnh: hạ để chất lỏng không cháy sáng thành trắng
+    liquidMaterial.opacity = 0.74 + 0.24 * ta; liquidMaterial.emissive.copy(liquidMaterial.color).multiplyScalar(0.55 * ta) // đục trắng sữa: tự sáng thêm theo ta // cap dùng chung vật liệu
     const sk = str(s, 'sk'), sa = Math.min(1, num(s, 'sa')), sp = str(s, 'sp'), on = Boolean(sk) && sa > 0.02
     const col = str(s, 'sc') ?? '#888888'
     tint.set(col); const hsl = { h: 0, s: 0, l: 0 }; tint.getHSL(hsl)
@@ -122,13 +122,13 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
     const ck = Math.min(1, num(s, 'ck'))
     if (coat.current) { // lớp kim loại/ chất bám trên dây (ck = mức, cc = màu)
       coat.current.visible = wire && ck > 0.02 && sp !== 'mid'
-      const wb = 0.575, ch = Math.max(0.05, (BOTTOM + h - wb) * ck) // lớp bám lớn dần từ đầu dây dưới lên tới mặt thoáng theo ck
-      coat.current.scale.set(1.5, ch, 1.5)
+      const wb = 0.575, ch = Math.max(0.08, (BOTTOM + h - wb) * (0.4 + 0.6 * ck)) // lớp bám lớn dần từ đầu dây dưới lên tới mặt thoáng theo ck
+      coat.current.scale.set(2.3, ch, 2.3)
       coat.current.position.set(0, wb + ch / 2, 0)
     }
     for (const m of [solidMat.current, rodMat.current, heapMat.current]) { m?.color.set(solidCol); m?.emissive.set(solidCol) } // phát sáng nhẹ để chất rắn trắng không bị tối trong dung dịch
-    coatMat.current?.color.set(readable(str(s, 'cc') ?? '#b5651d', 0.72))
-    if (coatMat.current) coatMat.current.opacity = 0.35 + 0.65 * ck
+    coatMat.current?.color.set(str(s, 'cc') === '#d9dde2' ? '#c9ced6' : readable(str(s, 'cc') ?? '#b5651d', 0.78)); coatMat.current?.emissive.set('#6b7078')
+    if (coatMat.current) coatMat.current.opacity = 0.92
     const bb = num(s, 'bb'), m = bubbles.current, ring = bubbleRing.current // vòng tối quanh bọt để thấy trên dung dịch nhạt
     if (m) {
       m.count = Math.ceil(Math.min(1, bb * gp.n) * MAX_BUBBLES * (q === 0 ? 0.5 : 1))
@@ -236,7 +236,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
       </mesh>
       <mesh ref={coat} visible={false}>
         <cylinderGeometry args={[0.06, 0.06, 1, 10]} />
-        <meshStandardMaterial ref={coatMat} transparent roughness={0.25} metalness={0.7} />
+        <meshStandardMaterial ref={coatMat} transparent roughness={0.2} metalness={0.85} emissiveIntensity={0.5} />
       </mesh>
       <mesh ref={heap} visible={false}>
         <sphereGeometry args={[1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />

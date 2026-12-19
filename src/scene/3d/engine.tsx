@@ -100,7 +100,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <color attach="background" args={[bg]} />
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
-        <FitCamera w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 4.9) : tall ? 3.1 : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} />
+        <FitCamera w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 4.9) : tall ? 3.45 : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         {scene.hood && <Hood />}
         {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
