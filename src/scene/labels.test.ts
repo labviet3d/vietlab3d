@@ -8,7 +8,7 @@ const SC = scenes as unknown as Record<string, Scene>
 describe('labels: nguồn chung của nhãn 2D và 3D', () => {
   it('dải nhãn có đúng một mảng dòng cho mỗi bình, mỗi mảng bắt đầu bằng tên bình', () => {
     for (const code of ['DH10-003', 'DH10-002', 'DH12-007', 'DH11-009']) {
-      const caps = capLinesOf(SC[code], 0.5, undefined), n = Array.isArray(SC[code].v) ? SC[code].v.length : 1
+      const caps = capLinesOf(SC[code] as Scene & { rl?: string[] }, 0.5, undefined), n = Array.isArray(SC[code].v) ? SC[code].v.length : 1
       expect(caps.length, code).toBe(n)
       caps.forEach((l, i) => expect(l[0], code).toBe(String(Array.isArray(SC[code].lab) ? SC[code].lab[i] : SC[code].lab)))
     }

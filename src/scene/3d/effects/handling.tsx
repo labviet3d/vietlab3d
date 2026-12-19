@@ -5,7 +5,7 @@ import { useMemo, useRef } from 'react'
 import { BackSide, Color, DoubleSide, Object3D } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../../contract'
-import { handle, planOf, travelled } from '../../plan'
+import { ADD_WIN, addOffset, effP, handle, planOf, travelled } from '../../plan'
 import type { Plan } from '../../plan'
 import { gasEnv } from '../../2d/motion'
 import { vesselLabel } from '../../scene2d'
@@ -21,9 +21,9 @@ const GRAINS = 36, DROPS = 2, STREAM = 16, GB = 8
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
 
-export function Handling({ scene, i, kind, itemId, getState, getP, q }: { q: number; scene: Scene; i: number; kind: K3; itemId: string; getState: (i: number) => Record<string, unknown>; getP: () => number }) {
+export function Handling({ scene, i, kind, itemId, getState, getP, q }: { q: number; scene: Scene; i: number; kind: K3; itemId: string; getState: (i: number, p?: number) => Record<string, unknown>; getP: () => number }) {
   const { B, IN, R } = SPEC[kind]
-  const plan: Plan | null = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind), [scene, i, itemId, kind])
+  const plan: Plan | null = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind, true), [scene, i, itemId, kind])
   const dummy = useMemo(() => new Object3D(), [])
   const col = useMemo(() => new Color(), [])
   const grains = useRef<InstancedMesh>(null), spoon = useRef<Group>(null), tongs = useRef<Group>(null), tongMat = useRef<MeshBasicMaterial>(null)
@@ -34,7 +34,7 @@ export function Handling({ scene, i, kind, itemId, getState, getP, q }: { q: num
 
   useFrame(() => {
     if (!plan) return
-    const p = getP(), s0 = getState(i), hand = handle(scene, plan, p, i, s0, undefined)
+    const p = getP(), off = addOffset(scene, i), s0 = getState(i, effP(plan, scene, i, p)), hand = handle(scene, plan, p, i, s0, undefined)
     const hasLq = Boolean(str(s0, 'lq')) && num(s0, 'lv') > 0.005
     const surf = B + (hasLq ? Math.max(0.001, Math.min(0.97, num(s0, 'lv')) * IN) : 0)
     const base = hand?.s ?? s0
@@ -95,7 +95,7 @@ export function Handling({ scene, i, kind, itemId, getState, getP, q }: { q: num
       gbub.current.instanceMatrix.needsUpdate = true; if (gring.current) gring.current.instanceMatrix.needsUpdate = true
     }
     // --- rót: chai nghiêng quanh miệng + dòng chảy nét đứt (hạt chạy dọc cung), rút đi sau khi rót
-    const pour = plan.pour ? p : -1, win = 0.3
+    const pour = plan.pour ? p - off : -1, win = ADD_WIN
     if (bottle.current && stream.current) {
       const on = pour >= 0 && pour <= win + 0.1
       bottle.current.visible = on
@@ -110,9 +110,9 @@ export function Handling({ scene, i, kind, itemId, getState, getP, q }: { q: num
       if (flow) stream.current.instanceMatrix.needsUpdate = true
     }
     // --- pipet nhỏ giọt: quả bóp đỏ, hai giọt lệch pha rơi từ đầu pipet xuống mặt, gợn
-    const dr = plan.drip ? p : -1, dwin = 0.3
+    const dr = plan.drip ? p - off : -1, dwin = ADD_WIN
     if (pip.current && drops.current) {
-      pip.current.visible = dr >= 0
+      pip.current.visible = dr >= -0.01 && dr < dwin + 0.08 // pipet vào lượt của bình, rút đi sau khi nhỏ xong
       pip.current.position.set(0, rim + 0.3, 0)
       if (bulb.current) bulb.current.scale.y = dr >= 0 && dr < dwin ? 1 - 0.14 * Math.abs(Math.sin(Math.min(4, (dr / dwin) * 4) * Math.PI)) : 1
       drops.current.visible = dr >= 0 && dr < dwin

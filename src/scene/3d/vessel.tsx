@@ -7,7 +7,7 @@ import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../contract'
 import { Handling, lumpY } from './effects/handling'
 import { Thermometer } from './effects/thermometer'
-import { handle, planOf } from '../plan'
+import { effP, handle, planOf } from '../plan'
 import { GASP } from '../2d/contents'
 import gasMap from '../2d/gas-map.json'
 import { phaseAt } from '../phase'
@@ -22,7 +22,7 @@ export const LS = 1.15 // đèn cồn + kiềng phóng to để thấy rõ ở k
 const MAX_BUBBLES = 28
 const MAX_PUFFS = 24
 
-export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }: { q: number; scene: Scene; i: number; x: number; getState: (i: number) => Record<string, unknown>; getP: () => number; itemId: string; frozen: boolean; kind: K3 }) {
+export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }: { q: number; scene: Scene; i: number; x: number; getState: (i: number, p?: number) => Record<string, unknown>; getP: () => number; itemId: string; frozen: boolean; kind: K3 }) {
   const { B: BOTTOM, IN: INNER, R, PR, profile } = SPEC[kind]
   const lift = useRef<Group>(null), flame = useRef<Group>(null), flameMat = useRef<MeshBasicMaterial>(null), glow = useRef<Mesh>(null), glowMat = useRef<MeshBasicMaterial>(null)
   const rise = useRef(0), lampBody = useRef<Group>(null)
@@ -53,7 +53,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
   const bubbleRing = useRef<InstancedMesh>(null), bubbles = useRef<InstancedMesh>(null), bubbleMat = useRef<MeshStandardMaterial>(null)
   const dummy = useMemo(() => new Object3D(), [])
   useEffect(() => () => { inkGlass.dispose(); liquidMaterial.dispose(); precipMaterial.dispose(); gasMaterial.dispose() }, [inkGlass, liquidMaterial, precipMaterial, gasMaterial]) // vật liệu tự tạo bằng useMemo/primitive: R3F không tự giải phóng
-  const plan = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind), [scene, i, itemId, kind])
+  const plan = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind, true), [scene, i, itemId, kind])
   const gp = useMemo(() => GASP[(gasMap as Record<string, string>)[itemId]] ?? { n: 1, r: 1, v: 1, grow: 0.15 }, [itemId]) // bảng khí dùng chung 2D; khí không xác định → bọt mặc định
   const pk = useMemo(() => { const t = JSON.stringify([scene.lab, scene.tags.map((x) => x[0])]); return /Ag(Cl|Br|I)|AgNO/i.test(t) ? 'curd' : /BaSO|BaCl|Ba²|CaCO|BaCO|PbSO|SO₄²|nước vôi/i.test(t) ? 'fine' : 'floc' }, [scene]) // cùng quy tắc chọn kiểu kết tủa như 2D
   const pgr = useRef<InstancedMesh>(null), pgrMat = useRef<MeshStandardMaterial>(null)
@@ -61,7 +61,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
   const burn = useRef<Group>(null), burnMat = useRef<MeshBasicMaterial>(null), burnMid = useRef<MeshBasicMaterial>(null)
 
   useFrame(({ clock }, delta) => {
-    const s0 = getState(i), hand = handle(scene, plan, getP(), i, s0), s = hand?.s ?? s0, t = frozen ? 0 : clock.elapsedTime // frozen = reducedMotion: bọt/lửa đứng yên
+    const s0 = getState(i, effP(plan, scene, i, getP())), hand = handle(scene, plan, getP(), i, s0), s = hand?.s ?? s0, t = frozen ? 0 : clock.elapsedTime // frozen = reducedMotion: bọt/lửa đứng yên
     const h = str(s, 'lq') ? Math.max(0.001, Math.min(0.97, num(s, 'lv')) * INNER) : 0.001
     fill(liquidCap.current, liquid.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R, BOTTOM)
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01

@@ -4,12 +4,19 @@ import { clamp, num, str } from './2d/palette'
 import type { Phase } from './2d/palette'
 import { phaseAt } from './phase'
 import type { SceneState } from './contract'
+import { vesselCount } from './scene2d'
 
 export const M1_CARDS = new Set(['DH10-001', 'DH10-002', 'DH10-005', 'DH12-010']) // M1 thử 3 thẻ; M2 sẽ mở rộng theo nhóm
 
 const ALL = true // M2: mở cho cả 110 thẻ
-export type Plan = { gas?: boolean; solid?: { w0: number; len: number; k: number; pw?: boolean }; drip?: boolean; lamp?: boolean; pour?: boolean }
-export const planOf = (scene: Scene, i: number, label: string, itemId: string, kind = ''): Plan | null => {
+export type Plan = { auto?: boolean; gas?: boolean; solid?: { w0: number; len: number; k: number; pw?: boolean }; drip?: boolean; lamp?: boolean; pour?: boolean }
+const REACT_KEYS = ['lq', 'pc', 'pa', 'ta', 'tc', 'bb']
+/** Bình i có thay đổi nhìn thấy giữa pha đầu và các pha sau (màu, kết tủa, đục, bọt) → có 'phản ứng' để thể hiện sau khi thêm chất. */
+const reactsIn = (scene: Scene, i: number) => {
+  const at = (j: number) => { const v = (Array.isArray(scene.ph[j]) ? (scene.ph[j] as Phase[])[i] ?? (scene.ph[j] as Phase[])[0] : scene.ph[j]) as Phase | undefined; return JSON.stringify(REACT_KEYS.map((k) => v?.[k] ?? null)) }
+  return scene.ph.some((_, j) => j > 0 && at(j) !== at(0))
+}
+export const planOf = (scene: Scene, i: number, label: string, itemId: string, kind = '', auto = false): Plan | null => {
   const gas = kind === 'tube' && scene.tags.some(([t]) => /sục|dẫn khí|thổi khí/i.test(String(t))) // dữ liệu nói 'sục/dẫn/thổi khí' → ống dẫn khí
   if (!M1_CARDS.has(itemId) && !ALL) return gas ? { gas } : null
   const last = scene.ph.length - 1, plan: Plan = gas ? { gas } : {}
@@ -20,6 +27,7 @@ export const planOf = (scene: Scene, i: number, label: string, itemId: string, k
   if (/thêm|nhỏ|giọt/i.test(label)) plan.drip = true
   if (!plan.solid && !plan.drip && kind === 'beaker' && scene.tags.some(([t]) => /^thêm /i.test(String(t)))) plan.pour = true // tag nói 'Thêm …' nhưng không nói cách thêm: mặc định nhẹ nhất = rót (ghi du-lieu-thieu.csv)
   if (JSON.stringify(scene.ph).includes('"lamp"')) plan.lamp = true
+  if (auto && !plan.solid && !plan.drip && !plan.pour && !plan.gas && !plan.lamp && !/"(fl|tp)"/.test(JSON.stringify(scene.ph)) && ['tube', 'beaker', 'flask'].includes(kind) && reactsIn(scene, i)) { plan.drip = true; plan.auto = true } // 3D: dữ liệu không nói cách thêm → thao tác nhẹ mặc định (pipet nhỏ giọt, lần lượt từng bình); 2D giữ nguyên (ghi du-lieu-thieu.csv)
   return plan
 }
 
@@ -42,3 +50,13 @@ export function handle(scene: Scene, plan: Plan | null, p: number, i: number, s:
 }
 /** Đường rơi: nhanh dần trong không khí rồi chìm đều (chậm) trong chất lỏng. t = tiến độ rơi 0..1; H tổng quãng; L quãng trong chất lỏng; ta mốc chạm mặt. Trả quãng đã đi. */
 export const travelled = (t: number, H: number, L: number, ta: number) => (t < ta ? (H - L) * (t / ta) ** 2 : H - L + (L * (t - ta)) / (1 - ta))
+
+/** Cửa sổ thêm chất (nhỏ giọt/rót) chiếm 30% tiến trình; giọt chạm mặt ≈ 17% sau khi bắt đầu; cảnh nhiều bình: lần lượt từng bình cách nhau 12%. */
+export const ADD_WIN = 0.3, ADD_LAND = 0.17
+export const addOffset = (scene: Scene, i: number) => (vesselCount(scene) > 1 ? i * 0.12 : 0)
+/** Tiến trình 'phản ứng' của bình i: đứng ở pha đầu (chuẩn bị) cho tới khi giọt/dòng rót chạm mặt, rồi mới chạy tới pha cuối. Với thao tác khác (rắn, sục, đun…) = p. */
+export const effP = (plan: Plan | null, scene: Scene, i: number, p: number) => {
+  if (!plan?.drip && !plan?.pour) return p
+  const tl = addOffset(scene, i) + ADD_LAND
+  return p < tl ? 0 : Math.min(1, (p - tl) / (1 - tl))
+}

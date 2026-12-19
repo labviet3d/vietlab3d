@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import { PerspectiveCamera, Vector3 } from 'three'
 import type { Scene } from '../../contract'
 import type { SceneProps, ShotId } from '../contract'
-import { planOf } from '../plan'
+import { ADD_WIN, addOffset, planOf } from '../plan'
 import { vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Hood } from './rig'
 import type { K3 } from './vessels'
@@ -102,13 +102,15 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
   const kinds = Array.from({ length: n }, (_, i) => (['beaker', 'jar', 'flask'].includes(vesselKind(scene, i)) ? vesselKind(scene, i) : 'tube') as K3)
   const tall = hasLamp || Boolean(scene.hood) || kinds.some((k) => k !== 'beaker') // ống nghiệm, lọ, bình tam giác cao hơn cốc
-  const tools = useMemo(() => kinds.some((_, i) => { const pl = planOf(scene, i, String(vesselLabel(scene, i)), props.itemId, kinds[i]); return Boolean(pl && (pl.solid || pl.drip || pl.pour || pl.gas)) }), [scene, props.itemId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const plans = useMemo(() => kinds.map((k, i) => planOf(scene, i, String(vesselLabel(scene, i)), props.itemId, k, true)), [scene, props.itemId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const tools = plans.some((pl) => Boolean(pl && (pl.solid || pl.drip || pl.pour || pl.gas)))
+  const adding = plans.map((pl, i) => Boolean(pl && (pl.drip || pl.pour)) && progress >= addOffset(scene, i) && progress < addOffset(scene, i) + ADD_WIN) // đang nhỏ/rót vào bình i
   const stateRef = useRef({ progress, state })
   stateRef.current = { progress, state }
-  const getState = useMemo(() => (i: number) => phaseAt(scene, stateRef.current.progress, i, stateRef.current.state), [scene])
+  const getState = useMemo(() => (i: number, p?: number) => phaseAt(scene, p ?? stateRef.current.progress, i, stateRef.current.state), [scene])
   const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
-  const reserve = Math.min(0.3, (n === 1 ? 40 : n === 2 ? 52 : 62) / Math.max(200, size.height || 340)) // dải nhãn dưới bình (px) / chiều cao khung
+  const reserve = Math.min(0.34, (n === 1 ? 44 : n === 2 ? 62 : 72) / Math.max(200, size.height || 340)) // dải nhãn dưới bình (px) / chiều cao khung
   const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.8 : 3.2) : 2.1) + (tools ? 0.3 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
   const SP = n > 1 ? Math.min(3.2, Math.max(SP0, (hUnits / (1 - reserve)) * 1.12 * aspect / n)) : SP0 // trải các bình theo bề ngang để mỗi bình nằm trên đúng cột nhãn của nó (như 2D)
   const wUnits = Math.max(3.4, n * SP)
@@ -136,7 +138,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
       </Canvas>
-      <Labels3D scene={scene} progress={progress} state={state} n={n} widthPx={size.width || 600} heightPx={size.height || 340} colPx={0} halfPx={halfPx} simple={simple} />
+      <Labels3D adding={adding} scene={scene} progress={progress} state={state} n={n} widthPx={size.width || 600} heightPx={size.height || 340} colPx={0} halfPx={halfPx} simple={simple} />
       </div>
     </Boundary>
   )

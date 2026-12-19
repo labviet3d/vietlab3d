@@ -6,5 +6,5 @@
 .sc3cap { position: absolute; left: 50%; bottom: 4px; top: auto; height: auto; transform: translateX(-50%); pointer-events: none; padding: 0; align-items: end; }
 .sc3cap p { height: auto; }
 .sc3sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.sc3cap p { font-size: 13px; line-height: 1.22; padding: 2px 10px; }
-.sc3cap { --lc: 2; }
+.sc3cap p { font-size: 14px; line-height: 1.2; padding: 2px 10px; }
+.sc3cap { --lc: 3; }
