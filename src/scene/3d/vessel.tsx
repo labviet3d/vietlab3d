@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
-import { BackSide, Color, LatheGeometry, MeshStandardMaterial, Object3D, ShaderMaterial, Vector2 } from 'three'
+import { BackSide, Color, DoubleSide, LatheGeometry, MeshStandardMaterial, Object3D, ShaderMaterial, Vector2 } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../contract'
 import { Handling, lumpY } from './effects/handling'
@@ -15,7 +15,7 @@ import { SPEC } from './vessels'
 
 const B_RIM = (k: 'tube' | 'beaker') => SPEC[k].B + SPEC[k].IN + 0.5 // điểm bắt đầu thả (trên miệng bình)
 const FLAME = new LatheGeometry([[0, 0], [0.07, 0.04], [0.1, 0.16], [0.08, 0.3], [0.04, 0.46], [0, 0.58]].map(([r, y]) => new Vector2(r, y)), 14) // lửa dạng giọt nước, cao 0,58
-const LS = 1.35 // đèn cồn + kiềng phóng to để thấy rõ ở khung nhỏ
+const LS = 1.15 // đèn cồn + kiềng phóng to để thấy rõ ở khung nhỏ
 const MAX_BUBBLES = 28
 const MAX_PUFFS = 24
 
@@ -25,7 +25,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
   const rise = useRef(0), lampBody = useRef<Group>(null)
   const hasLamp = useMemo(() => scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object))), [scene])
   const liquidCap = useRef<Mesh>(null), precipCap = useRef<Mesh>(null)
-  const liquid = useRef<Mesh>(null)
+  const liquid = useRef<Mesh>(null), surfLine = useRef<Mesh>(null)
   const inkGlass = useMemo(() => new ShaderMaterial({ // kính "viền mực": gần như trong suốt ở giữa, đậm dần ở mép theo góc nhìn (không transmission, nhẹ cho máy yếu)
     transparent: true, depthWrite: false,
     uniforms: { ink: { value: new Color('#15212a') } },
@@ -56,6 +56,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
     const h = str(s, 'lq') ? Math.max(0.001, Math.min(0.97, num(s, 'lv')) * INNER) : 0.001
     fill(liquidCap.current, liquid.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R, BOTTOM)
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01
+    if (surfLine.current) { surfLine.current.visible = h > 0.01; surfLine.current.position.y = BOTTOM + h + 0.002; surfLine.current.scale.setScalar(R) } // vòng mực: thấy rõ mực nước ở dung dịch nhạt
     const ta = Math.min(1, num(s, 'ta'))
     liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.8).multiplyScalar(0.62) // ánh sáng cảnh mạnh: hạ để chất lỏng không cháy sáng thành trắng
     liquidMaterial.opacity = 0.9 + 0.08 * ta // cap dùng chung vật liệu
@@ -158,13 +159,13 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
       if (puffMat.current) { puffMat.current.color.set(sm >= Math.max(st, gz) ? readable(str(s, 'smc') ?? '#dddddd', 0.82) : st >= gz ? '#ffffff' : '#6f808f'); puffMat.current.opacity = 0.3 + 0.35 * pf }
     }
     const lamp = Math.min(1, num(s, 'lamp')), ht = Math.min(1, num(s, 'ht'))
-    rise.current += (lamp * (kind === 'tube' ? 0.9 : 0.62) - rise.current) * (frozen ? 1 : 1 - Math.exp(-6 * delta)) // bình nâng lên khi hơ (ống nghiệm lên kẹp, cốc lên kiềng)
+    rise.current += (lamp * (kind === 'tube' ? 1.1 : 0.62) - rise.current) * (frozen ? 1 : 1 - Math.exp(-6 * delta)) // bình nâng lên khi hơ (ống nghiệm lên kẹp, cốc lên kiềng)
     if (lift.current) lift.current.position.y = rise.current
     if (lampBody.current) { lampBody.current.visible = lamp > 0.02; lampBody.current.position.x = (1 - Math.min(1, lamp * 2)) * 1.1 } // đèn đưa vào từ xa (như 2D), tới chỗ rồi mới có lửa
     if (flame.current) {
       const f = 1 + Math.sin(t * 22) * 0.05, hF = Math.max(0.04, (rise.current - 0.28 * LS) / (0.58 * LS)) // đỉnh lửa chạm đáy bình (không vào chất lỏng)
       flame.current.visible = lamp > 0.5
-      flame.current.scale.set(LS * (0.8 + 0.2 * lamp), LS * hF * f, LS * (0.8 + 0.2 * lamp))
+      flame.current.scale.set(1.9 * (0.8 + 0.2 * lamp), LS * hF * f, 1.9 * (0.8 + 0.2 * lamp)) // lửa rộng gần gấp đôi để thấy ở khung nhỏ
       if (flameMat.current) flameMat.current.opacity = 0.55 + 0.3 * lamp
     }
     if (glow.current && glowMat.current) { // nhiệt tỏa ra (ht): quầng ấm mờ quanh vật rắn/miệng bình
@@ -211,6 +212,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
       <mesh ref={liquid} renderOrder={2} material={liquidMaterial}>
         <cylinderGeometry args={[1, 1, 1, 32]} />
       </mesh>
+      <mesh ref={surfLine} rotation={[-Math.PI / 2, 0, 0]} renderOrder={6} visible={false}><ringGeometry args={[0.9, 1, 40]} /><meshBasicMaterial color="#15212a" transparent opacity={0.55} depthWrite={false} side={DoubleSide} /></mesh>
       <mesh ref={liquidCap} renderOrder={2} visible={false} material={liquidMaterial}>
         <sphereGeometry args={[1, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
       </mesh>
