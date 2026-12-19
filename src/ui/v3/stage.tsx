@@ -71,18 +71,13 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
     const el = box.current
     if (!el) return
     const measure = () => {
-      // Cảnh CẬN CẢNH (không có bàn): svg khai báo data-closeup hoặc biến --cb1/--cb2 → tô cùng gradient cho cả hộp, không có sàn riêng
+      // Cảnh CẬN CẢNH (không có bàn): nền hộp là gradient --cb1/--cb2 của chính cảnh (CSS thuần, đổi theo giao diện sáng/tối); ở đây chỉ đặt vị trí HUD
       const svg = el.querySelector('svg')
-      const cs = svg ? getComputedStyle(svg) : null
-      const cb1 = cs?.getPropertyValue('--cb1').trim(), cb2 = cs?.getPropertyValue('--cb2').trim()
-      if (svg && (svg.hasAttribute('data-closeup') || cb1)) {
-        el.style.setProperty('--stage-bg', `linear-gradient(to bottom, ${cb1 || 'var(--sc-bg)'}, ${cb2 || cb1 || 'var(--sc-bg)'})`)
+      if (svg && (svg.hasAttribute('data-closeup') || getComputedStyle(svg).getPropertyValue('--cb1').trim())) {
         const box0 = el.getBoundingClientRect(), cap = el.querySelector('.sc2cap')?.getBoundingClientRect()
-        // HUD nằm ngay trên dải nhãn .sc2cap của cảnh (nếu có), không thì sát đáy hộp
         el.parentElement?.style.setProperty('--bench-y', `${Math.max(0, Math.round(cap ? cap.top - box0.top - 34 : box0.height - 44))}px`)
         return
       }
-      el.style.removeProperty('--stage-bg')
       const r = el.querySelector<SVGRectElement>('svg rect[fill="var(--sc-bench)"]')
       if (!r) { el.parentElement?.style.removeProperty('--bench-y'); return }
       el.parentElement?.style.setProperty('--bench-y', `${Math.round(r.getBoundingClientRect().top - el.getBoundingClientRect().top)}px`)
@@ -107,7 +102,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1 min-[1200px]:sticky min-[1200px]:top-[69px] min-[1200px]:row-span-4 min-[1200px]:row-start-2 min-[1200px]:self-start">
         <div className="mb-1.5 min-[640px]:hidden"><EquationChip item={item} inline /></div>
         <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)] min-[1200px]:h-[clamp(320px,calc(100dvh-354px),640px)]">
-          <div ref={box} className="relative grid h-[clamp(190px,27dvh,320px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] min-[1200px]:[&_.sc2box]:bg-[image:var(--stage-bg,linear-gradient(to_bottom,var(--sc-bg)_var(--bench-y,78%),var(--sc-bench)_var(--bench-y,78%)))]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full min-[1200px]:[&_canvas]:max-w-[calc(100%-10.5rem)]!">
+          <div ref={box} className="relative grid h-[clamp(190px,27dvh,320px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] min-[1200px]:[&_.sc2box]:bg-[image:linear-gradient(to_bottom,var(--sc-bg)_var(--bench-y,78%),var(--sc-bench)_var(--bench-y,78%))]! min-[1200px]:[&_.sc2box:has(>svg[data-closeup])]:bg-[image:linear-gradient(to_bottom,var(--cb1),var(--cb2))]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full min-[1200px]:[&_canvas]:max-w-[calc(100%-10.5rem)]!">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
             </Suspense>

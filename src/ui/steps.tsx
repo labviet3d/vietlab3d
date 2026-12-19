@@ -49,10 +49,11 @@ export function Steps({ item, onBench, onClose, back }: { item: LibraryItem; onB
       <div className="flex items-center justify-between gap-3"><h2 className="text-[1.375rem] leading-tight font-bold max-[640px]:text-lg">{item.name}</h2>{back}</div>
       <Worksheet item={item} />
       <p className="no-print text-ink-2">Lớp {item.grade} · {item.lesson} · <span aria-live="polite">Bước {step + 1}/{STEPS.length}: <strong className="text-ink">{STEPS[step]}</strong></span></p>
-      {step !== 1 && <SafetyBlock level={item.level} />}
       <div className="no-print flex gap-1 min-[640px]:hidden" aria-hidden="true">{STEPS.map((n, i) => <span key={n} className={`h-1.5 flex-1 rounded-full ${i === step ? 'bg-accent' : i < step ? 'bg-accent opacity-55' : 'bg-line-strong'}`} />)}</div>
       <div className="no-print hidden min-[640px]:block"><SegmentedTabs label="Các bước của thí nghiệm" value={STEPS[step]} onChange={(id) => { const i = STEPS.findIndex((n) => n === id); if (i >= 0 && reachable(i)) setStep(i) }}
         items={STEPS.map((name, i) => ({ id: name, label: `${i + 1}. ${name}`, disabled: !reachable(i) }))} /></div>
+      {/* một vị trí cố định ở mọi bước: ngay dưới thanh bước; bước Quan sát do ExperimentStage tự vẽ đúng chỗ này */}
+      {step !== 1 && <SafetyBlock level={item.level} />}
       {step === 0 && <PredictBody item={item} options={options} choice={choice} locked={locked} onChoice={setChoice}
         onLock={() => { setLocked(true); setStep(1); void addRecord({ type: 'predict', code: item.code, name: item.name, choice: options[choice!].text, correct: options[choice!].ok, ts: Date.now() }) }} />}
       {step === 1 && <Observe item={item} onBench={onBench} predicted={!locked || choice === null ? null : options[choice].ok} correctText={options.find((o) => o.ok)?.text ?? ''}
