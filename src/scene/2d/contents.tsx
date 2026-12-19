@@ -13,7 +13,7 @@ const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'v
 export type Gp = { n: number; r: number; v: number; grow: number }
 export const GASP: Record<string, Gp> = { H2: { n: 1.4, r: 0.6, v: 1.5, grow: 0.12 }, CO2: { n: 0.9, r: 1.15, v: 0.8, grow: 0.3 }, O2: { n: 0.7, r: 0.8, v: 0.9, grow: 0.15 }, Cl2: { n: 0.8, r: 0.85, v: 0.8, grow: 0.2 }, NH3: { n: 1.1, r: 0.7, v: 1.1, grow: 0.2 }, SO2: { n: 0.9, r: 0.9, v: 0.9, grow: 0.2 }, NO2: { n: 0.9, r: 1, v: 0.9, grow: 0.2 }, NO: { n: 0.8, r: 0.9, v: 1, grow: 0.2 }, H2S: { n: 0.8, r: 0.8, v: 0.9, grow: 0.2 }, N2: { n: 0.7, r: 0.8, v: 0.9, grow: 0.15 } }
 export type Fx = {
-  gas?: number; gp?: Gp; spr?: number; pk?: 'floc' | 'curd' | 'fine'; rate?: number; dis?: boolean; fizz?: boolean
+  gas?: number; q?: number; gp?: Gp; spr?: number; pk?: 'floc' | 'curd' | 'fine'; rate?: number; dis?: boolean; fizz?: boolean
   fall?: number; tc?: number; rip?: number; drip?: number; pour?: number; holder?: boolean }
 export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; pat: string; fx?: Fx }) {
   const span = g.ib - g.it
@@ -66,7 +66,7 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
     else if (pk === 'curd') for (let k = 0; k < 10; k++) { const cx = -g.hw + 6 + rnd(k + 50) * (g.hw * 2 - 12), r = 4 + (k % 4) * 1.6; out.push(<g key={`cu${k}`}><circle cx={cx} cy={yT(k) + 1} r={r} fill={pf} stroke={edge} strokeOpacity={0.7} strokeWidth={0.9} /><circle cx={cx - r * 0.3} cy={yT(k) - r * 0.3} r={r * 0.3} fill="#fff" fillOpacity={0.9} /></g>) } // vón cục: hạt tròn đặc có điểm sáng
     else for (let k = 0; k < 14; k++) out.push(<circle key={`fi${k}`} cx={-g.hw + 6 + rnd(k + 60) * (g.hw * 2 - 12)} cy={g.ib - 4 - rnd(k + 61) * ph * 0.7} r={1.5} fill={edge} fillOpacity={0.5} />) // mịn: hạt nhỏ, mặt lắng phẳng
     if (hasLq) { // hạt lơ lửng/lắng CHỈ khi lượng kết tủa đang thay đổi (đang phản ứng)
-      const sus = Math.round(clamp(fx?.rate ?? 0, 0, 1) * 18)
+      const sus = Math.round(clamp(fx?.rate ?? 0, 0, 1) * (fx?.q === 0 ? 7 : 18))
       for (let i = 0; i < sus; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.6, cy = surf + 8 + rnd(i + 25) * 16, rr = pk === 'fine' ? 1.4 + rnd(i + 5) : pk === 'curd' ? 2.4 + rnd(i + 5) * 1.2 : 3 + rnd(i + 5) * 3; out.push(<ellipse key={`pd${i}`} className="a-fall" cx={cx} cy={cy} rx={rr} ry={pk === 'floc' ? rr * 0.7 : rr} fill={pf} fillOpacity={0.85} stroke={edge} strokeOpacity={0.5} strokeWidth={0.9} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.4}s`, ['--dur' as string]: `${3.2 + rnd(i) * 1.8}s` }} />) }
     }
     }
@@ -77,7 +77,7 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   if (fx?.rip !== undefined && fx.rip > 0 && hasLq) out.push(<Ripples key="rip" g={g} surf={surf} u={fx.rip} plume={isHex(str(s, 'lq')) ? darken(str(s, 'lq') as string, 14) : undefined} />)
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
-    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 38 * (fx?.gp?.n ?? 1)), travel = g.ib - top - 14
+    const top = hasLq ? surf : g.it, n = Math.ceil(bb * 38 * (fx?.gp?.n ?? 1) * (fx?.q === 0 ? 0.4 : 1)), travel = g.ib - top - 14
     const sk = str(s, 'sk'), sa = clamp(num(s, 'sa'), 0, 1), sp = str(s, 'sp') ?? 'bottom'
     const lr = Math.min(g.hw * 0.85, 14 + 30 * sa ** 0.6) // bán kính khối kim loại (khớp solids)
     // bọt sinh ra TỪ BỀ MẶT chất rắn (nếu có), rồi bay lên và nở dần; số bọt tăng theo bb
@@ -109,7 +109,7 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   const dy = -(H - travelled(fx?.fall ?? 1))
   if (fx?.spr !== undefined && fx.spr > 0 && fx.spr < 1) { // hạt bột rắc: rơi, chạm mặt, CHÌM chậm (hạt nhỏ chậm hơn, lắc ngang nhẹ, có vệt), lắng dần ở đáy
     const c = solidFill(str(s, 'sc') ?? '#d8d8d8'), y0 = g.it - 70, ys = hasLq ? surf : g.ib - 14, flt = str(s, 'sp') === 'float', fa = 0.2
-    sprNode = (<g key="spr">{Array.from({ length: 36 }, (_, i) => {
+    sprNode = (<g key="spr">{Array.from({ length: fx.q === 0 ? 14 : 36 }, (_, i) => {
       const u = clamp((fx.spr! - rnd(i + 5) * 0.4) / 0.6, 0, 1), sz = rnd(i + 9), r = 1.7 + sz * 2.3
       if (u <= 0 || (u >= 1 && !hasLq)) return null
       const w = clamp(((u - fa) / (1 - fa)) * (0.7 + 0.5 * sz), 0, 1), inAir = u < fa, x0 = (rnd(i) - 0.5) * g.hw * 1.1

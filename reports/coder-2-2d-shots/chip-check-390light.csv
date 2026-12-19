@@ -1,0 +1,441 @@
+mã thẻ,rộng,theme,pa,số chip,khoảng cách tối thiểu px,chữ px tối thiểu,tương phản tối thiểu,đạt
+HH10-HAL-001,390,sáng,0.02,1,16,14.4,12.4,đạt
+HH10-HAL-001,390,sáng,0.3,1,16,14.4,12.4,đạt
+HH10-HAL-001,390,sáng,0.6,2,16,14.4,12.4,đạt
+HH10-HAL-001,390,sáng,1,1,16,14.4,12.4,đạt
+HH10-HAL-002,390,sáng,0.02,0,,,,không có chip
+HH10-HAL-002,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-002,390,sáng,0.6,1,,14.4,12.4,đạt
+HH10-HAL-002,390,sáng,1,1,16,14.4,12.4,đạt
+HH10-HAL-003,390,sáng,0.02,0,,,,không có chip
+HH10-HAL-003,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-003,390,sáng,0.6,0,,,,không có chip
+HH10-HAL-003,390,sáng,1,0,,,,không có chip
+HH10-HAL-004,390,sáng,0.02,0,,,,không có chip
+HH10-HAL-004,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-004,390,sáng,0.6,0,,,,không có chip
+HH10-HAL-004,390,sáng,1,0,,,,không có chip
+HH10-HAL-005,390,sáng,0.02,0,,,,không có chip
+HH10-HAL-005,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-005,390,sáng,0.6,0,,,,không có chip
+HH10-HAL-005,390,sáng,1,0,,,,không có chip
+HH10-HAL-006,390,sáng,0.02,0,,,,không có chip
+HH10-HAL-006,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-006,390,sáng,0.6,0,,,,không có chip
+HH10-HAL-006,390,sáng,1,0,,,,không có chip
+HH10-HAL-007,390,sáng,0.02,0,,,,không có chip
+HH10-HAL-007,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-007,390,sáng,0.6,0,,,,không có chip
+HH10-HAL-007,390,sáng,1,0,,,,không có chip
+HH10-HAL-008,390,sáng,0.02,0,,,,không có chip
+HH10-HAL-008,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-008,390,sáng,0.6,0,,,,không có chip
+HH10-HAL-008,390,sáng,1,0,,,,không có chip
+HH10-HAL-009,390,sáng,0.02,0,,,,không có chip
+HH10-HAL-009,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-009,390,sáng,0.6,0,,,,không có chip
+HH10-HAL-009,390,sáng,1,0,,,,không có chip
+HH10-HAL-010,390,sáng,0.02,0,,,,không có chip
+HH10-HAL-010,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-010,390,sáng,0.6,0,,,,không có chip
+HH10-HAL-010,390,sáng,1,0,,,,không có chip
+HH10-HAL-011,390,sáng,0.02,1,14,14.4,12.4,đạt
+HH10-HAL-011,390,sáng,0.3,0,,,,không có chip
+HH10-HAL-011,390,sáng,0.6,1,,14.4,12.4,đạt
+HH10-HAL-011,390,sáng,1,1,14,14.4,12.4,đạt
+HH10-NLH-012,390,sáng,0.02,0,,,,không có chip
+HH10-NLH-012,390,sáng,0.3,0,,,,không có chip
+HH10-NLH-012,390,sáng,0.6,0,,,,không có chip
+HH10-NLH-012,390,sáng,1,0,,,,không có chip
+HH10-NLH-013,390,sáng,0.02,0,,,,không có chip
+HH10-NLH-013,390,sáng,0.3,0,,,,không có chip
+HH10-NLH-013,390,sáng,0.6,0,,,,không có chip
+HH10-NLH-013,390,sáng,1,0,,,,không có chip
+HH10-TDPU-014,390,sáng,0.02,0,,,,không có chip
+HH10-TDPU-014,390,sáng,0.3,0,,,,không có chip
+HH10-TDPU-014,390,sáng,0.6,1,,14.4,12.4,đạt
+HH10-TDPU-014,390,sáng,1,1,14,14.4,12.4,đạt
+HH11-CBHH-001,390,sáng,0.02,0,,,,không có chip
+HH11-CBHH-001,390,sáng,0.3,0,,,,không có chip
+HH11-CBHH-001,390,sáng,0.6,0,,,,không có chip
+HH11-CBHH-001,390,sáng,1,0,,,,không có chip
+HH11-CBHH-002,390,sáng,0.02,0,,,,không có chip
+HH11-CBHH-002,390,sáng,0.3,0,,,,không có chip
+HH11-CBHH-002,390,sáng,0.6,0,,,,không có chip
+HH11-CBHH-002,390,sáng,1,0,,,,không có chip
+HH11-NS-003,390,sáng,0.02,1,8,14.4,12.4,đạt
+HH11-NS-003,390,sáng,0.3,0,,,,không có chip
+HH11-NS-003,390,sáng,0.6,1,,14.4,12.4,đạt
+HH11-NS-003,390,sáng,1,1,16,14.4,12.4,đạt
+HH11-NS-004,390,sáng,0.02,1,16,14.4,12.4,đạt
+HH11-NS-004,390,sáng,0.3,0,,,,không có chip
+HH11-NS-004,390,sáng,0.6,1,16,14.4,12.4,đạt
+HH11-NS-004,390,sáng,1,1,16,14.4,12.4,đạt
+HH11-NS-005,390,sáng,0.02,1,16,14.4,12.4,đạt
+HH11-NS-005,390,sáng,0.3,0,,,,không có chip
+HH11-NS-005,390,sáng,0.6,1,,14.4,12.4,đạt
+HH11-NS-005,390,sáng,1,1,16,14.4,12.4,đạt
+HH11-NS-006,390,sáng,0.02,0,,,,không có chip
+HH11-NS-006,390,sáng,0.3,0,,,,không có chip
+HH11-NS-006,390,sáng,0.6,0,,,,không có chip
+HH11-NS-006,390,sáng,1,0,,,,không có chip
+HH11-NS-007,390,sáng,0.02,0,,,,không có chip
+HH11-NS-007,390,sáng,0.3,0,,,,không có chip
+HH11-NS-007,390,sáng,0.6,1,,14.4,12.4,đạt
+HH11-NS-007,390,sáng,1,1,14,14.4,12.4,đạt
+HH11-NS-008,390,sáng,0.02,0,,,,không có chip
+HH11-NS-008,390,sáng,0.3,0,,,,không có chip
+HH11-NS-008,390,sáng,0.6,0,,,,không có chip
+HH11-NS-008,390,sáng,1,0,,,,không có chip
+HH11-NS-009,390,sáng,0.02,0,,,,không có chip
+HH11-NS-009,390,sáng,0.3,0,,,,không có chip
+HH11-NS-009,390,sáng,0.6,1,,14.4,12.4,đạt
+HH11-NS-009,390,sáng,1,1,14,14.4,12.4,đạt
+HH11-NS-010,390,sáng,0.02,0,,,,không có chip
+HH11-NS-010,390,sáng,0.3,0,,,,không có chip
+HH11-NS-010,390,sáng,0.6,0,,,,không có chip
+HH11-NS-010,390,sáng,1,0,,,,không có chip
+HH11-NS-011,390,sáng,0.02,0,,,,không có chip
+HH11-NS-011,390,sáng,0.3,0,,,,không có chip
+HH11-NS-011,390,sáng,0.6,0,,,,không có chip
+HH11-NS-011,390,sáng,1,0,,,,không có chip
+HH11-NS-012,390,sáng,0.02,0,,,,không có chip
+HH11-NS-012,390,sáng,0.3,0,,,,không có chip
+HH11-NS-012,390,sáng,0.6,0,,,,không có chip
+HH11-NS-012,390,sáng,1,0,,,,không có chip
+HH11-NS-013,390,sáng,0.02,0,,,,không có chip
+HH11-NS-013,390,sáng,0.3,0,,,,không có chip
+HH11-NS-013,390,sáng,0.6,0,,,,không có chip
+HH11-NS-013,390,sáng,1,0,,,,không có chip
+HH11-NS-014,390,sáng,0.02,0,,,,không có chip
+HH11-NS-014,390,sáng,0.3,0,,,,không có chip
+HH11-NS-014,390,sáng,0.6,0,,,,không có chip
+HH11-NS-014,390,sáng,1,0,,,,không có chip
+HH11-HC-015,390,sáng,0.02,0,,,,không có chip
+HH11-HC-015,390,sáng,0.3,0,,,,không có chip
+HH11-HC-015,390,sáng,0.6,0,,,,không có chip
+HH11-HC-015,390,sáng,1,0,,,,không có chip
+HH11-HC-016,390,sáng,0.02,1,15,14.4,12.4,đạt
+HH11-HC-016,390,sáng,0.3,0,,,,không có chip
+HH11-HC-016,390,sáng,0.6,1,,14.4,12.4,đạt
+HH11-HC-016,390,sáng,1,1,15,14.4,12.4,đạt
+HH11-HC-017,390,sáng,0.02,0,,,,không có chip
+HH11-HC-017,390,sáng,0.3,0,,,,không có chip
+HH11-HC-017,390,sáng,0.6,1,,14.4,12.4,đạt
+HH11-HC-017,390,sáng,1,1,14,14.4,12.4,đạt
+HH11-HC-018,390,sáng,0.02,1,14,14.4,12.4,đạt
+HH11-HC-018,390,sáng,0.3,0,,,,không có chip
+HH11-HC-018,390,sáng,0.6,1,,14.4,12.4,đạt
+HH11-HC-018,390,sáng,1,1,14,14.4,12.4,đạt
+HH11-HC-019,390,sáng,0.02,0,,,,không có chip
+HH11-HC-019,390,sáng,0.3,0,,,,không có chip
+HH11-HC-019,390,sáng,0.6,0,,,,không có chip
+HH11-HC-019,390,sáng,1,0,,,,không có chip
+HH11-HC-020,390,sáng,0.02,0,,,,không có chip
+HH11-HC-020,390,sáng,0.3,0,,,,không có chip
+HH11-HC-020,390,sáng,0.6,0,,,,không có chip
+HH11-HC-020,390,sáng,1,0,,,,không có chip
+HH11-ROH-021,390,sáng,0.02,0,,,,không có chip
+HH11-ROH-021,390,sáng,0.3,0,,,,không có chip
+HH11-ROH-021,390,sáng,0.6,0,,,,không có chip
+HH11-ROH-021,390,sáng,1,0,,,,không có chip
+HH11-ROH-022,390,sáng,0.02,0,,,,không có chip
+HH11-ROH-022,390,sáng,0.3,0,,,,không có chip
+HH11-ROH-022,390,sáng,0.6,1,,14.4,12.4,đạt
+HH11-ROH-022,390,sáng,1,1,14,14.4,12.4,đạt
+HH11-CAR-023,390,sáng,0.02,0,,,,không có chip
+HH11-CAR-023,390,sáng,0.3,0,,,,không có chip
+HH11-CAR-023,390,sáng,0.6,0,,,,không có chip
+HH11-CAR-023,390,sáng,1,0,,,,không có chip
+HH12-EST-001,390,sáng,0.02,0,,,,không có chip
+HH12-EST-001,390,sáng,0.3,0,,,,không có chip
+HH12-EST-001,390,sáng,0.6,0,,,,không có chip
+HH12-EST-001,390,sáng,1,0,,,,không có chip
+HH12-EST-002,390,sáng,0.02,0,,,,không có chip
+HH12-EST-002,390,sáng,0.3,0,,,,không có chip
+HH12-EST-002,390,sáng,0.6,0,,,,không có chip
+HH12-EST-002,390,sáng,1,0,,,,không có chip
+HH12-CAB-003,390,sáng,0.02,0,,,,không có chip
+HH12-CAB-003,390,sáng,0.3,0,,,,không có chip
+HH12-CAB-003,390,sáng,0.6,0,,,,không có chip
+HH12-CAB-003,390,sáng,1,0,,,,không có chip
+HH12-NIT-004,390,sáng,0.02,0,,,,không có chip
+HH12-NIT-004,390,sáng,0.3,0,,,,không có chip
+HH12-NIT-004,390,sáng,0.6,1,14,14.4,12.4,đạt
+HH12-NIT-004,390,sáng,1,1,14,14.4,12.4,đạt
+HH12-POL-005,390,sáng,0.02,0,,,,không có chip
+HH12-POL-005,390,sáng,0.3,0,,,,không có chip
+HH12-POL-005,390,sáng,0.6,0,,,,không có chip
+HH12-POL-005,390,sáng,1,0,,,,không có chip
+HH12-POL-006,390,sáng,0.02,0,,,,không có chip
+HH12-POL-006,390,sáng,0.3,0,,,,không có chip
+HH12-POL-006,390,sáng,0.6,0,,,,không có chip
+HH12-POL-006,390,sáng,1,0,,,,không có chip
+HH12-POL-007,390,sáng,0.02,0,,,,không có chip
+HH12-POL-007,390,sáng,0.3,0,,,,không có chip
+HH12-POL-007,390,sáng,0.6,0,,,,không có chip
+HH12-POL-007,390,sáng,1,0,,,,không có chip
+HH12-DP-008,390,sáng,0.02,0,,,,không có chip
+HH12-DP-008,390,sáng,0.3,0,,,,không có chip
+HH12-DP-008,390,sáng,0.6,0,,,,không có chip
+HH12-DP-008,390,sáng,1,0,,,,không có chip
+HH12-DP-009,390,sáng,0.02,0,,,,không có chip
+HH12-DP-009,390,sáng,0.3,0,,,,không có chip
+HH12-DP-009,390,sáng,0.6,0,,,,không có chip
+HH12-DP-009,390,sáng,1,0,,,,không có chip
+HH12-LK-010,390,sáng,0.02,0,,,,không có chip
+HH12-LK-010,390,sáng,0.3,0,,,,không có chip
+HH12-LK-010,390,sáng,0.6,0,,,,không có chip
+HH12-LK-010,390,sáng,1,0,,,,không có chip
+HH12-IA-011,390,sáng,0.02,0,,,,không có chip
+HH12-IA-011,390,sáng,0.3,0,,,,không có chip
+HH12-IA-011,390,sáng,0.6,0,,,,không có chip
+HH12-IA-011,390,sáng,1,0,,,,không có chip
+HH12-IIA-012,390,sáng,0.02,0,,,,không có chip
+HH12-IIA-012,390,sáng,0.3,0,,,,không có chip
+HH12-IIA-012,390,sáng,0.6,1,,14.4,12.4,đạt
+HH12-IIA-012,390,sáng,1,1,15,14.4,12.4,đạt
+HH12-KLCT-013,390,sáng,0.02,1,14,14.4,12.4,đạt
+HH12-KLCT-013,390,sáng,0.3,0,,,,không có chip
+HH12-KLCT-013,390,sáng,0.6,1,,14.4,12.4,đạt
+HH12-KLCT-013,390,sáng,1,1,14,14.4,12.4,đạt
+HH12-KLCT-014,390,sáng,0.02,1,14,14.4,12.4,đạt
+HH12-KLCT-014,390,sáng,0.3,0,,,,không có chip
+HH12-KLCT-014,390,sáng,0.6,1,,14.4,12.4,đạt
+HH12-KLCT-014,390,sáng,1,1,14,14.4,12.4,đạt
+HH12-KLCT-015,390,sáng,0.02,0,,,,không có chip
+HH12-KLCT-015,390,sáng,0.3,0,,,,không có chip
+HH12-KLCT-015,390,sáng,0.6,1,,14.4,12.4,đạt
+HH12-KLCT-015,390,sáng,1,1,14,14.4,12.4,đạt
+HH12-LK-016,390,sáng,0.02,0,,,,không có chip
+HH12-LK-016,390,sáng,0.3,0,,,,không có chip
+HH12-LK-016,390,sáng,0.6,0,,,,không có chip
+HH12-LK-016,390,sáng,1,0,,,,không có chip
+DH10-001,390,sáng,0.02,0,,,,không có chip
+DH10-001,390,sáng,0.3,0,,,,không có chip
+DH10-001,390,sáng,0.6,0,,,,không có chip
+DH10-001,390,sáng,1,0,,,,không có chip
+DH10-002,390,sáng,0.02,0,,,,không có chip
+DH10-002,390,sáng,0.3,0,,,,không có chip
+DH10-002,390,sáng,0.6,0,,,,không có chip
+DH10-002,390,sáng,1,0,,,,không có chip
+DH10-003,390,sáng,0.02,0,,,,không có chip
+DH10-003,390,sáng,0.3,0,,,,không có chip
+DH10-003,390,sáng,0.6,0,,,,không có chip
+DH10-003,390,sáng,1,0,,,,không có chip
+DH10-004,390,sáng,0.02,0,,,,không có chip
+DH10-004,390,sáng,0.3,0,,,,không có chip
+DH10-004,390,sáng,0.6,0,,,,không có chip
+DH10-004,390,sáng,1,0,,,,không có chip
+DH10-005,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH10-005,390,sáng,0.3,0,,,,không có chip
+DH10-005,390,sáng,0.6,0,,,,không có chip
+DH10-005,390,sáng,1,1,14,14.4,12.4,đạt
+DH10-006,390,sáng,0.02,0,,,,không có chip
+DH10-006,390,sáng,0.3,0,,,,không có chip
+DH10-006,390,sáng,0.6,1,,14.4,12.4,đạt
+DH10-006,390,sáng,1,1,14,14.4,12.4,đạt
+DH10-007,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH10-007,390,sáng,0.3,0,,,,không có chip
+DH10-007,390,sáng,0.6,1,,14.4,12.4,đạt
+DH10-007,390,sáng,1,1,14,14.4,12.4,đạt
+DH10-008,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH10-008,390,sáng,0.3,0,,,,không có chip
+DH10-008,390,sáng,0.6,1,,14.4,12.4,đạt
+DH10-008,390,sáng,1,1,14,14.4,12.4,đạt
+DH10-009,390,sáng,0.02,1,15,14.4,12.4,đạt
+DH10-009,390,sáng,0.3,0,,,,không có chip
+DH10-009,390,sáng,0.6,1,15,14.4,12.4,đạt
+DH10-009,390,sáng,1,1,15,14.4,12.4,đạt
+DH10-010,390,sáng,0.02,0,,,,không có chip
+DH10-010,390,sáng,0.3,0,,,,không có chip
+DH10-010,390,sáng,0.6,2,15,14.4,12.4,đạt
+DH10-010,390,sáng,1,1,15,14.4,12.4,đạt
+DH10-011,390,sáng,0.02,1,15,14.4,12.4,đạt
+DH10-011,390,sáng,0.3,0,,,,không có chip
+DH10-011,390,sáng,0.6,1,15,14.4,12.4,đạt
+DH10-011,390,sáng,1,1,15,14.4,12.4,đạt
+DH10-012,390,sáng,0.02,0,,,,không có chip
+DH10-012,390,sáng,0.3,0,,,,không có chip
+DH10-012,390,sáng,0.6,0,,,,không có chip
+DH10-012,390,sáng,1,0,,,,không có chip
+DH10-013,390,sáng,0.02,0,,,,không có chip
+DH10-013,390,sáng,0.3,0,,,,không có chip
+DH10-013,390,sáng,0.6,0,,,,không có chip
+DH10-013,390,sáng,1,0,,,,không có chip
+DH10-014,390,sáng,0.02,0,,,,không có chip
+DH10-014,390,sáng,0.3,0,,,,không có chip
+DH10-014,390,sáng,0.6,0,,,,không có chip
+DH10-014,390,sáng,1,0,,,,không có chip
+DH10-015,390,sáng,0.02,0,,,,không có chip
+DH10-015,390,sáng,0.3,0,,,,không có chip
+DH10-015,390,sáng,0.6,0,,,,không có chip
+DH10-015,390,sáng,1,0,,,,không có chip
+DH10-016,390,sáng,0.02,0,,,,không có chip
+DH10-016,390,sáng,0.3,0,,,,không có chip
+DH10-016,390,sáng,0.6,0,,,,không có chip
+DH10-016,390,sáng,1,0,,,,không có chip
+DH11-001,390,sáng,0.02,0,,,,không có chip
+DH11-001,390,sáng,0.3,0,,,,không có chip
+DH11-001,390,sáng,0.6,0,,,,không có chip
+DH11-001,390,sáng,1,0,,,,không có chip
+DH11-002,390,sáng,0.02,0,,,,không có chip
+DH11-002,390,sáng,0.3,0,,,,không có chip
+DH11-002,390,sáng,0.6,0,,,,không có chip
+DH11-002,390,sáng,1,0,,,,không có chip
+DH11-003,390,sáng,0.02,0,,,,không có chip
+DH11-003,390,sáng,0.3,0,,,,không có chip
+DH11-003,390,sáng,0.6,0,,,,không có chip
+DH11-003,390,sáng,1,0,,,,không có chip
+DH11-004,390,sáng,0.02,0,,,,không có chip
+DH11-004,390,sáng,0.3,0,,,,không có chip
+DH11-004,390,sáng,0.6,0,,,,không có chip
+DH11-004,390,sáng,1,0,,,,không có chip
+DH11-005,390,sáng,0.02,0,,,,không có chip
+DH11-005,390,sáng,0.3,0,,,,không có chip
+DH11-005,390,sáng,0.6,0,,,,không có chip
+DH11-005,390,sáng,1,0,,,,không có chip
+DH11-006,390,sáng,0.02,0,,,,không có chip
+DH11-006,390,sáng,0.3,0,,,,không có chip
+DH11-006,390,sáng,0.6,0,,,,không có chip
+DH11-006,390,sáng,1,0,,,,không có chip
+DH11-007,390,sáng,0.02,0,,,,không có chip
+DH11-007,390,sáng,0.3,0,,,,không có chip
+DH11-007,390,sáng,0.6,0,,,,không có chip
+DH11-007,390,sáng,1,0,,,,không có chip
+DH11-008,390,sáng,0.02,0,,,,không có chip
+DH11-008,390,sáng,0.3,0,,,,không có chip
+DH11-008,390,sáng,0.6,0,,,,không có chip
+DH11-008,390,sáng,1,0,,,,không có chip
+DH11-009,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH11-009,390,sáng,0.3,0,,,,không có chip
+DH11-009,390,sáng,0.6,1,,14.4,12.4,đạt
+DH11-009,390,sáng,1,1,14,14.4,12.4,đạt
+DH11-010,390,sáng,0.02,0,,,,không có chip
+DH11-010,390,sáng,0.3,0,,,,không có chip
+DH11-010,390,sáng,0.6,0,,,,không có chip
+DH11-010,390,sáng,1,0,,,,không có chip
+DH11-011,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH11-011,390,sáng,0.3,0,,,,không có chip
+DH11-011,390,sáng,0.6,1,,14.4,12.4,đạt
+DH11-011,390,sáng,1,1,14,14.4,12.4,đạt
+DH11-012,390,sáng,0.02,0,,,,không có chip
+DH11-012,390,sáng,0.3,0,,,,không có chip
+DH11-012,390,sáng,0.6,0,,,,không có chip
+DH11-012,390,sáng,1,0,,,,không có chip
+DH11-013,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH11-013,390,sáng,0.3,0,,,,không có chip
+DH11-013,390,sáng,0.6,1,,14.4,12.4,đạt
+DH11-013,390,sáng,1,0,,,,không có chip
+DH11-014,390,sáng,0.02,1,15,14.4,12.4,đạt
+DH11-014,390,sáng,0.3,0,,,,không có chip
+DH11-014,390,sáng,0.6,1,,14.4,12.4,đạt
+DH11-014,390,sáng,1,1,15,14.4,12.4,đạt
+DH11-015,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH11-015,390,sáng,0.3,0,,,,không có chip
+DH11-015,390,sáng,0.6,1,,14.4,12.4,đạt
+DH11-015,390,sáng,1,1,14,14.4,12.4,đạt
+DH11-016,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH11-016,390,sáng,0.3,0,,,,không có chip
+DH11-016,390,sáng,0.6,1,,14.4,12.4,đạt
+DH11-016,390,sáng,1,1,14,14.4,12.4,đạt
+DH11-017,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH11-017,390,sáng,0.3,0,,,,không có chip
+DH11-017,390,sáng,0.6,1,,14.4,12.4,đạt
+DH11-017,390,sáng,1,1,14,14.4,12.4,đạt
+DH11-018,390,sáng,0.02,1,15,14.4,12.4,đạt
+DH11-018,390,sáng,0.3,0,,,,không có chip
+DH11-018,390,sáng,0.6,1,,14.4,12.4,đạt
+DH11-018,390,sáng,1,1,15,14.4,12.4,đạt
+DH11-019,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH11-019,390,sáng,0.3,0,,,,không có chip
+DH11-019,390,sáng,0.6,1,,14.4,12.4,đạt
+DH11-019,390,sáng,1,1,14,14.4,12.4,đạt
+DH12-001,390,sáng,0.02,1,12,14.4,12.4,đạt
+DH12-001,390,sáng,0.3,0,,,,không có chip
+DH12-001,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-001,390,sáng,1,1,12,14.4,12.4,đạt
+DH12-002,390,sáng,0.02,0,,,,không có chip
+DH12-002,390,sáng,0.3,0,,,,không có chip
+DH12-002,390,sáng,0.6,0,,,,không có chip
+DH12-002,390,sáng,1,0,,,,không có chip
+DH12-003,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH12-003,390,sáng,0.3,0,,,,không có chip
+DH12-003,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-003,390,sáng,1,1,14,14.4,12.4,đạt
+DH12-004,390,sáng,0.02,1,12,14.4,12.4,đạt
+DH12-004,390,sáng,0.3,0,,,,không có chip
+DH12-004,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-004,390,sáng,1,1,12,14.4,12.4,đạt
+DH12-005,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH12-005,390,sáng,0.3,0,,,,không có chip
+DH12-005,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-005,390,sáng,1,1,14,14.4,12.4,đạt
+DH12-006,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH12-006,390,sáng,0.3,0,,,,không có chip
+DH12-006,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-006,390,sáng,1,1,14,14.4,12.4,đạt
+DH12-007,390,sáng,0.02,0,,,,không có chip
+DH12-007,390,sáng,0.3,0,,,,không có chip
+DH12-007,390,sáng,0.6,0,,,,không có chip
+DH12-007,390,sáng,1,0,,,,không có chip
+DH12-008,390,sáng,0.02,1,12,14.4,12.4,đạt
+DH12-008,390,sáng,0.3,0,,,,không có chip
+DH12-008,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-008,390,sáng,1,1,12,14.4,12.4,đạt
+DH12-009,390,sáng,0.02,0,,,,không có chip
+DH12-009,390,sáng,0.3,0,,,,không có chip
+DH12-009,390,sáng,0.6,0,,,,không có chip
+DH12-009,390,sáng,1,0,,,,không có chip
+DH12-010,390,sáng,0.02,1,15,14.4,12.4,đạt
+DH12-010,390,sáng,0.3,0,,,,không có chip
+DH12-010,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-010,390,sáng,1,0,,,,không có chip
+DH12-011,390,sáng,0.02,0,,,,không có chip
+DH12-011,390,sáng,0.3,0,,,,không có chip
+DH12-011,390,sáng,0.6,0,,,,không có chip
+DH12-011,390,sáng,1,0,,,,không có chip
+DH12-012,390,sáng,0.02,0,,,,không có chip
+DH12-012,390,sáng,0.3,0,,,,không có chip
+DH12-012,390,sáng,0.6,0,,,,không có chip
+DH12-012,390,sáng,1,0,,,,không có chip
+DH12-013,390,sáng,0.02,0,,,,không có chip
+DH12-013,390,sáng,0.3,0,,,,không có chip
+DH12-013,390,sáng,0.6,0,,,,không có chip
+DH12-013,390,sáng,1,0,,,,không có chip
+DH12-014,390,sáng,0.02,0,,,,không có chip
+DH12-014,390,sáng,0.3,0,,,,không có chip
+DH12-014,390,sáng,0.6,0,,,,không có chip
+DH12-014,390,sáng,1,0,,,,không có chip
+DH12-015,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH12-015,390,sáng,0.3,0,,,,không có chip
+DH12-015,390,sáng,0.6,0,,,,không có chip
+DH12-015,390,sáng,1,1,14,14.4,12.4,đạt
+DH12-016,390,sáng,0.02,0,,,,không có chip
+DH12-016,390,sáng,0.3,0,,,,không có chip
+DH12-016,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-016,390,sáng,1,0,,,,không có chip
+DH12-017,390,sáng,0.02,0,,,,không có chip
+DH12-017,390,sáng,0.3,0,,,,không có chip
+DH12-017,390,sáng,0.6,0,,,,không có chip
+DH12-017,390,sáng,1,0,,,,không có chip
+DH12-018,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH12-018,390,sáng,0.3,0,,,,không có chip
+DH12-018,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-018,390,sáng,1,1,14,14.4,12.4,đạt
+DH12-019,390,sáng,0.02,0,,,,không có chip
+DH12-019,390,sáng,0.3,0,,,,không có chip
+DH12-019,390,sáng,0.6,0,,,,không có chip
+DH12-019,390,sáng,1,0,,,,không có chip
+DH12-020,390,sáng,0.02,0,,,,không có chip
+DH12-020,390,sáng,0.3,0,,,,không có chip
+DH12-020,390,sáng,0.6,0,,,,không có chip
+DH12-020,390,sáng,1,0,,,,không có chip
+DH12-021,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH12-021,390,sáng,0.3,0,,,,không có chip
+DH12-021,390,sáng,0.6,1,,14.4,12.4,đạt
+DH12-021,390,sáng,1,1,14,14.4,12.4,đạt
+DH12-022,390,sáng,0.02,1,14,14.4,12.4,đạt
+DH12-022,390,sáng,0.3,0,,,,không có chip
+DH12-022,390,sáng,0.6,0,,,,không có chip
+DH12-022,390,sáng,1,1,14,14.4,12.4,đạt

@@ -34,6 +34,15 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const ref = useRef<SVGSVGElement>(null)
   const [w, setW] = useState(0), [hh, setHh] = useState(0)
   const [open, setOpen] = useState(false)
+  const [fxLv, setFxLv] = useState(1) // mức đồ họa của sân khấu (data-fx = 0|1|2); 0 → giảm số hạt/bọt
+  useEffect(() => {
+    const host = ref.current?.closest('[data-fx]') ?? document.documentElement
+    const read = () => setFxLv(Number(host.getAttribute('data-fx') ?? document.documentElement.getAttribute('data-fx') ?? 1))
+    read()
+    const mo = new MutationObserver(read)
+    mo.observe(host, { attributes: true, attributeFilter: ['data-fx'] })
+    return () => mo.disconnect()
+  }, [scene])
   useEffect(() => { onReady?.() }, [onReady])
   useEffect(() => { // đo bề rộng thật để chữ luôn ≥ ~16 px trên màn hình
     const el = ref.current
@@ -79,7 +88,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     const kind = vesselKind(scene, i), g = geoOf(kind)
     let s = phaseAt(scene, progress, i, state)
     const plan = planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind)
-    const fx: Fx = {}
+    const fx: Fx = { q: fxLv }
     let lampX = 0
     if (plan?.solid) { // thả chất rắn từ trên xuống (rơi tự do → chạm mặt → gợn sóng → bọt bắt đầu sau khi chạm)
       const { w0, len, k } = plan.solid, tgt = phaseAt(scene, Math.min(1, k / Math.max(1, scene.ph.length - 1)), i, state)
@@ -108,7 +117,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     const lsize = kind === 'tube' ? 0.7 : 0.85, liftFull = heated ? 62 * lsize + 34 : 0 // đáy bình nằm trên chân ngọn lửa ~40 đơn vị (lửa vừa chạm đáy)
     const lift = heated ? (kind === 'tube' ? liftFull * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : liftFull) : 0 // ống lên dần trên giá; cốc/bình đặt sẵn trên kiềng
     const res = Math.max(plan?.gas ? 90 : plan?.solid ? (plan.solid.pw ? 95 : 60) : plan?.drip ? 114 : plan?.pour ? 130 : 0, liftFull)
-    const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? (kind === 'tube' ? 372 : 340) : 352 // tủ hút chiếm dải trên cùng
+    const room = scene.hood ? (heated ? 310 : 268) : conduct ? 205 : scene.pin ? 240 : heated ? (kind === 'tube' ? 372 : 340) : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
     const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : res)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
@@ -123,15 +132,19 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       }
       if (titr) chip('c3', 'Burette', xs[0] + 9 * scale, BENCH - 300 * scale, xs[0] + 40 * scale, BENCH - 300 * scale, false)
       if (n === 1 && !heated && !titr && !scene.hood && !scene.pin && !conduct && chips.length === 0 && ['tube', 'beaker', 'flask', 'jar'].includes(kind)) { // N5: chip theo cửa sổ pha, nằm NGOÀI bình ở lề trái (tối đa 2, mờ vào/ra theo progress)
-        const wall = xs[0] - (g.w / 2) * scale - 14, room = wall - 8, fs = font * 0.85, cpl = Math.floor(room / (fs * 0.56)), q = progress * (scene.ph.length - 1)
+        const wall = xs[0] - (g.w / 2) * scale - 30, room = wall - 8, fs = font * 0.85, cpl = Math.floor(room / (fs * 0.56)), q = progress * (scene.ph.length - 1)
         const act = scene.tags.map(([t, a, b, pos]) => ({ t: String(t), pos: String(pos), o: 1 - clamp((q < a ? a - q : q > b ? q - b : 0) / 0.35, 0, 1) })).filter((x) => x.o > 0.05 && !/^(?:Ống|Cốc|Bình)\s*\d/.test(x.t)).sort((x, y) => y.o - x.o).slice(0, 2)
         if (cpl >= 9 && act.length) {
           chipOn = true
+          let prev = Y0 + 62 // chừa dải chip phương trình ở đỉnh khung (~48 đơn vị)
           act.sort((x, y) => (x.pos === 'bottom' ? 1 : 0) - (y.pos === 'bottom' ? 1 : 0)).forEach((x, j) => {
             const words = x.t.split(' '), ls: string[] = []
             for (const w of words) { const last = ls[ls.length - 1]; if (last !== undefined && (last + ' ' + w).length <= cpl) ls[ls.length - 1] = last + ' ' + w; else ls.push(w) }
-            const lines = ls.slice(0, 3), h = lines.length * fs * 1.25 + 10, cy = BENCH - (x.pos === 'bottom' ? 50 : 150) * scale - j * 0 + (act.length > 1 ? (j ? 40 : -40) : 0), x0 = 6, w = room - 6, ty = cy - h / 2
-            chips.push(<g key={`ph${j}`} pointerEvents="none" opacity={x.o}><path d={`M${x0 + w} ${cy} L${wall} ${cy}`} stroke="var(--sc-edge)" strokeWidth={1.4} /><circle cx={wall} cy={cy} r={3} fill="var(--sc-edge)" /><rect x={x0} y={ty} width={w} height={h} rx={10} fill="var(--sc-bg)" fillOpacity={0.9} stroke="var(--sc-edge)" strokeWidth={1} />{lines.map((l, m) => <text key={m} x={x0 + 8} y={ty + 6 + fs * (1.0 + 1.25 * m)} fontSize={fs} fontWeight={600} fill="var(--sc-ink)" stroke="none">{l}</text>)}</g>)
+            const lines = ls.slice(0, 3), h = lines.length * fs * 1.25 + 10, x0 = 6, w = room - 6
+            const cy = Math.max(BENCH - (x.pos === 'bottom' ? 50 : 150) * scale, prev + 8 + h / 2) // dưới chip phương trình, dưới chip trước
+            if (cy + h / 2 > BENCH - 22) return // hết chỗ: bỏ chip (đã có bản chữ ở cột phải/dải nhãn)
+            prev = cy + h / 2; const ty = cy - h / 2
+            chips.push(<g key={`ph${j}`} data-chip="phase" pointerEvents="none" opacity={x.o}><path d={`M${x0 + w} ${cy} L${wall} ${cy}`} stroke="var(--sc-edge)" strokeWidth={1.4} /><circle cx={wall} cy={cy} r={3} fill="var(--sc-edge)" /><rect x={x0} y={ty} width={w} height={h} rx={10} fill="var(--sc-bg)" fillOpacity={0.9} stroke="var(--sc-edge)" strokeWidth={1} />{lines.map((l, m) => <text key={m} x={x0 + 8} y={ty + 6 + fs * (1.0 + 1.25 * m)} fontSize={fs} fontWeight={600} fill="var(--sc-ink)" stroke="none">{l}</text>)}</g>)
           })
         }
       }
