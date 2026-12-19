@@ -23,6 +23,8 @@ export interface SceneProps {
   size: SceneSize
   /** true: không hoạt ảnh liên tục (bọt/khói/lửa đứng yên, camera không tự xoay); hiện trạng thái tại `progress`. */
   reducedMotion: boolean
+  /** Cảnh báo cho giao diện câu mô tả ngắn của giai đoạn đang hiển thị (vd 'Bọt khí thoát ra nhanh'), gọi mỗi khi giai đoạn đổi. Giao diện đưa vào vùng aria-live 'Đang xảy ra' (có debounce). Tùy chọn. */
+  onPhaseText?: (text: string) => void
   /** Gọi một lần khi khung đầu tiên đã vẽ xong (để giao diện ẩn chỉ báo "đang tải 3D"). */
   onReady?: () => void
   /** Gọi khi bộ vẽ không chạy được (WebGL không có/mất ngữ cảnh, lỗi dựng). Giao diện nên chuyển về 2D. */

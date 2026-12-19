@@ -6,6 +6,7 @@ import { canUse3D, entryOf, load2D, load3D, loadNotes } from '../../scene/regist
 import { Icon } from '../icons'
 import { Button } from './button'
 import { SafetyBlock } from './safety'
+import { useFx } from './fx'
 import { EquationChip } from './equation-chip'
 
 const Scene2D = lazy<SceneComponent>(load2D)
@@ -37,7 +38,12 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const [why, setWhy] = useState(false)
   const [notes, setNotes] = useState<Notes>(null)
   const [dim, setDim] = useState({ width: 0, height: 0 })
-  const reduced = useMemo(prefersReduced, [])
+  const { fx, reduced: fxReduced } = useFx()
+  const reduced = useMemo(prefersReduced, []) || fxReduced
+  const [phase, setPhase] = useState('')
+  const phaseTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const onPhaseText = useCallback((t: string) => { clearTimeout(phaseTimer.current); phaseTimer.current = setTimeout(() => setPhase(t), 700) }, []) // debounce: kéo thanh trượt không gây ồn
+  useEffect(() => { setPhase(''); return () => clearTimeout(phaseTimer.current) }, [item.code, mode])
   const box = useRef<HTMLDivElement>(null)
   const notesFn = useRef<((id: string, p: number) => Notes) | null>(null)
 
@@ -97,14 +103,14 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const MODE = 'v3-press bg-transparent inline-flex min-h-11 min-w-14 cursor-pointer items-center justify-center gap-1 rounded-full px-3 text-ink-2 outline-none focus-visible:outline-3 focus-visible:outline-focus aria-pressed:bg-sel aria-pressed:font-bold aria-pressed:text-ink aria-disabled:cursor-not-allowed aria-disabled:border aria-disabled:border-dashed aria-disabled:border-ink-2'
 
   return (
-    <section className="xobserve v3-native grid min-w-0 gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_22rem] min-[1024px]:gap-x-5 min-[1024px]:[grid-template-rows:auto_auto_auto_1fr] min-[1200px]:[grid-template-rows:auto_auto_auto_auto_1fr] min-[1200px]:[&>.xs-right>*]:col-start-2 min-[1200px]:[&>.xs-right>*:nth-child(2)]:order-2" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
+    <section data-fx={fx} className="xobserve v3-native grid min-w-0 gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_22rem] min-[1024px]:gap-x-5 min-[1024px]:[grid-template-rows:auto_auto_auto_1fr] min-[1200px]:[grid-template-rows:auto_auto_auto_auto_1fr] min-[1200px]:[&>.xs-right>*]:col-start-2 min-[1200px]:[&>.xs-right>*:nth-child(2)]:order-2" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
       <div className="min-w-0 min-[1024px]:col-span-2 min-[1200px]:-order-1"><SafetyBlock level={item.level} /></div>
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1 min-[1200px]:sticky min-[1200px]:top-[69px] min-[1200px]:row-span-4 min-[1200px]:row-start-2 min-[1200px]:self-start">
         <div className="mb-1.5 min-[640px]:hidden"><EquationChip item={item} inline /></div>
         <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)] min-[1200px]:h-[clamp(320px,calc(100dvh-354px),640px)]">
           <div ref={box} className="relative grid h-[clamp(190px,27dvh,320px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] min-[1200px]:[&_.sc2box]:bg-[image:linear-gradient(to_bottom,var(--sc-bg)_var(--bench-y,78%),var(--sc-bench)_var(--bench-y,78%))]! min-[1200px]:[&_.sc2box:has(>svg[data-closeup])]:bg-[image:linear-gradient(to_bottom,var(--cb1),var(--cb2))]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full min-[1200px]:[&_canvas]:max-w-[calc(100%-10.5rem)]!">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
-              <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
+              <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onPhaseText={onPhaseText} onReady={onReady} onError={onError} />
             </Suspense>
           </div>
           <EquationChip item={item} />
@@ -135,7 +141,9 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
         </label>
         <div className="flex justify-between text-[0.8125rem] text-ink-2" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} className={notes?.stage === i ? 'font-bold text-ink' : ''}>{m}</span>)}</div>
       </div>
-      <div className="xs-right grid min-w-0 content-start gap-3 min-[1200px]:contents min-[1024px]:col-start-2 min-[1024px]:row-start-2 min-[1024px]:row-span-3">{children}</div>
+      <div className="xs-right grid min-w-0 content-start gap-3 min-[1200px]:contents min-[1024px]:col-start-2 min-[1024px]:row-start-2 min-[1024px]:row-span-3">{children}
+        {phase && <p aria-live="polite" className="v3-native m-0 rounded-3xl bg-s1 px-4 py-3 text-ink"><strong>Đang xảy ra: </strong>{phase}</p>}
+      </div>
     </section>
   )
 }
