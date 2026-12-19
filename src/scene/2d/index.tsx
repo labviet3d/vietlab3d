@@ -64,14 +64,26 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const rcols = scene.rc ?? ['#5b7fd6', '#9aa4ad', '#2e9d62']
   const legend = (i: number) => (vesselKind(scene, i) === 'reactor' ? (scene.rl ?? []).flatMap((l, j) => (l ? [`●${j} ${l}`] : [])) : [])
   const capLines = Array.from({ length: n }, (_, i) => [vesselLabel(scene, i), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...legend(i), ...turbid(i).filter((w) => !tags.some((t) => t.toLowerCase().includes(w))), ...perVessel(i).slice(0, 3), ...(i === 0 ? solo : [])])
+  const chips: ReactNode[] = [] // nhãn dụng cụ dạng chip có đường dẫn (tối đa 3 mỗi cảnh)
   const rackLayer: ReactNode[] = [] // giá ống vẽ TRƯỚC mọi ống (thanh đi sau thân kính, không cắt ống bên cạnh)
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
     const kind = vesselKind(scene, i), g = geoOf(kind), s = phaseAt(scene, progress, i, state)
     const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? (heated ? 250 : 268) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : 352 // tủ hút chiếm dải trên cùng
+    const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
-    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.3 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
+    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : 0)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
+    if (i === 0 && chips.length === 0) {
+      const chip = (key: string, text: string, tx: number, ty: number, cx: number, cy: number, left: boolean) => { // (tx,ty) điểm đầu đường dẫn trên dụng cụ; chip nằm lệch trái/phải
+        const fs = font * 0.85, w = text.length * fs * 0.56 + 22, x = left ? cx - w : cx
+        chips.push(<g key={key} pointerEvents="none"><path d={`M${tx} ${ty} L${left ? cx : cx} ${cy}`} stroke="var(--sc-edge)" strokeWidth={1.6} fill="none" /><circle cx={tx} cy={ty} r={3.2} fill="var(--sc-edge)" /><rect x={x} y={cy - fs * 0.95} width={w} height={fs * 1.9} rx={fs} fill="var(--sc-glass)" stroke="var(--sc-edge)" strokeWidth={1.4} /><text x={x + w / 2} y={cy + fs * 0.35} textAnchor="middle" fontSize={fs} fontWeight={600}>{text}</text></g>)
+      }
+      if (heated && (kind === 'tube' || kind === 'beaker' || kind === 'flask')) {
+        chip('c1', 'Đèn cồn', xs[0] - 22 * scale, BENCH - 22 * scale, xs[0] - 58 * scale, BENCH - 22 * scale, true)
+        if (kind === 'tube') chip('c2', 'Giá đỡ', xs[0] + 66 * scale, BENCH - 200 * scale, xs[0] + 86 * scale, BENCH - 200 * scale, false)
+      }
+      if (titr) chip('c3', 'Burette', xs[0] + 9 * scale, BENCH - 300 * scale, xs[0] + 40 * scale, BENCH - 300 * scale, false)
+    }
     if (kind === 'tube' && n > 1 && !heated) rackLayer.push(<g key={`rk${i}`} transform={`translate(${xs[i]} ${BENCH}) scale(${scale})`}><Rack w={g.w + 54} /></g>)
     const body = kind === 'reactor' ? (
       <Reactor s={s} g={g} colors={rcols} fs={Math.max(22, font / scale)} />
@@ -149,6 +161,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
       {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={10} y={Y0 + 10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={10 + Math.max(150, font * 5.4) / 2} y={Y0 + 10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
+      {chips}
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={hoodTop} fs={Math.max(22, font)} /></g>}
     </svg>
