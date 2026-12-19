@@ -176,3 +176,5 @@ Brief: `briefs/ui-rebuild-v3.md`. Nền: nhánh chung `integration/ui-v2` (PR nh
 - **D29** Thí nghiệm tự do chỉ làm sau khi hoàn thành mọi thí nghiệm mặc định hiện có.
 - **D30** Chú thích theo pha cho 2D, không che thí nghiệm, mỗi chú thích có mục đích (quy tắc a–h trong `briefs/2d-design-from-html.md`).
 - **D31** Công tắc "Giảm hiệu ứng" + lời khuyên theo mạng/máy chạy trên trình duyệt (không backend). Vai trò `labviet-research` kiêm cố vấn thiết kế (AGENTS.md).
+
+- **3D (chủ dự án giao 19/12):** brief `briefs/3d-sync-v1.md` (3D-1..3D-5: thao tác như 2D, khí/kết tủa, lửa, điện, chuẩn hóa + đo `renderer.info`); coder-2 làm sau khi xong lô đo lại 2D.
