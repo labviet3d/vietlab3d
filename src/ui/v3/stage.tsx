@@ -6,6 +6,7 @@ import { canUse3D, entryOf, load2D, load3D, loadNotes } from '../../scene/regist
 import { Icon } from '../icons'
 import { Button } from './button'
 import { SafetyBlock } from './safety'
+import { EquationChip } from './equation-chip'
 
 const Scene2D = lazy<SceneComponent>(load2D)
 const Scene3D = lazy<SceneComponent>(load3D)
@@ -98,7 +99,8 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onReady={onReady} onError={onError} />
             </Suspense>
           </div>
-          {hud.length > 0 && <dl className="absolute top-3 left-3 z-10 grid max-w-[60%] gap-0.5 min-[1200px]:top-[calc(var(--bench-y,78%)+6px)] min-[1200px]:flex min-[1200px]:max-w-[calc(100%-12rem)] min-[1200px]:flex-nowrap min-[1200px]:gap-1.5 min-[1200px]:overflow-hidden min-[1200px]:rounded-none min-[1200px]:border-0 min-[1200px]:bg-transparent min-[1200px]:p-0 rounded-2xl border border-line bg-s2 px-3 py-2 text-[0.8125rem] max-[639px]:static max-[639px]:flex max-[639px]:max-w-none max-[639px]:flex-wrap max-[639px]:gap-1.5 max-[639px]:rounded-none max-[639px]:border-0 max-[639px]:bg-transparent max-[639px]:px-3 max-[639px]:py-1" aria-label="Số liệu hiện tại">
+          <EquationChip item={item} />
+          {hud.length > 0 && <dl className="absolute top-12 left-3 z-10 grid max-w-[60%] gap-0.5 min-[1200px]:top-[calc(var(--bench-y,78%)+6px)] min-[1200px]:flex min-[1200px]:max-w-[calc(100%-12rem)] min-[1200px]:flex-nowrap min-[1200px]:gap-1.5 min-[1200px]:overflow-hidden min-[1200px]:rounded-none min-[1200px]:border-0 min-[1200px]:bg-transparent min-[1200px]:p-0 rounded-2xl border border-line bg-s2 px-3 py-2 text-[0.8125rem] max-[639px]:static max-[639px]:flex max-[639px]:max-w-none max-[639px]:flex-wrap max-[639px]:gap-1.5 max-[639px]:rounded-none max-[639px]:border-0 max-[639px]:bg-transparent max-[639px]:px-3 max-[639px]:py-1" aria-label="Số liệu hiện tại">
             {shortHud(hud).map((h) => <div key={h.label} className="flex justify-between gap-3 whitespace-nowrap min-[1200px]:shrink-0 min-[1200px]:gap-1.5 min-[1200px]:rounded-full min-[1200px]:border min-[1200px]:border-line min-[1200px]:bg-s2 min-[1200px]:px-2.5 min-[1200px]:py-0.5 min-[1200px]:text-[0.75rem] max-[639px]:gap-1.5 max-[639px]:rounded-full max-[639px]:border max-[639px]:border-line max-[639px]:bg-s2 max-[639px]:px-2.5 max-[639px]:py-0.5"><dt className="truncate text-ink-2 max-[639px]:overflow-visible min-[1200px]:overflow-visible" title={h.label}>{h.label}</dt><dd className="font-semibold tabular-nums text-ink">{h.value}</dd></div>)}
           </dl>}
           <div className="flex flex-wrap items-center justify-center gap-2 px-3 pb-3 min-[1200px]:absolute min-[1200px]:top-3 min-[1200px]:right-3 min-[1200px]:z-10 min-[1200px]:flex-col min-[1200px]:items-stretch min-[1200px]:rounded-3xl min-[1200px]:bg-s2/70 min-[1200px]:p-1.5 min-[1200px]:backdrop-blur-sm">
