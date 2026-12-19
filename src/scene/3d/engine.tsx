@@ -14,6 +14,8 @@ import { phaseAt } from './state'
 import { useSceneBg } from './theme'
 import { ContactShadows } from './effects/shadow'
 import { Tag } from './effects/tag'
+import { EnvProvider } from './env'
+import { Labels3D } from './labels3d'
 import { Vessel } from './vessel'
 
 const FOV = 40
@@ -27,14 +29,15 @@ class Boundary extends Component<{ onError?: (e: unknown) => void; children: Rea
 
 /** Máy quay: 'bench' = vừa khung cả bàn (như trước); các kiểu khác gần hơn, đổi có easing (vài khung hình). Camera luôn nhìn vào `target` của OrbitControls (xoay trong giới hạn). */
 const SHOTS: Record<ShotId, { zoom: number; dy: number }> = { bench: { zoom: 1, dy: 0 }, apparatus: { zoom: 0.8, dy: 0.1 }, tube: { zoom: 0.58, dy: 0.55 }, flame: { zoom: 0.55, dy: -0.3 } }
-function CameraRig({ w, h, aspect, shot, ty, frozen }: { w: number; h: number; aspect: number; shot: ShotId; ty: number; frozen: boolean }) {
+function CameraRig({ w, h, aspect, shot, ty, frozen, reserve }: { w: number; h: number; aspect: number; shot: ShotId; ty: number; frozen: boolean; reserve: number }) {
   const camera = useThree((s) => s.camera), controls = useThree((s) => s.controls) as { target: Vector3; update: () => void } | null
   const invalidate = useThree((s) => s.invalidate)
   const goal = useMemo(() => {
     const t = Math.tan((FOV * Math.PI) / 360), sh = SHOTS[shot]
-    const dist = Math.max(h / 2 / t, w / 2 / (t * aspect)) * 1.12 * sh.zoom
-    return { pos: new Vector3(0, h * 0.42 - h * 0.17 + (shot === 'bench' ? 0 : sh.dy * 0.5), Math.max(shot === 'bench' ? 4.5 : 2.6, dist)), target: new Vector3(0, ty + sh.dy, 0) }
-  }, [w, h, aspect, shot, ty])
+    const dist = Math.max(h / 2 / (t * (1 - reserve)), w / 2 / (t * aspect)) * 1.12 * sh.zoom // reserve: phần dưới khung dành cho dải nhãn HTML → cảnh co vào phần trên
+    const lift = 2 * dist * t * reserve / 2 // dời cảnh lên nửa dải nhãn
+    return { pos: new Vector3(0, h * 0.42 - h * 0.17 + (shot === 'bench' ? 0 : sh.dy * 0.5) - lift, Math.max(shot === 'bench' ? 4.5 : 2.6, dist)), target: new Vector3(0, ty + sh.dy - lift, 0) }
+  }, [w, h, aspect, shot, ty, reserve])
   const first = useRef(true)
   useLayoutEffect(() => { // lần đầu (và khi cỡ khung đổi) đặt ngay; đổi kiểu quay thì chạy easing trong useFrame
     if (!(camera instanceof PerspectiveCamera)) return
@@ -103,8 +106,14 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const stateRef = useRef({ progress, state })
   stateRef.current = { progress, state }
   const getState = useMemo(() => (i: number) => phaseAt(scene, stateRef.current.progress, i, stateRef.current.state), [scene])
-  const SP = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25 // khoảng cách giữa các bình
+  const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
+  const reserve = Math.min(0.3, (n === 1 ? 40 : n === 2 ? 52 : 62) / Math.max(200, size.height || 340)) // dải nhãn dưới bình (px) / chiều cao khung
+  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.8 : 3.2) : 2.1) + (tools ? 0.3 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const SP = n > 1 ? Math.min(3.2, Math.max(SP0, (hUnits / (1 - reserve)) * 1.12 * aspect / n)) : SP0 // trải các bình theo bề ngang để mỗi bình nằm trên đúng cột nhãn của nó (như 2D)
+  const wUnits = Math.max(3.4, n * SP)
+  const pxPerUnit = (size.height || 340) / (Math.max(hUnits / (1 - reserve), wUnits / aspect) * 1.12), halfPx = ((n - 1) / 2 * SP + 0.75) * pxPerUnit // chiều ngang bình ngoài cùng → lề trống cho chip
+  const simple = n === 1 && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
   return (
     <Boundary onError={onError}>
       <div ref={boxRef} className="sc3box" style={{ width: "100%" }}>
@@ -112,19 +121,22 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         onCreated={({ gl }) => { if (/[?&]r3info\b/.test(location.search)) (window as unknown as { __gl?: unknown }).__gl = gl // đo renderer.info bằng scripts/r3-info.mjs
            gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onError?.(new Error('webglcontextlost')) }) }}>
         <color attach="background" args={[bg]} />
+        <EnvProvider>
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
         <directionalLight position={[-3.5, 3, -4]} intensity={0.9} color="#b9cbff" />{/* đèn viền (rim) từ phía sau: tách thành kính khỏi nền */}
-        <CameraRig w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 3.0 : 3.45) : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} shot={shot} frozen={Boolean(reducedMotion)} ty={(hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
+        <CameraRig w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
         {scene.hood && <Hood />}
         {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
         {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
         <OrbitControls makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
+        </EnvProvider>
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
       </Canvas>
+      <Labels3D scene={scene} progress={progress} state={state} n={n} widthPx={size.width || 600} heightPx={size.height || 340} colPx={0} halfPx={halfPx} simple={simple} />
       </div>
     </Boundary>
   )
