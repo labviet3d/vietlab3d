@@ -43,8 +43,8 @@ export function Reactor3D({ colors, getState, frozen }: { colors: string[]; getS
       <mesh position={[0, Y0 - 0.03, 0]}><boxGeometry args={[W + 0.1, 0.06, 0.78]} />{pipe}</mesh>
       <mesh position={[-W / 2 - 0.3, Y0 + H * 0.75, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.1, 0.1, 0.6, 14]} />{pipe}</mesh>
       <mesh position={[W / 2 + 0.3, Y0 + H * 0.25, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.1, 0.1, 0.6, 14]} />{pipe}</mesh>
-      <Tag text="vào" position={[-W / 2 - 0.55, Y0 + H * 0.75 + 0.3, 0.3]} h={0.3} />
-      <Tag text="ra" position={[W / 2 + 0.55, Y0 + H * 0.25 + 0.3, 0.3]} h={0.3} />
+      <Tag text="vào" position={[-W / 2 - 0.55, Y0 + H * 0.75 + 0.3, 0.3]} h={0.32} />
+      <Tag text="ra" position={[W / 2 + 0.55, Y0 + H * 0.25 + 0.3, 0.3]} h={0.32} />
       <instancedMesh ref={ore} args={[undefined, undefined, 12]} count={0} frustumCulled={false} renderOrder={5}><icosahedronGeometry args={[1, 0]} /><meshStandardMaterial ref={oreMat} color="#8a3b1d" roughness={0.8} flatShading /></instancedMesh>
       {[0, 1, 2].map((j) => <instancedMesh key={`o${j}`} ref={outl[j]} args={[undefined, undefined, 16]} count={0} frustumCulled={false} renderOrder={5}><sphereGeometry args={[1, 12, 8]} /><meshBasicMaterial color="#11161b" side={BackSide} /></instancedMesh>)}
       {[0, 1, 2].map((j) => <instancedMesh key={j} ref={refs[j]} args={[undefined, undefined, 16]} count={0} frustumCulled={false} renderOrder={6}><sphereGeometry args={[1, 12, 8]} /><meshStandardMaterial color={colors[j] ?? '#888888'} roughness={0.35} /></instancedMesh>)}

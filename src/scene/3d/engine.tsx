@@ -132,7 +132,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
     <Boundary onError={onError}>
       <div ref={boxRef} className="sc3box" style={{ width: "100%" }}>
       <Canvas style={{ width: '100%', height: size.height || 340 }} dpr={q === 0 ? 1 : [1, q === 2 ? 2 : 1.5]} camera={{ position: [0, 2.75, 6.5], fov: FOV }} frameloop={!visible ? 'never' : reducedMotion ? 'demand' : 'always'}
-        onCreated={({ gl }) => { if (/[?&]r3info\b/.test(location.search)) (window as unknown as { __gl?: unknown }).__gl = gl // đo renderer.info bằng scripts/r3-info.mjs
+        onCreated={({ gl }) => { if (/[?&]r3info\b/.test(location.search)) { const w = window as unknown as { __gl?: unknown; __gls?: unknown[] }; w.__gl = gl; (w.__gls ??= []).push(new WeakRef(gl)) } // đo renderer.info bằng scripts/r3-info.mjs
            gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onError?.(new Error('webglcontextlost')) }) }}>
         <color attach="background" args={[bg]} />
         <EnvProvider>
@@ -147,7 +147,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
         {reactor && <Reactor3D colors={(scene as unknown as { rc?: string[] }).rc ?? []} getState={getState} frozen={Boolean(reducedMotion)} />}
         {!reactor && kinds.map((kind, i) => burners[i] ? <Burner3D key={i} x={(i - (n - 1) / 2) * SP} i={i} getState={getState} frozen={Boolean(reducedMotion)} /> : <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
-        <OrbitControls makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
+        <OrbitControls makeDefault minDistance={3.6} maxDistance={10} minPolarAngle={Math.PI / 2 - 0.55} maxPolarAngle={Math.PI / 2} minAzimuthAngle={-0.9} maxAzimuthAngle={0.9} enablePan={false} enableDamping dampingFactor={0.12} autoRotate={false} />
         </EnvProvider>
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
