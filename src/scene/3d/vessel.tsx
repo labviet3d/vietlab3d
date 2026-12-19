@@ -1,4 +1,5 @@
 import { Tag } from './effects/tag'
+import { useEnv } from './env'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BackSide, Color, DoubleSide, LatheGeometry, MeshBasicMaterial as BasicMat, MeshStandardMaterial, Object3D, ShaderMaterial, Vector2 } from 'three'
@@ -6,7 +7,7 @@ import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../contract'
 import { Handling, lumpY } from './effects/handling'
 import { Thermometer } from './effects/thermometer'
-import { handle, planOf } from '../plan'
+import { effP, handle, planOf } from '../plan'
 import { GASP } from '../2d/contents'
 import gasMap from '../2d/gas-map.json'
 import { phaseAt } from '../phase'
@@ -21,7 +22,7 @@ export const LS = 1.15 // đèn cồn + kiềng phóng to để thấy rõ ở k
 const MAX_BUBBLES = 28
 const MAX_PUFFS = 24
 
-export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }: { q: number; scene: Scene; i: number; x: number; getState: (i: number) => Record<string, unknown>; getP: () => number; itemId: string; frozen: boolean; kind: K3 }) {
+export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }: { q: number; scene: Scene; i: number; x: number; getState: (i: number, p?: number) => Record<string, unknown>; getP: () => number; itemId: string; frozen: boolean; kind: K3 }) {
   const { B: BOTTOM, IN: INNER, R, PR, profile } = SPEC[kind]
   const lift = useRef<Group>(null), flame = useRef<Group>(null), flameMat = useRef<MeshBasicMaterial>(null), glow = useRef<Mesh>(null), glowMat = useRef<MeshBasicMaterial>(null)
   const rise = useRef(0), lampBody = useRef<Group>(null)
@@ -35,6 +36,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
     vertexShader: 'varying vec3 n; varying vec3 v; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform vec3 ink; varying vec3 n; varying vec3 v; void main(){ float f = pow(1.0 - abs(dot(normalize(n), normalize(v))), 2.2); gl_FragColor = vec4(mix(vec3(0.85,0.93,0.97), ink, f), 0.12 + 0.88 * f); }',
   }), [])
+  const env = useEnv()
   const gasMaterial = useMemo(() => new BasicMat({ transparent: true, opacity: 0.3, depthWrite: false, side: DoubleSide }), [])
   const liquidMaterial = useMemo(() => new MeshStandardMaterial({ transparent: true, opacity: 0.74, depthWrite: false }), [])
   const precipMaterial = useMemo(() => new MeshStandardMaterial({ roughness: 0.95, emissiveIntensity: 0.55, transparent: true, opacity: 0.999 }), [])
@@ -51,7 +53,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
   const bubbleRing = useRef<InstancedMesh>(null), bubbles = useRef<InstancedMesh>(null), bubbleMat = useRef<MeshStandardMaterial>(null)
   const dummy = useMemo(() => new Object3D(), [])
   useEffect(() => () => { inkGlass.dispose(); liquidMaterial.dispose(); precipMaterial.dispose(); gasMaterial.dispose() }, [inkGlass, liquidMaterial, precipMaterial, gasMaterial]) // vật liệu tự tạo bằng useMemo/primitive: R3F không tự giải phóng
-  const plan = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind), [scene, i, itemId, kind])
+  const plan = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind, true), [scene, i, itemId, kind])
   const gp = useMemo(() => GASP[(gasMap as Record<string, string>)[itemId]] ?? { n: 1, r: 1, v: 1, grow: 0.15 }, [itemId]) // bảng khí dùng chung 2D; khí không xác định → bọt mặc định
   const pk = useMemo(() => { const t = JSON.stringify([scene.lab, scene.tags.map((x) => x[0])]); return /Ag(Cl|Br|I)|AgNO/i.test(t) ? 'curd' : /BaSO|BaCl|Ba²|CaCO|BaCO|PbSO|SO₄²|nước vôi/i.test(t) ? 'fine' : 'floc' }, [scene]) // cùng quy tắc chọn kiểu kết tủa như 2D
   const pgr = useRef<InstancedMesh>(null), pgrMat = useRef<MeshStandardMaterial>(null)
@@ -59,7 +61,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
   const burn = useRef<Group>(null), burnMat = useRef<MeshBasicMaterial>(null), burnMid = useRef<MeshBasicMaterial>(null)
 
   useFrame(({ clock }, delta) => {
-    const s0 = getState(i), hand = handle(scene, plan, getP(), i, s0), s = hand?.s ?? s0, t = frozen ? 0 : clock.elapsedTime // frozen = reducedMotion: bọt/lửa đứng yên
+    const s0 = getState(i, effP(plan, scene, i, getP())), hand = handle(scene, plan, getP(), i, s0), s = hand?.s ?? s0, t = frozen ? 0 : clock.elapsedTime // frozen = reducedMotion: bọt/lửa đứng yên
     const h = str(s, 'lq') ? Math.max(0.001, Math.min(0.97, num(s, 'lv')) * INNER) : 0.001
     fill(liquidCap.current, liquid.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R, BOTTOM)
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01
@@ -181,7 +183,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
     if (mirror.current && mirrorMat.current) {
       mirror.current.visible = mir > 0.02 && h > 0.05
       mirror.current.position.y = BOTTOM + 0.3 + (h - 0.3) / 2; mirror.current.scale.set(R * 0.985, Math.max(0.01, h - 0.3), R * 0.985)
-      mirrorMat.current.opacity = 0.3 + 0.65 * mir
+      mirrorMat.current.opacity = 0.35 + 0.6 * mir
     }
     const fl = Math.min(1, num(s, 'fl')) // lửa cháy TRONG bình (không phải đèn cồn): nhỏ, trên mẫu rắn hoặc mặt chất lỏng, cao ≤ 0,28 chiều cao trong
     if (burn.current) {
@@ -260,7 +262,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
       </mesh>
       <mesh ref={gasFill} visible={false} renderOrder={2} material={gasMaterial}><cylinderGeometry args={[1, 1, 1, 24, 1, true]} /></mesh>
       {kind === 'flask' && <mesh ref={gasNeck} visible={false} renderOrder={2} material={gasMaterial}><cylinderGeometry args={[1, 1, 1, 16, 1, true]} /></mesh>}
-      <mesh ref={mirror} visible={false} renderOrder={3}><cylinderGeometry args={[1, 1, 1, 24, 1, true]} /><meshStandardMaterial ref={mirrorMat} color="#b4bcc8" emissive="#59616d" emissiveIntensity={0.7} metalness={0.35} roughness={0.3} transparent opacity={0.6} depthWrite={false} side={DoubleSide} /></mesh>
+      <mesh ref={mirror} visible={false} renderOrder={3}><cylinderGeometry args={[1, 1, 1, 24, 1, true]} /><meshStandardMaterial ref={mirrorMat} color="#e4e8ee" envMap={env} envMapIntensity={1.4} metalness={0.95} roughness={0.12} transparent opacity={0.6} depthWrite={false} side={DoubleSide} /></mesh>
       <group ref={burn} visible={false}>
         <mesh geometry={FLAME} renderOrder={7}><meshBasicMaterial ref={burnMat} color="#5aa8ff" transparent opacity={0.8} depthWrite={false} depthTest={false} /></mesh>
         <mesh geometry={FLAME} scale={[0.6, 0.7, 0.6]} renderOrder={8}><meshBasicMaterial ref={burnMid} color="#fff0a8" transparent opacity={0.9} depthWrite={false} depthTest={false} /></mesh>
@@ -271,7 +273,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
       </mesh>
       <mesh ref={coat} visible={false}>
         <cylinderGeometry args={[0.06, 0.06, 1, 10]} />
-        <meshStandardMaterial ref={coatMat} transparent roughness={0.2} metalness={0.85} emissiveIntensity={0.5} />
+        <meshStandardMaterial ref={coatMat} transparent roughness={0.2} metalness={0.85} envMap={env} envMapIntensity={1.1} emissiveIntensity={0.5} />
       </mesh>
       <mesh ref={heap} visible={false}>
         <sphereGeometry args={[1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
