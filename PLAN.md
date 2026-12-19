@@ -171,3 +171,8 @@ Brief: `briefs/ui-rebuild-v3.md`. Nền: nhánh chung `integration/ui-v2` (PR nh
 - **Chủ dự án yêu cầu (19/12):** thao tác thật trong 2D: thả chất rắn từ trên xuống (gợn sóng, nước dâng), nhỏ giọt acid/base (đục lan từ chỗ giọt rơi, rồi lắng), đèn cồn cách ống lúc đầu rồi đưa lửa vào, dung dịch có chuyển động. Brief: `briefs/2d-motion-v1.md` (M1 thử 3 thẻ → chủ dự án duyệt → M2 áp theo nhóm → M3 rà dữ liệu thiếu).
 - **Cổng:** cùng cổng mỗi lô; tất định theo `pa` (tua được), reduced-motion, JS ≤20 KB/lô, không bịa hóa học, thẻ thiếu dữ liệu thao tác ghi `du-lieu-thieu.csv`.
 - **Thứ tự ưu tiên P2 (mới):** hiệu ứng động 2D (M1–M2) > chip nhãn dụng cụ > 3D theo `pa` đồng bộ > chỉnh tay 2D thêm.
+
+### Quyết định 2026-12-19 (cố vấn thiết kế): D29–D31
+- **D29** Thí nghiệm tự do chỉ làm sau khi hoàn thành mọi thí nghiệm mặc định hiện có.
+- **D30** Chú thích theo pha cho 2D, không che thí nghiệm, mỗi chú thích có mục đích (quy tắc a–h trong `briefs/2d-design-from-html.md`).
+- **D31** Công tắc "Giảm hiệu ứng" + lời khuyên theo mạng/máy chạy trên trình duyệt (không backend). Vai trò `labviet-research` kiêm cố vấn thiết kế (AGENTS.md).

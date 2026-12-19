@@ -21,7 +21,7 @@ Cố vấn thiết kế: `labviet-research`. Tài liệu nguồn: `docs/chemistr
 - **N6. Vạch mL** trên cốc/bình tam giác khi có thể tích từ dữ liệu; **bóng nền** theo dụng cụ.
 - **N7. Mức đồ họa 0/1/2** thống nhất với `canUse3D`/máy yếu: số hạt/bọt/hạt lơ lửng/bóng giảm ở mức thấp.
 
-## Quyết định cần chủ dự án (research hỏi)
-1. Có đưa **chú thích theo pha** (N5) vào mọi thẻ khi dữ liệu có sẵn, thay cho dải nhãn tĩnh dưới đáy?
-2. **Thí nghiệm tự do** (chọn dụng cụ rót/nhỏ giọt/thìa/kẹp bằng tay như HTML): mặc định KHÔNG làm cho Demo Day (D8/D24; đụng quy tắc không trộn tự do); chỉ làm thao tác theo thẻ.
-3. **Mức đồ họa** (N7): tự động theo máy hay có công tắc người dùng "Giảm hiệu ứng"?
+## Quyết định của chủ dự án (2026-12-19)
+1. **Chú thích theo pha: CÓ**, với điều kiện: lời chú thích **không che/khuất/ảnh hưởng thí nghiệm** và **mỗi chú thích có mục đích hợp lý** (nêu đúng một điều quan sát được ở pha đó: màu, khí, kết tủa, nhiệt, thay đổi chất). Quy tắc thực hiện: (a) chip nằm NGOÀI hộp bao (bbox) của dụng cụ/chất/lửa/hơi/bọt, trong lề trống hoặc dải nhãn; (b) có đường kẻ mảnh tới vật, đường kẻ không cắt qua vật chính; (c) tối đa 2 chú thích cùng lúc, tự tránh chồng nhau và tránh chip phương trình/HUD/nút; (d) cửa sổ pha rõ (hiện mờ dần vào/ra), tua được theo `pa`; (e) nội dung lấy từ dữ liệu thẻ (hoặc nhập từ trường `tags` của HTML phát thảo cho cùng mã thẻ, đánh `reviewed:false`), KHÔNG tự viết hóa học; (f) có bản chữ tương đương ở cột phải/vùng đọc cho trình đọc màn hình; (g) ≥14 px, tương phản ≥4,5:1; (h) kiểm bằng script: chip không giao với bbox vật ở cả 110 thẻ × 3 cỡ.
+2. **Thí nghiệm tự do: CHỈ SAU khi hoàn thành TẤT CẢ thí nghiệm mặc định hiện có** (110 thẻ có thao tác động, chú thích, đo đạt). Hiện chưa làm; ghi D29.
+3. **Mức đồ họa: CÓ công tắc "Giảm hiệu ứng"** (người dùng bật/tắt, lưu cục bộ) **và lời khuyên theo mạng/máy**: khi `navigator.connection` báo mạng chậm (`effectiveType` ≤ 3g, `saveData`) hoặc máy yếu (`canUse3D` thất bại, `deviceMemory` thấp), hiện thông báo nhỏ không chặn: "Mạng/máy đang chậm: bật Giảm hiệu ứng?" kèm nút; không tự đổi nếu người dùng đã chọn thủ công; chạy hoàn toàn trên trình duyệt (không backend, không gửi dữ liệu). Mức: 0 thấp (ít hạt/bọt, không bóng, không blur), 1 vừa, 2 cao. Tôn trọng `prefers-reduced-motion` (tự bật mức giảm chuyển động).
