@@ -13,9 +13,10 @@ const LIVE_3D = new Set([
   'HH10-HAL-008', 'HH11-NS-013', 'HH12-KLCT-013', // lô 8: mức 3 (chỉ xem; dải cảnh báo + tủ hút theo hồ sơ). HC-016, ROH-022, NIT-004 thử và bỏ: chất nhạt trong 3D trông gần như bình trống
   'DH12-007', 'DH12-010', // 3D-6: mức 1
   'HH10-HAL-011', 'HH11-HC-018', 'HH12-EST-001', 'HH12-KLCT-014', 'HH12-KLCT-015', 'DH10-003', 'DH10-007', 'DH11-001', 'DH11-003', 'DH11-009', 'DH11-013', 'DH11-016', 'DH11-017', // 3D-6: mức 2
+  'DH11-014', 'HH11-CAR-023', 'DH12-004', // 3D-7: mức 2 (lửa trong bình, gương bạc). DH11-006 (chuẩn độ có burette) cần mô hình burette: giữ 2D
   'DH12-001', 'DH12-003', 'DH12-005', 'DH12-009', 'DH12-016', 'DH12-019', 'DH12-021', 'DH12-022',
 ])
 /** Cảnh mức 3–4 đã dựng sẵn nhưng CHƯA bật: chờ chủ dự án xác nhận cách hiểu "tự điều chỉnh = chỉ cách xem" (research, 20/12). Đổi cờ khi được duyệt. */
 export const L34_ENABLED = false
-export const READY_L34 = new Set(['HH11-ROH-021', 'HH11-NS-012', 'HH11-HC-017', 'HH11-HC-019', 'HH11-HC-020'])
+export const READY_L34 = new Set(['HH11-ROH-021', 'HH11-NS-012', 'HH11-HC-017', 'HH11-HC-019', 'HH11-HC-020', 'HH10-HAL-001', 'HH10-HAL-002', 'HH10-HAL-003', 'HH10-HAL-004', 'HH10-HAL-009', 'HH10-HAL-010', 'HH11-CBHH-002', 'HH11-NS-004', 'HH11-NS-005', 'HH11-NS-007', 'HH11-NS-008', 'HH11-NS-009', 'HH11-NS-010'])
 export const SCENES_3D: ReadonlySet<string> = L34_ENABLED ? new Set([...LIVE_3D, ...READY_L34]) : LIVE_3D

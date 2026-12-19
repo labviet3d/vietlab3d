@@ -18,7 +18,7 @@ export function liquidView(col: string) {
 }
 
 /** Đổ đầy tới độ cao `top` (tính từ B): ống nghiệm có đáy tròn → nửa elipsoid (đáy trong ở 0,11, cao 0,28) + trụ phía trên 0,39; cốc đáy phẳng → chỉ trụ. */
-export function fill(cap: Mesh | null, cyl: Mesh | null, kind: 'tube' | 'beaker', top: number, r: number, base: number) {
+export function fill(cap: Mesh | null, cyl: Mesh | null, kind: string, top: number, r: number, base: number) {
   const round = kind === 'tube', cy0 = round ? 0.39 : base
   if (cap) {
     cap.visible = round && top > 0.12
