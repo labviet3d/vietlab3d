@@ -77,7 +77,9 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
       const cb1 = cs?.getPropertyValue('--cb1').trim(), cb2 = cs?.getPropertyValue('--cb2').trim()
       if (svg && (svg.hasAttribute('data-closeup') || cb1)) {
         el.style.setProperty('--stage-bg', `linear-gradient(to bottom, ${cb1 || 'var(--sc-bg)'}, ${cb2 || cb1 || 'var(--sc-bg)'})`)
-        el.parentElement?.style.setProperty('--bench-y', `${Math.max(0, Math.round(el.getBoundingClientRect().height - 44))}px`) // HUD nằm sát đáy hộp
+        const box0 = el.getBoundingClientRect(), cap = el.querySelector('.sc2cap')?.getBoundingClientRect()
+        // HUD nằm ngay trên dải nhãn .sc2cap của cảnh (nếu có), không thì sát đáy hộp
+        el.parentElement?.style.setProperty('--bench-y', `${Math.max(0, Math.round(cap ? cap.top - box0.top - 34 : box0.height - 44))}px`)
         return
       }
       el.style.removeProperty('--stage-bg')
@@ -103,6 +105,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
     <section className="xobserve v3-native grid min-w-0 gap-3 min-[1024px]:grid-cols-[minmax(0,1fr)_22rem] min-[1024px]:gap-x-5 min-[1024px]:[grid-template-rows:auto_auto_auto_1fr] min-[1200px]:[grid-template-rows:auto_auto_auto_auto_1fr] min-[1200px]:[&>.xs-right>*]:col-start-2 min-[1200px]:[&>.xs-right>*:nth-child(2)]:order-2" aria-label={`Cảnh thí nghiệm: ${item.name}`}>
       <div className="min-w-0 min-[1024px]:col-span-2 min-[1200px]:-order-1"><SafetyBlock level={item.level} /></div>
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1 min-[1200px]:sticky min-[1200px]:top-[69px] min-[1200px]:row-span-4 min-[1200px]:row-start-2 min-[1200px]:self-start">
+        <div className="mb-1.5 min-[640px]:hidden"><EquationChip item={item} inline /></div>
         <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[clamp(300px,calc(100dvh-410px),560px)] min-[1200px]:h-[clamp(320px,calc(100dvh-354px),640px)]">
           <div ref={box} className="relative grid h-[clamp(220px,36dvh,320px)] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] min-[1200px]:[&_.sc2box]:bg-[image:var(--stage-bg,linear-gradient(to_bottom,var(--sc-bg)_var(--bench-y,78%),var(--sc-bench)_var(--bench-y,78%)))]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full min-[1200px]:[&_canvas]:max-w-[calc(100%-10.5rem)]!">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>

@@ -13,10 +13,11 @@ export function equationOf(item: LibraryItem): string | null {
   return null
 }
 
-export function EquationChip({ item }: { item: LibraryItem }) {
+/** inline: không đè lên cảnh (điện thoại: nằm trên khung cảnh); mặc định: nổi ở góc trên trái sân khấu. */
+export function EquationChip({ item, inline = false }: { item: LibraryItem; inline?: boolean }) {
   const html = useMemo(() => equationOf(item), [item])
   if (!html) return null
   return <p aria-label="Phương trình phản ứng" title={html.replace(/<[^>]+>/g, '')} data-eq-chip
-    className="absolute top-3 left-3 z-10 m-0 max-w-[calc(100%-6rem)] overflow-hidden rounded-full text-ellipsis border border-line bg-s2 px-3 py-1 text-[0.8125rem] leading-tight whitespace-nowrap text-ink min-[1200px]:max-w-[calc(100%-12rem)] [&_.arr]:mx-1 [&_.arr]:inline-flex [&_.arr]:flex-col [&_.arr]:items-center [&_.arr]:align-middle [&_.arrow]:leading-none [&_.coef]:mr-0.5 [&_.cond]:text-[0.625rem] [&_.cond]:leading-none [&_.cond]:text-ink-2"
+    className={`${inline ? 'block max-w-full' : 'absolute top-3 left-3 z-10 max-w-[calc(100%-6rem)] min-[1200px]:max-w-[calc(100%-12rem)] max-[639px]:hidden'} m-0 overflow-hidden rounded-full text-ellipsis border border-line bg-s2 px-3 py-1 text-[0.8125rem] leading-tight whitespace-nowrap text-ink [&_.arr]:mx-1 [&_.arr]:inline-flex [&_.arr]:flex-col [&_.arr]:items-center [&_.arr]:align-middle [&_.arrow]:leading-none [&_.coef]:mr-0.5 [&_.cond]:text-[0.625rem] [&_.cond]:leading-none [&_.cond]:text-ink-2`}
     dangerouslySetInnerHTML={{ __html: html }} />
 }
