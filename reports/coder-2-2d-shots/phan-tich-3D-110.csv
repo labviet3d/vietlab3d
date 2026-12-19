@@ -1,0 +1,111 @@
+﻿mã thẻ,lớp,mức,nhãn nguy hiểm,dụng cụ,3D hiện có,phân loại đề xuất,thao tác chính,khóa dữ liệu chưa có trong 3D,tủ hút,tên
+DH10-001,10,2,SUPERVISED,tube,có,đã có 3D (A),rắn-thả:wire; đun; khí/bọt,,,Magnesium tác dụng với nước nóng (thử bằng phenolphthalein)
+DH10-002,10,2,SUPERVISED,tube+tube,có,đã có 3D (A),giọt (nhãn); kết tủa,,,Aluminium hydroxide – hydroxide lưỡng tính
+DH10-003,10,2,SUPERVISED,tube+tube,chưa,A-chung,rắn-bột,,,Độ tan của iodine trong nước và trong hexane
+DH10-004,10,2,SUPERVISED,beaker+beaker+beaker,chưa,D-viết tay/giữ 2D,điện/pin,bu+el,,"Thử độ dẫn điện của nước cất, dung dịch NaCl và dung dịch đường"
+DH10-005,10,1,SAFE_DEMO,tube,có,đã có 3D (A),rắn-thả:lump,,,Kẽm tác dụng với dung dịch copper(II) sulfate
+DH10-006,10,2,SUPERVISED,tube,có,đã có 3D (A),rắn-thả:wire,,,Đồng tác dụng với dung dịch silver nitrate
+DH10-007,10,2,SUPERVISED,tube,chưa,A-chung,khí/bọt,,,Hydrogen peroxide tác dụng với dung dịch KMnO₄ trong môi trường acid
+DH10-008,10,2,SUPERVISED,tube,có,đã có 3D (A),,,,Potassium iodide bị oxi hóa thành iodine (nhận biết bằng hồ tinh bột)
+DH10-009,10,1,SAFE_DEMO,beaker,có,đã có 3D (A),rắn-bột,,,Hòa tan ammonium nitrate trong nước (quá trình thu nhiệt)
+DH10-010,10,1,SAFE_DEMO,beaker,có,đã có 3D (A),khí/bọt,,,Citric acid tác dụng với sodium hydrogencarbonate (phản ứng thu nhiệt)
+DH10-011,10,2,SUPERVISED,beaker,có,đã có 3D (A),đun,,,Phản ứng trung hòa giữa HCl và NaOH (phản ứng tỏa nhiệt)
+DH10-012,10,2,SUPERVISED,tube+tube,có,đã có 3D (A),rắn-thả:lump; khí/bọt,,,Ảnh hưởng của nồng độ: kẽm tác dụng với dung dịch HCl nồng độ khác nhau
+DH10-013,10,1,SAFE_DEMO,beaker+beaker,có,đã có 3D (A),rắn-thả:lump; khí/bọt,,,Ảnh hưởng của nhiệt độ: viên sủi trong nước lạnh và nước ấm
+DH10-014,10,1,SAFE_DEMO,tube+tube,có,đã có 3D (A),rắn-thả:lump; rắn-bột; khí/bọt,,,Ảnh hưởng của diện tích bề mặt: CaCO₃ dạng cục và dạng bột với HCl
+DH10-015,10,1,SAFE_DEMO,tube+tube,có,đã có 3D (A),rắn-bột; khí/bọt,,,Ảnh hưởng của chất xúc tác: phân hủy hydrogen peroxide với MnO₂
+DH10-016,10,2,SUPERVISED,tube+tube+tube,có,đã có 3D (A),kết tủa,,,"Nhận biết ion chloride, bromide, iodide bằng dung dịch silver nitrate"
+HH10-HAL-001,10,3,VIRTUAL_ONLY,jar,chưa,C-chung+bình mới,khí/bọt,ga+gc,,Chlorine tác dụng với nước
+HH10-HAL-002,10,3,VIRTUAL_ONLY,jar,chưa,C-chung+bình mới,đun; khí/bọt,ga+gc,,Chlorine tác dụng với dung dịch sodium hydroxide (nước Javel)
+HH10-HAL-003,10,3,VIRTUAL_ONLY,jar,chưa,C-chung+bình mới,rắn-thả:wire; đun; khí/bọt; kết tủa; tủ hút,ga+gc,hood,Sắt tác dụng với chlorine
+HH10-HAL-004,10,3,VIRTUAL_ONLY,jar,chưa,C-chung+bình mới,rắn-thả:lump; đun; khí/bọt; kết tủa; tủ hút; lửa,fl+flc+flp+ga+gc,hood,Sodium cháy trong chlorine (hình thành liên kết ion)
+HH10-HAL-005,10,4,HIGH_RISK,jar,chưa,C-chung+bình mới,đun; khí/bọt; tủ hút,fs+ga+gc,hood,Hydrogen tác dụng với chlorine
+HH10-HAL-006,10,4,HIGH_RISK,beaker,chưa,B-chung+hiệu ứng,đun; khí/bọt; tủ hút,fs+ga+gc,hood,Fluorine tác dụng với nước
+HH10-HAL-007,10,4,HIGH_RISK,tube,chưa,B-chung+hiệu ứng,tủ hút,et,hood,Hydrogen fluoride ăn mòn silicon dioxide (thủy tinh)
+HH10-HAL-008,10,3,VIRTUAL_ONLY,tube,có,đã có 3D (A),rắn-bột; đun; khí/bọt; tủ hút,,hood,Sodium chloride rắn tác dụng với sulfuric acid đặc
+HH10-HAL-009,10,4,HIGH_RISK,tube,chưa,B-chung+hiệu ứng,rắn-bột; khí/bọt; kết tủa; tủ hút,ga+gc,hood,Sodium iodide tác dụng với sulfuric acid đặc
+HH10-HAL-010,10,3,VIRTUAL_ONLY,flask,chưa,C-chung+bình mới,khí/bọt; tủ hút,ga+gc,hood,Điều chế chlorine từ potassium permanganate và hydrochloric acid đặc
+HH10-HAL-011,10,2,SUPERVISED,tube,chưa,A-chung,,,,Nước chlorine đẩy bromine ra khỏi dung dịch muối bromide
+HH10-NLH-012,10,2,SUPERVISED,burner,chưa,D-viết tay/giữ 2D,đun; lửa,fl+flc+flp,,Cháy của butane (khí gas)
+HH10-NLH-013,10,2,SUPERVISED,tube,có,đã có 3D (A),rắn-thả:lump; đun,,,Nhiệt phân calcium carbonate
+HH10-TDPU-014,10,2,SUPERVISED,tube,có,đã có 3D (A),kết tủa,,,Sodium thiosulfate tác dụng với sulfuric acid loãng
+DH11-001,11,2,SUPERVISED,tube+tube+tube,chưa,A-chung,giọt (nhãn),,,Chuyển dịch cân bằng Fe³⁺ + SCN⁻ ⇌ [Fe(SCN)]²⁺
+DH11-002,11,2,SUPERVISED,tube,có,đã có 3D (A),đun; khí/bọt,,,Cân bằng CO₂ + H₂O ⇌ H₂CO₃ trong nước có gas
+DH11-003,11,2,SUPERVISED,tube+tube+tube,chưa,A-chung,,,,"Quỳ tím trong dung dịch acid, trung tính và base"
+DH11-004,11,1,SAFE_DEMO,tube+tube+tube,có,đã có 3D (A),,,,So sánh pH của acid mạnh và acid yếu cùng nồng độ
+DH11-005,11,1,SAFE_DEMO,tube+tube+tube,có,đã có 3D (A),,,,"Môi trường của dung dịch muối: Na₂CO₃, NH₄Cl và NaCl"
+DH11-006,11,2,SUPERVISED,flask,chưa,C-chung+bình mới,chuẩn độ,,,Chuẩn độ dung dịch HCl bằng dung dịch NaOH (chỉ thị phenolphthalein)
+DH11-007,11,2,SUPERVISED,tube+tube+tube,có,đã có 3D (A),kết tủa,,,"Phản ứng tạo kết tủa hydroxide: Cu(OH)₂, Fe(OH)₃, Mg(OH)₂"
+DH11-008,11,2,SUPERVISED,tube,chưa,A-chung,rắn-thả:strip; đun; khí/bọt,,,Nhận biết ion ammonium bằng dung dịch kiềm đun nhẹ
+DH11-009,11,2,SUPERVISED,tube,chưa,A-chung,,,,Tính base của dung dịch ammonia và phản ứng với HCl
+DH11-010,11,2,SUPERVISED,tube,có,đã có 3D (A),rắn-bột; đun,,,Iron tác dụng với sulfur khi nung nóng
+DH11-011,11,2,SUPERVISED,tube,có,đã có 3D (A),kết tủa,,,Nhận biết ion sulfate bằng dung dịch BaCl₂
+DH11-012,11,2,SUPERVISED,tube,có,đã có 3D (A),rắn-bột; đun,,,Nhiệt phân ammonium chloride
+DH11-013,11,2,SUPERVISED,tube,chưa,A-chung,khí/bọt; kết tủa,,,Ethylene làm mất màu dung dịch potassium permanganate
+DH11-014,11,2,SUPERVISED,beaker,chưa,B-chung+hiệu ứng,đun; lửa,fl+flc+flp,,Ethanol cháy trong không khí
+DH11-015,11,2,SUPERVISED,tube,có,đã có 3D (A),rắn-thả:lump; khí/bọt,,,Ethanol tác dụng với sodium
+DH11-016,11,2,SUPERVISED,tube,chưa,A-chung,kết tủa,,,Glycerol hòa tan copper(II) hydroxide
+DH11-017,11,2,SUPERVISED,tube,chưa,A-chung,đun; kết tủa,,,Acetaldehyde khử copper(II) hydroxide (tạo kết tủa đỏ gạch)
+DH11-018,11,1,SAFE_DEMO,tube,có,đã có 3D (A),rắn-bột; khí/bọt,,,Acetic acid tác dụng với calcium carbonate
+DH11-019,11,1,SAFE_DEMO,tube,có,đã có 3D (A),rắn-thả:wire; khí/bọt,,,Acetic acid làm đổi màu quỳ tím và tác dụng với magnesium
+HH11-CAR-023,11,2,SUPERVISED,tube,chưa,B-chung+hiệu ứng,đun,mir,,Acetaldehyde tác dụng với thuốc thử Tollens
+HH11-CBHH-001,11,3,VIRTUAL_ONLY,reactor,chưa,D-viết tay/giữ 2D,đun,d1+d2+d3,,Tổng hợp ammonia (Haber – Bosch)
+HH11-CBHH-002,11,3,VIRTUAL_ONLY,tube+tube,chưa,B-chung+hiệu ứng,khí/bọt,ga+gc,,Cân bằng NO₂ ⇌ N₂O₄
+HH11-HC-015,11,2,SUPERVISED,burner,chưa,D-viết tay/giữ 2D,đun; lửa,fl+flc+flp,,Cháy của methane
+HH11-HC-016,11,3,VIRTUAL_ONLY,beaker,chưa,A-chung,rắn-thả:lump; khí/bọt,,,Calcium carbide tác dụng với nước (điều chế acetylene)
+HH11-HC-017,11,4,HIGH_RISK,tube,chưa,A-chung,khí/bọt; kết tủa,,,Acetylene tạo kết tủa với dung dịch bạc (ammoniacal silver)
+HH11-HC-018,11,2,SUPERVISED,tube,chưa,A-chung,khí/bọt,,,Ethylene làm mất màu nước bromine
+HH11-HC-019,11,4,HIGH_RISK,tube,chưa,A-chung,rắn-bột; khí/bọt; tủ hút,,hood,Benzene thế bromine (xúc tác Fe)
+HH11-HC-020,11,4,HIGH_RISK,tube,chưa,A-chung,đun; tủ hút,,hood,Nitro hóa benzene
+HH11-NS-003,11,3,VIRTUAL_ONLY,jar,chưa,C-chung+bình mới,khí/bọt,ga+gc+spk,,Nitrogen tác dụng với oxygen (tia lửa điện)
+HH11-NS-004,11,3,VIRTUAL_ONLY,jar,chưa,C-chung+bình mới,khí/bọt,ga+gc,,Nitrogen monoxide hóa nâu trong không khí
+HH11-NS-005,11,3,VIRTUAL_ONLY,jar,chưa,C-chung+bình mới,khí/bọt,ga+gc,,"Nitrogen dioxide, oxygen và nước tạo nitric acid"
+HH11-NS-006,11,2,SUPERVISED,tube+tube,có,đã có 3D (A),kết tủa,,,Ammonia tác dụng với hydrogen chloride (khói trắng)
+HH11-NS-007,11,3,VIRTUAL_ONLY,tube,chưa,B-chung+hiệu ứng,rắn-thả:wire; khí/bọt,ga+gc,,Ammonia bị oxi hóa bởi oxygen
+HH11-NS-008,11,3,VIRTUAL_ONLY,tube,chưa,B-chung+hiệu ứng,rắn-thả:lump; khí/bọt; tủ hút,ga+gc,hood,Đồng tác dụng với nitric acid đặc
+HH11-NS-009,11,3,VIRTUAL_ONLY,tube,chưa,B-chung+hiệu ứng,rắn-thả:lump; khí/bọt,ga+gc,,Đồng tác dụng với nitric acid loãng
+HH11-NS-010,11,3,VIRTUAL_ONLY,jar,chưa,C-chung+bình mới,rắn-thả:lump; đun; tủ hút; lửa,fl+flc+flp,hood,Lưu huỳnh cháy trong oxygen
+HH11-NS-011,11,3,VIRTUAL_ONLY,reactor,chưa,D-viết tay/giữ 2D,đun,d1+d2+d3,,Oxi hóa sulfur dioxide thành sulfur trioxide
+HH11-NS-012,11,4,HIGH_RISK,beaker,chưa,A-chung,đun; tủ hút,,hood,Sulfur trioxide tác dụng với nước (sản xuất sulfuric acid)
+HH11-NS-013,11,3,VIRTUAL_ONLY,tube,có,đã có 3D (A),rắn-thả:lump; đun; khí/bọt; tủ hút,,hood,"Đồng tác dụng với sulfuric acid đặc, nóng"
+HH11-NS-014,11,3,VIRTUAL_ONLY,beaker,chưa,A-chung,rắn-bột; đun; tủ hút,,hood,Sulfuric acid đặc than hóa đường
+HH11-ROH-021,11,3,VIRTUAL_ONLY,tube,chưa,A-chung,đun; khí/bọt; tủ hút,,hood,Ethanol tách nước tạo ethylene
+HH11-ROH-022,11,3,VIRTUAL_ONLY,tube,chưa,A-chung,kết tủa,,,Phenol tác dụng với nước bromine
+DH12-001,12,2,SUPERVISED,tube,chưa,A-chung,đun,,,Thủy phân ethyl acetate trong môi trường kiềm (có phenolphthalein)
+DH12-002,12,1,SAFE_DEMO,tube+tube,có,đã có 3D (A),khí/bọt; kết tủa,,,So sánh khả năng tạo bọt của xà phòng trong nước cất và nước cứng
+DH12-003,12,2,SUPERVISED,tube,chưa,A-chung,đun; kết tủa,,,Glucose tác dụng với copper(II) hydroxide (ở nhiệt độ thường và khi đun)
+DH12-004,12,2,SUPERVISED,tube,chưa,B-chung+hiệu ứng,đun,mir,,Phản ứng tráng bạc của glucose
+DH12-005,12,2,SUPERVISED,tube,chưa,A-chung,kết tủa,,,Thủy phân saccharose trong môi trường acid rồi thử với Cu(OH)₂
+DH12-006,12,2,SUPERVISED,tube,có,đã có 3D (A),đun,,,Tinh bột tác dụng với dung dịch iodine (màu xanh tím và sự mất màu khi đun)
+DH12-007,12,1,SAFE_DEMO,tube+tube+tube,chưa,A-chung,,,,"Tính acid – base của dung dịch glycine, glutamic acid và lysine"
+DH12-008,12,1,SAFE_DEMO,tube,có,đã có 3D (A),rót/thêm (tag),,,Phản ứng biuret của protein (lòng trắng trứng)
+DH12-009,12,2,SUPERVISED,tube+tube,chưa,A-chung,giọt (nhãn); đun,,,Sự đông tụ protein khi đun nóng và khi thêm acid
+DH12-010,12,1,SAFE_DEMO,beaker,chưa,A-chung,rắn-thả:lump; rót/thêm (tag),,,Tạo khối polymer dẻo (slime) từ poly(vinyl alcohol) và borax
+DH12-011,12,1,SAFE_DEMO,beaker+beaker,chưa,D-viết tay/giữ 2D,rót/thêm (tag); điện/pin,vo,,Pin điện hóa Zn–Cu: lắp pin và đo suất điện động
+DH12-012,12,2,SUPERVISED,cell,chưa,D-viết tay/giữ 2D,rót/thêm (tag); điện/pin,b1+b1c+e,,Điện phân dung dịch CuSO₄ với điện cực trơ (graphite)
+DH12-013,12,2,SUPERVISED,cell,chưa,D-viết tay/giữ 2D,điện/pin,ac+e,,"Mạ đồng bằng điện phân (anode là Cu, dung dịch CuSO₄)"
+DH12-014,12,2,SUPERVISED,tube+tube,có,đã có 3D (A),rắn-thả:wire,,,Ăn mòn điện hóa: so sánh đinh sắt nối với Cu và với Zn
+DH12-015,12,1,SAFE_DEMO,tube,có,đã có 3D (A),rắn-thả:wire,,,Phương pháp thủy luyện: iron đẩy đồng ra khỏi dung dịch CuSO₄
+DH12-016,12,2,SUPERVISED,tube,chưa,A-chung,rắn-thả:lump; khí/bọt,,,Aluminium tác dụng với dung dịch NaOH (giải phóng H₂)
+DH12-017,12,2,SUPERVISED,burner,chưa,D-viết tay/giữ 2D,đun; lửa,fl+flc+flp,,"Thử màu ngọn lửa của hợp chất kim loại (Na, K, Ca, Cu)"
+DH12-018,12,1,SAFE_DEMO,tube,có,đã có 3D (A),,,,Sục khí CO₂ vào nước vôi trong: vẩn đục rồi trong trở lại
+DH12-019,12,2,SUPERVISED,tube+tube,chưa,A-chung,giọt (nhãn); đun; khí/bọt; kết tủa,,,Nước cứng tạm thời: làm mềm bằng đun sôi và bằng Na₂CO₃
+DH12-020,12,1,SAFE_DEMO,tube+tube,có,đã có 3D (A),kết tủa,,,Phản ứng của ion Fe²⁺ và Fe³⁺ với dung dịch NaOH
+DH12-021,12,2,SUPERVISED,tube,chưa,A-chung,đun; kết tủa,,,Nhiệt phân copper(II) hydroxide thành CuO
+DH12-022,12,2,SUPERVISED,tube,chưa,A-chung,kết tủa,,,Tạo phức [Cu(NH₃)₄]²⁺: Cu(OH)₂ tan trong dung dịch NH₃ dư
+HH12-CAB-003,12,4,HIGH_RISK,beaker,chưa,A-chung,tủ hút,,hood,Cellulose tác dụng với nitric acid đặc
+HH12-DP-008,12,4,HIGH_RISK,cell,chưa,D-viết tay/giữ 2D,đun; điện/pin; kết tủa,b1+b1c+b2+e,,Điện phân sodium chloride nóng chảy
+HH12-DP-009,12,3,VIRTUAL_ONLY,cell,chưa,D-viết tay/giữ 2D,điện/pin,b1+b1c+b2+b2c+e+mb,,Điện phân dung dịch sodium chloride (có màng ngăn)
+HH12-EST-001,12,2,SUPERVISED,tube,chưa,A-chung,đun; khí/bọt,,,Phản ứng ester hóa
+HH12-EST-002,12,2,SUPERVISED,beaker,có,đã có 3D (A),đun,,,Xà phòng hóa chất béo
+HH12-IA-011,12,3,VIRTUAL_ONLY,beaker,có,đã có 3D (A),rắn-thả:lump; đun; khí/bọt; tủ hút,,hood,Sodium tác dụng với nước
+HH12-IIA-012,12,2,SUPERVISED,beaker,có,đã có 3D (A),rắn-thả:lump; đun; khí/bọt; kết tủa,,,Calcium oxide tác dụng với nước (tôi vôi)
+HH12-KLCT-013,12,3,VIRTUAL_ONLY,tube,có,đã có 3D (A),rót/thêm (tag),,,Cân bằng chromate ⇌ dichromate
+HH12-KLCT-014,12,2,SUPERVISED,tube,chưa,A-chung,,,,Fe²⁺ bị oxi hóa bởi MnO₄⁻ trong môi trường acid
+HH12-KLCT-015,12,2,SUPERVISED,tube,chưa,A-chung,kết tủa,,,Tạo phức [Cu(NH₃)₄]²⁺
+HH12-LK-010,12,3,VIRTUAL_ONLY,cell,chưa,D-viết tay/giữ 2D,đun; điện/pin; kết tủa,b1+b1c+e,,Điện phân aluminium oxide nóng chảy (criolit)
+HH12-LK-016,12,4,HIGH_RISK,reactor,chưa,D-viết tay/giữ 2D,rắn-thả:lump; đun; kết tủa,d1+d2+d3,,Khử iron(III) oxide bằng carbon monoxide (luyện gang)
+HH12-NIT-004,12,3,VIRTUAL_ONLY,tube,chưa,A-chung,kết tủa,,,Aniline tác dụng với nước bromine
+HH12-POL-005,12,3,VIRTUAL_ONLY,reactor,chưa,D-viết tay/giữ 2D,đun,d1+d2+d3,,Trùng hợp ethylene tạo polyethylene
+HH12-POL-006,12,4,HIGH_RISK,reactor,chưa,D-viết tay/giữ 2D,đun,d1+d2+d3,,Trùng hợp vinyl chloride tạo PVC
+HH12-POL-007,12,4,HIGH_RISK,reactor,chưa,D-viết tay/giữ 2D,đun,d1+d2+d3,,Trùng ngưng phenol với formaldehyde
