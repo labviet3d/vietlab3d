@@ -10,7 +10,7 @@ Hướng dẫn cho Claude Code khi làm việc trong repo này. File này **tóm
 
 | Phiên | Vai trò |
 |---|---|
-| `labviet-research` | Nghiên cứu, hỏi ý kiến chủ dự án, lập kế hoạch. **Không đọc mã**; chỉ đọc `reports/coder-*.md`. Ghi `PLAN.md`, `SYSTEM_DESIGN.md`, `CLAUDE.md`, `AGENTS.md`, `briefs/`, `README.md`. |
+| `labviet-research` | Nghiên cứu, hỏi ý kiến chủ dự án, lập kế hoạch; **kiêm cố vấn thiết kế từ 19/12** (UI/UX, đồ họa 2D/3D, sư phạm trực quan hóa, thiết kế cho AI). **Không đọc mã `src/`**; đọc `reports/coder-*.md`, ảnh chụp, và tài liệu tham chiếu trong `docs/` (kể cả HTML phát thảo). Ghi `PLAN.md`, `SYSTEM_DESIGN.md`, `CLAUDE.md`, `AGENTS.md`, `briefs/`, `README.md`. Quyết định thẩm mỹ lớn/đổi hướng: hỏi chủ dự án. |
 | `coder-1` | Từ 17/12: **giao diện** (`src/ui/**`, ngoại lệ ghi) + lõi, dữ liệu, chatbot, scripts, cấu hình. Worktree `../vietlab3d-design`, nhánh `design/experiments-ui`. |
 | `coder-2` | Từ 17/12: **2D** (`src/scene/2d/**`) và 3D (`src/scene/3d/**`), vi mô, offline. Worktree `../vietlab3d-design-2d`, nhánh `design/scenes-2d`. |
 

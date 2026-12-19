@@ -6,7 +6,7 @@ Repo: https://github.com/labviet3d/vietlab3d (công khai, nhánh `main` bị kh�
 
 | Phiên | Vai trò | Được ghi vào | Không được |
 |---|---|---|---|
-| `labviet-research` | Nghiên cứu, hỏi ý kiến chủ dự án, lập kế hoạch | `PLAN.md`, `SYSTEM_DESIGN.md`, `CLAUDE.md`, `AGENTS.md`, `briefs/`, `README.md` | **Không đọc mã.** Chỉ đọc `reports/coder-*.md` để nắm kết quả. Không sửa mã. |
+| `labviet-research` | Nghiên cứu, hỏi ý kiến chủ dự án, lập kế hoạch. **Từ 2026-12-19 kiêm cố vấn thiết kế** (UI/UX, đồ họa 2D/3D, sư phạm trực quan hóa, thiết kế cho AI-người dùng): đưa tiêu chuẩn thiết kế, chấm ảnh/số đo, ra brief; mọi quyết định thẩm mỹ lớn hoặc đổi hướng hỏi chủ dự án | `PLAN.md`, `SYSTEM_DESIGN.md`, `CLAUDE.md`, `AGENTS.md`, `briefs/`, `README.md` | **Không đọc mã `src/`.** Đọc `reports/coder-*.md`, ảnh chụp, và tài liệu tham chiếu của chủ dự án trong `docs/` (kể cả bản HTML phát thảo, chỉ để rút ý tưởng/hành vi, không sửa). Không sửa mã. |
 | `coder-1` | Lõi, dữ liệu, chatbot, hạ tầng | vùng 1 (bảng dưới), `reports/coder-1.md` | Không sửa vùng 2. Không sửa các file kế hoạch. |
 | `coder-2` | Giao diện, cảnh 2D/3D, vi mô, offline | vùng 2, `reports/coder-2.md` | Không sửa vùng 1. Không sửa các file kế hoạch. |
 
