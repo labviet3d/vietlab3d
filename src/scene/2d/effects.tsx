@@ -76,7 +76,7 @@ export function Bulb({ g, glow }: { g: Geo; glow: number }) { // thử dẫn đi
   )
 }
 
-export function AlcoholLamp({ lit, size = 1, flameH = 44 }: { lit: number; size?: number; flameH?: number }) {
+export function AlcoholLamp({ lit, size = 1, flameH = 38 }: { lit: number; size?: number; flameH?: number }) {
   return (
     <g transform={`scale(${size})`}>
       <path d="M-30 0 Q-34 -12 -24 -30 L-14 -42 H14 L24 -30 Q34 -12 30 0 Z" fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={3} strokeLinejoin="round" />
