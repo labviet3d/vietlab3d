@@ -186,3 +186,8 @@ Hợp đồng với Scene2D (additive): svg của cảnh khai báo `data-closeup
 
 ## Kiểm HUD với 6 cảnh cận cảnh thật (65c554d + 38371e3)
 1280x720 sáng+tối trên DH10-001, DH11-006, DH11-007, DH12-011, HH10-HAL-005, HH12-POL-005 (ảnh `cu-*`): cả 6 đều `svg[data-closeup]` và có `.sc2cap`. Chỉ DH12-011 có HUD (các thẻ kia không có lượng chất chỉnh được): HUD y=297–320 px, đỉnh `.sc2cap` y=325 → cách 5 px, 0 chữ SVG/nhãn bị HUD chồng (đo bằng getBoundingClientRect). 390 px: chip phương trình đè lên vôn kế/cầu muối của DH12-011 → ở <640 px chip chuyển ra NGOÀI, nằm trên khung cảnh (không đè cảnh); ≥640 giữ nổi góc trái. Còn lại: HH10-HAL-005 ở 1280 chip chạm nhẹ (không che) nhãn "Tủ hút – giáo viên thực hiện" (sát mép dưới chip) — cảnh của coder-2 có thể hạ nhãn ~8 px.
+
+## Di động 390x720 + quét 110 thẻ (2026-12-19)
+- Sửa: StepNav (Trước/Tiếp) chỉ dính đáy từ ≥900 px; điện thoại nằm cuối luồng (nó đè dải nhãn .sc2cap và thanh dưới). Hộp cảnh di động clamp(190px,27dvh,320px) (trước 36dvh). measure-stage.cjs thêm 3 cột (đỉnh hộp, đáy dải nhãn, dải nhãn bị thanh điều hướng dưới che).
+- 390x720, 110 thẻ: dải nhãn bị che 110/110 → 0/110; hộp cao 194 px (hình ≥134 px); tràn ngang 0; nhãn ngoài khung 0. 390x844: 0 bị che (kiểm trước khi giảm 27dvh: hộp 253 px).
+- scripts/contrast-all.cjs (+ contrast-probe.js): 110 thẻ × (390x720, 1280x720) × sáng/tối = 440 lượt, bước Quan sát: 24 lượt có cảnh báo, TẤT CẢ là ký tự "●" làm chấm chú thích màu (không phải chữ; nhãn chữ đi kèm) ở 6 thẻ: HH11-CBHH-001, HH11-NS-011, HH12-LK-016, HH12-POL-005, HH12-POL-006, HH12-POL-007 (1,06–4,12:1). Chữ: 0 lỗi. Probe từng báo giả 1,64:1 vì không đọc `color(srgb …)`; đã sửa.
