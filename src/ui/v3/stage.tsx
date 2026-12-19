@@ -47,6 +47,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const { fx, reduced: fxReduced } = useFx()
   const reduced = useMemo(prefersReduced, []) || fxReduced
   const [phase, setPhase] = useState('')
+  const phaseEl = useRef<HTMLParagraphElement>(null), phaseH = useRef(0) // chiều cao khối 'Đang xảy ra' lần cuối thấy ở 2D: giữ chỗ khi sang 3D (3D chưa phát chú thích) để cột Hiện tượng không nhảy
   const phaseTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const onPhaseText = useCallback((t: string) => { clearTimeout(phaseTimer.current); phaseTimer.current = setTimeout(() => setPhase(t), 700) }, []) // debounce: kéo thanh trượt không gây ồn
   useEffect(() => { setPhase(''); return () => clearTimeout(phaseTimer.current) }, [item.code, mode])
@@ -91,7 +92,11 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
         setStrip((p) => (p.top === top && p.bot === bot ? p : { top, bot }))
         return
       }
-      frame?.style.removeProperty('--r3-top'); frame?.style.removeProperty('--r3-bot'); frame?.style.removeProperty('--r3-hint'); setStrip((p) => (p.top || p.bot ? { top: 0, bot: 0 } : p))
+      const reserve = Boolean(frame && can3d && matchMedia('(max-width: 1199px)').matches) // 2D, <1200 px: giữ chỗ dải chip phương trình như ở 3D để bấm 2D↔3D không làm nội dung bên dưới nhảy
+      if (frame && reserve) {
+        const c = frame.querySelector<HTMLElement>('[data-eq-chip]:not(.block)'), top = c && c.offsetHeight ? c.offsetHeight + 16 : 0
+        frame.style.setProperty('--r3-top', `${top}px`); setStrip((p) => (p.top === top && p.bot === 0 ? p : { top, bot: 0 })); frame.style.removeProperty('--r3-bot'); frame.style.removeProperty('--r3-hint')
+      } else { frame?.style.removeProperty('--r3-top'); frame?.style.removeProperty('--r3-bot'); frame?.style.removeProperty('--r3-hint'); setStrip((p) => (p.top || p.bot ? { top: 0, bot: 0 } : p)) }
       // Cảnh CẬN CẢNH (không có bàn): nền hộp là gradient --cb1/--cb2 của chính cảnh (CSS thuần, đổi theo giao diện sáng/tối); ở đây chỉ đặt vị trí HUD
       const svg = el.querySelector('svg')
       if (svg && (svg.hasAttribute('data-closeup') || getComputedStyle(svg).getPropertyValue('--cb1').trim())) {
@@ -125,7 +130,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
       <div className="sticky top-[57px] z-20 min-w-0 min-[1024px]:static min-[1024px]:col-start-1 min-[1200px]:sticky min-[1200px]:top-[69px] min-[1200px]:row-span-4 min-[1200px]:row-start-2 min-[1200px]:self-start">
         <div className="mb-1.5 min-[640px]:hidden"><EquationChip item={item} inline /></div>
         <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[calc(clamp(300px,calc(100dvh-410px),560px)+var(--r3-top,0px))] min-[1200px]:h-[calc(clamp(320px,calc(100dvh-354px),640px)+var(--r3-top,0px)+var(--r3-bot,0px))]"> {/* 3D: khung cao thêm đúng bằng dải chip, canvas giữ nguyên chiều cao như hộp 2D */}
-          <div ref={box} className="relative grid h-[calc(clamp(190px,27dvh,320px)+var(--r3-top,0px))] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute [&_.sc3box]:absolute [&_.sc3box]:inset-0 [&_.sc3box]:top-[var(--r3-top,0px)]! [&_.sc3box]:bottom-[var(--r3-bot,0px)]! [&_.sc3box>div]:h-full! [&_.sc3box>div]:w-full! min-[1200px]:[&_.sc3box>div]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] min-[1200px]:[&_.sc2box]:bg-[image:linear-gradient(to_bottom,var(--sc-bg)_var(--bench-y,78%),var(--sc-bench)_var(--bench-y,78%))]! min-[1200px]:[&_.sc2box:has(>svg[data-closeup])]:bg-[image:linear-gradient(to_bottom,var(--cb1),var(--cb2))]! [&_.sc2box]:inset-0 [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
+          <div ref={box} className="relative grid h-[calc(clamp(190px,27dvh,320px)+var(--r3-top,0px))] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute [&_.sc3box]:absolute [&_.sc3box]:inset-0 [&_.sc3box]:top-[var(--r3-top,0px)]! [&_.sc3box]:bottom-[var(--r3-bot,0px)]! [&_.sc3box>div]:h-full! [&_.sc3box>div]:w-full! min-[1200px]:[&_.sc3box>div]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] min-[1200px]:[&_.sc2box]:bg-[image:linear-gradient(to_bottom,var(--sc-bg)_var(--bench-y,78%),var(--sc-bench)_var(--bench-y,78%))]! min-[1200px]:[&_.sc2box:has(>svg[data-closeup])]:bg-[image:linear-gradient(to_bottom,var(--cb1),var(--cb2))]! [&_.sc2box]:inset-0 max-[1199px]:[&_.sc2box]:top-[var(--r3-top,0px)]! [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
               <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onPhaseText={onPhaseText} onReady={onReady} onError={onError} />
             </Suspense>
@@ -147,6 +152,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
             {mode === '3d' && !error3d && <p className="m-0 hidden w-0 min-w-full px-1 text-[0.875rem] text-ink-2 min-[1200px]:block">{reason3d}</p>}
           </div>
           {(why || error3d || mode === '3d') && <p id="xstage-no3d" role={error3d ? 'alert' : 'status'} className={`px-4 pb-3 text-[0.875rem] text-ink-2${mode === '3d' && !error3d && !why ? ' min-[1200px]:hidden' : ''}`}>{error3d ? 'Không dựng được 3D trên máy này; đã chuyển về 2D.' : reason3d}</p>}
+          {mode === '2d' && can3d && <div aria-hidden className="h-8 min-[1200px]:hidden" />}
           {!why && !error3d && mode !== '3d' && reason3d && <p id="xstage-no3d" className="sr-only">{reason3d}</p>}
         </div>
       </div>
@@ -160,7 +166,8 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
         <div className="flex justify-between text-[0.8125rem] text-ink-2" aria-hidden="true">{['Trước', 'Trong', 'Sau'].map((m, i) => <span key={m} className={notes?.stage === i ? 'font-bold text-ink' : ''}>{m}</span>)}</div>
       </div>
       <div className="xs-right grid min-w-0 content-start gap-3 min-[1200px]:contents min-[1024px]:col-start-2 min-[1024px]:row-start-2 min-[1024px]:row-span-3">{children}
-        {phase && <p aria-live="polite" className="v3-native m-0 rounded-3xl bg-s1 px-4 py-3 text-ink"><strong>Đang xảy ra: </strong>{phase}</p>}
+        {!phase && mode === '3d' && phaseH.current > 0 && <p aria-hidden style={{ height: phaseH.current }} className="m-0" />}
+        {phase && <p ref={(e) => { phaseEl.current = e; if (e && e.offsetHeight) phaseH.current = e.offsetHeight }} aria-live="polite" className="v3-native m-0 rounded-3xl bg-s1 px-4 py-3 text-ink"><strong>Đang xảy ra: </strong>{phase}</p>}
       </div>
     </section>
   )

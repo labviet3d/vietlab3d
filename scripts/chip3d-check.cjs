@@ -27,7 +27,7 @@ const PORT = 9500 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
       const h2 = await ev(`Math.round(document.querySelector('.xobserve .sc2box')?.getBoundingClientRect().height||0)`);
       await ev(`document.querySelector('button[aria-label="Xem 3D"]')?.click()`); await sleep(3200);
       await ev(`document.querySelector('.xobserve').scrollIntoView()`); await sleep(300);
-      const r = await ev(M); n++; if (!r.err) { r.h2d = h2; r.ratio = Math.round(100 * (r.canvas[3] - r.canvas[1]) / h2) } sum[w] = (sum[w] || []).concat(r.ratio || 0);
+      let r = await ev(M); if (!r) { await sleep(2500); r = await ev(M) } if (!r) { console.log(w, code, 'ev lỗi (không đo được)'); bad++; n++; continue } n++; if (!r.err) { r.h2d = h2; r.ratio = Math.round(100 * (r.canvas[3] - r.canvas[1]) / h2) } sum[w] = (sum[w] || []).concat(r.ratio || 0);
       const ok = !r.err && r.chip === 0 && r.hud === 0 && r.btn === 0 && r.over <= 0; if (!ok) bad++;
       console.log(`${w}\t${code}\t${JSON.stringify(r)}\t${ok ? 'đạt' : 'LỖI'}`);
       if (process.env.SHOT && process.env.SHOT.split(',').includes(code)) { const s = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); fs.writeFileSync(path.join(out, `${code}-${w}.jpg`), Buffer.from(s.result.data, 'base64')) }
