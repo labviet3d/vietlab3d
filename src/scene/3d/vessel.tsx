@@ -6,6 +6,9 @@ import type { Scene } from '../../contract'
 import { Handling, lumpY } from './effects/handling'
 import { Thermometer } from './effects/thermometer'
 import { handle, planOf } from '../plan'
+import { GASP } from '../2d/contents'
+import gasMap from '../2d/gas-map.json'
+import { phaseAt } from '../phase'
 import { vesselLabel } from '../scene2d'
 import { fill, liquidView, num, readable, str } from './util'
 import { SPEC } from './vessels'
@@ -23,11 +26,11 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
   const liquid = useRef<Mesh>(null)
   const inkGlass = useMemo(() => new ShaderMaterial({ // kính "viền mực": gần như trong suốt ở giữa, đậm dần ở mép theo góc nhìn (không transmission, nhẹ cho máy yếu)
     transparent: true, depthWrite: false,
-    uniforms: { ink: { value: new Color('#24323d') } },
+    uniforms: { ink: { value: new Color('#15212a') } },
     vertexShader: 'varying vec3 n; varying vec3 v; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 ink; varying vec3 n; varying vec3 v; void main(){ float f = pow(1.0 - abs(dot(normalize(n), normalize(v))), 2.2); gl_FragColor = vec4(mix(vec3(0.85,0.93,0.97), ink, f), 0.1 + 0.85 * f); }',
+    fragmentShader: 'uniform vec3 ink; varying vec3 n; varying vec3 v; void main(){ float f = pow(1.0 - abs(dot(normalize(n), normalize(v))), 2.2); gl_FragColor = vec4(mix(vec3(0.85,0.93,0.97), ink, f), 0.12 + 0.88 * f); }',
   }), [])
-  const liquidMaterial = useMemo(() => new MeshStandardMaterial({ transparent: true, opacity: 0.55, depthWrite: false }), [])
+  const liquidMaterial = useMemo(() => new MeshStandardMaterial({ transparent: true, opacity: 0.72, depthWrite: false }), [])
   const precipMaterial = useMemo(() => new MeshStandardMaterial({ roughness: 0.95 }), [])
   const solid = useRef<Mesh>(null), solidMat = useRef<MeshStandardMaterial>(null)
   const rod = useRef<Mesh>(null), rodMat = useRef<MeshStandardMaterial>(null)
@@ -42,6 +45,9 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
   const bubbleRing = useRef<InstancedMesh>(null), bubbles = useRef<InstancedMesh>(null), bubbleMat = useRef<MeshStandardMaterial>(null)
   const dummy = useMemo(() => new Object3D(), [])
   const plan = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind), [scene, i, itemId, kind])
+  const gp = useMemo(() => GASP[(gasMap as Record<string, string>)[itemId]] ?? { n: 1, r: 1, v: 1, grow: 0.15 }, [itemId]) // bảng khí dùng chung 2D; khí không xác định → bọt mặc định
+  const pk = useMemo(() => { const t = JSON.stringify([scene.lab, scene.tags.map((x) => x[0])]); return /Ag(Cl|Br|I)|AgNO/i.test(t) ? 'curd' : /BaSO|BaCl|Ba²|CaCO|BaCO|PbSO|SO₄²|nước vôi/i.test(t) ? 'fine' : 'floc' }, [scene]) // cùng quy tắc chọn kiểu kết tủa như 2D
+  const pgr = useRef<InstancedMesh>(null), pgrMat = useRef<MeshStandardMaterial>(null)
 
   useFrame(({ clock }, delta) => {
     const s0 = getState(i), hand = handle(scene, plan, getP(), i, s0), s = hand?.s ?? s0, t = frozen ? 0 : clock.elapsedTime // frozen = reducedMotion: bọt/lửa đứng yên
@@ -49,8 +55,8 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
     fill(liquidCap.current, liquid.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R, BOTTOM)
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01
     const ta = Math.min(1, num(s, 'ta'))
-    liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.8)
-    liquidMaterial.opacity = 0.55 + 0.25 * ta // cap dùng chung vật liệu
+    liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.8).multiplyScalar(0.62) // ánh sáng cảnh mạnh: hạ để chất lỏng không cháy sáng thành trắng
+    liquidMaterial.opacity = 0.72 + 0.2 * ta // cap dùng chung vật liệu
     const sk = str(s, 'sk'), sa = Math.min(1, num(s, 'sa')), sp = str(s, 'sp'), on = Boolean(sk) && sa > 0.02
     const col = str(s, 'sc') ?? '#888888'
     tint.set(col); const hsl = { h: 0, s: 0, l: 0 }; tint.getHSL(hsl)
@@ -91,7 +97,21 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
       fill(precipCap.current, precip.current, kind, pa > 0.02 && h > 0.05 ? BOTTOM + ph : 0, PR, BOTTOM)
       if (precipCap.current) precipCap.current.visible = precipCap.current.visible && pa > 0.02 && h > 0.05
     }
-    precipMaterial.color.set(readable(str(s, 'pc') ?? '#cccccc', 0.72))
+    precipMaterial.color.set(readable(str(s, 'pc') ?? '#cccccc', 0.6)).multiplyScalar(0.75)
+    if (pgr.current) { // 3 kiểu kết tủa: bông (mảng dẹt lớn), cục (cầu tròn), mịn (hạt nhỏ); hạt lơ lửng CHỈ khi lượng kết tủa đang đổi
+      const P = getP(), rate = Math.abs(num(phaseAt(scene, Math.min(1, P + 0.04), i, undefined), 'pa') - num(phaseAt(scene, Math.max(0, P - 0.04), i, undefined), 'pa')) * 6
+      const top = BOTTOM + 0.04 + 0.5 * pa, n = pa > 0.02 && h > 0.05 ? (pk === 'fine' ? 22 : pk === 'curd' ? 14 : 12) : 0, sus = rate > 0.05 ? Math.min(10, Math.ceil(rate * 10)) : 0
+      pgr.current.count = n + sus; pgr.current.visible = n + sus > 0
+      for (let k = 0; k < n + sus; k++) {
+        const susp = k >= n, u = (k * 0.618) % 1
+        const y = susp ? Math.max(BOTTOM + 0.1, top + 0.05 + ((k * 0.37 + t * 0.12 * rate) % 1) * Math.max(0.05, h - 0.2) * 0.6) : BOTTOM + 0.03 + u * (top - BOTTOM - 0.03)
+        dummy.position.set((((k * 0.7548) % 1) - 0.5) * PR * 1.5, y, (((k * 0.5698) % 1) - 0.5) * PR * 1.3)
+        const sz = (pk === 'fine' ? 0.022 : pk === 'curd' ? 0.05 : 0.07) * (susp ? 0.6 : 1) * (0.8 + 0.4 * ((k * 7) % 3) / 2)
+        dummy.scale.set(sz, pk === 'floc' ? sz * 0.55 : sz, sz); dummy.updateMatrix(); pgr.current.setMatrixAt(k, dummy.matrix)
+      }
+      pgr.current.instanceMatrix.needsUpdate = true
+      pgrMat.current?.color.set(readable(str(s, 'pc') ?? '#cccccc', 0.66)).multiplyScalar(0.75)
+    }
     const ck = Math.min(1, num(s, 'ck'))
     if (coat.current) { // lớp kim loại/ chất bám trên dây (ck = mức, cc = màu)
       coat.current.visible = wire && ck > 0.02 && sp !== 'mid'
@@ -103,12 +123,12 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
     if (coatMat.current) coatMat.current.opacity = 0.35 + 0.65 * ck
     const bb = num(s, 'bb'), m = bubbles.current, ring = bubbleRing.current // vòng tối quanh bọt để thấy trên dung dịch nhạt
     if (m) {
-      m.count = Math.ceil(Math.min(1, bb) * MAX_BUBBLES)
+      m.count = Math.ceil(Math.min(1, bb * gp.n) * MAX_BUBBLES)
       if (ring) ring.count = m.count
       for (let k = 0; k < m.count; k++) {
-        const rise = (k * 0.618 + t * (0.25 + bb * 0.6)) % 1, a = k * 2.4 + rise * 2, r = 0.04 + (k % 5) * 0.045
+        const rise = (k * 0.618 + t * (0.25 + bb * 0.6) * gp.v) % 1, a = k * 2.4 + rise * 2, r = (0.04 + (k % 5) * 0.045) * (1 + gp.grow * rise)
         dummy.position.set(Math.cos(a) * r, BOTTOM + 0.05 + rise * Math.max(0.05, h - 0.1), Math.sin(a) * r)
-        dummy.scale.setScalar(0.032 + (k % 4) * 0.006)
+        dummy.scale.setScalar((0.032 + (k % 4) * 0.006) * gp.r * (1 + gp.grow * rise))
         dummy.updateMatrix(); m.setMatrixAt(k, dummy.matrix)
         if (ring) { dummy.scale.multiplyScalar(1.45); dummy.updateMatrix(); ring.setMatrixAt(k, dummy.matrix) }
       }
@@ -129,7 +149,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
       pm.count = pf > 0.02 ? Math.max(8, Math.ceil(pf * MAX_PUFFS)) : 0
       for (let k = 0; k < pm.count; k++) {
         const f = (k * 0.382 + t * 0.18) % 1, a = k * 2.4
-        dummy.position.set(Math.cos(a) * R * 0.5 * f, BOTTOM + INNER * (kind === 'tube' ? 0.92 : 0.9) + f * (kind === 'tube' ? 0.3 : 0.7), Math.sin(a) * R * 0.5 * f)
+        dummy.position.set(Math.cos(a) * R * 0.5 * f + (sm > 0.02 ? Math.sin(t * 1.4 + k) * 0.08 * f : 0), BOTTOM + INNER * (kind === 'tube' ? 0.92 : 0.9) + f * (kind === 'tube' ? 0.3 : 0.7), Math.sin(a) * R * 0.5 * f)
         dummy.scale.setScalar(0.09 + f * 0.14); dummy.updateMatrix(); pm.setMatrixAt(k, dummy.matrix)
       }
       if (pm.count > 0) pm.instanceMatrix.needsUpdate = true
@@ -240,6 +260,9 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
       <instancedMesh ref={puffs} args={[undefined, undefined, MAX_PUFFS]} count={0} frustumCulled={false} renderOrder={5}>
         <sphereGeometry args={[1, 8, 6]} />
         <meshBasicMaterial ref={puffMat} transparent opacity={0.3} depthWrite={false} />
+      </instancedMesh>
+      <instancedMesh ref={pgr} args={[undefined, undefined, 36]} count={0} visible={false} frustumCulled={false} renderOrder={3}>
+        <sphereGeometry args={[1, 8, 6]} /><meshStandardMaterial ref={pgrMat} roughness={0.9} />
       </instancedMesh>
       <instancedMesh ref={bubbleRing} args={[undefined, undefined, MAX_BUBBLES]} count={0} frustumCulled={false}>
         <sphereGeometry args={[1, 8, 6]} />

@@ -7,6 +7,7 @@ import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../../contract'
 import { handle, planOf, travelled } from '../../plan'
 import type { Plan } from '../../plan'
+import { gasEnv } from '../../2d/motion'
 import { vesselLabel } from '../../scene2d'
 import { SPEC } from '../vessels'
 import { num, readable, str } from '../util'
@@ -15,7 +16,7 @@ import { num, readable, str } from '../util'
 export function lumpY(fall: number, ta: number, top: number, surf: number, rest: number) {
   return top - travelled(clamp(fall), top - rest, Math.max(0, surf - rest), ta)
 }
-const GRAINS = 36, DROPS = 2, STREAM = 16
+const GRAINS = 36, DROPS = 2, STREAM = 16, GB = 8
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
 
@@ -26,6 +27,7 @@ export function Handling({ scene, i, kind, itemId, getState, getP }: { scene: Sc
   const col = useMemo(() => new Color(), [])
   const grains = useRef<InstancedMesh>(null), spoon = useRef<Group>(null), tongs = useRef<Group>(null), tongMat = useRef<MeshBasicMaterial>(null)
   const ring = useRef<Mesh>(null), ringMat = useRef<MeshBasicMaterial>(null), ring2 = useRef<Mesh>(null), ring2Mat = useRef<MeshBasicMaterial>(null)
+  const gbub = useRef<InstancedMesh>(null), gtube = useRef<Group>(null)
   const bottle = useRef<Group>(null), stream = useRef<InstancedMesh>(null), pip = useRef<Group>(null), bulb = useRef<Mesh>(null), drops = useRef<InstancedMesh>(null)
   const rim = B + IN * (kind === 'tube' ? 1 : 0.985)
 
@@ -76,6 +78,19 @@ export function Handling({ scene, i, kind, itemId, getState, getP }: { scene: Sc
       m.visible = hasLq && rip > 0 && u > 0 && u < 1
       if (m.visible) { m.position.set(0, surf + 0.004, 0); m.scale.setScalar(R * (0.15 + 0.8 * u)); mat.opacity = (1 - u) * 0.8 }
     }
+    // --- sục khí: ống chữ L cắm qua nút cao su, đầu ống ngập dưới mặt chất lỏng; bọt bay ra từ đầu ống theo bao 'gasEnv' (như 2D)
+    if (gtube.current && gbub.current && plan.gas) {
+      const env = gasEnv(p), tip = Math.max(B + 0.2, surf - 0.3)
+      gtube.current.visible = true; gtube.current.position.set(0, 0, 0)
+      gtube.current.children[0].scale.y = rim + 0.35 - tip; gtube.current.children[0].position.y = (rim + 0.35 + tip) / 2
+      const n = Math.ceil(env * GB); gbub.current.count = n
+      for (let k = 0; k < n; k++) {
+        const f = (k / GB + p * 2.4) % 1
+        dummy.position.set(Math.sin(k * 2.1 + f * 5) * 0.03, tip + f * Math.max(0.05, surf - tip - 0.02), 0)
+        dummy.scale.setScalar(0.05 + 0.015 * (k % 3)); dummy.updateMatrix(); gbub.current.setMatrixAt(k, dummy.matrix)
+      }
+      gbub.current.instanceMatrix.needsUpdate = true
+    }
     // --- rót: chai nghiêng quanh miệng + dòng chảy nét đứt (hạt chạy dọc cung), rút đi sau khi rót
     const pour = plan.pour ? p : -1, win = 0.3
     if (bottle.current && stream.current) {
@@ -115,14 +130,24 @@ export function Handling({ scene, i, kind, itemId, getState, getP }: { scene: Sc
         <sphereGeometry args={[1, 6, 5]} /><meshBasicMaterial color="#777" />
       </instancedMesh>
       <group ref={spoon} visible={false}>
-        <mesh position={[0.28, 0.2, 0]} rotation={[0, 0, 0.75]}><cylinderGeometry args={[0.015, 0.015, 0.6, 6]} /><meshBasicMaterial color="#8794a0" /></mesh>
-        <mesh scale={[1, 0.35, 0.8]}><sphereGeometry args={[0.1, 10, 8]} /><meshBasicMaterial color="#cfd6dd" /></mesh>
+        <mesh position={[0.28, 0.2, 0]} rotation={[0, 0, 0.75]}><cylinderGeometry args={[0.024, 0.024, 0.6, 6]} /><meshBasicMaterial color="#8794a0" /></mesh>
+        <mesh scale={[1, 0.35, 0.8]}><sphereGeometry args={[0.13, 10, 8]} /><meshBasicMaterial color="#cfd6dd" /></mesh>
       </group>
       <group ref={tongs} visible={false}>
-        {[-0.045, 0.045].map((x) => <mesh key={x} position={[x, 0.25, 0]} rotation={[0, 0, x > 0 ? -0.06 : 0.06]}><cylinderGeometry args={[0.012, 0.012, 0.6, 5]} /><meshBasicMaterial ref={x > 0 ? tongMat : undefined} color="#7b8794" transparent /></mesh>)}
+        {[-0.045, 0.045].map((x) => <mesh key={x} position={[x, 0.25, 0]} rotation={[0, 0, x > 0 ? -0.06 : 0.06]}><cylinderGeometry args={[0.02, 0.02, 0.6, 5]} /><meshBasicMaterial ref={x > 0 ? tongMat : undefined} color="#7b8794" transparent /></mesh>)}
       </group>
       <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} visible={false} renderOrder={6}><ringGeometry args={[0.92, 1, 32]} /><meshBasicMaterial ref={ringMat} color="#ffffff" transparent depthWrite={false} side={DoubleSide} /></mesh>
       <mesh ref={ring2} rotation={[-Math.PI / 2, 0, 0]} visible={false} renderOrder={6}><ringGeometry args={[0.92, 1, 32]} /><meshBasicMaterial ref={ring2Mat} color="#ffffff" transparent depthWrite={false} side={DoubleSide} /></mesh>
+      {plan.gas && (
+        <group>
+          <group ref={gtube}>
+            <mesh><cylinderGeometry args={[0.045, 0.045, 1, 8]} /><meshStandardMaterial color="#9fb4c2" transparent opacity={0.85} /></mesh>
+            <mesh position={[0.2, rim + 0.35, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.045, 0.045, 0.4, 8]} /><meshStandardMaterial color="#9fb4c2" transparent opacity={0.85} /></mesh>
+            <mesh position={[0, rim - 0.02, 0]}><cylinderGeometry args={[R * 0.9, R * 0.75, 0.14, 16]} /><meshStandardMaterial color="#8b5e3c" /></mesh>
+          </group>
+          <instancedMesh ref={gbub} args={[undefined, undefined, GB]} count={0} frustumCulled={false} renderOrder={4}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.9} /></instancedMesh>
+        </group>
+      )}
       <group ref={bottle} visible={false}>
         <mesh position={[0, 0.3, 0]}><cylinderGeometry args={[0.12, 0.12, 0.45, 14]} /><meshBasicMaterial color="#cfe3f0" transparent opacity={0.85} /></mesh>
         <mesh position={[0, 0.04, 0]}><cylinderGeometry args={[0.04, 0.04, 0.1, 10]} /><meshBasicMaterial color="#cfe3f0" /></mesh>
@@ -130,7 +155,7 @@ export function Handling({ scene, i, kind, itemId, getState, getP }: { scene: Sc
       </group>
       <instancedMesh ref={stream} args={[undefined, undefined, STREAM]} visible={false} frustumCulled={false} renderOrder={4}><sphereGeometry args={[1, 6, 5]} /><meshBasicMaterial color="#8fb8e0" /></instancedMesh>
       <group ref={pip} visible={false}>
-        <mesh position={[0, -0.15, 0]}><cylinderGeometry args={[0.018, 0.03, 0.4, 8]} /><meshBasicMaterial color="#dcebf3" transparent opacity={0.9} /></mesh>
+        <mesh position={[0, -0.15, 0]}><cylinderGeometry args={[0.028, 0.045, 0.4, 8]} /><meshBasicMaterial color="#dcebf3" transparent opacity={0.9} /></mesh>
         <mesh ref={bulb} position={[0, 0.12, 0]}><sphereGeometry args={[0.07, 10, 8]} /><meshBasicMaterial color="#c65a45" /></mesh>
       </group>
       <instancedMesh ref={drops} args={[undefined, undefined, DROPS]} visible={false} frustumCulled={false} renderOrder={4}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#8fb8e0" /></instancedMesh>
