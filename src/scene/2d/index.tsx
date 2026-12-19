@@ -133,7 +133,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
               <rect x={-7} y={-355 + 110 * (0.15 + 0.55 * progress)} width={14} height={110 * (0.85 - 0.55 * progress)} fill="var(--sc-water)" fillOpacity={0.6} stroke="none" />
               <path d="M-9 -246 L-9 -236 L-3 -222 H3 L9 -236 V-246" fill="var(--sc-glass)" />
               <path d="M-16 -238 H16" strokeWidth={5} />
-              {progress > 0.02 && progress < 0.98 && [0, 0.5].map((off) => { const f = (progress * 14 + off) % 1, sf = g.ib - clamp(num(s, 'lv'), 0, 1) * (g.ib - g.it), y = -216 + f * (sf + 216 - 6); return <ellipse key={off} cx={0} cy={y} rx={3.2 + (f < 0.15 ? f * 8 : 0)} ry={4.5} fill="var(--sc-water)" stroke="var(--sc-ink)" strokeWidth={1.2} strokeOpacity={0.6} /> })}
+              {progress > 0.02 && progress < 0.98 && [0, 0.5].map((off) => { const f = (progress * 14 + off) % 1, sf = g.ib - clamp(num(s, 'lv'), 0, 1) * (g.ib - g.it), y = -216 + f * (sf + 216 - 6); return <ellipse key={off} cx={0} cy={y} rx={4.8 + (f < 0.15 ? f * 10 : 0)} ry={6.8} fill="var(--sc-water)" stroke="var(--sc-ink)" strokeWidth={1.2} strokeOpacity={0.6} /> })}
             </g>
           )}
           {heated && (kind === 'beaker' || kind === 'flask') && <Tripod g={g} h={liftFull} />}
@@ -198,7 +198,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={hoodTop} fs={Math.max(22, font)} /></g>}
     </svg>
-    <div className="sc2cap" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, width: w > 0 && hh > 20 ? Math.min(w, Math.round((hh * VW) / VH)) : undefined, marginInline: 'auto' }}>
+    <div className="sc2cap" style={{ ...dynStyle({ '--lc': n >= 3 ? '4' : '2' }), gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, width: w > 0 && hh > 20 ? Math.min(w, Math.round((hh * VW) / VH)) : undefined, marginInline: 'auto' }}>
       {capLines.map((l, i) => <p key={i} className={open ? 'open' : undefined}>{l.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return <span key={j}>{j > 0 && ' · '}{m ? <><b style={{ color: rcols[Number(m[1])] }}>●</b> {m[2]}</> : t.replace(/\(([^)]{1,26})\)/g, (q) => q.replace(/ /g, '\u00a0'))}</span> })}</p>)}
       {longCap && <button type="button" className="sc2cap__more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? 'Thu gọn' : 'Xem đủ'}</button>}
     </div>

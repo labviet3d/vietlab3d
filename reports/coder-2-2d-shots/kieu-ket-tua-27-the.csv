@@ -1,0 +1,28 @@
+mã thẻ,nhãn thẻ,kiểu kết tủa đang vẽ,căn cứ,giáo viên xác nhận kiểu (điền),reviewed
+HH10-HAL-003,Bình khí Cl₂ (làm trong tủ hút),bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH10-HAL-004,Bình khí Cl₂ (làm trong tủ hút),bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH10-HAL-009,NaI + H₂SO₄ đặc,bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH10-TDPU-014,Na₂S₂O₃ + H₂SO₄ loãng,bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH11-NS-006,NH₃ đặc (hơi bay); HCl đặc (hơi bay),bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH11-HC-017,Dung dịch AgNO₃/NH₃ + C₂H₂,vón cục,"khớp ""AgNO"" trong nhãn/hiện tượng",,false
+HH11-ROH-022,Phenol + nước bromine,bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH12-NIT-004,Aniline + nước bromine,bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH12-DP-008,Điện phân NaCl nóng chảy (sơ đồ),bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH12-LK-010,Điện phân Al₂O₃ nóng chảy trong criolit (sơ đồ),bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH12-IIA-012,CaO + nước (tôi vôi),bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH12-KLCT-015,Cu²⁺ + NH₃,bông (mặc định),không có tên kết tủa nhận diện được,,false
+HH12-LK-016,Lò cao luyện gang (sơ đồ công nghiệp),bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH10-002,Ống 1: thêm acid; Ống 2: thêm base dư,bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH10-016,NaCl; NaBr; NaI,vón cục,"khớp ""AgCl"" trong nhãn/hiện tượng",,false
+DH11-007,Ống 1: CuSO₄; Ống 2: FeCl₃; Ống 3: MgCl₂,bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH11-011,Na₂SO₄ + BaCl₂ + HCl,mịn,"khớp ""BaCl"" trong nhãn/hiện tượng",,false
+DH11-013,C₂H₄ + dung dịch KMnO₄,bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH11-016,CuSO₄ + NaOH + glycerol,bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH11-017,"CH₃CHO + Cu(OH)₂, đun cách thủy",bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH12-002,Ống 1: nước cất; Ống 2: nước cứng,bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH12-003,"Glucose + Cu(OH)₂, đun cách thủy",bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH12-005,Thủy phân saccharose,bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH12-019,Ống 1: đun sôi; Ống 2: thêm Na₂CO₃,mịn,"khớp ""CaCO"" trong nhãn/hiện tượng",,false
+DH12-020,Ống 1: FeSO₄; Ống 2: FeCl₃,bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH12-021,"CuSO₄ + NaOH, rồi đun",bông (mặc định),không có tên kết tủa nhận diện được,,false
+DH12-022,"CuSO₄ + NH₃ (ít, rồi dư)",bông (mặc định),không có tên kết tủa nhận diện được,,false
