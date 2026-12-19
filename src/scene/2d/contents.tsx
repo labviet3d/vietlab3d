@@ -57,12 +57,12 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
       for (let i = 0; i < 9; i++) out.push(<ellipse key={`cl${i}`} cx={(rnd(i + 130) - 0.5) * g.hw * 1.9 * (0.3 + spread)} cy={surf + 12 + rnd(i + 131) * Math.max(10, g.ib - surf - hh - 24) * clamp(pg / 0.3, 0, 1)} rx={(20 + rnd(i + 132) * 26) * (0.4 + spread)} ry={14 + rnd(i + 133) * 18} fill={pf} fillOpacity={0.42 * A * (1 - settle * 0.7)} />)
       if (settle > 0.02) out.push(<path key="flo" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - hh * 0.8} 0 ${g.ib - hh} Q${g.hw * 0.5} ${g.ib - hh * 0.8} ${g.hw} ${g.ib + 4} Z`} fill={pf} fillOpacity={0.85 * A} stroke={pf} strokeOpacity={0.4} strokeWidth={1.2} />)
     } else {
-    const pk = fx?.pk ?? 'floc', amp = pk === 'floc' ? 0.38 : pk === 'curd' ? 0.3 : 0.12, pale = isPale(pcc), edge = pale ? '#6f8fa8' : darken(solidFill(pcc), 40)
+    const pk = fx?.pk ?? 'floc', amp = pk === 'floc' ? 0.38 : pk === 'curd' ? 0.3 : 0.12, pale = isPale(pcc), edge = white ? '#587b96' : pale ? darken(solidFill(pcc), 48) : darken(solidFill(pcc), 40)
     const yT = (k: number) => g.ib - ph * (0.75 + amp * Math.sin(k * 1.7)), xk = (k: number) => -g.hw + (g.hw * 2 * k) / 12
     const prof = Array.from({ length: 13 }, (_, k) => `${xk(k).toFixed(1)} ${yT(k).toFixed(1)}`).join(' L')
     out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} L${prof} L${g.hw} ${g.ib + 4} Z`} fill={pf} fillOpacity={0.92} />)
     if (pale || pk === 'fine') out.push(<path key="preh" d={`M${prof}`} fill="none" stroke={edge} strokeOpacity={0.7} strokeWidth={1.5} />)
-    if (pk === 'floc') for (let k = 0; k < 14; k++) out.push(<ellipse key={`fl${k}`} cx={-g.hw + 6 + rnd(k + 40) * (g.hw * 2 - 12)} cy={yT(k * 0.9) + 2} rx={8 + (k % 3) * 2.5} ry={5 + (k % 2) * 2.5} fill={pf} fillOpacity={0.95} stroke={edge} strokeOpacity={0.45} strokeWidth={0.9} />) // bông: cụm xốp mềm, viền mờ
+    if (pk === 'floc') for (let k = 0; k < 14; k++) out.push(<ellipse key={`fl${k}`} cx={-g.hw + 6 + rnd(k + 40) * (g.hw * 2 - 12)} cy={yT(k * 0.9) + 2} rx={8 + (k % 3) * 2.5} ry={5 + (k % 2) * 2.5} fill={pf} fillOpacity={0.95} stroke={edge} strokeOpacity={white ? 0.85 : 0.45} strokeWidth={white ? 1.3 : 0.9} />) // bông: cụm xốp mềm, viền mờ
     else if (pk === 'curd') for (let k = 0; k < 10; k++) { const cx = -g.hw + 6 + rnd(k + 50) * (g.hw * 2 - 12), r = 4 + (k % 4) * 1.6; out.push(<g key={`cu${k}`}><circle cx={cx} cy={yT(k) + 1} r={r} fill={pf} stroke={edge} strokeOpacity={0.7} strokeWidth={0.9} /><circle cx={cx - r * 0.3} cy={yT(k) - r * 0.3} r={r * 0.3} fill="#fff" fillOpacity={0.9} /></g>) } // vón cục: hạt tròn đặc có điểm sáng
     else for (let k = 0; k < 14; k++) out.push(<circle key={`fi${k}`} cx={-g.hw + 6 + rnd(k + 60) * (g.hw * 2 - 12)} cy={g.ib - 4 - rnd(k + 61) * ph * 0.7} r={1.5} fill={edge} fillOpacity={0.5} />) // mịn: hạt nhỏ, mặt lắng phẳng
     if (hasLq) { // hạt lơ lửng/lắng CHỈ khi lượng kết tủa đang thay đổi (đang phản ứng)
@@ -140,7 +140,7 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
 function solids(s: Phase, g: Geo, surf: number, hasLq: boolean, pat: string): ReactNode[] {
   const sk = str(s, 'sk'), a = clamp(num(s, 'sa'), 0, 1), sp = str(s, 'sp') ?? 'bottom'
   if (!sk || a < 0.01) return []
-  const fillC = solidFill(str(s, 'sc')), pale = isPale(str(s, 'sc'))
+  const fillC = solidFill(str(s, 'sc')), pale = isPale(str(s, 'sc')), metal = pale && isHex(str(s, 'sc')) && sat(str(s, 'sc') as string) < 0.1 && lum(str(s, 'sc') as string) < 0.85 // xám bạc (nhôm…)
   const edge = pale ? 'var(--sc-ink)' : darken(isHex(str(s, 'sc')) ? (str(s, 'sc') as string) : '#888888', 55)
   const y = sp === 'float' ? surf - 6 : sp === 'mid' ? (surf + g.ib) / 2 : sp === 'hang' ? g.it + 70 + (hasLq ? 0 : 20) : g.ib - 4
   if (sk === 'lump') { // khối góc cạnh, to, có mặt cắt
@@ -149,7 +149,9 @@ function solids(s: Phase, g: Geo, surf: number, hasLq: boolean, pat: string): Re
     return [sp === 'hang' && <path key="th" d={`M0 ${g.it - 30} V${cy - r}`} className="sc-stroke" strokeWidth={2.5} />,
       <polygon key="lump" points={P.join(' ')} fill={fillC} stroke={edge} strokeWidth={SW + 1} strokeLinejoin="round" />,
       <ellipse key="shine" cx={-r * 0.3} cy={cy - r * 0.45} rx={r * 0.38} ry={r * 0.14} fill="#fff" fillOpacity={0.55} transform={`rotate(-20 ${-r * 0.3} ${cy - r * 0.45})`} />,
-      pale && <polygon key="lumpd" points={P.join(' ')} fill={`url(#${pat}d)`} />,
+      pale && !metal && <polygon key="lumpd" points={P.join(' ')} fill={`url(#${pat}d)`} />,
+      metal && <polygon key="lumpm" points={`${P[0]} ${P[7]} ${P[6]} ${P[5]}`} fill="#7d8791" fillOpacity={0.55} />, // kim loại bạc: nửa dưới tối hơn, mặt trên sáng bóng, không lưới đen
+      metal && <ellipse key="shine2" cx={r * 0.25} cy={cy - r * 0.55} rx={r * 0.5} ry={r * 0.1} fill="#fff" fillOpacity={0.8} transform={`rotate(-20 ${r * 0.25} ${cy - r * 0.55})`} />,
       <path key="facet" d={`M${-r * 0.3} ${cy - r * 0.65} L${r * 0.1} ${cy} L${r * 0.9} ${cy - r * 0.3} M${r * 0.1} ${cy} L${r * 0.3} ${cy + r * 0.6}`} fill="none" stroke={edge} strokeWidth={2} strokeOpacity={0.7} />].filter(Boolean) as ReactNode[]
   }
   if (sk === 'powder') { // lớp bột mịn phủ đáy, nhiều chấm

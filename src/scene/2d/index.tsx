@@ -134,7 +134,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       if (titr) chip('c3', 'Burette', xs[0] + 9 * scale, BENCH - 300 * scale, xs[0] + 40 * scale, BENCH - 300 * scale, false)
       if (n === 1 && !heated && !titr && !scene.hood && !scene.pin && !conduct && chips.length === 0 && ['tube', 'beaker', 'flask', 'jar'].includes(kind)) { // N5: chip theo cửa sổ pha, nằm NGOÀI bình ở lề trái (tối đa 2, mờ vào/ra theo progress)
         const wall = xs[0] - (g.w / 2) * scale - 30, room = wall - 8, fs = font * 0.85, cpl = Math.floor(room / (fs * 0.56)), q = progress * (scene.ph.length - 1)
-        const act = scene.tags.map(([t, a, b, pos]) => ({ t: String(t), pos: String(pos), o: 1 - clamp((q < a ? a - q : q > b ? q - b : 0) / 0.35, 0, 1) })).filter((x) => x.o > 0.05 && !/^(?:Ống|Cốc|Bình)\s*\d/.test(x.t)).sort((x, y) => y.o - x.o).slice(0, 2)
+        const act = scene.tags.map(([t, a, b, pos]) => ({ t: String(t), pos: String(pos), o: 1 - clamp(((q < a ? a - q : q > b ? q - b : 0) - 0.1) / 0.08, 0, 1) })).filter((x) => x.o > 0.05 && !/^(?:Ống|Cốc|Bình)\s*\d/.test(x.t)).sort((x, y) => y.o - x.o).slice(0, 2)
         if (cpl >= 9 && act.length) {
           chipOn = true
           let prev = Y0 + 62 // chừa dải chip phương trình ở đỉnh khung (~48 đơn vị)

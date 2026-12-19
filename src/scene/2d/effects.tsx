@@ -68,8 +68,8 @@ export function Thermometer({ g, tp }: { g: Geo; tp: number }) {
       <rect x={x - 5} y={top} width={10} height={h} rx={5} fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={2.5} />
       <rect x={x - 2.5} y={bot - h * f} width={5} height={h * f} fill="#d9342b" />
       <circle cx={x} cy={bot + 4} r={8} fill="#d9342b" stroke="var(--sc-ink)" strokeWidth={2.5} />
-      <rect x={x - 82} y={g.it + 6} width={66} height={32} rx={4} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} />
-      <text x={x - 49} y={g.it + 29} textAnchor="middle" fontSize={26} fontWeight={700}>{Math.round(tp)} °C</text>
+      <rect x={x + 9} y={top - 8} width={58} height={26} rx={4} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} />
+      <text x={x + 38} y={top + 12} textAnchor="middle" fontSize={20} fontWeight={700}>{Math.round(tp)} °C</text>
     </g>
   )
 }
