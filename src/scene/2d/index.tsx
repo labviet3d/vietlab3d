@@ -95,9 +95,10 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       fx.drip = progress
     }
     if (plan?.lamp) lampX = -(1 - clamp(num(s, 'lamp') / 0.5, 0, 1)) * 105 // đèn đặt xa ống lúc đầu, trượt vào khi bắt đầu đun
-    const res = plan?.gas ? 90 : plan?.solid ? 60 : plan?.drip ? 100 : plan?.pour ? 90 : 0
-    const lift = heated ? (kind === 'tube' ? 62 : 52) * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : 0
-    const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? 255 : 352 // tủ hút chiếm dải trên cùng
+    const lsize = kind === 'tube' ? 0.88 : 1, liftFull = heated ? 62 * lsize + 40 : 0 // đáy bình nằm trên chân ngọn lửa ~40 đơn vị (lửa vừa chạm đáy)
+    const lift = heated ? (kind === 'tube' ? liftFull * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : liftFull) : 0 // ống lên dần trên giá; cốc/bình đặt sẵn trên kiềng
+    const res = Math.max(plan?.gas ? 90 : plan?.solid ? 60 : plan?.drip ? 100 : plan?.pour ? 90 : 0, liftFull)
+    const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? 350 : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
     const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : res)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
@@ -132,8 +133,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
               {progress > 0.02 && progress < 0.98 && <ellipse className="a-fall" cx={0} cy={-216} rx={3.2} ry={4.5} fill="var(--sc-water)" stroke="var(--sc-ink)" strokeWidth={1.6} style={dynStyle({ '--fall': '30px', '--dur': '1.1s', '--delay': '0s' })} />}
             </g>
           )}
-          {heated && (kind === 'beaker' || kind === 'flask') && <Tripod g={g} />}
-          {heated && <g transform={`translate(${lampX} 0)`}><AlcoholLamp lit={num(s, 'lamp')} size={kind === 'tube' ? 0.88 : 1} /></g>}
+          {heated && (kind === 'beaker' || kind === 'flask') && <Tripod g={g} h={liftFull} />}
+          {heated && <g transform={`translate(${lampX} 0)`}><AlcoholLamp lit={num(s, 'lamp')} size={lsize} /></g>}
           <g transform={`translate(0 ${-lift})`}>
             {kind === 'reactor' || kind === 'burner' ? (
               <>

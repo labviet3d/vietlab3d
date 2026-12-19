@@ -6,14 +6,27 @@ import type { Phase } from './palette'
 
 const dyn = (o: Record<string, string>) => o as unknown as React.CSSProperties
 
-export function Flame({ x = 0, y = 0, size = 1, color = 'var(--sc-hot)' }: { x?: number; y?: number; size?: number; color?: string }) {
-  const k = 26 * size
+/** Ngọn lửa hình giọt nước (không viền ink): thân màu theo chất, lõi vàng + trắng, lõi XANH ở chân (đèn/bếp); dao động nhẹ bằng CSS (dừng khi giảm chuyển động). */
+export function Flame({ x = 0, y = 0, size = 1, color = 'var(--sc-hot)', h, w, blue = 0.42, cone = false }: { x?: number; y?: number; size?: number; color?: string; h?: number; w?: number; blue?: number; cone?: boolean }) {
+  const H = h ?? 52 * size, W = w ?? 14 * size
+  const drop = (f: number, wf = f) => `M${-W * wf} 0 C${-W * 1.25 * wf} ${-H * 0.35 * f} ${-W * 0.35 * wf} ${-H * 0.72 * f} 0 ${-H * f} C${W * 0.35 * wf} ${-H * 0.72 * f} ${W * 1.25 * wf} ${-H * 0.35 * f} ${W * wf} 0 Z`
   return (
-    <g transform={`translate(${x} ${y})`}><g className="a-flick">
-      <ellipse cx={0} cy={-k * 1.1} rx={k * 1.3} ry={k * 1.7} fill={color} fillOpacity={0.14} stroke="none" />
-      <path d={`M${-k * 0.55} 0 Q${-k * 0.8} ${-k * 1.2} 0 ${-k * 2.6} Q${k * 0.8} ${-k * 1.2} ${k * 0.55} 0 Z`} fill={color} stroke="var(--sc-ink)" strokeOpacity={0.55} strokeWidth={1.8} strokeLinejoin="round" />
-      <path d={`M${-k * 0.36} 0 Q${-k * 0.5} ${-k * 0.9} 0 ${-k * 1.8} Q${k * 0.5} ${-k * 0.9} ${k * 0.36} 0 Z`} fill="#ffc94a" fillOpacity={0.95} />
-      <path d={`M${-k * 0.17} 0 Q${-k * 0.24} ${-k * 0.5} 0 ${-k * 0.95} Q${k * 0.24} ${-k * 0.5} ${k * 0.17} 0 Z`} fill="#fff6d6" />
+    <g transform={`translate(${x} ${y})`} pointerEvents="none"><g className="a-flick">
+      <ellipse cx={0} cy={-H * 0.45} rx={W * 2} ry={H * 0.75} fill={color} fillOpacity={0.12} />
+      {cone ? (
+        <>
+          <path d={drop(1, 0.85)} fill="#9cc8ff" fillOpacity={0.42} />
+          <path d={`M${-W * 0.62} 0 L0 ${-H * 0.62} L${W * 0.62} 0 Z`} fill="#2f6fe0" fillOpacity={0.92} strokeLinejoin="round" />
+          <path d={`M${-W * 0.3} 0 L0 ${-H * 0.34} L${W * 0.3} 0 Z`} fill="#bcd9ff" fillOpacity={0.9} />
+        </>
+      ) : (
+        <>
+          <path d={drop(1)} fill={color} fillOpacity={0.88} />
+          <path d={drop(0.68, 0.64)} fill="#ffc94a" fillOpacity={0.95} />
+          <path d={drop(0.38, 0.34)} fill="#fff6d6" />
+          {blue > 0 && <path d={drop(blue, 0.6)} fill="#5b86ff" fillOpacity={0.7} />}
+        </>
+      )}
     </g></g>
   )
 }
@@ -63,14 +76,14 @@ export function Bulb({ g, glow }: { g: Geo; glow: number }) { // thử dẫn đi
   )
 }
 
-export function AlcoholLamp({ lit, size = 1 }: { lit: number; size?: number }) {
+export function AlcoholLamp({ lit, size = 1, flameH = 44 }: { lit: number; size?: number; flameH?: number }) {
   return (
     <g transform={`scale(${size})`}>
       <path d="M-30 0 Q-34 -12 -24 -30 L-14 -42 H14 L24 -30 Q34 -12 30 0 Z" fill="var(--sc-glass)" stroke="var(--sc-ink)" strokeWidth={3} strokeLinejoin="round" />
       <path d="M-22 -14 H22" className="sc-stroke" strokeWidth={2} strokeOpacity={0.5} />
       <rect x={-9} y={-54} width={18} height={14} rx={3} fill="var(--sc-pale-solid)" stroke="var(--sc-ink)" strokeWidth={3} />
       <path d="M0 -54 V-62" className="sc-stroke" strokeWidth={3} />
-      {lit > 0.02 && <Flame y={-62} size={0.8 + 0.5 * clamp(lit, 0, 1)} />}
+      {lit > 0.02 && <Flame y={-62} h={flameH * (0.7 + 0.3 * clamp(lit, 0, 1))} w={11} />}
     </g>
   )
 }
@@ -87,12 +100,12 @@ export function ClampStand({ g, lift = 0 }: { g: Geo; lift?: number }) { // giá
   )
 }
 
-export function Tripod({ g }: { g: Geo }) { // kiềng + lưới đỡ cốc/bình trên đèn cồn
+export function Tripod({ g, h = 52 }: { g: Geo; h?: number }) { // kiềng + lưới đỡ cốc/bình trên đèn cồn (h = chiều cao mặt lưới)
   const w = g.w * 0.46
   return (
     <g className="sc-stroke" fill="none" strokeWidth={4}>
-      <path d={`M${-w} 0 L${-w + 8} -52 M${w} 0 L${w - 8} -52 M0 0 V-52`} strokeWidth={5} />
-      <path d={`M${-w - 4} -52 H${w + 4}`} strokeWidth={6} />
+      <path d={`M${-w} 0 L${-w + 8} ${-h} M${w} 0 L${w - 8} ${-h} M0 0 V${-h}`} strokeWidth={5} />
+      <path d={`M${-w - 4} ${-h} H${w + 4}`} strokeWidth={6} />
     </g>
   )
 }
@@ -106,6 +119,13 @@ export function Rack({ w }: { w: number }) {
   )
 }
 
+/** Chân ngọn lửa cháy: ở miệng (khí cháy tại đầu ống), trên mẫu rắn treo/đặt, trên mặt chất lỏng đang cháy, hoặc ở đáy. */
+const flameBase = (s: Phase, g: Geo) => {
+  if (str(s, 'flp') === 'mouth') return g.it - 2
+  const hasLq = Boolean(str(s, 'lq')) && num(s, 'lv') > 0.02, surf = g.ib - clamp(num(s, 'lv'), 0, 1) * (g.ib - g.it)
+  if (str(s, 'sk') === 'lump' && num(s, 'sa') > 0.05) return str(s, 'sp') === 'hang' ? g.it + 70 + (hasLq ? 0 : 20) - 20 : (str(s, 'sp') === 'float' ? surf : g.ib - 40)
+  return hasLq ? surf : g.ib - 14
+}
 export function overlays(s: Phase, g: Geo, ink: ReactNode[] = []): ReactNode[] {
   const out = [...ink]
   if (num(s, 'ht') > 0.02) out.push(<Heat key="ht" g={g} amount={num(s, 'ht')} />)
@@ -113,7 +133,7 @@ export function overlays(s: Phase, g: Geo, ink: ReactNode[] = []): ReactNode[] {
   if (num(s, 'sm') > 0.01) out.push(<Puffs key="sm" g={g} amount={num(s, 'sm')} color={str(s, 'smc') ?? '#e6e6e6'} kind="smoke" />)
   if (num(s, 'gz') > 0.02) out.push(<Haze key="gz" g={g} amount={num(s, 'gz')} />)
   if (num(s, 'spk') > 0.02) out.push(<Spark key="spk" g={g} />)
-  if (num(s, 'fl') > 0.02) out.push(<Flame key="fl" y={str(s, 'flp') === 'mouth' ? g.it - 2 : g.ib - 14} size={0.6 + 0.9 * clamp(num(s, 'fl'), 0, 1)} color={str(s, 'flc') ?? 'var(--sc-hot)'} />)
+  if (num(s, 'fl') > 0.02) out.push(<Flame key="fl" y={flameBase(s, g)} size={0.6 + 0.9 * clamp(num(s, 'fl'), 0, 1)} color={str(s, 'flc') ?? 'var(--sc-hot)'} />)
   if ('tp' in s) out.push(<Thermometer key="tp" g={g} tp={num(s, 'tp')} />)
   if (num(s, 'el') > 0.5) out.push(<Bulb key="el" g={g} glow={num(s, 'bu')} />)
   return out

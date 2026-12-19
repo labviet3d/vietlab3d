@@ -52,7 +52,7 @@ export function Burner({ s }: { s: Phase }) {
       <path d="M-14 -16 V-120 H14 V-16 Z" fill="var(--sc-glass)" />
       <circle cx={0} cy={-52} r={6} fill="var(--sc-ink)" />
       <path d="M-20 -120 H20 L14 -132 H-14 Z" fill="var(--sc-pale-solid)" />
-      {fl > 0.02 && <Flame y={-132} size={0.5 + 0.55 * fl} color={str(s, 'flc') ?? 'var(--sc-hot)'} />}
+      {fl > 0.02 && <Flame y={-132} cone h={30 + 64 * fl} w={7 + 6 * fl} color={str(s, 'flc') ?? 'var(--sc-hot)'} />}
     </g>
   )
 }
