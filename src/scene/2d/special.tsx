@@ -48,11 +48,11 @@ export function CellParts({ s, g, u, p = 0 }: { s: Phase; g: Geo; u: number; p?:
       {e && bubbles(num(s, 'b1'), 78, str(s, 'b1c') ?? '#ffffff')}
       {e && bubbles(num(s, 'b2'), -78, str(s, 'b2c') ?? '#ffffff')}
       {num(s, 'mb') > 0.5 && <path d="M0 -168 V-6" className="sc-stroke" strokeWidth={4} strokeDasharray="10 8" />}
-      <g className="sc-stroke" fill="none" strokeWidth={3}><path d={`M-78 -210 V${-278 - u * 0.5 + u * 0.625} H${-u * 1.7} M78 -210 V${-278 - u * 0.5 + u * 0.625} H${u * 1.7}`} /><rect x={-u * 1.7} y={-278 - u * 0.5} width={u * 3.4} height={u * 1.25} rx={6} fill="var(--sc-glass)" /></g>
-      <text x={0} y={-278 - u * 0.5 + u * 0.625 + u * 0.35} textAnchor="middle" fontSize={u} fontWeight={700}>Nguồn</text>
+      <g className="sc-stroke" fill="none" strokeWidth={3}><path d={`M-78 -210 V${-238 - u * 0.5 + u * 0.625} H${-u * 1.7} M78 -210 V${-238 - u * 0.5 + u * 0.625} H${u * 1.7}`} /><rect x={-u * 1.7} y={-238 - u * 0.5} width={u * 3.4} height={u * 1.25} rx={6} fill="var(--sc-glass)" /></g>
+      <text x={0} y={-238 - u * 0.5 + u * 0.625 + u * 0.35} textAnchor="middle" fontSize={u} fontWeight={700}>Nguồn</text>
       {e && <>
-        <Electrons pts={[[-u * 1.7, -278 - u * 0.5 + u * 0.625], [-78, -278 - u * 0.5 + u * 0.625], [-78, -210]]} p={p} n={4} u={u} />
-        <Electrons pts={[[78, -210], [78, -278 - u * 0.5 + u * 0.625], [u * 1.7, -278 - u * 0.5 + u * 0.625]]} p={p} n={4} u={u} />
+        <Electrons pts={[[-u * 1.7, -238 - u * 0.5 + u * 0.625], [-78, -238 - u * 0.5 + u * 0.625], [-78, -210]]} p={p} n={4} u={u} />
+        <Electrons pts={[[78, -210], [78, -238 - u * 0.5 + u * 0.625], [u * 1.7, -238 - u * 0.5 + u * 0.625]]} p={p} n={4} u={u} />
         {Array.from({ length: 5 }, (_, i) => { const f = (i / 5 + p * 0.8) % 1, y = -170 + ((i * 37) % 100) * 1.2; return <g key={`io${i}`} fill="none" strokeWidth={2.4} strokeLinecap="round"><g transform={`translate(${60 - 120 * f} ${y})`} stroke="#c0392b" opacity={0.9}><circle r={7} fill="#fff" fillOpacity={0.8} /><path d="M-3.5 0 H3.5 M0 -3.5 V3.5" /></g><g transform={`translate(${-60 + 120 * f} ${y + 18})`} stroke="#2f6fe0" opacity={0.9}><circle r={7} fill="#fff" fillOpacity={0.8} /><path d="M-3.5 0 H3.5" /></g></g> })}
       </>}
       {e && <g fontSize={u * 0.8} fontWeight={600} stroke="none"><circle cx={-122} cy={30 - u * 0.25} r={Math.max(6, u * 0.22)} fill="#2f6fe0" /><text x={-110} y={30 + u * 0.05}>e⁻ trong dây</text><text x={14} y={30 + u * 0.05}>⊕ ⊖ ion trong dung dịch</text></g>}

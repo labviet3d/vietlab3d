@@ -113,3 +113,9 @@ DH10-014,,,,,,loại khí không xác định được từ phương trình/nhã
 DH11-013,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
 DH12-002,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
 DH12-019,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+DH12-011,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+DH12-012,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+DH12-013,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+HH12-DP-008,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+HH12-DP-009,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+HH12-LK-010,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"

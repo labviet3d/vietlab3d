@@ -21,8 +21,14 @@ const SCENES = scenes as unknown as Record<string, Scene & { rc?: string[]; rl?:
 const VW_MAX = 760, BENCH = 380
 const dynStyle = (o: Record<string, string>) => o as unknown as React.CSSProperties
 
+/** Báo văn bản chú thích pha hiện tại cho sân khấu (vùng đọc 'Đang xảy ra', aria-live ở coder-1). */
+function PhaseText({ text, cb }: { text: string; cb?: (t: string) => void }) {
+  useEffect(() => { if (text) cb?.(text) }, [text, cb])
+  return null
+}
+
 /** Cảnh 2D của một thí nghiệm. Không có cảnh cho itemId → null (giao diện tự xử lý). */
-export default function Scene2D({ itemId, state, progress, size, reducedMotion, onReady }: SceneProps) {
+export default function Scene2D({ itemId, state, progress, size, reducedMotion, onReady, onPhaseText }: SceneProps) {
   const scene = SCENES[itemId]
   const uid = useId().replace(/:/g, '')
   const ref = useRef<SVGSVGElement>(null)
@@ -64,10 +70,9 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const ptxt = JSON.stringify([scene.lab, scene.tags.map((t) => t[0])]) // chọn kiểu kết tủa theo tên chất trong dữ liệu (không có → bông)
   const tags = tagsAt(scene, stage).map((t) => t.text)
   const perVessel = (i: number) => tags.flatMap((t) => { const m = t.match(/^(?:Ống|Cốc|Bình)\s*(\d+)\s*:\s*(.+)$/); return m && Number(m[1]) === i + 1 ? [m[2]] : [] }) // nhãn riêng từng bình lấy từ dữ liệu
-  const solo = n === 1 ? tags.filter((t) => !/^(?:Ống|Cốc|Bình)\s*\d/.test(t)).slice(0, 1) : [] // một bình: ghi hiện tượng đang diễn ra ngay trong khung
+  let chipOn = false // N5: chú thích theo pha dạng chip ngoài vật (thay dòng chữ trong dải nhãn khi có đủ chỗ trống)
   const rcols = scene.rc ?? ['#5b7fd6', '#9aa4ad', '#2e9d62']
   const legend = (i: number) => (vesselKind(scene, i) === 'reactor' ? (scene.rl ?? []).flatMap((l, j) => (l ? [`●${j} ${l}`] : [])) : [])
-  const capLines = Array.from({ length: n }, (_, i) => [vesselLabel(scene, i), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...legend(i), ...turbid(i).filter((w) => !tags.some((t) => t.toLowerCase().includes(w))), ...perVessel(i).slice(0, 3), ...(i === 0 ? solo : [])])
   const chips: ReactNode[] = [] // nhãn dụng cụ dạng chip có đường dẫn (tối đa 3 mỗi cảnh)
   const rackLayer: ReactNode[] = [] // giá ống vẽ TRƯỚC mọi ống (thanh đi sau thân kính, không cắt ống bên cạnh)
   const nodes: ReactNode[] = Array.from({ length: n }, (_, i) => {
@@ -105,7 +110,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     const res = Math.max(plan?.gas ? 90 : plan?.solid ? (plan.solid.pw ? 95 : 60) : plan?.drip ? 114 : plan?.pour ? 130 : 0, liftFull)
     const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? (kind === 'tube' ? 372 : 340) : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
-    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 150 : titr ? 150 : res)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
+    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : res)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     if (i === 0 && chips.length === 0) {
       const chip = (key: string, text: string, tx: number, ty: number, cx: number, cy: number, left: boolean) => { // (tx,ty) điểm đầu đường dẫn trên dụng cụ; chip nằm lệch trái/phải
@@ -117,6 +122,19 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
         if (kind === 'tube') chip('c2', 'Giá đỡ', xs[0] + 66 * scale, BENCH - 200 * scale, xs[0] + 86 * scale, BENCH - 200 * scale, false)
       }
       if (titr) chip('c3', 'Burette', xs[0] + 9 * scale, BENCH - 300 * scale, xs[0] + 40 * scale, BENCH - 300 * scale, false)
+      if (n === 1 && !heated && !titr && !scene.hood && !scene.pin && !conduct && chips.length === 0 && ['tube', 'beaker', 'flask', 'jar'].includes(kind)) { // N5: chip theo cửa sổ pha, nằm NGOÀI bình ở lề trái (tối đa 2, mờ vào/ra theo progress)
+        const wall = xs[0] - (g.w / 2) * scale - 14, room = wall - 8, fs = font * 0.85, cpl = Math.floor(room / (fs * 0.56)), q = progress * (scene.ph.length - 1)
+        const act = scene.tags.map(([t, a, b, pos]) => ({ t: String(t), pos: String(pos), o: 1 - clamp((q < a ? a - q : q > b ? q - b : 0) / 0.35, 0, 1) })).filter((x) => x.o > 0.05 && !/^(?:Ống|Cốc|Bình)\s*\d/.test(x.t)).sort((x, y) => y.o - x.o).slice(0, 2)
+        if (cpl >= 9 && act.length) {
+          chipOn = true
+          act.sort((x, y) => (x.pos === 'bottom' ? 1 : 0) - (y.pos === 'bottom' ? 1 : 0)).forEach((x, j) => {
+            const words = x.t.split(' '), ls: string[] = []
+            for (const w of words) { const last = ls[ls.length - 1]; if (last !== undefined && (last + ' ' + w).length <= cpl) ls[ls.length - 1] = last + ' ' + w; else ls.push(w) }
+            const lines = ls.slice(0, 3), h = lines.length * fs * 1.25 + 10, cy = BENCH - (x.pos === 'bottom' ? 50 : 150) * scale - j * 0 + (act.length > 1 ? (j ? 40 : -40) : 0), x0 = 6, w = room - 6, ty = cy - h / 2
+            chips.push(<g key={`ph${j}`} pointerEvents="none" opacity={x.o}><path d={`M${x0 + w} ${cy} L${wall} ${cy}`} stroke="var(--sc-edge)" strokeWidth={1.4} /><circle cx={wall} cy={cy} r={3} fill="var(--sc-edge)" /><rect x={x0} y={ty} width={w} height={h} rx={10} fill="var(--sc-bg)" fillOpacity={0.9} stroke="var(--sc-edge)" strokeWidth={1} />{lines.map((l, m) => <text key={m} x={x0 + 8} y={ty + 6 + fs * (1.0 + 1.25 * m)} fontSize={fs} fontWeight={600} fill="var(--sc-ink)" stroke="none">{l}</text>)}</g>)
+          })
+        }
+      }
     }
     if (kind === 'tube' && n > 1 && !heated) rackLayer.push(<g key={`rk${i}`} transform={`translate(${xs[i]} ${BENCH}) scale(${scale})`}><Rack w={g.w + 54} /></g>)
     const body = kind === 'reactor' ? (
@@ -124,8 +142,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     ) : kind === 'burner' ? <Burner s={s} /> : null
     return (
       <g key={i} transform={`translate(${xs[i]} ${BENCH})`}>
-        {kind !== 'burner' && <ellipse cx={0} cy={6} rx={(kind === 'cell' || kind === 'reactor' ? g.w + 40 : g.w + 30) * scale * 0.5} ry={11} fill="#000" fillOpacity={0.3} />}
-        {kind !== 'burner' && typeof s.lq === 'string' && num(s, 'lv') > 0.02 && <ellipse cx={0} cy={22} rx={g.w * scale * 0.32} ry={9} fill={liquidFill(s.lq)} fillOpacity={0.22} />}
+        {kind !== 'burner' && <ellipse data-shadow="" cx={0} cy={6} rx={(kind === 'cell' || kind === 'reactor' ? g.w + 40 : g.w + 30) * scale * 0.5} ry={11} fill="#000" fillOpacity={0.3} />}
+        {kind !== 'burner' && typeof s.lq === 'string' && num(s, 'lv') > 0.02 && <ellipse data-shadow="" cx={0} cy={22} rx={g.w * scale * 0.32} ry={9} fill={liquidFill(s.lq)} fillOpacity={0.22} />}
         <g transform={`scale(${scale})`}>
           <defs><clipPath id={cid}><path d={g.inner} /></clipPath></defs>
           {kind === 'tube' && (n === 1 || heated) && <ClampStand g={g} lift={lift} />}
@@ -168,11 +186,14 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       </g>
     )
   })
+  const solo = n === 1 && !chipOn ? tags.filter((t) => !/^(?:Ống|Cốc|Bình)\s*\d/.test(t)).slice(0, 1) : [] // một bình: ghi hiện tượng đang diễn ra ngay trong khung
+  const capLines = Array.from({ length: n }, (_, i) => [vesselLabel(scene, i), ...(phOf(i) && !perVessel(i).some((t) => /pH/.test(t)) ? [`pH ≈ ${phOf(i)}`] : []), ...(isColourlessGas(phaseAt(scene, progress, i, state)) ? ['khí không màu'] : []), ...legend(i), ...turbid(i).filter((w) => !tags.some((t) => t.toLowerCase().includes(w))), ...perVessel(i).slice(0, 3), ...(i === 0 ? solo : [])])
   const aria = scene.tags.map(([t]) => t).join('; ')
   const chars = Math.max(8, Math.floor((w > 0 ? w / n : 300) / 7.6))
   const longCap = capLines.some((l) => l.join(' · ').length > 2 * chars)
   return (
     <div className="sc2 sc2box">
+      <PhaseText text={tags.join('; ')} cb={onPhaseText} />
     <svg ref={ref} data-closeup="" className={`sc2${reducedMotion ? ' static' : ''}`} viewBox={`0 ${Y0} ${VW} ${VH}`} role="img" aria-label={`${(Array.isArray(scene.lab) ? scene.lab : [scene.lab]).join('; ')}. ${aria}`} preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id={`${uid}gl`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#fff" stopOpacity={0.5} /><stop offset="0.35" stopColor="#fff" stopOpacity={0.12} /><stop offset="0.8" stopColor="#fff" stopOpacity={0.08} /><stop offset="1" stopColor="#fff" stopOpacity={0.4} /></linearGradient>
