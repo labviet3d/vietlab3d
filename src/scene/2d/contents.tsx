@@ -10,7 +10,7 @@ export const isColourlessGas = (s: Phase) => num(s, 'ga') > 0.02 && (!str(s, 'gc
 const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'var(--sc-pale-solid)')
 
 export type Fx = {
-  gas?: number; spr?: number
+  gas?: number; spr?: number; dis?: boolean; fizz?: boolean
   fall?: number; tc?: number; rip?: number; drip?: number; pour?: number; holder?: boolean }
 export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; pat: string; fx?: Fx }) {
   const span = g.ib - g.it
@@ -95,15 +95,32 @@ export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; 
   if (num(s, 'et') > 0.02) out.push(<path key="et" d={`M${-g.hw + 4} ${g.it + 40} l9 4 M${g.hw - 4} ${g.it + 54} l-9 4 M${-g.hw + 4} ${g.it + 80} l9 4`} className="sc-stroke" strokeWidth={2} strokeOpacity={num(s, 'et')} />)
   if (fx?.gas !== undefined && hasLq) out.push(<GasBubbles key="gas" g={g} surf={surf} p={fx.gas} pat={pat} />)
   let sprNode: ReactNode = null
-  if (fx?.spr !== undefined && fx.spr > 0 && fx.spr < 1) { // hạt bột rơi từ muỗng phía trên (vị trí tất định theo progress)
-    const c = solidFill(str(s, 'sc') ?? '#d8d8d8'), y0 = g.it - 70, y1 = hasLq ? surf : g.ib - 14
-    sprNode = (<g key="spr">{Array.from({ length: 22 }, (_, i) => { const t = clamp(fx.spr! * 1.5 - rnd(i + 5) * 0.5, 0, 1); return t > 0 && t < 1 ? <circle key={i} cx={(rnd(i) - 0.5) * g.hw * 0.9 * (0.4 + t)} cy={y0 + (y1 - y0) * t} r={2 + rnd(i + 9) * 2} fill={c} stroke="var(--sc-ink)" strokeOpacity={0.5} strokeWidth={0.8} /> : null })}</g>)
+  const yr = str(s, 'sp') === 'mid' ? (surf + g.ib) / 2 : str(s, 'sp') === 'float' ? surf - 6 : g.ib - 20
+  const H = g.ib - g.it + 8, Lq = hasLq ? Math.max(0, yr - surf) : 0, ta = 0.45
+  const travelled = (t: number) => (t < ta ? (H - Lq) * (t / ta) ** 2 : H - Lq + (Lq * (t - ta)) / (1 - ta)) // rơi tự do trong không khí rồi chìm chậm (kéo/nhớt) trong chất lỏng
+  const dy = -(H - travelled(fx?.fall ?? 1))
+  if (fx?.spr !== undefined && fx.spr > 0 && fx.spr < 1) { // hạt bột rắc: rơi, chạm mặt, CHÌM chậm (hạt nhỏ chậm hơn, lắc ngang nhẹ, có vệt), lắng dần ở đáy
+    const c = solidFill(str(s, 'sc') ?? '#d8d8d8'), y0 = g.it - 70, ys = hasLq ? surf : g.ib - 14, flt = str(s, 'sp') === 'float', fa = 0.2
+    sprNode = (<g key="spr">{Array.from({ length: 36 }, (_, i) => {
+      const u = clamp((fx.spr! - rnd(i + 5) * 0.4) / 0.6, 0, 1), sz = rnd(i + 9), r = 1.7 + sz * 2.3
+      if (u <= 0 || (u >= 1 && !hasLq)) return null
+      const w = clamp(((u - fa) / (1 - fa)) * (0.7 + 0.5 * sz), 0, 1), inAir = u < fa, x0 = (rnd(i) - 0.5) * g.hw * 1.1
+      const yb = g.ib - 5 - rnd(i + 14) * 7, y = inAir ? y0 + (ys - y0) * (u / fa) ** 1.5 : flt ? surf - 2 : ys + (yb - ys) * w
+      const x = clamp(x0 + (inAir ? 0 : Math.sin(w * 15 + i * 1.7) * 4 * (1 - w * 0.6)), -g.hw + 5, g.hw - 5)
+      const fade = fx.dis && !inAir ? 1 - 0.7 * w : 1, rr = r * (fx.dis && !inAir ? 1 - 0.45 * w : 1)
+      return <g key={i} opacity={fade}>
+        {!inAir && w < 1 && !flt && <line x1={x} x2={x} y1={y} y2={y - 8 - 4 * sz} stroke={c} strokeOpacity={0.3} strokeWidth={rr * 0.8} strokeLinecap="round" />}
+        <circle cx={x} cy={y} r={rr} fill={c} stroke="var(--sc-ink)" strokeOpacity={0.55} strokeWidth={0.9} />
+        {fx.fizz && !inAir && w > 0.08 && w < 0.95 && <circle cx={x + rr * 0.7} cy={y - rr * 1.2} r={1.5} fill="#fff" fillOpacity={0.9} stroke="var(--sc-ink)" strokeOpacity={0.35} strokeWidth={0.6} />}
+      </g>
+    })}</g>)
   }
-  const H = g.ib - g.it + 8, e = (fx?.fall ?? 1) ** 2
+  const sink = falling && hasLq && (fx?.fall ?? 1) > ta ? [0, 1, 2, 3].map((k) => <circle key={`tb${k}`} cx={(k % 2 ? 1 : -1) * (5 + k * 2)} cy={yr + dy - 18 - k * 11} r={2 + (k % 2)} fill="#fff" fillOpacity={0.7} stroke="var(--sc-ink)" strokeOpacity={0.3} strokeWidth={0.7} />) : null
   return <>
     <g clipPath={`url(#${id})`}>{out}</g>
     {sprNode}
-    {falling && <g transform={`translate(0 ${-(1 - e) * H})`}>{solidNodes}</g>}
+    {falling && <g transform={`translate(0 ${dy})`}>{solidNodes}</g>}
+    {fx?.fizz && sink}
     {fx?.pour !== undefined && hasLq && <Pour g={g} surf={surf} p={fx.pour} color="var(--sc-water)" />}
     {falling && fx?.holder && <path d={`M0 ${g.it - 150} V${g.it - 46} M-8 ${g.it - 46} h16`} className="sc-stroke" strokeWidth={3} fill="none" />}
     {fx?.drip !== undefined && hasLq && <Dropper g={g} surf={surf} p={fx.drip} color="var(--sc-water)" />}

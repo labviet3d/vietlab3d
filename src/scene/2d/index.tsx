@@ -78,13 +78,16 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       const { w0, len, k } = plan.solid, tgt = phaseAt(scene, Math.min(1, k / Math.max(1, scene.ph.length - 1)), i, state)
       s = { ...s, sk: s.sk ?? tgt.sk, sc: s.sc ?? tgt.sc, sp: s.sp ?? tgt.sp, sa: progress < w0 ? 0 : progress < k / Math.max(1, scene.ph.length - 1) ? Math.max(num(s, 'sa'), num(tgt, 'sa')) : s.sa }
       fx.holder = k === 0
+      const lastPh = scene.ph.length - 1, ph = (j: number) => phaseAt(scene, j / Math.max(1, lastPh), i, state), saMax = Math.max(...Array.from({ length: lastPh + 1 }, (_, j) => num(ph(j), 'sa')))
+      fx.dis = lastPh > k && num(ph(lastPh), 'sa') < 0.35 * saMax // chất rắn tan hết ở pha cuối → hạt nhỏ dần/mờ dần khi chìm
+      fx.fizz = Array.from({ length: lastPh + 1 }, (_, j) => j).some((j) => j >= k && num(ph(j), 'bb') > 0.2)
       const span = g.ib - g.it, surf0 = g.ib - clamp(num(s, 'lv'), 0, 1) * span, H = span + 8, yr = str(s, 'sp') === 'mid' ? (surf0 + g.ib) / 2 : g.ib - 20
       fx.fall = clamp((progress - w0) / len, 0, 1)
-      if (plan.solid.pw) { fx.spr = fx.fall; fx.fall = undefined; s = { ...s, sa: num(s, 'sa') * fx.spr } } // bột: rắc từ trên xuống, lớp bột dày dần
+      if (plan.solid.pw) { fx.spr = fx.fall; fx.fall = undefined; s = { ...s, sa: num(s, 'sa') * clamp((fx.spr - 0.3) / 0.7, 0, 1) } } // bột: rắc từ trên xuống, lớp bột dày dần
       if (!plan.solid.pw) fx.tc = Math.sqrt(clamp(1 - (yr - surf0) / H, 0, 1))
-      const tHit = w0 + (fx.tc ?? 1) * len
-      if (!plan.solid.pw && progress > tHit) fx.rip = clamp((progress - tHit) / 0.2, 0, 1)
-      if (typeof s.bb === 'number') s = { ...s, bb: s.bb * clamp((progress - (w0 + len)) / 0.12, 0, 1) }
+      const tHit = w0 + (plan.solid.pw ? 0.1 : 0.45) * len
+      if (progress > tHit) fx.rip = clamp((progress - tHit) / 0.2, 0, 1)
+      if (typeof s.bb === 'number') s = { ...s, bb: s.bb * clamp((progress - (w0 + (plan.solid.pw ? 0.2 : 0.45) * len)) / 0.12, 0, 1) }
     }
     if (plan?.pour) fx.pour = progress
     if (plan?.gas) fx.gas = progress

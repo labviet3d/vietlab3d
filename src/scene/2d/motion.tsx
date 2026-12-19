@@ -17,7 +17,7 @@ export const planOf = (scene: Scene, i: number, label: string, itemId: string, k
   const kAdd = scene.ph.findIndex((p) => { const v = (Array.isArray(p) ? p[i] ?? p[0] : p) as Phase | undefined; return v && str(v, 'sk') && num(v, 'sa') > 0.1 && ['lump', 'wire', 'strip', 'powder'].includes(str(v, 'sk') as string) })
   const v1 = ((Array.isArray(scene.ph[kAdd]) ? (scene.ph[kAdd] as Phase[])[i] ?? (scene.ph[kAdd] as Phase[])[0] : scene.ph[kAdd]) ?? {}) as Phase
   const v0 = (Array.isArray(scene.ph[0]) ? (scene.ph[0] as Phase[])[i] ?? (scene.ph[0] as Phase[])[0] : scene.ph[0]) as Phase, wet0 = Boolean(str(v0, 'lq')) && num(v0, 'lv') > 0.1 // chất rắn có mặt từ pha đầu chỉ coi là 'thả vào' khi pha đầu đã có chất lỏng (không phải xúc tác/chất nung sẵn)
-  if (kAdd >= 0 && kAdd <= 1 && (kAdd === 1 || wet0 || M1_CARDS.has(itemId))) plan.solid = { w0: kAdd === 0 ? 0 : (kAdd - 1) / Math.max(1, last), len: 0.22, k: kAdd, pw: str(v1, 'sk') === 'powder' }
+  if (kAdd >= 0 && kAdd <= 1 && (kAdd === 1 || wet0 || M1_CARDS.has(itemId))) plan.solid = { w0: kAdd === 0 ? 0 : (kAdd - 1) / Math.max(1, last), len: 0.4, k: kAdd, pw: str(v1, 'sk') === 'powder' }
   if (/thêm|nhỏ|giọt/i.test(label)) plan.drip = true
   if (!plan.solid && !plan.drip && kind === 'beaker' && scene.tags.some(([t]) => /^thêm /i.test(String(t)))) plan.pour = true // tag nói 'Thêm …' nhưng không nói cách thêm: mặc định nhẹ nhất = rót (ghi du-lieu-thieu.csv)
   if (JSON.stringify(scene.ph).includes('"lamp"')) plan.lamp = true
