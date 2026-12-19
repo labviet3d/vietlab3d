@@ -183,3 +183,4 @@ Brief: `briefs/ui-rebuild-v3.md`. Nền: nhánh chung `integration/ui-v2` (PR nh
 - **D32** Mục tiêu 3D cho cả 110 thẻ bằng cảnh tự dựng từ dữ liệu (`briefs/3d-all-110-v1.md`: 3D-6..3D-9).
 - **D33** Trần JS tổng được phép tới 3.000.000 B nếu cần (tải đầu vẫn ≤1.100.000 B).
 - **D34** Mức 3–4 có 3D; "tự điều chỉnh" chỉ là điều chỉnh cách xem (camera, tốc độ, lớp, nhãn), KHÔNG đổi lượng/tỉ lệ/điều kiện (chờ chủ dự án xác nhận cách hiểu).
+- **D34 (chốt 2026-12-20):** mức 3–4 (VIRTUAL_ONLY/HIGH_RISK) có 3D chỉ để XEM: cảnh hậu quả định tính + cảnh báo (pha 3D-10), điều khiển xem (camera giới hạn, tốc độ, tua, nhãn, lớp). KHÔNG chỉnh lượng/điều kiện ở mức 3–4. Chủ dự án chọn phương án 1 (mức 3 chỉ xem cảnh hậu quả); phương án 'ít/vừa/nhiều' bỏ.
