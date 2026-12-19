@@ -12,3 +12,5 @@ export const SPEC = {
   jar: { profile: jarProfile, B: 0.15, IN: 1.85, R: 0.6, PR: 0.56 },
   flask: { profile: flaskProfile, B: 0.15, IN: 1.85, R: 0.52, PR: 0.5 }, // shortcut: lỏng vẽ dạng trụ R=0,52, đủ đến mức 1/2 bình; vẽ chính xác theo chiều cao ở 3D-7
 }
+
+export type K3 = keyof typeof SPEC // tube | beaker | jar | flask

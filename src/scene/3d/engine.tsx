@@ -9,6 +9,7 @@ import type { SceneProps, ShotId } from '../contract'
 import { planOf } from '../plan'
 import { vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Hood } from './rig'
+import type { K3 } from './vessels'
 import { phaseAt } from './state'
 import { useSceneBg } from './theme'
 import { ContactShadows } from './effects/shadow'
@@ -96,8 +97,8 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const q = useFx(boxRef)
   const n = vesselCount(scene)
   const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
-  const kinds = Array.from({ length: n }, (_, i) => (vesselKind(scene, i) === 'beaker' ? 'beaker' : 'tube') as 'tube' | 'beaker')
-  const tall = hasLamp || Boolean(scene.hood) || kinds.some((k) => k === 'tube') // ống nghiệm cao hơn cốc
+  const kinds = Array.from({ length: n }, (_, i) => (['beaker', 'jar', 'flask'].includes(vesselKind(scene, i)) ? vesselKind(scene, i) : 'tube') as K3)
+  const tall = hasLamp || Boolean(scene.hood) || kinds.some((k) => k !== 'beaker') // ống nghiệm, lọ, bình tam giác cao hơn cốc
   const tools = useMemo(() => kinds.some((_, i) => { const pl = planOf(scene, i, String(vesselLabel(scene, i)), props.itemId, kinds[i]); return Boolean(pl && (pl.solid || pl.drip || pl.pour || pl.gas)) }), [scene, props.itemId]) // eslint-disable-line react-hooks/exhaustive-deps
   const stateRef = useRef({ progress, state })
   stateRef.current = { progress, state }
@@ -114,7 +115,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
         <directionalLight position={[-3.5, 3, -4]} intensity={0.9} color="#b9cbff" />{/* đèn viền (rim) từ phía sau: tách thành kính khỏi nền */}
-        <CameraRig w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? 3.45 : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} shot={shot} frozen={Boolean(reducedMotion)} ty={(hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
+        <CameraRig w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 3.0 : 3.45) : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} shot={shot} frozen={Boolean(reducedMotion)} ty={(hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
         {scene.hood && <Hood />}

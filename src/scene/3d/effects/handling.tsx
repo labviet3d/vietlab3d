@@ -10,6 +10,7 @@ import type { Plan } from '../../plan'
 import { gasEnv } from '../../2d/motion'
 import { vesselLabel } from '../../scene2d'
 import { SPEC } from '../vessels'
+import type { K3 } from '../vessels'
 import { num, readable, str } from '../util'
 
 /** Độ cao viên rắn khi thả: rơi nhanh dần trong không khí rồi chìm đều trong chất lỏng (công thức `travelled` dùng chung với 2D). */
@@ -20,7 +21,7 @@ const GRAINS = 36, DROPS = 2, STREAM = 16, GB = 8
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
 
-export function Handling({ scene, i, kind, itemId, getState, getP, q }: { q: number; scene: Scene; i: number; kind: 'tube' | 'beaker'; itemId: string; getState: (i: number) => Record<string, unknown>; getP: () => number }) {
+export function Handling({ scene, i, kind, itemId, getState, getP, q }: { q: number; scene: Scene; i: number; kind: K3; itemId: string; getState: (i: number) => Record<string, unknown>; getP: () => number }) {
   const { B, IN, R } = SPEC[kind]
   const plan: Plan | null = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind), [scene, i, itemId, kind])
   const dummy = useMemo(() => new Object3D(), [])
