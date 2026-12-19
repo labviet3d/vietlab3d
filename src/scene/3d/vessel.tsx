@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { BackSide, Color, DoubleSide, LatheGeometry, MeshStandardMaterial, Object3D, ShaderMaterial, Vector2 } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../contract'
@@ -19,7 +19,7 @@ const LS = 1.15 // đèn cồn + kiềng phóng to để thấy rõ ở khung nh
 const MAX_BUBBLES = 28
 const MAX_PUFFS = 24
 
-export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { scene: Scene; i: number; x: number; getState: (i: number) => Record<string, unknown>; getP: () => number; itemId: string; frozen: boolean; kind: 'tube' | 'beaker' }) {
+export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }: { q: number; scene: Scene; i: number; x: number; getState: (i: number) => Record<string, unknown>; getP: () => number; itemId: string; frozen: boolean; kind: 'tube' | 'beaker' }) {
   const { B: BOTTOM, IN: INNER, R, PR, profile } = SPEC[kind]
   const lift = useRef<Group>(null), flame = useRef<Group>(null), flameMat = useRef<MeshBasicMaterial>(null), glow = useRef<Mesh>(null), glowMat = useRef<MeshBasicMaterial>(null)
   const rise = useRef(0), lampBody = useRef<Group>(null)
@@ -46,6 +46,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
   const tint = useMemo(() => new Color(), [])
   const bubbleRing = useRef<InstancedMesh>(null), bubbles = useRef<InstancedMesh>(null), bubbleMat = useRef<MeshStandardMaterial>(null)
   const dummy = useMemo(() => new Object3D(), [])
+  useEffect(() => () => { inkGlass.dispose(); liquidMaterial.dispose(); precipMaterial.dispose() }, [inkGlass, liquidMaterial, precipMaterial]) // vật liệu tự tạo bằng useMemo/primitive: R3F không tự giải phóng
   const plan = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind), [scene, i, itemId, kind])
   const gp = useMemo(() => GASP[(gasMap as Record<string, string>)[itemId]] ?? { n: 1, r: 1, v: 1, grow: 0.15 }, [itemId]) // bảng khí dùng chung 2D; khí không xác định → bọt mặc định
   const pk = useMemo(() => { const t = JSON.stringify([scene.lab, scene.tags.map((x) => x[0])]); return /Ag(Cl|Br|I)|AgNO/i.test(t) ? 'curd' : /BaSO|BaCl|Ba²|CaCO|BaCO|PbSO|SO₄²|nước vôi/i.test(t) ? 'fine' : 'floc' }, [scene]) // cùng quy tắc chọn kiểu kết tủa như 2D
@@ -103,7 +104,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
     precipMaterial.color.set(readable(str(s, 'pc') ?? '#cccccc', 0.6)).multiplyScalar(0.75)
     if (pgr.current) { // 3 kiểu kết tủa: bông (mảng dẹt lớn), cục (cầu tròn), mịn (hạt nhỏ); hạt lơ lửng CHỈ khi lượng kết tủa đang đổi
       const P = getP(), rate = Math.abs(num(phaseAt(scene, Math.min(1, P + 0.04), i, undefined), 'pa') - num(phaseAt(scene, Math.max(0, P - 0.04), i, undefined), 'pa')) * 6
-      const top = BOTTOM + 0.04 + 0.5 * pa, n = pa > 0.02 && h > 0.05 ? (pk === 'fine' ? 22 : pk === 'curd' ? 14 : 12) : 0, sus = rate > 0.05 ? Math.min(10, Math.ceil(rate * 10)) : 0
+      const top = BOTTOM + 0.04 + 0.5 * pa, n = pa > 0.02 && h > 0.05 ? Math.ceil((pk === 'fine' ? 22 : pk === 'curd' ? 14 : 12) * (q === 0 ? 0.5 : 1)) : 0, sus = rate > 0.05 ? Math.min(10, Math.ceil(rate * 10)) : 0
       pgr.current.count = n + sus; pgr.current.visible = n + sus > 0
       for (let k = 0; k < n + sus; k++) {
         const susp = k >= n, u = (k * 0.618) % 1
@@ -126,7 +127,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
     if (coatMat.current) coatMat.current.opacity = 0.35 + 0.65 * ck
     const bb = num(s, 'bb'), m = bubbles.current, ring = bubbleRing.current // vòng tối quanh bọt để thấy trên dung dịch nhạt
     if (m) {
-      m.count = Math.ceil(Math.min(1, bb * gp.n) * MAX_BUBBLES)
+      m.count = Math.ceil(Math.min(1, bb * gp.n) * MAX_BUBBLES * (q === 0 ? 0.5 : 1))
       if (ring) ring.count = m.count
       for (let k = 0; k < m.count; k++) {
         const rise = (k * 0.618 + t * (0.25 + bb * 0.6) * gp.v) % 1, a = k * 2.4 + rise * 2, r = (0.04 + (k % 5) * 0.045) * (1 + gp.grow * rise)
@@ -149,7 +150,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
     }
     const st = Math.min(1, num(s, 'st')), gz = Math.min(1, num(s, 'gz')), sm = Math.min(1, num(s, 'sm')), pf = Math.max(st, gz, sm), pm = puffs.current // hơi nước (st, trắng) hoặc khí (gz, xám xanh) bay lên khỏi miệng
     if (pm) {
-      pm.count = pf > 0.02 ? Math.max(8, Math.ceil(pf * MAX_PUFFS)) : 0
+      pm.count = pf > 0.02 ? Math.max(q === 0 ? 4 : 8, Math.ceil(pf * MAX_PUFFS * (q === 0 ? 0.5 : 1))) : 0
       for (let k = 0; k < pm.count; k++) {
         const f = (k * 0.382 + t * 0.18) % 1, a = k * 2.4
         dummy.position.set(Math.cos(a) * R * 0.5 * f + (sm > 0.02 ? Math.sin(t * 1.4 + k) * 0.08 * f : 0), BOTTOM + INNER * (kind === 'tube' ? 0.92 : 0.9) + f * (kind === 'tube' ? 0.3 : 0.7), Math.sin(a) * R * 0.5 * f)
@@ -238,7 +239,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { 
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial ref={solidMat} emissiveIntensity={0.15} metalness={0.38} roughness={0.37} />
       </mesh>
-      <Handling scene={scene} i={i} kind={kind} itemId={itemId} getState={getState} getP={getP} />
+      <Handling scene={scene} i={i} kind={kind} itemId={itemId} getState={getState} getP={getP} q={q} />
       <Thermometer getState={getState} i={i} r={R} base={BOTTOM} inner={INNER} />
       <mesh ref={solidEdge} visible={false}>
         <boxGeometry args={[1, 1, 1]} />

@@ -20,7 +20,7 @@ const GRAINS = 36, DROPS = 2, STREAM = 16, GB = 8
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
 
-export function Handling({ scene, i, kind, itemId, getState, getP }: { scene: Scene; i: number; kind: 'tube' | 'beaker'; itemId: string; getState: (i: number) => Record<string, unknown>; getP: () => number }) {
+export function Handling({ scene, i, kind, itemId, getState, getP, q }: { q: number; scene: Scene; i: number; kind: 'tube' | 'beaker'; itemId: string; getState: (i: number) => Record<string, unknown>; getP: () => number }) {
   const { B, IN, R } = SPEC[kind]
   const plan: Plan | null = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind), [scene, i, itemId, kind])
   const dummy = useMemo(() => new Object3D(), [])
@@ -44,7 +44,9 @@ export function Handling({ scene, i, kind, itemId, getState, getP }: { scene: Sc
       g.visible = spr > 0 && spr < 1
       if (g.visible) {
         const y0 = rim + 0.45, ys = hasLq ? surf : B + 0.05
-        for (let k = 0; k < GRAINS; k++) {
+        const NG = q === 0 ? 14 : GRAINS
+        g.count = NG
+        for (let k = 0; k < NG; k++) {
           const u = clamp((spr - rnd(k + 5) * 0.4) / 0.6), sz = rnd(k + 9), fa = 0.2
           const w = clamp(((u - fa) / (1 - fa)) * (0.7 + 0.5 * sz)), air = u < fa
           const y = air ? y0 + (ys - y0) * (u / fa) ** 1.5 : ys + (B + 0.03 + rnd(k + 14) * 0.05 - ys) * w

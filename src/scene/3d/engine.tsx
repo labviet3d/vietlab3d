@@ -61,10 +61,25 @@ function useVisible() {
   return { ref, visible: inView && tabOn }
 }
 
+/** Mức đồ họa data-fx (0|1|2) do sân khấu đặt; 0 → giảm hạt/bọt, DPR 1; 2 → DPR tới 2. */
+function useFx(ref: React.RefObject<HTMLElement | null>) {
+  const [q, setQ] = useState(1)
+  useEffect(() => {
+    const host = ref.current?.closest('[data-fx]') ?? document.documentElement
+    const read = () => setQ(Number(host.getAttribute('data-fx') ?? document.documentElement.getAttribute('data-fx') ?? 1))
+    read()
+    const mo = new MutationObserver(read)
+    mo.observe(host, { attributes: true, attributeFilter: ['data-fx'] })
+    return () => mo.disconnect()
+  }, [ref])
+  return q
+}
+
 export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const { progress, state, size, reducedMotion, onReady, onError } = props
   const bg = useSceneBg()
   const { ref: boxRef, visible } = useVisible()
+  const q = useFx(boxRef)
   const n = vesselCount(scene)
   const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
   const kinds = Array.from({ length: n }, (_, i) => (vesselKind(scene, i) === 'beaker' ? 'beaker' : 'tube') as 'tube' | 'beaker')
@@ -78,15 +93,16 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   return (
     <Boundary onError={onError}>
       <div ref={boxRef} className="sc3box" style={{ width: "100%" }}>
-      <Canvas style={{ width: '100%', height: size.height || 340 }} dpr={[1, 1.5]} camera={{ position: [0, 2.75, 6.5], fov: FOV }} frameloop={!visible ? 'never' : reducedMotion ? 'demand' : 'always'}
-        onCreated={({ gl }) => { gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onError?.(new Error('webglcontextlost')) }) }}>
+      <Canvas style={{ width: '100%', height: size.height || 340 }} dpr={q === 0 ? 1 : [1, q === 2 ? 2 : 1.5]} camera={{ position: [0, 2.75, 6.5], fov: FOV }} frameloop={!visible ? 'never' : reducedMotion ? 'demand' : 'always'}
+        onCreated={({ gl }) => { if (/[?&]r3info\b/.test(location.search)) (window as unknown as { __gl?: unknown }).__gl = gl // đo renderer.info bằng scripts/r3-info.mjs
+           gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onError?.(new Error('webglcontextlost')) }) }}>
         <color attach="background" args={[bg]} />
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
         <FitCamera w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 4.9) : tall ? 3.1 : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         {scene.hood && <Hood />}
-        {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} />)}
+        {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
         <OrbitControls target={[0, (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42), 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
