@@ -223,3 +223,6 @@ Vòng 1 làm canvas 3D thấp (TB 333/415 px ở 1280). Sửa: khung sân khấu
 
 ## 3D↔2D không làm nội dung nhảy (20/12, vòng 3)
 Đo `scripts/shift-check.cjs` (12 thẻ × 3 cỡ; vị trí trang của dải an toàn, đỉnh khung, thanh thời gian, 'Hiện tượng', nút Trước/Tiếp; 3D − 2D, px): ≥1200 (1280×720) 0 px (khung 3D cao hơn nhưng cột phải độc lập, Trước/Tiếp vẫn trong màn hình); 1000×800 tối đa 28 px (hàng chip số liệu trong luồng); 390×844 tối đa 5 px. Trước khi sửa: 1000 px dịch 77–105 px; DH10-001 lệch 68–81 px ở mọi cỡ vì khối 'Đang xảy ra' chỉ có ở 2D. Sửa: ở <1200 px 2D giữ chỗ dải chip phương trình (hộp 2D cao bằng canvas 3D, dải chip ở trên) và hàng nhắc `h-8`; khối 'Đang xảy ra' được giữ chỗ khi sang 3D (3D chưa phát chú thích). Canvas 3D / hộp 2D = 100% (36/36 lượt, 0 lỗi). Ở 390 px Trước/Tiếp nằm dưới màn hình (nav tĩnh <900 px) ở cả 2D lẫn 3D — có từ trước, không do 3D.
+
+## Nhãn 3D (coder-2) không đè chip/HUD/nút (20/12)
+`scripts/chip3d-check.cjs` đo thêm `section.sc3cap p` và `p.sc3chip`: giao với nút, HUD, chip phương trình = 0 và nằm trong khung; `shift-check.cjs` đo dịch 2D→3D; `THEME=dark` cho chế độ tối. 12 thẻ × 3 cỡ × (sáng, tối) = 72 lượt: 0 lỗi; canvas/hộp 2D = 100%; dịch 2D→3D tối đa 0 px (1280), 28 px (1000), 5 px (390) cả sáng lẫn tối.

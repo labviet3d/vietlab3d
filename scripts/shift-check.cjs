@@ -24,7 +24,7 @@ const PORT = 9600 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
       const [w, h] = sz.split('x').map(Number);
       await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
       await send('Page.navigate', { url: `${base}/?3d=1&open=${code}` }); await sleep(1500);
-      await ev(`localStorage.setItem('cq-3d','2d');(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(100);document.querySelector('form button[type=submit]')?.click();await w(900);return 1})()`); await sleep(1500);
+      await ev(`localStorage.setItem('cq-3d','2d');localStorage.setItem('cq-theme','${process.env.THEME || 'light'}');document.documentElement.dataset.theme='${process.env.THEME || 'light'}';(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(100);document.querySelector('form button[type=submit]')?.click();await w(900);return 1})()`); await sleep(1500);
       await ev('scrollTo(0,0)'); await sleep(300); const a = await ev(M);
       await ev(`document.querySelector('button[aria-label="Xem 3D"]')?.click()`); await sleep(3200);
       await ev('scrollTo(0,0)'); await sleep(300); const b = await ev(M);
