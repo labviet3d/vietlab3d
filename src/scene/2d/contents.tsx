@@ -3,12 +3,14 @@ import type { ReactNode } from 'react'
 import type { Geo } from './geometry'
 import { clamp, darken, isHex, isPale, lum, sat, liquidFill, num, rnd, solidFill, str } from './palette'
 import type { Phase } from './palette'
+import { Dropper, Ripples } from './motion'
 
 const SW = 2.5
 export const isColourlessGas = (s: Phase) => num(s, 'ga') > 0.02 && (!str(s, 'gc') || (isHex(str(s, 'gc')) && lum(str(s, 'gc') as string) > 0.9))
 const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'var(--sc-pale-solid)')
 
-export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat: string }) {
+export type Fx = { fall?: number; tc?: number; rip?: number; drip?: number }
+export function Contents({ s, g, id, pat, fx }: { s: Phase; g: Geo; id: string; pat: string; fx?: Fx }) {
   const span = g.ib - g.it
   const hasLq = Boolean(str(s, 'lq')) && num(s, 'lv') > 0.005
   const surf = g.ib - clamp(num(s, 'lv'), 0, 1) * span
@@ -42,16 +44,26 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   const pa = clamp(num(s, 'pa'), 0, 1)
   if (pa > 0.01) {
     const ph = 8 + pa * 46, pcc = str(s, 'pc'), white = isPale(pcc) && isHex(pcc) && sat(pcc) < 0.12
-    const pf = white ? (pcc as string) : darken(solidFill(pcc), isPale(pcc) ? 8 : 25) // kết tủa trắng vẽ TRẮNG (viền đậm + chấm) đúng nhãn, ph = 8 + pa * 46
-    out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeWidth={SW} />)
+    const pf = white ? (pcc as string) : darken(solidFill(pcc), isPale(pcc) ? 6 : 12) // kết tủa trắng vẽ TRẮNG (viền đậm + chấm) đúng nhãn, ph = 8 + pa * 46
+    if (fx?.drip !== undefined) { // nhỏ giọt: ĐỤC (mây) hình thành từ chỗ giọt rơi, lan ra, rồi bông mịn lắng xuống đáy
+      const pg = fx.drip, spread = clamp(pg / 0.45, 0, 1), settle = clamp((pg - 0.45) / 0.4, 0, 1), A = clamp(pa / 0.8, 0, 1)
+      const hh = ph * settle * 0.9
+      for (let i = 0; i < 9; i++) out.push(<ellipse key={`cl${i}`} cx={(rnd(i + 130) - 0.5) * g.hw * 1.5 * spread} cy={surf + 12 + rnd(i + 131) * Math.max(10, g.ib - surf - hh - 24) * clamp(pg / 0.3, 0, 1)} rx={(12 + rnd(i + 132) * 16) * (0.4 + spread)} ry={9 + rnd(i + 133) * 12} fill={pf} fillOpacity={0.3 * A * (1 - settle * 0.75)} />)
+      if (settle > 0.02) out.push(<path key="flo" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - hh * 0.8} 0 ${g.ib - hh} Q${g.hw * 0.5} ${g.ib - hh * 0.8} ${g.hw} ${g.ib + 4} Z`} fill={pf} fillOpacity={0.85 * A} stroke={pf} strokeOpacity={0.4} strokeWidth={1.2} />)
+    } else {
+    out.push(<path key="pre" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={pf} stroke="var(--sc-ink)" strokeOpacity={0.35} strokeWidth={SW} />)
     if (isPale(str(s, 'pc'))) out.push(<path key="preh" d={`M${-g.hw} ${g.ib + 4} Q${-g.hw * 0.5} ${g.ib - ph * 0.7} 0 ${g.ib - ph} Q${g.hw * 0.5} ${g.ib - ph * 0.7} ${g.hw} ${g.ib + 4} Z`} fill={`url(#${pat}d)`} />)
     if (hasLq) { // hạt kết tủa hình thành lơ lửng (nhiều nhất giữa tiến trình, pa≈0,5) rồi lắng xuống đống
-      const sus = Math.round(6 + 16 * Math.sin(Math.min(1, pa) * Math.PI))
-      for (let i = 0; i < sus; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.6, cy = surf + 8 + rnd(i + 25) * 16; out.push(<ellipse key={`pd${i}`} className="a-fall" cx={cx} cy={cy} rx={2.5 + rnd(i + 5) * 5} ry={2.2 + rnd(i + 6) * 4} fill={pf} stroke="var(--sc-ink)" strokeOpacity={0.6} strokeWidth={1.4} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.4}s`, ['--dur' as string]: `${3.2 + rnd(i) * 1.8}s` }} />) }
+      const sus = Math.round(8 + 14 * Math.sin(Math.min(1, pa) * Math.PI))
+      for (let i = 0; i < sus; i++) { const cx = (rnd(i + 20) - 0.5) * g.hw * 1.6, cy = surf + 8 + rnd(i + 25) * 16; out.push(<ellipse key={`pd${i}`} className="a-fall" cx={cx} cy={cy} rx={1.8 + rnd(i + 5) * 3.2} ry={1.6 + rnd(i + 6) * 2.6} fill={pf} fillOpacity={0.8} stroke="var(--sc-ink)" strokeOpacity={0.3} strokeWidth={1} style={{ ['--fall' as string]: `${Math.max(10, g.ib - ph - surf - 16)}px`, ['--delay' as string]: `${-i * 0.4}s`, ['--dur' as string]: `${3.2 + rnd(i) * 1.8}s` }} />) }
     }
-    for (let i = 0; i < Math.round(10 + pa * 26); i++) { const q = rnd(i + 81) ** 2, rr = 2 + rnd(i + 82) * 3.5; out.push(<ellipse key={`pg${i}`} cx={(rnd(i + 80) - 0.5) * g.hw * 1.7 * (1 - q * 0.6)} cy={g.ib - 2 - q * ph * 0.95} rx={rr} ry={rr * 0.8} fill={pf} stroke="var(--sc-ink)" strokeOpacity={0.55} strokeWidth={1.3} />) } // hạt tròn không đều, dày ở đáy
+    for (let i = 0; i < Math.round(6 + pa * 14); i++) { const q = rnd(i + 81) ** 2, rr = 1.6 + rnd(i + 82) * 2.4; out.push(<ellipse key={`pg${i}`} cx={(rnd(i + 80) - 0.5) * g.hw * 1.7 * (1 - q * 0.6)} cy={g.ib - 2 - q * ph * 0.95} rx={rr} ry={rr * 0.8} fill={pf} fillOpacity={0.85} stroke="var(--sc-ink)" strokeOpacity={0.3} strokeWidth={1} />) } // hạt tròn không đều, dày ở đáy
+    }
   }
-  out.push(...solids(s, g, surf, hasLq, pat))
+  const solidNodes = solids(s, g, surf, hasLq, pat)
+  const falling = fx?.fall !== undefined && fx.fall < 1 && solidNodes.length > 0
+  if (!falling) out.push(...solidNodes)
+  if (fx?.rip !== undefined && fx.rip > 0 && hasLq) out.push(<Ripples key="rip" g={g} surf={surf} u={fx.rip} />)
   const bb = clamp(num(s, 'bb'), 0, 1)
   if (bb > 0.01) {
     const top = hasLq ? surf : g.it, n = Math.ceil(bb * 38), travel = g.ib - top - 14
@@ -66,10 +78,11 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
       const r = (i % 4 === 0 ? 2.5 + rnd(i + 2) * 2 : 4.5 + rnd(i + 7) * 8) * (0.85 + 0.5 * bb), cx = (rnd(i + 40) - 0.5) * 2 * src.x * 1.25
       const room = Math.max(24, src.y - top - 8)
       out.push(<g key={`b${i}`} className="a-rise" style={{ ['--rise' as string]: `${-Math.min(travel, room)}px`, ['--dur' as string]: `${2 + rnd(i) * 1.6}s`, ['--delay' as string]: `${-rnd(i + 3) * 3}s` }}>
-        <circle cx={cx} cy={src.y - rnd(i + 11) * 6} r={r} fill={bcol} fillOpacity={0.45} stroke={bcol === '#ffffff' ? 'var(--sc-ink)' : bcol} strokeOpacity={bcol === '#ffffff' ? 0.6 : 0.9} strokeWidth={1.6} />
+        <circle cx={cx} cy={src.y - rnd(i + 11) * 6} r={r} fill={bcol === '#ffffff' ? `url(#${pat}bu)` : bcol} fillOpacity={bcol === '#ffffff' ? 1 : 0.4} stroke={bcol === '#ffffff' ? '#fff' : bcol} strokeOpacity={bcol === '#ffffff' ? 0.85 : 0.9} strokeWidth={1.3} />
         <circle cx={cx - r * 0.35} cy={src.y - rnd(i + 11) * 6 - r * 0.35} r={Math.max(1, r * 0.25)} fill="#fff" fillOpacity={0.9} />
       </g>)
     }
+    if (hasLq && bb > 0.4) for (let i = 0; i < Math.round(8 + bb * 10); i++) out.push(<circle key={`fr${i}`} cx={(rnd(i + 120) - 0.5) * g.hw * 1.8} cy={surf - 1 + rnd(i + 121) * 4} r={2.4 + rnd(i + 122) * 3.4} fill={`url(#${pat}bu)`} stroke="#fff" strokeOpacity={0.8} strokeWidth={1.1} />) // hàng bọt ở mặt thoáng
     if (sk === 'lump' && sa > 0.01) for (let i = 0; i < Math.round(bb * 6); i++) out.push(<circle key={`cb${i}`} cx={Math.cos(i * 1.7) * lr * 0.9} cy={src.y + lr * 0.4 - Math.abs(Math.sin(i * 2.3)) * lr * 0.9} r={2 + (i % 2)} fill="#fff" fillOpacity={0.75} stroke="var(--sc-ink)" strokeOpacity={0.4} strokeWidth={1.2} />) // bọt bám trên bề mặt kim loại
   }
   if (num(s, 'gl') > 0.02) out.push(<circle key="gl" cx={0} cy={g.ib - 22} r={26 + num(s, 'gl') * 26} fill={str(s, 'glc') ?? 'var(--sc-hot)'} fillOpacity={0.45 * num(s, 'gl')} />)
@@ -77,7 +90,12 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
   if (num(s, 'mir') > 0.02) { const r = g.hw - 5, y0 = g.ib - 120, d = g.kind === 'tube' ? `M${-r} ${y0} V${g.ib - 38} A${r} ${r} 0 0 0 ${r} ${g.ib - 38} V${y0}` : `M${-r} ${y0} V${g.ib - 12} H${r} V${y0}`
     out.push(<g key="mir" fill="none" strokeLinecap="round" opacity={clamp(num(s, 'mir') + 0.25, 0.4, 1)}><path d={d} stroke="var(--sc-ink)" strokeWidth={12} /><path d={d} stroke="#eef2f6" strokeWidth={7} strokeDasharray="22 7" /></g>) }
   if (num(s, 'et') > 0.02) out.push(<path key="et" d={`M${-g.hw + 4} ${g.it + 40} l9 4 M${g.hw - 4} ${g.it + 54} l-9 4 M${-g.hw + 4} ${g.it + 80} l9 4`} className="sc-stroke" strokeWidth={2} strokeOpacity={num(s, 'et')} />)
-  return <g clipPath={`url(#${id})`}>{out}</g>
+  const H = g.ib - g.it + 8, e = (fx?.fall ?? 1) ** 2
+  return <>
+    <g clipPath={`url(#${id})`}>{out}</g>
+    {falling && <g transform={`translate(0 ${-(1 - e) * H})`}>{solidNodes}</g>}
+    {fx?.drip !== undefined && hasLq && <Dropper g={g} surf={surf} p={fx.drip} color="var(--sc-water)" />}
+  </>
 }
 
 function solids(s: Phase, g: Geo, surf: number, hasLq: boolean, pat: string): ReactNode[] {
@@ -91,6 +109,7 @@ function solids(s: Phase, g: Geo, surf: number, hasLq: boolean, pat: string): Re
     const P = [[-1, 0.5], [-0.8, -0.35], [-0.3, -0.85], [0.35, -0.95], [0.9, -0.4], [1, 0.45], [0.4, 0.8], [-0.5, 0.8]].map(([px, py]) => `${(px * r).toFixed(1)} ${(cy + py * r * 0.8).toFixed(1)}`)
     return [sp === 'hang' && <path key="th" d={`M0 ${g.it - 30} V${cy - r}`} className="sc-stroke" strokeWidth={2.5} />,
       <polygon key="lump" points={P.join(' ')} fill={fillC} stroke={edge} strokeWidth={SW + 1} strokeLinejoin="round" />,
+      <ellipse key="shine" cx={-r * 0.3} cy={cy - r * 0.45} rx={r * 0.38} ry={r * 0.14} fill="#fff" fillOpacity={0.55} transform={`rotate(-20 ${-r * 0.3} ${cy - r * 0.45})`} />,
       pale && <polygon key="lumpd" points={P.join(' ')} fill={`url(#${pat}d)`} />,
       <path key="facet" d={`M${-r * 0.3} ${cy - r * 0.65} L${r * 0.1} ${cy} L${r * 0.9} ${cy - r * 0.3} M${r * 0.1} ${cy} L${r * 0.3} ${cy + r * 0.6}`} fill="none" stroke={edge} strokeWidth={2} strokeOpacity={0.7} />].filter(Boolean) as ReactNode[]
   }
