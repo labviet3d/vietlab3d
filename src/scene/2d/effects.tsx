@@ -37,8 +37,12 @@ export function Heat({ g, amount }: { g: Geo; amount: number }) {
 
 export function Puffs({ g, amount, color, kind }: { g: Geo; amount: number; color: string; kind: 'steam' | 'smoke' }) { // khói/hơi: các nét lượn lên (không phải quả cầu)
   const n = Math.max(3, Math.round(amount * 6))
-  const c = kind === 'smoke' && color !== 'var(--sc-glass)' && !/^#f/i.test(color) ? color : 'var(--sc-ink)'
-  return <g fill="none" strokeLinecap="round" stroke={c} strokeWidth={kind === 'smoke' ? 6 : 3.5} strokeOpacity={0.5}>{Array.from({ length: n }, (_, i) => <g key={i} transform={`translate(${(i / Math.max(1, n - 1) - 0.5) * g.hw * 1.3} ${g.it + 56})`}><g className="a-drift" style={dyn({ '--rise': `${-100 - rnd(i + 8) * 30}px`, '--dx': `${(rnd(i + 5) - 0.5) * 18}px`, '--dur': `${3 + rnd(i + 2) * 1.8}s`, '--delay': `${-i * 0.6}s` })}><path d="M0 0 q14 -16 0 -30 t0 -30" strokeWidth={kind === 'smoke' ? 16 : 9} strokeOpacity={0.14} /><path d="M0 0 q14 -16 0 -30 t0 -30" /></g></g>)}</g>
+  if (kind === 'smoke') { // khói: cuộn tròn nở dần và mờ dần (a-drift: phóng 0,6→1,5), viền xám mảnh để thấy trên nền sáng
+    const m = Math.max(4, Math.round(amount * 9)), tone = /^#[0-9a-f]{6}$/i.test(color) && !/^#f/i.test(color) ? color : '#e4eaf0'
+    return <g>{Array.from({ length: m }, (_, i) => <g key={i} transform={`translate(${(rnd(i + 3) - 0.5) * g.hw * 1.3} ${g.it + 40})`}><g className="a-drift" style={dyn({ '--rise': `${-90 - rnd(i + 8) * 40}px`, '--dx': `${(rnd(i + 5) - 0.5) * 30}px`, '--dur': `${3.4 + rnd(i + 2) * 2}s`, '--delay': `${-i * 0.7}s` })}><circle r={10 + rnd(i + 9) * 8} fill={tone} fillOpacity={0.55} stroke="#6e7d8c" strokeOpacity={0.45} strokeWidth={1} /></g></g>)}</g>
+  }
+  const c = (kind as string) === 'smoke' && color !== 'var(--sc-glass)' && !/^#f/i.test(color) ? color : 'var(--sc-ink)'
+  return <g fill="none" strokeLinecap="round" stroke={c} strokeWidth={(kind as string) === 'smoke' ? 6 : 3.5} strokeOpacity={0.5}>{Array.from({ length: n }, (_, i) => <g key={i} transform={`translate(${(i / Math.max(1, n - 1) - 0.5) * g.hw * 1.3} ${g.it + 56})`}><g className="a-drift" style={dyn({ '--rise': `${-100 - rnd(i + 8) * 30}px`, '--dx': `${(rnd(i + 5) - 0.5) * 18}px`, '--dur': `${3 + rnd(i + 2) * 1.8}s`, '--delay': `${-i * 0.6}s` })}><path d="M0 0 q14 -16 0 -30 t0 -30" strokeWidth={(kind as string) === 'smoke' ? 16 : 9} strokeOpacity={0.14} /><path d="M0 0 q14 -16 0 -30 t0 -30" /></g></g>)}</g>
 }
 
 export function Haze({ g, amount }: { g: Geo; amount: number }) { // khí thoát ra: các mũi tên đi lên
