@@ -2,7 +2,7 @@
 import { useEffect, useMemo } from 'react'
 import { CanvasTexture, SRGBColorSpace } from 'three'
 
-export function Tag({ text, position, h = 0.4 }: { text: string; position: [number, number, number]; h?: number }) {
+export function Tag({ text, position, h = 0.32 }: { text: string; position: [number, number, number]; h?: number }) {
   const tex = useMemo(() => {
     const c = document.createElement('canvas'), W = 320, H = 96, x = c.getContext('2d')!
     c.width = W; c.height = H
