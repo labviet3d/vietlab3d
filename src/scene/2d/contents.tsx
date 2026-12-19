@@ -8,7 +8,7 @@ const SW = 2.5
 export const isColourlessGas = (s: Phase) => num(s, 'ga') > 0.02 && (!str(s, 'gc') || (isHex(str(s, 'gc')) && lum(str(s, 'gc') as string) > 0.9))
 const gasFill = (c?: string) => (isHex(c) ? (isPale(c) ? darken(c, 30) : c) : 'var(--sc-pale-solid)')
 
-export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat: string }) {
+export function Contents({ s, g, id, pat, cu = false }: { s: Phase; g: Geo; id: string; pat: string; cu?: boolean }) {
   const span = g.ib - g.it
   const hasLq = Boolean(str(s, 'lq')) && num(s, 'lv') > 0.005
   const surf = g.ib - clamp(num(s, 'lv'), 0, 1) * span
@@ -27,7 +27,10 @@ export function Contents({ s, g, id, pat }: { s: Phase; g: Geo; id: string; pat:
     if (isPale(str(s, 'lq'))) for (let i = 0; i < 4; i++) out.push(<circle key={`sp${i}`} cx={(rnd(i + 70) - 0.5) * g.hw * 1.4} cy={surf + 10 + rnd(i + 71) * Math.max(8, g.ib - surf - 20)} r={2} fill="#fff" fillOpacity={0.55} />) // dung dịch không màu: gradient mịn + vài điểm lấp lánh (không vân chéo)
     out.push(<rect key="lqv" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={`url(#${pat}ld)`} />, <rect key="lqh2" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={`url(#${pat}lv)`} />) // chiều sâu: tối dần xuống đáy, trụ tròn: sáng giữa-trái tối mép
     out.push(<rect key="lhl" x={-g.hw * 0.55} y={surf + 10} width={4} height={Math.max(0, g.ib - surf - 26)} rx={2} fill="#fff" fillOpacity={0.3} />)
-    out.push(<ellipse key="mn" cx={0} cy={surf} rx={g.hw} ry={5} fill="#fff" fillOpacity={0.4} className="sc-stroke" strokeWidth={2.2} />) // mặt cong (meniscus)
+    if (cu) { // mặt thoáng phát sáng + đốm sáng lơ lửng (kiểu cận cảnh)
+      out.push(<ellipse key="mn" cx={0} cy={surf} rx={g.hw} ry={5} fill="#fff" fillOpacity={0.35} stroke="#fff" strokeOpacity={0.95} strokeWidth={1.8} />, <ellipse key="mn2" cx={0} cy={surf} rx={g.hw} ry={9} fill="#fff" fillOpacity={0.12} />)
+      for (let i = 0; i < 9; i++) out.push(<circle key={`sk${i}`} className="a-drift" cx={(rnd(i + 90) - 0.5) * g.hw * 1.5} cy={surf + 14 + rnd(i + 91) * Math.max(10, g.ib - surf - 30)} r={1.4 + rnd(i + 92) * 2.2} fill="#fff" fillOpacity={0.6} style={{ ['--rise' as string]: '-12px', ['--dx' as string]: '6px', ['--dur' as string]: `${6 + rnd(i) * 4}s`, ['--delay' as string]: `${-rnd(i + 3) * 8}s` }} />)
+    } else out.push(<ellipse key="mn" cx={0} cy={surf} rx={g.hw} ry={5} fill="#fff" fillOpacity={0.4} className="sc-stroke" strokeWidth={2.2} />) // mặt cong (meniscus)
     if (num(s, 'ta') > 0.02) out.push(<rect key="ta" x={-g.w} y={surf} width={g.w * 2} height={g.ib - surf + 6} fill={str(s, 'tc') ?? '#ffffff'} fillOpacity={clamp(num(s, 'ta') * 0.7, 0, 0.75)} />)
     if (num(s, 'ta') > 0.1) for (let i = 0; i < Math.round(num(s, 'ta') * 30); i++) { const cx = (rnd(i) - 0.5) * g.hw * 1.7, cy = surf + 10 + rnd(i + 9) * Math.max(6, g.ib - surf - 18); out.push(<ellipse key={`ts${i}`} cx={cx} cy={cy} rx={2.5 + rnd(i + 3) * 4} ry={2.2 + rnd(i + 4) * 3.5} fill={str(s, 'tc') && isHex(str(s, 'tc')) ? (str(s, 'tc') as string) : '#ffffff'} stroke="var(--sc-ink)" strokeOpacity={0.6} strokeWidth={1.4} />) }
   }

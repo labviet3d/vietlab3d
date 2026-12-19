@@ -33,3 +33,9 @@
 .sc2 .a-fall { animation: sc-fall var(--dur, 4s) ease-in infinite; animation-delay: var(--delay, 0s); }
 .sc2.static *, .sc2.static { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .sc2 * { animation-play-state: paused !important; } }
+
+/* lô A (cận cảnh): nền xanh-xám dịu + nét kính sáng mảnh */
+.sc2 { --sc-edge: rgba(72, 100, 128, 0.78); --sc-cb1: #eaf2f7; --sc-cb2: #bccdd9; }
+:root[data-theme='dark'] .sc2 { --sc-edge: rgba(214, 228, 246, 0.82); --sc-cb1: #2d3f5a; --sc-cb2: #121a28; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .sc2 { --sc-edge: rgba(214, 228, 246, 0.82); --sc-cb1: #2d3f5a; --sc-cb2: #121a28; } }
+.sc2box.cu, .sc2box.cu .sc2cap { background: var(--sc-cb2); }
