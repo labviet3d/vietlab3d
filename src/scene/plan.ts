@@ -27,7 +27,7 @@ export const planOf = (scene: Scene, i: number, label: string, itemId: string, k
   if (/thêm|nhỏ|giọt/i.test(label)) plan.drip = true
   if (!plan.solid && !plan.drip && kind === 'beaker' && scene.tags.some(([t]) => /^thêm /i.test(String(t)))) plan.pour = true // tag nói 'Thêm …' nhưng không nói cách thêm: mặc định nhẹ nhất = rót (ghi du-lieu-thieu.csv)
   if (JSON.stringify(scene.ph).includes('"lamp"')) plan.lamp = true
-  if (auto && !plan.solid && !plan.drip && !plan.pour && !plan.gas && !plan.lamp && !/"(fl|tp)"/.test(JSON.stringify(scene.ph)) && ['tube', 'beaker', 'flask'].includes(kind) && reactsIn(scene, i)) { plan.drip = true; plan.auto = true } // 3D: dữ liệu không nói cách thêm → thao tác nhẹ mặc định (pipet nhỏ giọt, lần lượt từng bình); 2D giữ nguyên (ghi du-lieu-thieu.csv)
+  if (auto && !plan.solid && !plan.drip && !plan.pour && !plan.gas && !plan.lamp && !/"(fl|tp|e|el|bu|vo)"/.test(JSON.stringify(scene.ph)) && !(scene as { pin?: boolean }).pin && ['tube', 'beaker', 'flask'].includes(kind) && reactsIn(scene, i)) { plan.drip = true; plan.auto = true } // 3D: dữ liệu không nói cách thêm → thao tác nhẹ mặc định (pipet nhỏ giọt, lần lượt từng bình); 2D giữ nguyên (ghi du-lieu-thieu.csv)
   return plan
 }
 

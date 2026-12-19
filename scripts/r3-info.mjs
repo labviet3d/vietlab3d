@@ -33,7 +33,8 @@ for (const code of codes) {
 // rò bộ nhớ: bật/tắt 3D 20 lần trên một thẻ, đo JSHeapUsedSize sau GC mỗi lần
 await open(codes[0]); const heap = []
 const metric = async () => { await send('HeapProfiler.collectGarbage'); const m = (await send('Performance.getMetrics')).result.metrics; return Math.round(m.find((x) => x.name === 'JSHeapUsedSize').value / 1024) }
-for (let k = 0; k < 20; k++) { await click('2D'); await sleep(250); await click('3D'); await sleep(900); if (k % 5 === 4) heap.push(await metric()) }
+const N = Number(process.env.N || 20), STEP = Number(process.env.STEP || 5) // N lần bật/tắt, đo mỗi STEP lần
+for (let k = 0; k < N; k++) { await click('2D'); await sleep(250); await click('3D'); await sleep(900); if (k % STEP === STEP - 1) heap.push(await metric()) }
 const canv = await ev('document.querySelectorAll("canvas").length')
-rows.push([], ['rò bộ nhớ (20 lần bật/tắt 3D)', 'JSHeapUsedSize KB sau lần 5/10/15/20:', ...heap, 'canvas còn lại:', canv])
+rows.push([], ['rò bộ nhớ (' + N + ' lần bật/tắt 3D)', 'JSHeapUsedSize KB sau mỗi ' + STEP + ' lần:', ...heap, 'canvas còn lại:', canv])
 writeFileSync(out, rows.map((r) => r.join(',')).join('\n') + '\n'); console.log(rows.slice(-2).map((r) => r.join(' ')).join('\n')); ws.close()
