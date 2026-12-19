@@ -76,7 +76,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
   return (
     <Boundary onError={onError}>
-      <div ref={boxRef} style={{ width: "100%" }}>
+      <div ref={boxRef} className="sc3box" style={{ width: "100%" }}>
       <Canvas style={{ width: '100%', height: size.height || 340 }} dpr={[1, 1.5]} camera={{ position: [0, 2.75, 6.5], fov: FOV }} frameloop={!visible ? 'never' : reducedMotion ? 'demand' : 'always'}
         onCreated={({ gl }) => { gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onError?.(new Error('webglcontextlost')) }) }}>
         <color attach="background" args={[bg]} />
