@@ -19,18 +19,20 @@ const PORT = 9500 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
       const c=R(cv),vis=e=>e&&e.offsetWidth>0&&e.offsetHeight>0;
       const chips=[...sec.querySelectorAll('[data-eq-chip]')].filter(vis),hud=sec.querySelector('dl[aria-label="Số liệu hiện tại"]'),btn=[...sec.querySelectorAll('button')].filter(b=>/Bắt đầu|Tạm dừng|Tiếp tục|Làm lại|Xem 2D|Xem 3D/.test(b.getAttribute('aria-label')||b.textContent)&&vis(b));
       return {canvas:c.map(Math.round),chip:chips.reduce((a,e)=>a+I(R(e),c),0),nChip:chips.length,hud:hud&&vis(hud)?I(R(hud),c):0,nHud:hud?1:0,btn:btn.reduce((a,e)=>a+I(R(e),c),0),over:document.documentElement.scrollWidth-innerWidth}})()`;
-    let bad = 0, n = 0;
+    let bad = 0, n = 0; const sum = {};
     for (const w of ws.split(',').map(Number)) for (const code of codes.split(',')) {
       await send('Emulation.setDeviceMetricsOverride', { width: w, height: w < 600 ? 844 : 800, deviceScaleFactor: 1, mobile: w < 600 });
       await send('Page.navigate', { url: `${base}/?3d=1&open=${code}` }); await sleep(1500);
-      await ev(`localStorage.setItem('cq-3d','3d');(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(100);document.querySelector('form button[type=submit]')?.click();await w(900);return 1})()`); await sleep(1300);
+      await ev(`localStorage.setItem('cq-3d','2d');(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(100);document.querySelector('form button[type=submit]')?.click();await w(900);return 1})()`); await sleep(1300);
+      const h2 = await ev(`Math.round(document.querySelector('.xobserve .sc2box')?.getBoundingClientRect().height||0)`);
       await ev(`document.querySelector('button[aria-label="Xem 3D"]')?.click()`); await sleep(3200);
       await ev(`document.querySelector('.xobserve').scrollIntoView()`); await sleep(300);
-      const r = await ev(M); n++;
+      const r = await ev(M); n++; if (!r.err) { r.h2d = h2; r.ratio = Math.round(100 * (r.canvas[3] - r.canvas[1]) / h2) } sum[w] = (sum[w] || []).concat(r.ratio || 0);
       const ok = !r.err && r.chip === 0 && r.hud === 0 && r.btn === 0 && r.over <= 0; if (!ok) bad++;
       console.log(`${w}\t${code}\t${JSON.stringify(r)}\t${ok ? 'đạt' : 'LỖI'}`);
       if (process.env.SHOT && process.env.SHOT.split(',').includes(code)) { const s = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); fs.writeFileSync(path.join(out, `${code}-${w}.jpg`), Buffer.from(s.result.data, 'base64')) }
     }
+    for (const w in sum) console.log(`tỉ lệ cao canvas 3D / cao hộp 2D @${w}: min ${Math.min(...sum[w])}% TB ${Math.round(sum[w].reduce((a, b) => a + b, 0) / sum[w].length)}%`);
     console.log(`TỔNG ${n} lượt đo, ${bad} lỗi`);
   } finally { proc.kill(); try { fs.rmSync(prof, { recursive: true, force: true }) } catch {} }
 })();
