@@ -11,6 +11,7 @@ import { vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Hood } from './rig'
 import { phaseAt } from './state'
 import { useSceneBg } from './theme'
+import { Tag } from './effects/tag'
 import { Vessel } from './vessel'
 
 const FOV = 40
@@ -102,6 +103,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <FitCamera w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 4.9) : tall ? 3.1 : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         {scene.hood && <Hood />}
+        {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
         {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
         <OrbitControls target={[0, (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42), 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
         <ReadyOnce onReady={onReady} />

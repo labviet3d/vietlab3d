@@ -14,7 +14,7 @@ export function readable(col: string, maxL: number) {
 /** Dung dịch không màu (sáng, gần như không bão hòa) → màu nước xanh nhạt để thấy được; dung dịch có sắc nhạt chỉ hạ sáng. Chỉ để hiển thị. */
 export function liquidView(col: string) {
   const h = { h: 0, s: 0, l: 0 }; scratch.set(col).getHSL(h)
-  return (h.l > 0.85 && Math.abs(h.h - 0.55) < 0.1) || (h.l > 0.85 && h.s < 0.1) ? '#2a78a8' : readable(col, 0.5)
+  return (h.l > 0.85 && Math.abs(h.h - 0.55) < 0.1) || (h.l > 0.85 && h.s < 0.1) ? '#6aa6c8' : readable(col, 0.62)
 }
 
 /** Đổ đầy tới độ cao `top` (tính từ B): ống nghiệm có đáy tròn → nửa elipsoid (đáy trong ở 0,11, cao 0,28) + trụ phía trên 0,39; cốc đáy phẳng → chỉ trụ. */
