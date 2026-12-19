@@ -12,13 +12,14 @@ import { GasTube, planOf } from './motion'
 import type { Fx } from './contents'
 import { AlcoholLamp, ClampStand, overlays, Rack, Tripod } from './effects'
 import { geoOf } from './geometry'
-import { clamp, isPale, liquidFill, num, str } from './palette'
+import { clamp, isPale, liquidFill, lum, num, str } from './palette'
 import type { Phase } from './palette'
 import { Burner, CellParts, HoodFrame, Pin, Reactor } from './special'
 import './scene2d.css'
 
 const SCENES = scenes as unknown as Record<string, Scene & { rc?: string[]; rl?: string[]; pin?: boolean }>
 const VW_MAX = 760, BENCH = 380
+const dotBg = (c: string) => (/^#[0-9a-f]{6}$/i.test(c) && lum(c) > 0.2 ? '#080b10' : '#ffffff') // chấm chú giải đặt trên nền tương phản ≥3:1 với màu chấm
 const dynStyle = (o: Record<string, string>) => o as unknown as React.CSSProperties
 
 /** Báo văn bản chú thích pha hiện tại cho sân khấu (vùng đọc 'Đang xảy ra', aria-live ở coder-1). */
@@ -63,7 +64,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
   const aspect = w > 0 && hh > 20 ? w / hh : size.width > 0 && size.height > 0 ? size.width / size.height : 1 // khung rộng → mở rộng cảnh theo ngang, không để dải trống hai bên
   const VW = Math.round(clamp(VH * aspect, minVW, scene.hood ? 900 : Math.max(minVW, 1500)))
   const k = (w > 0 ? w : size.width > 0 ? size.width : 700) / VW
-  const font = clamp(17 / k, 22, 56)
+  const font = clamp(17 / k, 22, 84)
   const cell = n === 1 ? VW : VW / n
   const conduct = JSON.stringify(scene.ph).includes('"el"')
   const heated = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
@@ -116,8 +117,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     if (plan?.lamp) lampX = -(1 - clamp(num(s, 'lamp') / 0.5, 0, 1)) * 105 // đèn đặt xa ống lúc đầu, trượt vào khi bắt đầu đun
     const lsize = kind === 'tube' ? 0.7 : 0.85, liftFull = heated ? 62 * lsize + 34 : 0 // đáy bình nằm trên chân ngọn lửa ~40 đơn vị (lửa vừa chạm đáy)
     const lift = heated ? (kind === 'tube' ? liftFull * clamp(num(s, 'lamp') + 0.35, 0.35, 1) : liftFull) : 0 // ống lên dần trên giá; cốc/bình đặt sẵn trên kiềng
-    const res = Math.max(plan?.gas ? 90 : plan?.solid ? (plan.solid.pw ? 95 : 60) : plan?.drip ? 114 : plan?.pour ? 130 : 0, liftFull)
-    const room = scene.hood ? (heated ? 310 : 268) : conduct ? 205 : scene.pin ? 240 : heated ? (kind === 'tube' ? 372 : 340) : 352 // tủ hút chiếm dải trên cùng
+    const res = Math.max(plan?.gas ? 90 : plan?.solid ? (plan.solid.pw ? 80 : 60) : plan?.drip ? 114 : plan?.pour ? 100 : 0, liftFull, conduct ? 20 : 0)
+    const room = scene.hood ? (heated ? 310 : kind === 'jar' ? 268 : 286) : conduct ? 205 : scene.pin ? 240 : heated ? (kind === 'tube' ? 372 : 340) : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
     const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : res)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
@@ -193,7 +194,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
                 {kind === 'beaker' && [1, 2, 3, 4].map((m) => <path key={m} d={`M${g.hw - 3} ${g.it + m * 28} h${m % 2 ? 14 : 22}`} className="sc-stroke" strokeWidth={2.5} />)}
               </>
             )}
-            {overlays(s, g)}
+            {overlays(s, g, [], font / scale)}
           </g>
         </g>
       </g>
@@ -228,14 +229,14 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={BENCH} width={VW} height={1} fill="var(--sc-bench)" opacity={0} />{/* mốc đo cho sân khấu (HUD); không vẽ */}
       {rackLayer}
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
-      {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} p={progress} /></g>}
+      {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(64, font)} p={progress} /></g>}
       {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={10} y={BENCH + 14} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={10 + Math.max(150, font * 5.4) / 2} y={BENCH + 14 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
       {chips}
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={hoodTop} fs={Math.max(22, font)} /></g>}
     </svg>
-    <div className="sc2cap" style={{ ...dynStyle({ '--lc': n >= 3 ? '4' : '2' }), gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, width: w > 0 && hh > 20 ? Math.min(w, Math.round((hh * VW) / VH)) : undefined, marginInline: 'auto' }}>
-      {capLines.map((l, i) => <p key={i} className={open ? 'open' : undefined}>{l.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return <span key={j}>{j > 0 && ' · '}{m ? <><b style={{ color: rcols[Number(m[1])] }}>●</b> {m[2]}</> : t.replace(/\(([^)]{1,26})\)/g, (q) => q.replace(/ /g, '\u00a0'))}</span> })}</p>)}
+    <div className="sc2cap" style={{ ...dynStyle({ '--lc': n >= 3 ? '4' : '3' }), gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, width: w > 0 && hh > 20 ? Math.min(w, Math.round((hh * VW) / VH)) : undefined, marginInline: 'auto' }}>
+      {capLines.map((l, i) => <p key={i} className={open ? 'open' : undefined}>{l.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return <span key={j}>{j > 0 && ' · '}{m ? <><b style={{ color: rcols[Number(m[1])], background: dotBg(rcols[Number(m[1])]) }}>●</b> {m[2]}</> : t.replace(/\(([^)]{1,26})\)/g, (q) => q.replace(/ /g, '\u00a0'))}</span> })}</p>)}
       {longCap && <button type="button" className="sc2cap__more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? 'Thu gọn' : 'Xem đủ'}</button>}
     </div>
     </div>

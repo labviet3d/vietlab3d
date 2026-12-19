@@ -1,72 +1,72 @@
-mã thẻ,1280light: vật% / chữ px / nhãn trong khung / tương phản DOM / nhãn cắt (có nút Xem đủ),1280dark: vật% / chữ px / nhãn trong khung / tương phản DOM / nhãn cắt (có nút Xem đủ),390light: vật% / chữ px / nhãn trong khung / tương phản DOM / nhãn cắt (có nút Xem đủ),1440light: vật% / chữ px / nhãn trong khung / tương phản DOM / nhãn cắt (có nút Xem đủ)
+mã thẻ,1280 sáng (đo lại cuối): vật% / chữ px / nhãn trong khung / tương phản DOM / nhãn cắt,1280 tối (lần đo trước các chỉnh nhỏ cuối): vật% / chữ px / nhãn trong khung / tương phản DOM / nhãn cắt,390 sáng (đo lại cuối): vật% / chữ px / nhãn trong khung / tương phản DOM / nhãn cắt,1440 sáng (lần đo trước các chỉnh nhỏ cuối): vật% / chữ px / nhãn trong khung / tương phản DOM / nhãn cắt
 HH10-HAL-001,90 / 14.4 / True / 9 / False,90 / 14.4 / True / 8.8 / False,90 / 14.4 / True / 9 / False,90 / 21.3 / True / 9 / False
 HH10-HAL-002,90 / 14.4 / True / 9 / False,90 / 14.4 / True / 8.8 / False,90 / 14.4 / True / 9 / False,90 / 21.3 / True / 9 / False
-HH10-HAL-003,76 / 17 / True / 9 / False,76 / 17 / True / 8.8 / False,76 / 17 / True / 9 / False,76 / 25.7 / True / 9 / False
-HH10-HAL-004,76 / 17 / True / 9 / False,76 / 17 / True / 8.8 / False,76 / 17 / True / 9 / False,76 / 25.7 / True / 9 / False
-HH10-HAL-005,82 / 17 / True / 9 / False,82 / 17 / True / 8.8 / False,82 / 17 / True / 9 / False,82 / 25.7 / True / 9 / False
-HH10-HAL-006,124 / 17 / True / 9 / False,124 / 17 / True / 8.8 / False,124 / 17 / True / 9 / False,124 / 25.7 / True / 9 / False
-HH10-HAL-007,77 / 17 / True / 9 / False,77 / 17 / True / 8.8 / False,77 / 17 / True / 9 / False,77 / 25.7 / True / 9 / False
-HH10-HAL-008,54 / 14.4 / True / 9 / False,54 / 14.4 / True / 8.8 / False,54 / 14.4 / True / 9 / False,54 / 20 / True / 9 / False
-HH10-HAL-009,57 / 17 / True / 9 / False,57 / 17 / True / 8.8 / False,57 / 17 / True / 9 / False,57 / 25.7 / True / 9 / False
-HH10-HAL-010,65 / 17 / True / 9 / False,65 / 17 / True / 8.8 / False,66 / 17 / True / 9 / False,65 / 25.7 / True / 9 / False
+HH10-HAL-003,83 / 17 / True / 9 / False,83 / 17 / True / 8.8 / False,83 / 17 / True / 9 / False,82 / 25.7 / True / 9 / False
+HH10-HAL-004,83 / 17 / True / 9 / False,83 / 17 / True / 8.8 / False,83 / 17 / True / 9 / False,83 / 25.7 / True / 9 / False
+HH10-HAL-005,89 / 17 / True / 9 / False,89 / 17 / True / 8.8 / False,89 / 17 / True / 9 / False,89 / 25.7 / True / 9 / False
+HH10-HAL-006,143 / 17 / True / 9 / False,143 / 17 / True / 8.8 / False,143 / 17 / True / 9 / False,143 / 25.7 / True / 9 / False
+HH10-HAL-007,88 / 17 / True / 9 / False,88 / 17 / True / 8.8 / False,88 / 17 / True / 9 / False,88 / 25.7 / True / 9 / False
+HH10-HAL-008,73 / 14.4 / True / 9 / False,73 / 14.4 / True / 8.8 / False,73 / 14.4 / True / 9 / False,73 / 20 / True / 9 / False
+HH10-HAL-009,68 / 17 / True / 9 / False,68 / 17 / True / 8.8 / False,68 / 17 / True / 9 / False,68 / 25.7 / True / 9 / False
+HH10-HAL-010,75 / 17 / True / 9 / False,75 / 17 / True / 8.8 / False,75 / 17 / True / 9 / False,75 / 25.7 / True / 9 / False
 HH10-HAL-011,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 HH10-NLH-012,34 /  / True / 9 / False,34 /  / True / 8.8 / False,34 /  / True / 9 / False,34 /  / True / 9 / False
 HH10-NLH-013,74 / 14.4 / True / 9 / False,74 / 14.4 / True / 8.8 / False,74 / 14.5 / True / 9 / False,74 / 20.1 / True / 9 / False
 HH10-TDPU-014,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
-HH11-CBHH-001,127 / 17 / True / 9 / False,127 / 17 / True / 8.8 / False,156 / 16.5 / True / 9 / True,110 / 23.5 / True / 9 / False
-HH11-CBHH-002,85 /  / True / 9 / False,85 /  / True / 8.8 / False,85 /  / True / 9 / True,85 /  / True / 9 / False
+HH11-CBHH-001,127 / 17 / True / 9 / False,127 / 17 / True / 8.8 / False,157 / 17 / True / 9 / False,110 / 23.5 / True / 9 / False
+HH11-CBHH-002,85 /  / True / 9 / False,85 /  / True / 8.8 / False,85 /  / True / 9 / False,85 /  / True / 9 / False
 HH11-NS-003,87 / 14.4 / True / 9 / False,87 / 14.4 / True / 8.8 / False,87 / 14.4 / True / 9 / False,87 / 21.3 / True / 9 / False
 HH11-NS-004,87 / 14.4 / True / 9 / False,87 / 14.4 / True / 8.8 / False,87 / 14.4 / True / 9 / False,87 / 21.3 / True / 9 / False
 HH11-NS-005,90 / 14.4 / True / 9 / False,90 / 14.4 / True / 8.8 / False,90 / 14.4 / True / 9 / False,90 / 21.3 / True / 9 / False
 HH11-NS-006,108 /  / True / 9 / False,108 /  / True / 8.8 / False,108 /  / True / 9 / False,108 /  / True / 9 / False
 HH11-NS-007,107 / 14.4 / True / 9 / False,107 / 14.4 / True / 8.8 / False,107 / 14.4 / True / 9 / False,107 / 21.3 / True / 9 / False
-HH11-NS-008,61 / 17 / True / 9 / False,61 / 17 / True / 8.8 / False,61 / 17 / True / 9 / False,61 / 25.7 / True / 9 / False
+HH11-NS-008,70 / 17 / True / 9 / False,70 / 17 / True / 8.8 / False,70 / 17 / True / 9 / False,70 / 25.7 / True / 9 / False
 HH11-NS-009,82 / 14.4 / True / 9 / False,82 / 14.4 / True / 8.8 / False,82 / 14.4 / True / 9 / False,82 / 21.3 / True / 9 / False
-HH11-NS-010,76 / 17 / True / 9 / False,76 / 17 / True / 8.8 / False,76 / 17 / True / 9 / False,76 / 25.7 / True / 9 / False
-HH11-NS-011,127 / 17 / True / 9 / False,127 / 17 / True / 8.8 / False,157 / 17 / True / 9 / True,110 / 23.5 / True / 9 / False
-HH11-NS-012,124 / 17 / True / 9 / False,124 / 17 / True / 8.8 / False,124 / 17 / True / 9 / False,124 / 25.7 / True / 9 / False
-HH11-NS-013,50 / 14.4 / True / 9 / False,50 / 14.4 / True / 8.8 / False,50 / 14.2 / True / 9 / False,50 / 20 / True / 9 / False
-HH11-NS-014,121 / 17 / True / 9 / False,121 / 17 / True / 8.8 / False,121 / 17 / True / 9 / False,121 / 25.7 / True / 9 / False
+HH11-NS-010,82 / 17 / True / 9 / False,82 / 17 / True / 8.8 / False,83 / 17 / True / 9 / False,82 / 25.7 / True / 9 / False
+HH11-NS-011,127 / 17 / True / 9 / False,127 / 17 / True / 8.8 / False,157 / 17 / True / 9 / False,110 / 23.5 / True / 9 / False
+HH11-NS-012,143 / 17 / True / 9 / False,143 / 17 / True / 8.8 / False,143 / 17 / True / 9 / False,143 / 25.7 / True / 9 / False
+HH11-NS-013,65 / 14.4 / True / 9 / False,65 / 14.4 / True / 8.8 / False,65 / 14.2 / True / 9 / False,65 / 20 / True / 9 / False
+HH11-NS-014,140 / 17 / True / 9 / False,140 / 17 / True / 8.8 / False,140 / 17 / True / 9 / False,140 / 25.7 / True / 9 / False
 HH11-HC-015,34 /  / True / 9 / False,34 /  / True / 8.8 / False,34 /  / True / 9 / False,34 /  / True / 9 / False
 HH11-HC-016,68 / 14.4 / True / 9 / False,68 / 14.4 / True / 8.8 / False,68 / 14.4 / True / 9 / False,68 / 21.3 / True / 9 / False
 HH11-HC-017,85 / 14.4 / True / 9 / False,85 / 14.4 / True / 8.8 / False,85 / 14.4 / True / 9 / False,85 / 21.3 / True / 9 / False
 HH11-HC-018,85 / 14.4 / True / 9 / False,85 / 14.4 / True / 8.8 / False,85 / 14.4 / True / 9 / False,85 / 21.3 / True / 9 / False
-HH11-HC-019,57 / 17 / True / 9 / False,57 / 17 / True / 8.8 / False,57 / 17 / True / 9 / False,57 / 25.7 / True / 9 / False
-HH11-HC-020,77 / 17 / True / 9 / False,77 / 17 / True / 8.8 / False,77 / 17 / True / 9 / True,77 / 25.7 / True / 9 / False
-HH11-ROH-021,50 / 14.4 / True / 9 / False,50 / 14.4 / True / 8.8 / False,50 / 14.4 / True / 9 / False,50 / 20 / True / 9 / False
+HH11-HC-019,68 / 17 / True / 9 / False,68 / 17 / True / 8.8 / False,68 / 17 / True / 9 / False,68 / 25.7 / True / 9 / False
+HH11-HC-020,88 / 17 / True / 9 / False,88 / 17 / True / 8.8 / False,88 / 16.2 / True / 9 / False,88 / 25.7 / True / 9 / False
+HH11-ROH-021,65 / 14.4 / True / 9 / False,65 / 14.4 / True / 8.8 / False,65 / 14.4 / True / 9 / False,65 / 20 / True / 9 / False
 HH11-ROH-022,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 HH11-CAR-023,77 / 14.4 / True / 9 / False,77 / 14.4 / True / 8.8 / False,77 / 14.5 / True / 9 / False,77 / 20.1 / True / 9 / False
 HH12-EST-001,77 / 14.4 / True / 9 / False,77 / 14.4 / True / 8.8 / False,77 / 14.5 / True / 9 / False,77 / 20.1 / True / 9 / False
 HH12-EST-002,82 / 14.4 / True / 9 / False,82 / 14.4 / True / 8.8 / False,82 / 14.5 / True / 9 / False,82 / 20.1 / True / 9 / False
-HH12-CAB-003,68 / 17 / True / 9 / False,68 / 17 / True / 8.8 / False,68 / 17 / True / 9 / True,68 / 24.8 / True / 9 / False
+HH12-CAB-003,78 / 17 / True / 9 / False,78 / 17 / True / 8.8 / False,78 / 16.2 / True / 9 / False,78 / 24.8 / True / 9 / False
 HH12-NIT-004,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
-HH12-POL-005,68 / 17 / True / 9 / False,68 / 17 / True / 8.8 / False,83 / 17 / True / 9 / True,59 / 23.5 / True / 9 / False
-HH12-POL-006,68 / 17 / True / 9 / False,68 / 17 / True / 8.8 / False,83 / 16.5 / True / 9 / True,59 / 23.5 / True / 9 / False
-HH12-POL-007,68 / 17 / True / 9 / False,68 / 17 / True / 8.8 / False,83 / 16.5 / True / 9 / True,59 / 23.5 / True / 9 / False
-HH12-DP-008,109 / 13.6 / True / 9 / False,109 / 13.6 / True / 8.8 / False,111 / 12.6 / True / 9 / False,102 / 19.6 / True / 9 / False
-HH12-DP-009,82 / 13.6 / True / 9 / False,82 / 13.6 / True / 8.8 / False,86 / 12.6 / True / 9 / True,77 / 19.6 / True / 9 / False
-HH12-LK-010,109 / 13.6 / True / 9 / False,109 / 13.6 / True / 8.8 / False,111 / 12.6 / True / 9 / False,102 / 19.6 / True / 9 / False
-HH12-IA-011,51 / 17 / True / 9 / False,51 / 17 / True / 8.8 / False,51 / 17 / True / 9 / False,51 / 25.7 / True / 9 / False
+HH12-POL-005,68 / 17 / True / 9 / False,68 / 17 / True / 8.8 / False,83 / 17 / True / 9 / False,59 / 23.5 / True / 9 / False
+HH12-POL-006,72 / 17 / True / 9 / False,72 / 17 / True / 8.8 / False,83 / 17 / True / 9 / True,59 / 23.5 / True / 9 / False
+HH12-POL-007,68 / 17 / True / 9 / False,68 / 17 / True / 8.8 / False,83 / 17 / True / 9 / False,59 / 23.5 / True / 9 / False
+HH12-DP-008,110 / 15.6 / True / 9 / False,110 / 15.6 / True / 8.8 / False,111 / 14.4 / True / 9 / False,103 / 22.6 / True / 9 / False
+HH12-DP-009,82 / 15.6 / True / 9 / False,82 / 15.6 / True / 8.8 / False,88 / 14.4 / True / 9 / False,77 / 22.6 / True / 9 / False
+HH12-LK-010,110 / 15.6 / True / 9 / False,110 / 15.6 / True / 8.8 / False,111 / 14.4 / True / 9 / False,102 / 22.6 / True / 9 / False
+HH12-IA-011,58 / 17 / True / 9 / False,58 / 17 / True / 8.8 / False,58 / 17 / True / 9 / False,58 / 25.7 / True / 9 / False
 HH12-IIA-012,123 / 14.4 / True / 9 / False,123 / 14.4 / True / 8.8 / False,123 / 14.4 / True / 9 / False,123 / 21.3 / True / 9 / False
 HH12-KLCT-013,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 HH12-KLCT-014,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 HH12-KLCT-015,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
-HH12-LK-016,127 / 17 / True / 9 / False,127 / 17 / True / 8.8 / False,156 / 17 / True / 9 / False,106 / 23.5 / True / 9 / False
+HH12-LK-016,127 / 17 / True / 9 / False,127 / 17 / True / 8.8 / False,157 / 17 / True / 9 / False,105 / 23.5 / True / 9 / False
 DH10-001,77 / 14.4 / True / 9 / False,77 / 14.4 / True / 8.8 / False,77 / 14.5 / True / 9 / False,77 / 20.1 / True / 9 / False
 DH10-002,90 /  / True / 9 / False,90 /  / True / 8.8 / False,90 /  / True / 9 / False,90 /  / True / 9 / False
-DH10-003,63 /  / True / 9 / False,63 /  / True / 8.8 / False,63 /  / True / 9 / False,63 /  / True / 9 / False
-DH10-004,82 / 17.6 / True / 9 / False,82 / 17.6 / True / 8.8 / False,82 / 7.1 / True / 9 / False,72 / 31.8 / True / 9 / False
+DH10-003,66 /  / True / 9 / False,66 /  / True / 8.8 / False,66 /  / True / 9 / False,66 /  / True / 9 / False
+DH10-004,74 / 15.5 / True / 9 / False,74 / 15.5 / True / 8.8 / False,84 / 13.3 / True / 9 / False,71 / 31.2 / True / 9 / False
 DH10-005,82 / 14.4 / True / 9 / False,82 / 14.4 / True / 8.8 / False,82 / 14.4 / True / 9 / False,82 / 21.3 / True / 9 / False
 DH10-006,82 / 14.4 / True / 9 / False,82 / 14.4 / True / 8.8 / False,82 / 14.4 / True / 9 / False,82 / 21.3 / True / 9 / False
 DH10-007,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 DH10-008,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
-DH10-009,64 / 14.4 / True / 9 / False,64 / 14.4 / True / 8.8 / False,64 / 14.4 / True / 9 / False,64 / 21.3 / True / 9 / False
+DH10-009,68 / 14.4 / True / 9 / False,68 / 14.4 / True / 8.8 / False,68 / 14.4 / True / 9 / False,68 / 21.3 / True / 9 / False
 DH10-010,100 / 14.4 / True / 9 / False,100 / 14.4 / True / 8.8 / False,100 / 14.4 / True / 9 / False,100 / 69.4 / True / 9 / False
 DH10-011,100 / 14.4 / True / 9 / False,100 / 14.4 / True / 8.8 / False,100 / 14.4 / True / 9 / False,100 / 69.4 / True / 9 / False
-DH10-012,70 /  / True / 9 / False,70 /  / True / 8.8 / False,70 /  / True / 9 / True,70 /  / True / 9 / False
+DH10-012,70 /  / True / 9 / False,70 /  / True / 8.8 / False,70 /  / True / 9 / False,70 /  / True / 9 / False
 DH10-013,73 / 30.1 / True / 9 / False,73 / 30.1 / True / 8.8 / False,73 / 16.5 / True / 9 / False,71 / 47.8 / True / 9 / False
 DH10-014,70 /  / True / 9 / False,70 /  / True / 8.8 / False,70 /  / True / 9 / False,70 /  / True / 9 / False
-DH10-015,89 /  / True / 9 / False,89 /  / True / 8.8 / False,89 /  / True / 9 / True,89 /  / True / 9 / False
+DH10-015,89 /  / True / 9 / False,89 /  / True / 8.8 / False,89 /  / True / 9 / False,89 /  / True / 9 / False
 DH10-016,88 /  / True / 9 / False,88 /  / True / 8.8 / False,89 /  / True / 9 / False,77 /  / True / 9 / False
 DH11-001,90 /  / True / 9 / False,90 /  / True / 8.8 / False,90 /  / True / 9 / True,85 /  / True / 9 / False
 DH11-002,77 / 14.4 / True / 9 / False,77 / 14.4 / True / 8.8 / False,77 / 14.5 / True / 9 / False,77 / 20.1 / True / 9 / False
@@ -80,15 +80,15 @@ DH11-009,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.
 DH11-010,74 / 14.4 / True / 9 / False,74 / 14.4 / True / 8.8 / False,74 / 14.5 / True / 9 / False,74 / 20.1 / True / 9 / False
 DH11-011,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 DH11-012,84 / 14.4 / True / 9 / False,84 / 14.4 / True / 8.8 / False,84 / 14.5 / True / 9 / False,84 / 20.1 / True / 9 / False
-DH11-013,85 / 14.4 / True / 9 / False,85 / 14.4 / True / 8.8 / False,85 / 14.4 / True / 9 / False,85 / 21.3 / True / 9 / False
+DH11-013,85 / 14.4 / True / 9 / False,85 / 14.4 / True / 8.8 / False,85 /  / True / 9 / False,85 / 21.3 / True / 9 / False
 DH11-014,91 / 14.4 / True / 9 / False,91 / 14.4 / True / 8.8 / False,91 / 14.4 / True / 9 / False,91 /  / True / 9 / False
 DH11-015,82 / 14.4 / True / 9 / False,82 / 14.4 / True / 8.8 / False,82 / 14.4 / True / 9 / False,82 / 21.3 / True / 9 / False
 DH11-016,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 DH11-017,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
-DH11-018,73 / 14.4 / True / 9 / False,73 / 14.4 / True / 8.8 / False,73 / 14.4 / True / 9 / False,73 / 21.3 / True / 9 / False
+DH11-018,76 / 14.4 / True / 9 / False,76 / 14.4 / True / 8.8 / False,77 / 14.4 / True / 9 / False,76 / 21.3 / True / 9 / False
 DH11-019,82 / 14.4 / True / 9 / False,82 / 14.4 / True / 8.8 / False,82 / 14.4 / True / 9 / False,82 / 21.3 / True / 9 / False
 DH12-001,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
-DH12-002,89 /  / True / 9 / False,89 /  / True / 8.8 / False,89 /  / True / 9 / True,89 /  / True / 9 / False
+DH12-002,89 /  / True / 9 / False,89 /  / True / 8.8 / False,89 /  / True / 9 / False,89 /  / True / 9 / False
 DH12-003,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 DH12-004,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 DH12-005,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
@@ -96,16 +96,16 @@ DH12-006,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.
 DH12-007,89 /  / True / 9 / False,89 /  / True / 8.8 / False,89 /  / True / 9 / True,80 /  / True / 9 / False
 DH12-008,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 DH12-009,90 /  / True / 9 / False,90 /  / True / 8.8 / False,90 /  / True / 9 / True,90 /  / True / 9 / False
-DH12-010,52 / 14.4 / True / 9 / False,52 / 14.4 / True / 8.8 / False,53 / 14.4 / True / 9 / False,52 / 21.3 / True / 9 / False
-DH12-011,79 / 17 / True / 9 / False,79 / 17 / True / 8.8 / False,82 / 12.4 / True / 9 / True,78 / 22.8 / True / 9 / False
-DH12-012,79 / 17 / True / 9 / False,79 / 17 / True / 8.8 / False,81 / 12.6 / True / 9 / False,74 / 24.6 / True / 9 / False
-DH12-013,79 / 17 / True / 9 / False,79 / 17 / True / 8.8 / False,81 / 12.6 / True / 9 / False,74 / 24.6 / True / 9 / False
-DH12-014,78 /  / True / 9 / True,78 /  / True / 8.8 / True,78 /  / True / 9 / True,78 /  / True / 9 / False
+DH12-010,58 / 14.4 / True / 9 / False,58 / 14.4 / True / 8.8 / False,58 / 14.4 / True / 9 / False,58 / 21.3 / True / 9 / False
+DH12-011,79 / 17 / True / 9 / False,79 / 17 / True / 8.8 / False,85 / 11.1 / True / 9 / False,78 / 22.8 / True / 9 / False
+DH12-012,79 / 17 / True / 9 / False,79 / 17 / True / 8.8 / False,81 / 14.4 / True / 9 / False,74 / 24.6 / True / 9 / False
+DH12-013,79 / 17 / True / 9 / False,79 / 17 / True / 8.8 / False,81 / 14.4 / True / 9 / False,74 / 24.6 / True / 9 / False
+DH12-014,78 /  / True / 9 / False,78 /  / True / 8.8 / False,78 /  / True / 9 / True,78 /  / True / 9 / False
 DH12-015,82 / 14.4 / True / 9 / False,82 / 14.4 / True / 8.8 / False,82 / 14.4 / True / 9 / False,82 / 21.3 / True / 9 / False
-DH12-016,82 / 14.4 / True / 9 / False,82 / 14.4 / True / 8.8 / False,82 / 14.4 / True / 9 / False,82 / 21.3 / True / 9 / False
+DH12-016,82 / 14.4 / True / 9 / False,82 / 14.4 / True / 8.8 / False,82 /  / True / 9 / False,82 / 21.3 / True / 9 / False
 DH12-017,34 /  / True / 9 / False,34 /  / True / 8.8 / False,34 /  / True / 9 / False,34 /  / True / 9 / False
 DH12-018,85 / 14.4 / True / 9 / False,85 / 14.4 / True / 8.8 / False,85 / 14.4 / True / 9 / False,85 / 21.3 / True / 9 / False
-DH12-019,90 /  / True / 9 / True,90 /  / True / 8.8 / True,90 /  / True / 9 / True,90 /  / True / 9 / False
-DH12-020,89 /  / True / 9 / False,89 /  / True / 8.8 / False,89 /  / True / 9 / True,89 /  / True / 9 / False
+DH12-019,90 /  / True / 9 / False,90 /  / True / 8.8 / False,90 /  / True / 9 / True,90 /  / True / 9 / False
+DH12-020,89 /  / True / 9 / False,89 /  / True / 8.8 / False,89 /  / True / 9 / False,89 /  / True / 9 / False
 DH12-021,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False
 DH12-022,104 / 14.4 / True / 9 / False,104 / 14.4 / True / 8.8 / False,104 / 14.4 / True / 9 / False,104 / 21.3 / True / 9 / False

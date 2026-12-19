@@ -50,8 +50,15 @@ export function Haze({ g, amount }: { g: Geo; amount: number }) { // khí thoát
   return <g className="sc-stroke" fill="none" strokeWidth={3} strokeOpacity={0.75}>{Array.from({ length: n }, (_, i) => <path key={i} className="a-rise" d="M0 0 V-22 M-6 -14 L0 -22 L6 -14" transform={`translate(${(i / Math.max(1, n - 1) - 0.5) * g.hw * 1.3} ${g.it - 4})`} style={dyn({ '--rise': '-44px', '--dur': '2.4s', '--delay': `${-i * 0.45}s` })} />)}</g>
 }
 
-export function Spark({ g }: { g: Geo }) {
-  return <path d={`M${-g.hw - 16} ${g.it + 70} h14 l9 -12 10 24 10 -24 10 24 9 -12 h14`} fill="none" strokeWidth={3} className="sc-stroke" style={{ stroke: 'var(--sc-hot)' }} />
+export function Spark({ g }: { g: Geo }) { // tia lửa điện: hai điện cực đối diện, tia zigzag nhấp nháy + quầng sáng
+  const y = g.it + 70
+  return (
+    <g pointerEvents="none">
+      <circle cx={0} cy={y} r={30} fill="#ffe27a" fillOpacity={0.25} />
+      <path d={`M${-g.hw - 12} ${y} h12 M${g.hw} ${y} h12`} className="sc-stroke" strokeWidth={7} strokeLinecap="round" />
+      <g className="a-flick"><path d={`M${-g.hw + 2} ${y} l11 -12 10 24 10 -24 10 24 9 -12 h${g.hw - 20}`} fill="none" strokeWidth={3} strokeLinejoin="round" style={{ stroke: '#f2b705' }} /></g>
+    </g>
+  )
 }
 
 export function Thermometer({ g, tp }: { g: Geo; tp: number }) {
@@ -67,15 +74,17 @@ export function Thermometer({ g, tp }: { g: Geo; tp: number }) {
   )
 }
 
-export function Bulb({ g, glow }: { g: Geo; glow: number }) { // thử dẫn điện: hai điện cực nhúng vào dung dịch, dây nối tới bóng đèn
+export function Bulb({ g, glow, f = 1 }: { g: Geo; glow: number; f?: number }) { // thử dẫn điện: hai điện cực nhúng vào dung dịch, dây nối tới bóng đèn
   const y = g.it - 80
   return (
     <g className="sc-stroke" fill="none" strokeWidth={3}>
       <path d={`M-18 ${g.it - 16} V${g.ib - 32} M18 ${g.it - 16} V${g.ib - 32}`} strokeWidth={6} />
       <path d={`M-18 ${g.it - 16} V${y + 28} H-10 M18 ${g.it - 16} V${y + 28} H10`} />
+      <g transform={`translate(0 ${y}) scale(${f}) translate(0 ${-y})`}>
       <circle cx={0} cy={y} r={28} fill={glow > 0.02 ? '#ffd54a' : 'var(--sc-glass)'} />
       {glow > 0.02 && <path d={`M-38 ${y} h-10 M38 ${y} h10 M-28 ${y - 28} l-7 -7 M28 ${y - 28} l7 -7`} strokeWidth={3} style={{ stroke: '#c58a00' }} />}
       <text x={0} y={y + 7} textAnchor="middle" fontSize={26} fontWeight={700} stroke={glow > 0.02 ? '#fff3b0' : 'var(--sc-bg)'} strokeWidth={5} paintOrder="stroke" style={{ fill: glow > 0.02 ? '#1f2933' : 'var(--sc-ink)' }}>{glow > 0.02 ? 'Sáng' : 'Tắt'}</text>
+      </g>
     </g>
   )
 }
@@ -130,7 +139,7 @@ const flameBase = (s: Phase, g: Geo) => {
   if (str(s, 'sk') === 'lump' && num(s, 'sa') > 0.05) return str(s, 'sp') === 'hang' ? g.it + 70 + (hasLq ? 0 : 20) - 20 : (str(s, 'sp') === 'float' ? surf : g.ib - 40)
   return hasLq ? surf : g.ib - 14
 }
-export function overlays(s: Phase, g: Geo, ink: ReactNode[] = []): ReactNode[] {
+export function overlays(s: Phase, g: Geo, ink: ReactNode[] = [], u = 0): ReactNode[] {
   const out = [...ink]
   if (num(s, 'ht') > 0.02) out.push(<Heat key="ht" g={g} amount={num(s, 'ht')} />)
   if (num(s, 'st') > 0.02) out.push(<Puffs key="st" g={g} amount={num(s, 'st')} color="var(--sc-glass)" kind="steam" />)
@@ -139,6 +148,6 @@ export function overlays(s: Phase, g: Geo, ink: ReactNode[] = []): ReactNode[] {
   if (num(s, 'spk') > 0.02) out.push(<Spark key="spk" g={g} />)
   if (num(s, 'fl') > 0.02) out.push(<Flame key="fl" y={flameBase(s, g)} size={0.6 + 0.9 * clamp(num(s, 'fl'), 0, 1)} color={str(s, 'flc') ?? 'var(--sc-hot)'} />)
   if ('tp' in s) out.push(<Thermometer key="tp" g={g} tp={num(s, 'tp')} />)
-  if (num(s, 'el') > 0.5) out.push(<Bulb key="el" g={g} glow={num(s, 'bu')} />)
+  if (num(s, 'el') > 0.5) out.push(<Bulb key="el" g={g} glow={num(s, 'bu')} f={clamp((u * 0.85) / 26, 1, 2.2)} />)
   return out
 }

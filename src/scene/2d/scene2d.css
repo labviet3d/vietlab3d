@@ -42,7 +42,7 @@
 .sc2cap p { justify-self: center; padding: 3px 12px; border-radius: 14px; background: color-mix(in srgb, var(--sc-cb2) 62%, transparent); backdrop-filter: blur(6px); }
 
 .sc2 { --cb1: var(--sc-cb1); --cb2: var(--sc-cb2); } /* sân khấu đọc để tô cùng gradient cho cả hộp */
-.sc2cap b { -webkit-text-stroke: 1.2px var(--sc-ink); paint-order: stroke fill; }
+.sc2cap b { display: inline-block; padding: 0 6px; border-radius: 999px; line-height: 1.25; }
 
 /* N7 — mức đồ họa: sân khấu đặt data-fx='0|1|2' (0 = 'Giảm hiệu ứng' hoặc prefers-reduced-motion). Mức 0: ≤40% hạt/bọt, bỏ bóng/blur/vân, giữ nghĩa hiện tượng. */
 [data-fx='0'] .sc2 .a-drift, [data-fx='0'] .sc2 .a-flick, [data-fx='0'] .sc2 .a-fall, [data-fx='0'] .sc2 .a-rise { animation: none; }
@@ -51,3 +51,5 @@
 [data-fx='0'] .sc2 .a-fall:not(:nth-of-type(3n+1)) { display: none; }
 [data-fx='0'] .sc2cap p { backdrop-filter: none; background: var(--sc-cb2); }
 [data-fx='0'] .sc2 [data-shadow] { display: none; }
+
+.sc2cap p { overflow-wrap: normal; word-break: keep-all; hyphens: manual; }
