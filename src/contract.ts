@@ -32,7 +32,7 @@ export interface ReactionState {
 export type ComputeReaction = (i: ReactionInput) => ReactionState
 
 // --- Thư viện thí nghiệm (T1.4, H1). Nguồn: src/data/library.json (sinh từ CL.library của bản HTML legacy). ---
-export type GroupName = 'Axit' | 'Bazơ' | 'Kim loại' | 'Muối' | 'Khí' | 'Hữu cơ' | 'Khác'
+export type GroupName = 'Acid' | 'Base' | 'Kim loại' | 'Muối' | 'Khí' | 'Hữu cơ' | 'Khác'
 export type LibraryKind = 'hazard' | 'teach'
 export type HazardLevel = 1 | 2 | 3 | 4 // 1 SAFE_DEMO, 2 SUPERVISED, 3 VIRTUAL_ONLY, 4 HIGH_RISK
 export type HazardLabel = 'SAFE_DEMO' | 'SUPERVISED' | 'VIRTUAL_ONLY' | 'HIGH_RISK'
@@ -135,6 +135,7 @@ export interface AmountVisual {
   precipitateFrac: number          // 0–1, kết tủa/lớp bám so với lượng chất có màu (hoặc Ca(OH)₂) ban đầu
   liquidFrac: number               // 0–1, thể tích dung dịch so với giá trị lớn nhất cho phép (gợi ý mức lỏng)
   phenomena: string[]
+  initial?: { liquidFrac: number; solidFrac?: number; concFrac?: number } // trạng thái ĐẦU theo giá trị người dùng: mức lỏng (0–1 so với tối đa), vị trí khối lượng chất rắn và nồng độ trong khoảng cho phép (0–1)
   consistency?: number             // S3.25: 0–1 độ đặc/độ dẻo ĐỊNH TÍNH (chỉ thẻ thang "mức" như DH12-010), không phải đại lượng đo
   tubes?: { label: string; solutionColor: string }[] // S3.23: thẻ nhiều ống (so sánh pH): màu chỉ thị vạn năng quy ước theo từng ống
 }

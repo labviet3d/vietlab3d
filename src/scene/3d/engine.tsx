@@ -1,0 +1,131 @@
+// Bộ máy 3D: Canvas + camera khớp khung + nền theo token + các bình + giàn (tủ hút…). Mọi hình ảnh đọc từ kịch bản cảnh + state từ lõi.
+import { OrbitControls } from '@react-three/drei'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Component, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
+import { PerspectiveCamera, Vector3 } from 'three'
+import type { Scene } from '../../contract'
+import type { SceneProps, ShotId } from '../contract'
+import { planOf } from '../plan'
+import { vesselCount, vesselKind, vesselLabel } from '../scene2d'
+import { Hood } from './rig'
+import type { K3 } from './vessels'
+import { phaseAt } from './state'
+import { useSceneBg } from './theme'
+import { ContactShadows } from './effects/shadow'
+import { Tag } from './effects/tag'
+import { Vessel } from './vessel'
+
+const FOV = 40
+
+class Boundary extends Component<{ onError?: (e: unknown) => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch(e: unknown) { this.props.onError?.(e) }
+  render() { return this.state.failed ? null : this.props.children }
+}
+
+/** Máy quay: 'bench' = vừa khung cả bàn (như trước); các kiểu khác gần hơn, đổi có easing (vài khung hình). Camera luôn nhìn vào `target` của OrbitControls (xoay trong giới hạn). */
+const SHOTS: Record<ShotId, { zoom: number; dy: number }> = { bench: { zoom: 1, dy: 0 }, apparatus: { zoom: 0.8, dy: 0.1 }, tube: { zoom: 0.58, dy: 0.55 }, flame: { zoom: 0.55, dy: -0.3 } }
+function CameraRig({ w, h, aspect, shot, ty, frozen }: { w: number; h: number; aspect: number; shot: ShotId; ty: number; frozen: boolean }) {
+  const camera = useThree((s) => s.camera), controls = useThree((s) => s.controls) as { target: Vector3; update: () => void } | null
+  const invalidate = useThree((s) => s.invalidate)
+  const goal = useMemo(() => {
+    const t = Math.tan((FOV * Math.PI) / 360), sh = SHOTS[shot]
+    const dist = Math.max(h / 2 / t, w / 2 / (t * aspect)) * 1.12 * sh.zoom
+    return { pos: new Vector3(0, h * 0.42 - h * 0.17 + (shot === 'bench' ? 0 : sh.dy * 0.5), Math.max(shot === 'bench' ? 4.5 : 2.6, dist)), target: new Vector3(0, ty + sh.dy, 0) }
+  }, [w, h, aspect, shot, ty])
+  const first = useRef(true)
+  useLayoutEffect(() => { // lần đầu (và khi cỡ khung đổi) đặt ngay; đổi kiểu quay thì chạy easing trong useFrame
+    if (!(camera instanceof PerspectiveCamera)) return
+    if (!controls) { camera.position.copy(goal.pos); return } // OrbitControls chưa gắn: đặt vị trí, đợi lần sau đặt đích nhìn
+    if (first.current || frozen) { camera.position.copy(goal.pos); controls.target.copy(goal.target); controls.update(); camera.updateProjectionMatrix(); first.current = false }
+    invalidate()
+  }, [camera, controls, goal, frozen, invalidate])
+  useFrame((_, dt) => {
+    if (frozen || !controls) return
+    const k = 1 - Math.exp(-5 * dt)
+    camera.position.lerp(goal.pos, k); controls.target.lerp(goal.target, k); controls.update()
+  })
+  return null
+}
+
+function ReadyOnce({ onReady }: { onReady?: () => void }) {
+  const done = useRef(false)
+  useFrame(() => { if (!done.current) { done.current = true; onReady?.() } })
+  return null
+}
+
+function Redraw({ deps }: { deps: unknown[] }) { // reducedMotion: vòng lặp theo yêu cầu, vẽ lại khi tiến trình/trạng thái đổi
+  const invalidate = useThree((s) => s.invalidate)
+  useEffect(() => { invalidate() }, deps) // eslint-disable-line react-hooks/exhaustive-deps
+  return null
+}
+
+/** Chỉ vẽ khi thấy được: tab ẩn hoặc canvas ngoài khung → dừng vòng lặp (tiết kiệm pin/GPU). */
+function useVisible() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(true), [tabOn, setTabOn] = useState(typeof document === 'undefined' || !document.hidden)
+  useEffect(() => {
+    const on = () => setTabOn(!document.hidden)
+    document.addEventListener('visibilitychange', on)
+    const el = ref.current, io = el && typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(([e]) => setInView(e.isIntersecting)) : null
+    if (el && io) io.observe(el)
+    return () => { document.removeEventListener('visibilitychange', on); io?.disconnect() }
+  }, [])
+  return { ref, visible: inView && tabOn }
+}
+
+/** Mức đồ họa data-fx (0|1|2) do sân khấu đặt; 0 → giảm hạt/bọt, DPR 1; 2 → DPR tới 2. */
+function useFx(ref: React.RefObject<HTMLElement | null>) {
+  const [q, setQ] = useState(1)
+  useEffect(() => {
+    const host = ref.current?.closest('[data-fx]') ?? document.documentElement
+    const read = () => setQ(Number(host.getAttribute('data-fx') ?? document.documentElement.getAttribute('data-fx') ?? 1))
+    read()
+    const mo = new MutationObserver(read)
+    mo.observe(host, { attributes: true, attributeFilter: ['data-fx'] })
+    return () => mo.disconnect()
+  }, [ref])
+  return q
+}
+
+export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
+  const { progress, state, size, reducedMotion, onReady, onError, shot = 'bench' } = props
+  const bg = useSceneBg()
+  const { ref: boxRef, visible } = useVisible()
+  const q = useFx(boxRef)
+  const n = vesselCount(scene)
+  const hasLamp = scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object)))
+  const kinds = Array.from({ length: n }, (_, i) => (['beaker', 'jar', 'flask'].includes(vesselKind(scene, i)) ? vesselKind(scene, i) : 'tube') as K3)
+  const tall = hasLamp || Boolean(scene.hood) || kinds.some((k) => k !== 'beaker') // ống nghiệm, lọ, bình tam giác cao hơn cốc
+  const tools = useMemo(() => kinds.some((_, i) => { const pl = planOf(scene, i, String(vesselLabel(scene, i)), props.itemId, kinds[i]); return Boolean(pl && (pl.solid || pl.drip || pl.pour || pl.gas)) }), [scene, props.itemId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const stateRef = useRef({ progress, state })
+  stateRef.current = { progress, state }
+  const getState = useMemo(() => (i: number) => phaseAt(scene, stateRef.current.progress, i, stateRef.current.state), [scene])
+  const SP = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25 // khoảng cách giữa các bình
+  const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
+  return (
+    <Boundary onError={onError}>
+      <div ref={boxRef} className="sc3box" style={{ width: "100%" }}>
+      <Canvas style={{ width: '100%', height: size.height || 340 }} dpr={q === 0 ? 1 : [1, q === 2 ? 2 : 1.5]} camera={{ position: [0, 2.75, 6.5], fov: FOV }} frameloop={!visible ? 'never' : reducedMotion ? 'demand' : 'always'}
+        onCreated={({ gl }) => { if (/[?&]r3info\b/.test(location.search)) (window as unknown as { __gl?: unknown }).__gl = gl // đo renderer.info bằng scripts/r3-info.mjs
+           gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onError?.(new Error('webglcontextlost')) }) }}>
+        <color attach="background" args={[bg]} />
+        <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
+        <directionalLight position={[3, 5, 4]} intensity={2.2} />
+        <directionalLight position={[-3.5, 3, -4]} intensity={0.9} color="#b9cbff" />{/* đèn viền (rim) từ phía sau: tách thành kính khỏi nền */}
+        <CameraRig w={Math.max(3.4, n * SP + 0.9)} h={(hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 3.0 : 3.45) : 2.3) + (tools ? 0.3 : 0)} aspect={aspect} shot={shot} frozen={Boolean(reducedMotion)} ty={(hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
+        <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
+        <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
+        {scene.hood && <Hood />}
+        {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
+        {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
+        <OrbitControls makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
+        <ReadyOnce onReady={onReady} />
+        {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
+      </Canvas>
+      </div>
+    </Boundary>
+  )
+}

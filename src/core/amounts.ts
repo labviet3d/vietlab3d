@@ -37,7 +37,7 @@ const rxn = (it: LibraryItem, k: number): Rxn => {
 export interface Support { supported: boolean; reason: string }
 /** Có hỗ trợ điều chỉnh lượng không, kèm lý do bằng chữ (cho giao diện hiện lý do khóa). */
 export function amountSupport(it: LibraryItem): Support {
-  if (it.level !== 1) return { supported: false, reason: `Chỉ thí nghiệm mức SAFE_DEMO (mức 1) được điều chỉnh lượng chất; thẻ này là mức ${it.level} (${it.label}). Không nhập lượng tự do cho thí nghiệm có nguy hiểm.` }
+  if (it.level !== 1) return { supported: false, reason: `Chỉ thí nghiệm mức 1 (An toàn minh họa) được đổi lượng chất; thẻ này là mức ${it.level}. Không nhập lượng tự do cho thí nghiệm có nguy hiểm.` }
   if (!CARDS[it.code]) return { supported: false, reason: UNSUPPORTED[it.code] ?? 'Chưa có mô hình tính theo lượng chất cho thẻ này.' }
   return { supported: true, reason: '' }
 }
@@ -50,6 +50,7 @@ export function adjustables(it: LibraryItem): Adjustable[] | null {
   return amountSupport(it).supported ? paramsOf(CARDS[it.code]).map((a) => ({ ...a })) : null
 }
 
+const pos = (a: Adjustable, x: number) => (a.max > a.min ? (x - a.min) / (a.max - a.min) : 0.5) // vị trí trong khoảng cho phép, 0–1
 const clampTo = (a: Adjustable, v: unknown) => {
   const x = typeof v === 'number' && Number.isFinite(v) ? v : a.default
   return Math.min(a.max, Math.max(a.min, x))
@@ -130,11 +131,12 @@ export function computeWith(it: LibraryItem, values: Record<string, number> = {}
     precipitateFrac: pre && nColored > 0 ? Math.min(1, pre.mol / nColored) : 0,
     liquidFrac: volIn ? v[volIn.id] / volIn.max : 0,
     phenomena: [],
+    initial: { liquidFrac: volIn ? v[volIn.id] / volIn.max : 0, ...(sol?.mass ? { solidFrac: pos(sol.mass, v[sol.mass.id]) } : {}), ...(col && c.inputs.find((i) => i.f === col)?.conc ? { concFrac: pos(c.inputs.find((i) => i.f === col)!.conc!, v[c.inputs.find((i) => i.f === col)!.conc!.id]) } : {}) },
   }
   const ph = visual.phenomena
   if (results.gasMl) ph.push(`Sủi bọt khí ${gas!.f}: khoảng ${results.gasMl.toFixed(1)} mL (25 °C).`)
-  if (sol) ph.push(visual.solidRemainingFrac < 0.005 ? `${sol.f} tan/phản ứng hết.` : `${sol.f} còn dư ${(visual.solidRemainingFrac * 100).toFixed(0)}%.`)
-  if (col) ph.push(frac(col) > 0.995 ? `${col} hết: dung dịch mất màu của ${col}.` : `Màu dung dịch nhạt đi ${(frac(col) * 100).toFixed(0)}% so với ban đầu.`)
+  if (sol) ph.push(visual.solidRemainingFrac < 0.005 ? `${sol.f} đã phản ứng hết.` : `${sol.f} còn thừa ${(visual.solidRemainingFrac * 100).toFixed(0)}% so với ban đầu.`)
+  if (col) ph.push(frac(col) > 0.995 ? `${col} đã hết nên dung dịch mất màu của ${col}; phản ứng dừng.` : `Màu dung dịch nhạt đi ${(frac(col) * 100).toFixed(0)}% so với ban đầu.`)
   if (c.then && pre) ph.push(pre.mol < 1e-9 ? 'Nước vôi trong lại trong suốt (kết tủa đã tan do CO₂ dư).' : visual.precipitateFrac > 0.995 ? 'Vẩn đục cực đại (CaCO₃).' : 'Có vẩn đục CaCO₃.')
   const notes = [
     `Phương trình: ${it.eqs[c.eq]}. Lượng tính tất định từ hệ số phương trình và khối lượng mol nguyên SGK; không đo tốc độ.`,

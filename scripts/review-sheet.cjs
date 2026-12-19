@@ -4,7 +4,7 @@
 // Phiếu chưa điền thì apply không đổi gì. groupReviewed:true chỉ đặt cho dòng giáo viên đã điền đúng/sai VÀ ghi tên + ngày.
 const fs = require('fs'), path = require('path');
 const FILE = path.join(__dirname, '..', 'src', 'data', 'library.json');
-const GROUPS = ['Axit', 'Bazơ', 'Kim loại', 'Muối', 'Khí', 'Hữu cơ', 'Khác'];
+const GROUPS = ['Acid', 'Base', 'Kim loại', 'Muối', 'Khí', 'Hữu cơ', 'Khác'];
 const HEAD = ['ma', 'ten', 'lop', 'muc_nguy_hiem', 'nhom_suy_luan', 'groups', 'mo_ho', 'ly_do', 'gv_dung_sai', 'gv_nhom_dung', 'gv_ten', 'gv_ngay', 'ghi_chu'];
 const BASIS = { eq: 'suy từ chất tham gia của phương trình đầu tiên', name: 'không có phương trình, đoán theo tên' };
 const q = (v) => { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };

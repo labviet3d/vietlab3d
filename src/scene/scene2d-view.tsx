@@ -1,14 +1,15 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { Scene } from '../contract'
 import scenes from '../data/scenes.json'
-import { drawScene, H, W } from './scene2d-draw'
+import Scene2DSvg from './2d'
 import { tagsAt, vesselCount, vesselLabel } from './scene2d'
 import { canUse3D } from './capability'
+import { load3D } from './registry'
 import { SCENES_3D } from './scene3d-list'
 import { SafetyBand } from './safety'
 
 // three + scene3d chỉ tải khi bấm "Xem 3D" (giữ gói JS đầu nhỏ)
-const Scene3D = lazy(() => import('./scene3d').then((m) => ({ default: m.Scene3D })))
+const Scene3D = lazy(load3D)
 
 const SCENES = scenes as unknown as Record<string, Scene>
 export const STAGES = ['Trước phản ứng', 'Trong phản ứng', 'Sau phản ứng']
@@ -26,24 +27,11 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   const can3d = useMemo(() => has3d && canUse3D(), [code])
   const pRef = useRef(0)
   pRef.current = p
-  const canvas = useRef<HTMLCanvasElement>(null)
   const clock = useRef(performance.now())
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const last = scene ? scene.ph.length - 1 : 0
 
-  useEffect(() => { // vẽ lại mỗi khi p đổi; khi đang chạy, hoạt ảnh bọt/khói dùng đồng hồ riêng
-    if (!scene) return
-    let raf = 0
-    const draw = (now: number) => {
-      const sec = (now - clock.current) / 1000
-      const c = canvas.current?.getContext('2d')
-      if (c) drawScene(c, scene, p, sec)
-      if (playing) raf = requestAnimationFrame(draw)
-    }
-    raf = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(raf)
-  }, [scene, p, playing])
-
-  useEffect(() => { // tiến trình p chạy từ vị trí hiện tại tới cuối
+  useEffect(() => { // hoạt ảnh trang trí và tiến trình mô phỏng dùng cùng một nhịp
     if (!playing || !scene) return
     let raf = 0, prev = performance.now()
     const tick = (now: number) => {
@@ -63,11 +51,10 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
   const stage = Math.min(last, Math.round(p))
   const n = vesselCount(scene)
   return (
-    <div className="scene2d">
+    <div className="scene2d" style={{ paddingBottom: '4rem' }}>
       {SCENES_3D.has(code) && <SafetyBand code={code} />}
       <div className="vessels">
-        {mode3d ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Scene3D scene={scene} pRef={pRef} /></Suspense> : <canvas ref={canvas} width={W} height={H} role="img"
-          aria-label={`${Array.from({ length: n }, (_, i) => vesselLabel(scene, i)).join('; ')} — ${STAGES[stage]}`} />}
+        {mode3d ? <Suspense fallback={<p role="status">Đang tải 3D…</p>}><Scene3D itemId={code} progress={last ? Math.min(1, Math.max(0, p / last)) : 0} size={{ width: 700, height: 340 }} reducedMotion={false} /></Suspense> : <Scene2DSvg itemId={code} progress={last ? Math.min(1, Math.max(0, p / last)) : 0} size={{ width: 700, height: 340 }} reducedMotion={reduced} />}
       </div>
       <label className="timeline">Thời gian: <strong>{STAGES[stage]}</strong>
         <input type="range" min={0} max={last} step={0.01} value={p} onChange={(e) => { setPlaying(false); setP(e.currentTarget.valueAsNumber) }}
@@ -77,7 +64,7 @@ export function Scene2D({ code, autoplay = false }: { code: string; autoplay?: b
         <button type="button" onClick={() => { if (p >= last) setP(0); setPlaying(true) }} disabled={playing}>{p > 0 && p < last ? 'Tiếp tục' : 'Bắt đầu'}</button>
         <button type="button" onClick={() => setPlaying(false)} disabled={!playing}>Tạm dừng</button>
         <button type="button" onClick={() => { setP(0); setPlaying(true) }}>Làm lại</button>
-        {has3d && <button type="button" disabled={!can3d} aria-describedby={can3d ? undefined : 'no3d-' + code} onClick={() => setMode3d((v) => !v)}>{mode3d ? 'Xem 2D' : 'Xem 3D (thử nghiệm)'}</button>}
+        {has3d && <button type="button" disabled={!can3d} aria-label={mode3d ? 'Xem 2D' : 'Xem 3D (thử nghiệm)'} aria-describedby={can3d ? undefined : 'no3d-' + code} onClick={() => setMode3d((v) => !v)}>{mode3d ? 'Xem 2D' : 'Xem 3D'}</button>}
       </div>
       {has3d && !can3d && <p id={'no3d-' + code} className="muted">Máy hoặc trình duyệt này không hỗ trợ 3D (hoặc được coi là máy yếu); thêm ?3d=1 vào địa chỉ để thử.</p>}
       <ul className="tags">{tagsAt(scene, stage).map((t) => <li key={t.text}>{t.text}</li>)}</ul>

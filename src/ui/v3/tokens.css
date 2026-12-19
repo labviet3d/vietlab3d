@@ -1,0 +1,55 @@
+/* Token giao diện v3. Giá trị do dự án tự đặt (đo tương phản bằng số, xem reports/design.md); ý tưởng "bề mặt nâng bằng
+   nền sáng/tối hơn một bậc, không đổ bóng" tham khảo tài liệu Astra (xem NOTICE-design.md). Phạm vi: .v3 (P0 chưa đổi màn cũ). */
+@layer base {
+.v3, .v3 *, .v3 *::before, .v3 *::after { box-sizing: border-box; }
+:root, .v3[data-theme='light'] {
+  color-scheme: light;
+  /* bề mặt: s0 nền trang < s1 thẻ < s2 nâng (sáng: trắng; tối: sáng hơn một bậc); sel = đang chọn */
+  --v3-s0: #EDF0F4; --v3-s1: #F6F8FA; --v3-s2: #FFFFFF; --v3-sel: #DFE7F6;
+  --v3-ink: #141C26; --v3-ink2: #46535F; --v3-line: #D3D9E1; --v3-line-strong: #66737F;
+  --v3-accent: #2B50BE; --v3-on-accent: #FFFFFF; --v3-focus: #B4531C;
+  /* nhóm chất (chữ/biểu tượng; luôn đi kèm biểu tượng riêng) */
+  --v3-acid: #B04A1F; --v3-base: #2B50BE; --v3-metal: #4F5D6B; --v3-salt: #12706A; --v3-gas: #6C47B0; --v3-organic: #2F7340; --v3-danger: #B3302A;
+  /* mức an toàn 1-4: màu + biểu tượng + kiểu viền */
+  --v3-lv1: #2D6C3C; --v3-lv2: #9A5A06; --v3-lv3: #6C47B0; --v3-lv4: #B3302A;
+  --v3-radius: 14px; --v3-radius-sm: 10px;
+}
+.v3 button, .v3 input, .v3 select, .v3 textarea { font: inherit; letter-spacing: inherit; }
+.v3 { background: var(--v3-s0); color: var(--v3-ink); font-family: 'Noto Sans', system-ui, sans-serif; }
+/* Be Vietnam Pro chỉ có đậm vừa (600) và đậm (700): chỉ dùng cho tiêu đề, nhãn và nút; chữ thường dùng Noto Sans 400 */
+.v3 :is(h1, h2, h3, h4, strong, b, th, dt, legend, summary, caption, button, label.font-semibold) { font-family: 'Be Vietnam Pro', 'Noto Sans', system-ui, sans-serif; }
+:root[data-theme='dark'], .v3[data-theme='dark'] {
+  color-scheme: dark;
+  --v3-s0: #0D1117; --v3-s1: #141A22; --v3-s2: #1C242E; --v3-sel: #27344D;
+  --v3-ink: #E9EDF3; --v3-ink2: #A9B4C2; --v3-line: #2B3441; --v3-line-strong: #8793A3;
+  --v3-accent: #9DB4F2; --v3-on-accent: #0D1117; --v3-focus: #F0996B;
+  --v3-acid: #F0996B; --v3-base: #9DB4F2; --v3-metal: #B0BCC9; --v3-salt: #69CBC0; --v3-gas: #BEA6F0; --v3-organic: #86C897; --v3-danger: #F59892;
+  --v3-lv1: #86C897; --v3-lv2: #E9B15A; --v3-lv3: #BEA6F0; --v3-lv4: #F59892;
+}
+@theme inline {
+  --color-s0: var(--v3-s0); --color-s1: var(--v3-s1); --color-s2: var(--v3-s2); --color-sel: var(--v3-sel);
+  --color-ink: var(--v3-ink); --color-ink-2: var(--v3-ink2); --color-line: var(--v3-line); --color-line-strong: var(--v3-line-strong);
+  --color-accent: var(--v3-accent); --color-on-accent: var(--v3-on-accent); --color-focus: var(--v3-focus);
+  --color-acid: var(--v3-acid); --color-base: var(--v3-base); --color-metal: var(--v3-metal); --color-salt: var(--v3-salt);
+  --color-gas: var(--v3-gas); --color-organic: var(--v3-organic); --color-danger: var(--v3-danger);
+  --color-lv1: var(--v3-lv1); --color-lv2: var(--v3-lv2); --color-lv3: var(--v3-lv3); --color-lv4: var(--v3-lv4);
+}
+/* đặt lại kiểu mặc định của trình duyệt chỉ cho màn v3 (không preflight; màn cũ trong .legacy-pane giữ nguyên) */
+.v3-native :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.v3-native :is(h1, h2, h3, h4, h5, h6, p, figure, dl, dd) { margin: 0; }
+.v3-native :is(h3, h4) { font-size: inherit; }
+}
+@layer components {
+/* phản hồi chạm: thu nhẹ khi nhấn + vệt sáng từ điểm chạm (tự viết; tắt khi prefers-reduced-motion) */
+.v3-press { position: relative; overflow: hidden; transition: transform 90ms ease-out, background-color 120ms; -webkit-tap-highlight-color: transparent; }
+.v3-press:active:not([data-disabled]) { transform: scale(.97); }
+.v3-press::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--px, 50%) var(--py, 50%), currentColor 0, transparent 65%); }
+.v3-press[data-ripple='on']::after { animation: v3-ripple 380ms ease-out; }
+@keyframes v3-ripple { from { opacity: .22; transform: scale(.4); } to { opacity: 0; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .v3-press, .v3-press:active:not([data-disabled]) { transition: none; transform: none; } .v3-press::after { animation: none !important; } .v3-pad, .v3-sheet { transition: none !important; animation: none !important; } }
+.v3-pad { transition: transform 200ms cubic-bezier(.3, .8, .3, 1), width 200ms cubic-bezier(.3, .8, .3, 1); }
+.v3-sheet[data-entering] { animation: v3-sheet-in 220ms ease-out; }
+.v3-sheet[data-exiting] { animation: v3-sheet-in 160ms ease-in reverse; }
+@keyframes v3-sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+}

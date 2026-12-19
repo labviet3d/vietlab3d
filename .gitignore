@@ -6,3 +6,4 @@ report/
 .env*
 .DS_Store
 /legacy/
+/exports/

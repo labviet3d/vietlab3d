@@ -1,0 +1,2 @@
+contrast-all: 440 lượt (thẻ × cỡ × sáng/tối), 0 lượt có lỗi
+C7DONE

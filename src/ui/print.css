@@ -1,0 +1,9 @@
+/* Phiếu học tập: ẩn trên màn hình; khi in chỉ còn phiếu (ẩn khung ứng dụng, điều hướng, hỏi đáp, nút). */
+.worksheet { display: none; }
+.ws-line { border-bottom: 1px dotted #000; height: 1.8rem; }
+@media print {
+  .v3 > header, .v3 > div > nav, .v3 > nav, .chat, .no-print, .exp > :not(.worksheet) { display: none !important; }
+  .v3 main { padding: 0 !important; }
+  .worksheet { display: block; color: #000; font-size: 12pt; }
+  .v3, body { background: #fff !important; color: #000 !important; }
+}
