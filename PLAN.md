@@ -178,3 +178,8 @@ Brief: `briefs/ui-rebuild-v3.md`. Nền: nhánh chung `integration/ui-v2` (PR nh
 - **D31** Công tắc "Giảm hiệu ứng" + lời khuyên theo mạng/máy chạy trên trình duyệt (không backend). Vai trò `labviet-research` kiêm cố vấn thiết kế (AGENTS.md).
 
 - **3D (chủ dự án giao 19/12):** brief `briefs/3d-sync-v1.md` (3D-1..3D-5: thao tác như 2D, khí/kết tủa, lửa, điện, chuẩn hóa + đo `renderer.info`); coder-2 làm sau khi xong lô đo lại 2D.
+
+### Quyết định 2026-12-20: 3D cho cả 110 thẻ (D32–D34)
+- **D32** Mục tiêu 3D cho cả 110 thẻ bằng cảnh tự dựng từ dữ liệu (`briefs/3d-all-110-v1.md`: 3D-6..3D-9).
+- **D33** Trần JS tổng được phép tới 3.000.000 B nếu cần (tải đầu vẫn ≤1.100.000 B).
+- **D34** Mức 3–4 có 3D; "tự điều chỉnh" chỉ là điều chỉnh cách xem (camera, tốc độ, lớp, nhãn), KHÔNG đổi lượng/tỉ lệ/điều kiện (chờ chủ dự án xác nhận cách hiểu).
