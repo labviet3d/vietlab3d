@@ -23,7 +23,19 @@ export function Reactor({ s, g, colors, fs }: { s: Phase; g: Geo; colors: string
   )
 }
 
-export function CellParts({ s, g, u }: { s: Phase; g: Geo; u: number }) {
+/** Điểm ở tỉ lệ t (0..1) dọc đường gấp khúc. */
+const along = (pts: number[][], t: number) => {
+  const L = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), tot = L.reduce((a, b) => a + b, 0)
+  let d = t * tot, i = 0
+  while (i < L.length - 1 && d > L[i]) { d -= L[i]; i++ }
+  const f = L[i] ? d / L[i] : 0
+  return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]
+}
+/** Hạt electron chạy chậm dọc dây (vị trí = hàm tất định của progress p; tua được). */
+const Electrons = ({ pts, p, n = 5, u }: { pts: number[][]; p: number; n?: number; u: number }) => (
+  <g>{Array.from({ length: n }, (_, i) => { const [x, y] = along(pts, (i / n + p * 1.5) % 1); return <circle key={i} cx={x} cy={y} r={Math.max(7, u * 0.3)} fill="#2f6fe0" stroke="#fff" strokeWidth={1.5} /> })}</g>
+)
+export function CellParts({ s, g, u, p = 0 }: { s: Phase; g: Geo; u: number; p?: number }) {
   const e = num(s, 'e') > 0.1, ck = clamp(num(s, 'ck'), 0, 1)
   const bubbles = (n: number, x: number, c: string) => Array.from({ length: Math.round(clamp(n, 0, 1) * 8) }, (_, i) => (
     <circle key={`${x}${i}`} className="a-rise" cx={x + (rnd(i + x) - 0.5) * 22} cy={-30} r={5} fill={c} stroke="var(--sc-ink)" strokeWidth={2} style={dyn({ '--rise': '-110px', '--dur': '2.6s', '--delay': `${-i * 0.35}s` })} />
@@ -38,6 +50,12 @@ export function CellParts({ s, g, u }: { s: Phase; g: Geo; u: number }) {
       {num(s, 'mb') > 0.5 && <path d="M0 -168 V-6" className="sc-stroke" strokeWidth={4} strokeDasharray="10 8" />}
       <g className="sc-stroke" fill="none" strokeWidth={3}><path d={`M-78 -210 V${-278 - u * 0.5 + u * 0.625} H${-u * 1.7} M78 -210 V${-278 - u * 0.5 + u * 0.625} H${u * 1.7}`} /><rect x={-u * 1.7} y={-278 - u * 0.5} width={u * 3.4} height={u * 1.25} rx={6} fill="var(--sc-glass)" /></g>
       <text x={0} y={-278 - u * 0.5 + u * 0.625 + u * 0.35} textAnchor="middle" fontSize={u} fontWeight={700}>Nguồn</text>
+      {e && <>
+        <Electrons pts={[[-u * 1.7, -278 - u * 0.5 + u * 0.625], [-78, -278 - u * 0.5 + u * 0.625], [-78, -210]]} p={p} n={4} u={u} />
+        <Electrons pts={[[78, -210], [78, -278 - u * 0.5 + u * 0.625], [u * 1.7, -278 - u * 0.5 + u * 0.625]]} p={p} n={4} u={u} />
+        {Array.from({ length: 5 }, (_, i) => { const f = (i / 5 + p * 0.8) % 1, y = -170 + ((i * 37) % 100) * 1.2; return <g key={`io${i}`} fill="none" strokeWidth={2.4} strokeLinecap="round"><g transform={`translate(${60 - 120 * f} ${y})`} stroke="#c0392b" opacity={0.9}><circle r={7} fill="#fff" fillOpacity={0.8} /><path d="M-3.5 0 H3.5 M0 -3.5 V3.5" /></g><g transform={`translate(${-60 + 120 * f} ${y + 18})`} stroke="#2f6fe0" opacity={0.9}><circle r={7} fill="#fff" fillOpacity={0.8} /><path d="M-3.5 0 H3.5" /></g></g> })}
+      </>}
+      {e && <g fontSize={u * 0.8} fontWeight={600} stroke="none"><circle cx={-122} cy={30 - u * 0.25} r={Math.max(6, u * 0.22)} fill="#2f6fe0" /><text x={-110} y={30 + u * 0.05}>e⁻ trong dây</text><text x={14} y={30 + u * 0.05}>⊕ ⊖ ion trong dung dịch</text></g>}
       <text x={-78} y={-218} textAnchor="middle" fontSize={26} fontWeight={700}>−</text>
       <text x={78} y={-218} textAnchor="middle" fontSize={26} fontWeight={700}>+</text>
     </g>
@@ -57,7 +75,7 @@ export function Burner({ s }: { s: Phase }) {
   )
 }
 
-export function Pin({ xs, voltage, u }: { xs: number[]; voltage: number; u: number }) {
+export function Pin({ xs, voltage, u, p = 0 }: { xs: number[]; voltage: number; u: number; p?: number }) {
   const [a, b] = xs, mid = (a + b) / 2
   return (
     <g className="sc-stroke" fill="none" strokeWidth={5}>
@@ -65,6 +83,8 @@ export function Pin({ xs, voltage, u }: { xs: number[]; voltage: number; u: numb
       <path d={`M${a + 30} -110 V-235 H${b - 30} V-110`} strokeWidth={4} style={{ stroke: 'var(--sc-glass)' }} />
       <rect x={mid - u * 2.2} y={-320 - u * 0.75} width={u * 4.4} height={u * 1.5} rx={u * 0.3} fill="var(--sc-glass)" strokeWidth={3.5} />
       <path d={`M${a} -190 V-320 H${mid - u * 2.2} M${b} -190 V-320 H${mid + u * 2.2}`} strokeWidth={3} />
+      {voltage > 0.05 && <Electrons pts={[[a, -190], [a, -320], [mid - u * 2.2, -320]]} p={p} n={3} u={u} />}
+      {voltage > 0.05 && <Electrons pts={[[mid + u * 2.2, -320], [b, -320], [b, -190]]} p={p} n={3} u={u} />}
       <text x={mid} y={-320 + u * 0.35} textAnchor="middle" fontSize={u} fontWeight={700} stroke="none">{voltage > 0.05 ? voltage.toFixed(2) : '0'} V</text>
       <text x={mid} y={-262} textAnchor="middle" fontSize={Math.min(u, 44)} stroke="none">Cầu muối</text>
     </g>

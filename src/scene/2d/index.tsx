@@ -105,7 +105,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
     const res = Math.max(plan?.gas ? 90 : plan?.solid ? (plan.solid.pw ? 95 : 60) : plan?.drip ? 114 : plan?.pour ? 130 : 0, liftFull)
     const room = scene.hood ? (heated ? 232 : 246) : conduct ? 205 : scene.pin ? 240 : heated ? (kind === 'tube' ? 372 : 340) : 352 // tủ hút chiếm dải trên cùng
     const titr = /chuẩn độ/i.test(String(vesselLabel(scene, 0))) && kind === 'flask' // có burette phía trên bình
-    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 100 : titr ? 150 : res)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
+    const scale = Math.min(kind === 'burner' ? 1.15 : kind === 'reactor' || kind === 'cell' ? 2.7 : 2.4, room / (g.h + (kind === 'cell' ? 150 : titr ? 150 : res)), (cell * 0.8) / (kind === 'reactor' ? g.w + 90 : g.w))
     const cid = `${uid}c${i}`
     if (i === 0 && chips.length === 0) {
       const chip = (key: string, text: string, tx: number, ty: number, cx: number, cy: number, left: boolean) => { // (tx,ty) điểm đầu đường dẫn trên dụng cụ; chip nằm lệch trái/phải
@@ -151,7 +151,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
                 <path d={g.outer} fill={`url(#${uid}gl)`} stroke="none" />
                 <Contents s={s} g={g} id={cid} pat={uid} fx={fx} />
                 {plan?.gas && <GasTube g={g} surf={g.ib - clamp(num(s, 'lv'), 0, 1) * (g.ib - g.it)} p={progress} />}
-                {kind === 'cell' && <CellParts s={s} g={g} u={Math.max(18, font / scale)} />}
+                {kind === 'cell' && <CellParts s={s} g={g} u={Math.max(18, font / scale)} p={progress} />}
                     {kind !== 'cell' && <path d={g.inner} fill="none" stroke="#fff" strokeOpacity={0.45} strokeWidth={3.5} />}
                     <path d={g.outer} fill="none" stroke="var(--sc-edge)" strokeWidth={2} strokeLinejoin="round" />
                     {kind !== 'cell' && <ellipse cx={0} cy={-g.h + 1} rx={kind === 'flask' ? 27 : g.w / 2} ry={kind === 'flask' ? 6 : g.w / 11} fill="#fff" fillOpacity={0.14} stroke="var(--sc-edge)" strokeWidth={1.8} />}
@@ -194,7 +194,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={BENCH} width={VW} height={1} fill="var(--sc-bench)" opacity={0} />{/* mốc đo cho sân khấu (HUD); không vẽ */}
       {rackLayer}
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
-      {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
+      {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} p={progress} /></g>}
       {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={10} y={BENCH + 14} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={10 + Math.max(150, font * 5.4) / 2} y={BENCH + 14 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
       {chips}
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
