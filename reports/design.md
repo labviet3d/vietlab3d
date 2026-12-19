@@ -180,3 +180,6 @@ Tab Dụng cụ và bảng tên chất tải trễ (initial 774.369 → 747.017 
 
 ## Chip phương trình trên sân khấu (2026-12-19)
 `src/ui/v3/equation-chip.tsx`: góc trên trái sân khấu hiện phương trình ĐẦU TIÊN của thẻ mà `parseEq`+`check` của lõi xác nhận cân bằng nguyên tử và điện tích (render bằng `eqHtml`: chỉ số dưới, điện tích, điều kiện trên mũi tên); thẻ không có thì không render. Không tự tạo phương trình. HUD nhường chỗ (top-12 ở 640–1199 px; ≥1200 vẫn dải pill dưới đường bàn). Số trên HUD vẫn chỉ lấy từ `computeWith`/AmountVisual (không đổi). Test: mỗi thẻ có chip khi và chỉ khi `equationOf` trả giá trị (>60 thẻ có).
+
+## Cảnh cận cảnh (2026-12-19)
+Hợp đồng với Scene2D (additive): svg của cảnh khai báo `data-closeup` và/hoặc biến `--cb1`/`--cb2` (nền gradient trên→dưới; thiếu thì dùng `--sc-bg`). Khi đó stage đặt `--stage-bg` = gradient đó cho TOÀN hộp (≥1200 px), không đo đường bàn và không có sàn nâu riêng; HUD nằm sát đáy hộp. Cảnh không khai báo thì giữ nguyên cơ chế đo `--bench-y` (104 thẻ cũ không đổi). Kiểm bằng cách gắn thuộc tính vào svg DH10-014 lúc chạy (ảnh reports/v3-flow-shots/closeup-sim-1280.jpg). Chip phương trình: thêm text-ellipsis + title (toàn văn).
