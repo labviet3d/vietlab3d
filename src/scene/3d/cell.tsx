@@ -57,7 +57,7 @@ export function CellRig({ scene, xs, getState, frozen }: { scene: { pin?: boolea
       let c = 0; const MAX = 40
       if (!pin && !conduct && num(s0, 'e') > 0.1) for (const [x, amt] of [[xs[0] + 0.2, num(s0, 'b1')], [xs[0] - 0.2, num(s0, 'b2')]] as [number, number][]) {
         const top = B + Math.min(0.97, num(s0, 'lv') || 0.5) * IN, k0 = Math.round(Math.min(1, amt) * 10)
-        for (let k = 0; k < k0 && c < MAX; k++, c++) { const f = (k * 0.618 + t * 0.35) % 1; dummy.position.set(x + Math.sin(k * 2.3) * 0.08, B + 0.2 + f * Math.max(0.1, top - B - 0.25), Math.cos(k * 1.7) * 0.1); dummy.scale.setScalar(0.04); dummy.updateMatrix(); bub.current.setMatrixAt(c, dummy.matrix); dummy.scale.setScalar(0.06); dummy.updateMatrix(); ring.current.setMatrixAt(c, dummy.matrix) }
+        for (let k = 0; k < k0 && c < MAX; k++, c++) { const f = (k * 0.618 + t * 0.35) % 1; dummy.position.set(x + Math.sin(k * 2.3) * 0.08, B + 0.2 + f * Math.max(0.1, top - B - 0.25), Math.cos(k * 1.7) * 0.1); dummy.scale.setScalar(0.075); dummy.updateMatrix(); bub.current.setMatrixAt(c, dummy.matrix); dummy.scale.setScalar(0.105); dummy.updateMatrix(); ring.current.setMatrixAt(c, dummy.matrix) }
       }
       bub.current.count = ring.current.count = c; bub.current.instanceMatrix.needsUpdate = ring.current.instanceMatrix.needsUpdate = true
       bub.current.visible = ring.current.visible = c > 0
@@ -87,7 +87,7 @@ export function CellRig({ scene, xs, getState, frozen }: { scene: { pin?: boolea
       {bridge && <mesh><tubeGeometry args={[bridge, 24, 0.06, 8]} /><meshStandardMaterial color="#e8edf2" transparent opacity={0.7} /></mesh>}
       {!pin && !conduct && num(s0, 'mb') > 0.5 && <mesh position={[xs[0], 0.85, 0]}><boxGeometry args={[0.03, 1.1, 0.9]} /><meshBasicMaterial color="#8a97a3" transparent opacity={0.45} depthWrite={false} /></mesh>}
       <instancedMesh ref={el} args={[undefined, undefined, 24]} count={0} frustumCulled={false} renderOrder={9}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#2f6fe0" depthTest={false} /></instancedMesh>
-      <instancedMesh ref={ring} args={[undefined, undefined, 40]} count={0} frustumCulled={false} renderOrder={5}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#3b4651" transparent opacity={0.7} depthWrite={false} /></instancedMesh>
+      <instancedMesh ref={ring} args={[undefined, undefined, 40]} count={0} frustumCulled={false} renderOrder={5}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#1f2933" transparent opacity={0.9} depthWrite={false} /></instancedMesh>
       <instancedMesh ref={bub} args={[undefined, undefined, 40]} count={0} frustumCulled={false} renderOrder={6}><sphereGeometry args={[1, 8, 6]} /><meshStandardMaterial color={str(s0, 'b1c') ?? '#ffffff'} transparent opacity={0.9} roughness={0.2} /></instancedMesh>
     </group>
   )

@@ -115,7 +115,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const getState = useMemo(() => (i: number, p?: number) => phaseAt(scene, p ?? stateRef.current.progress, i, stateRef.current.state), [scene])
   const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
-  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : burners.some(Boolean) ? 3.1 : cellMode ? (n === 1 ? 3.5 : 3.0) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : burners.some(Boolean) ? 3.1 : cellMode ? 2.95 : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
   const simple = n === 1 && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
   const room0 = (size.width || 600) / 2 - 0.75 * ((size.height || 340) / (hUnits * 1.12)) - 14 // ước lượng lề trái cho chip (trước khi biết dải nhãn cao bao nhiêu)
   const phaseText = tagTexts(scene, progress).join('; ') // cùng chuỗi và cùng nguồn với 2D: báo cho khối 'Đang xảy ra' của sân khấu
@@ -136,7 +136,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
         <directionalLight position={[-3.5, 3, -4]} intensity={0.9} color="#b9cbff" />{/* đèn viền (rim) từ phía sau: tách thành kính khỏi nền */}
-        <CameraRig w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(burners.some(Boolean) ? 0.5 : cellMode ? (n === 1 ? 0.8 : 0.55) : 0) + (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
+        <CameraRig w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(burners.some(Boolean) ? 0.5 : cellMode ? 0.97 : 0) + (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
         {cellMode && <CellRig scene={scene as unknown as { pin?: boolean; ph: unknown[] }} xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} getState={getState} frozen={Boolean(reducedMotion)} />}
