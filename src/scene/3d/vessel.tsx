@@ -3,14 +3,18 @@ import { useMemo, useRef } from 'react'
 import { BackSide, Color, MeshStandardMaterial, Object3D, ShaderMaterial } from 'three'
 import type { Group, InstancedMesh, Mesh, MeshBasicMaterial } from 'three'
 import type { Scene } from '../../contract'
+import { Handling, lumpY } from './effects/handling'
 import { Thermometer } from './effects/thermometer'
+import { handle, planOf } from '../plan'
+import { vesselLabel } from '../scene2d'
 import { fill, liquidView, num, readable, str } from './util'
 import { SPEC } from './vessels'
 
+const B_RIM = (k: 'tube' | 'beaker') => SPEC[k].B + SPEC[k].IN + 0.5 // điểm bắt đầu thả (trên miệng bình)
 const MAX_BUBBLES = 28
 const MAX_PUFFS = 24
 
-export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; i: number; x: number; getState: (i: number) => Record<string, unknown>; frozen: boolean; kind: 'tube' | 'beaker' }) {
+export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind }: { scene: Scene; i: number; x: number; getState: (i: number) => Record<string, unknown>; getP: () => number; itemId: string; frozen: boolean; kind: 'tube' | 'beaker' }) {
   const { B: BOTTOM, IN: INNER, R, PR, profile } = SPEC[kind]
   const lift = useRef<Group>(null), flame = useRef<Group>(null), flameMat = useRef<MeshBasicMaterial>(null), glow = useRef<Mesh>(null), glowMat = useRef<MeshBasicMaterial>(null)
   const rise = useRef(0), lampBody = useRef<Group>(null)
@@ -37,9 +41,10 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
   const tint = useMemo(() => new Color(), [])
   const bubbleRing = useRef<InstancedMesh>(null), bubbles = useRef<InstancedMesh>(null), bubbleMat = useRef<MeshStandardMaterial>(null)
   const dummy = useMemo(() => new Object3D(), [])
+  const plan = useMemo(() => planOf(scene, i, String(vesselLabel(scene, i)), itemId, kind), [scene, i, itemId, kind])
 
   useFrame(({ clock }, delta) => {
-    const s = getState(i), t = frozen ? 0 : clock.elapsedTime // frozen = reducedMotion: bọt/lửa đứng yên
+    const s0 = getState(i), hand = handle(scene, plan, getP(), i, s0), s = hand?.s ?? s0, t = frozen ? 0 : clock.elapsedTime // frozen = reducedMotion: bọt/lửa đứng yên
     const h = str(s, 'lq') ? Math.max(0.001, Math.min(0.97, num(s, 'lv')) * INNER) : 0.001
     fill(liquidCap.current, liquid.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R, BOTTOM)
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01
@@ -56,7 +61,9 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
     if (solid.current) {
       solid.current.visible = lump
       solid.current.scale.set(size, size * 0.6, size)
-      solid.current.position.set(sp === 'float' ? Math.sin(t * (num(s, 'bb') > 0.3 ? 2.2 : 0.6)) * (num(s, 'bb') > 0.3 ? 0.28 : 0.03) : 0, sp === 'float' ? BOTTOM + h - 0.05 : sp === 'hang' ? 1.0 : BOTTOM + size * 0.55, 0)
+      const rest = sp === 'float' ? BOTTOM + h - 0.05 : sp === 'hang' ? 1.0 : BOTTOM + size * 0.55
+      const falling = hand && !hand.pw && hand.fall !== undefined && hand.fall < 1
+      solid.current.position.set(sp === 'float' ? Math.sin(t * (num(s, 'bb') > 0.3 ? 2.2 : 0.6)) * (num(s, 'bb') > 0.3 ? 0.28 : 0.03) : 0, falling ? lumpY(hand!.fall!, hand!.ta, B_RIM(kind), BOTTOM + h, rest) : rest, 0)
     }
     if (solidEdge.current && solid.current) {
       solidEdge.current.visible = lump
@@ -208,6 +215,7 @@ export function Vessel({ scene, i, x, getState, frozen, kind }: { scene: Scene; 
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial ref={solidMat} emissiveIntensity={0.15} metalness={0.38} roughness={0.37} />
       </mesh>
+      <Handling scene={scene} i={i} kind={kind} itemId={itemId} getState={getState} getP={getP} />
       <Thermometer getState={getState} i={i} r={R} base={BOTTOM} inner={INNER} />
       <mesh ref={solidEdge} visible={false}>
         <boxGeometry args={[1, 1, 1]} />

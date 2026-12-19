@@ -28,7 +28,7 @@ function FitCamera({ w, h, aspect }: { w: number; h: number; aspect: number }) {
     if (!(camera instanceof PerspectiveCamera)) return
     const t = Math.tan((FOV * Math.PI) / 360)
     const dist = Math.max(h / 2 / t, w / 2 / (t * aspect)) * 1.25
-    camera.position.set(0, h * 0.55 + 0.2, Math.max(4.5, dist))
+    camera.position.set(0, h * 0.55 - 0.1, Math.max(4.5, dist))
     camera.updateProjectionMatrix()
   }, [camera, w, h, aspect])
   return null
@@ -80,11 +80,11 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <color attach="background" args={[bg]} />
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
-        <FitCamera w={Math.max(4.4, n * 1.5 + 1)} h={hasLamp ? 4.2 : tall ? 3.5 : 2.7} aspect={aspect} />
+        <FitCamera w={Math.max(4.4, n * 1.5 + 1)} h={(hasLamp ? 4.2 : tall ? 3.5 : 2.7) + 0.7} aspect={aspect} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 3.6]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         {scene.hood && <Hood />}
-        {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} x={(i - (n - 1) / 2) * 1.5} getState={getState} frozen={reducedMotion} kind={kind} />)}
-        <OrbitControls target={[0, hasLamp ? 1.75 : tall ? 1.45 : 0.95, 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
+        {kinds.map((kind, i) => <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * 1.5} getState={getState} frozen={reducedMotion} kind={kind} />)}
+        <OrbitControls target={[0, (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + 0.35, 0]} makeDefault minDistance={3.6} maxDistance={10} maxPolarAngle={Math.PI / 2} autoRotate={false} />
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
       </Canvas>

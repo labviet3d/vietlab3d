@@ -6,23 +6,8 @@ import type { Geo } from './geometry'
 import { clamp, num, str } from './palette'
 import type { Phase } from './palette'
 
-export const M1_CARDS = new Set(['DH10-001', 'DH10-002', 'DH10-005', 'DH12-010']) // M1 thử 3 thẻ; M2 sẽ mở rộng theo nhóm
-
-export const ALL = true // M2: mở cho cả 110 thẻ
-export type Plan = { gas?: boolean; solid?: { w0: number; len: number; k: number; pw?: boolean }; drip?: boolean; lamp?: boolean; pour?: boolean }
-export const planOf = (scene: Scene, i: number, label: string, itemId: string, kind = ''): Plan | null => {
-  const gas = kind === 'tube' && scene.tags.some(([t]) => /sục|dẫn khí|thổi khí/i.test(String(t))) // dữ liệu nói 'sục/dẫn/thổi khí' → ống dẫn khí
-  if (!M1_CARDS.has(itemId) && !ALL) return gas ? { gas } : null
-  const last = scene.ph.length - 1, plan: Plan = gas ? { gas } : {}
-  const kAdd = scene.ph.findIndex((p) => { const v = (Array.isArray(p) ? p[i] ?? p[0] : p) as Phase | undefined; return v && str(v, 'sk') && num(v, 'sa') > 0.1 && ['lump', 'wire', 'strip', 'powder'].includes(str(v, 'sk') as string) })
-  const v1 = ((Array.isArray(scene.ph[kAdd]) ? (scene.ph[kAdd] as Phase[])[i] ?? (scene.ph[kAdd] as Phase[])[0] : scene.ph[kAdd]) ?? {}) as Phase
-  const v0 = (Array.isArray(scene.ph[0]) ? (scene.ph[0] as Phase[])[i] ?? (scene.ph[0] as Phase[])[0] : scene.ph[0]) as Phase, wet0 = Boolean(str(v0, 'lq')) && num(v0, 'lv') > 0.1 // chất rắn có mặt từ pha đầu chỉ coi là 'thả vào' khi pha đầu đã có chất lỏng (không phải xúc tác/chất nung sẵn)
-  if (kAdd >= 0 && kAdd <= 1 && (kAdd === 1 || wet0 || M1_CARDS.has(itemId))) plan.solid = { w0: kAdd === 0 ? 0 : (kAdd - 1) / Math.max(1, last), len: 0.4, k: kAdd, pw: str(v1, 'sk') === 'powder' }
-  if (/thêm|nhỏ|giọt/i.test(label)) plan.drip = true
-  if (!plan.solid && !plan.drip && kind === 'beaker' && scene.tags.some(([t]) => /^thêm /i.test(String(t)))) plan.pour = true // tag nói 'Thêm …' nhưng không nói cách thêm: mặc định nhẹ nhất = rót (ghi du-lieu-thieu.csv)
-  if (JSON.stringify(scene.ph).includes('"lamp"')) plan.lamp = true
-  return plan
-}
+export { M1_CARDS, planOf } from '../plan'
+export type { Plan } from '../plan'
 
 const ring = (key: string, cx: number, cy: number, rx: number, op: number) => <ellipse key={key} cx={cx} cy={cy} rx={Math.max(1, rx)} ry={Math.max(1, rx * 0.16)} fill="none" stroke="#fff" strokeOpacity={op} strokeWidth={1.8} />
 /** Gợn sóng tròn lan + vài giọt bắn tại mặt thoáng; u ∈ [0,1] kể từ lúc chạm. */
