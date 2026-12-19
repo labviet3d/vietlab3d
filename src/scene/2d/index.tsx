@@ -183,7 +183,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       {rackLayer}
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(46, font)} /></g>}
-      {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={10} y={Y0 + 10} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={10 + Math.max(150, font * 5.4) / 2} y={Y0 + 10 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
+      {!scene.hood && /sơ đồ/i.test(String(vesselLabel(scene, 0))) && <g><rect x={10} y={BENCH + 14} width={Math.max(150, font * 5.4)} height={Math.max(34, font * 1.4)} rx={6} fill="var(--sc-bg)" stroke="var(--sc-ink)" strokeWidth={2} /><text x={10 + Math.max(150, font * 5.4) / 2} y={BENCH + 14 + Math.max(34, font * 1.4) * 0.72} textAnchor="middle" fontSize={Math.max(22, font)} fontWeight={700}>minh họa</text></g>}
       {chips}
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={hoodTop} fs={Math.max(22, font)} /></g>}

@@ -42,3 +42,4 @@
 .sc2cap p { justify-self: center; padding: 3px 12px; border-radius: 14px; background: color-mix(in srgb, var(--sc-cb2) 62%, transparent); backdrop-filter: blur(6px); }
 
 .sc2 { --cb1: var(--sc-cb1); --cb2: var(--sc-cb2); } /* sân khấu đọc để tô cùng gradient cho cả hộp */
+.sc2cap b { -webkit-text-stroke: 1.2px var(--sc-ink); paint-order: stroke fill; }
