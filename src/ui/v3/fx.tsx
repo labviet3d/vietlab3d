@@ -6,6 +6,8 @@ import { Button, Chip } from './button'
 /** Mức hiệu ứng: 0 thấp (đứng yên/ít hạt) · 1 vừa · 2 cao (mặc định). Công tắc UI chỉ bật/tắt "Giảm hiệu ứng" (= mức 0). */
 export type Fx = 0 | 1 | 2
 const KEY = 'cq-fx', LATER = 'cq-fx-later'
+const none = { getItem: () => null }
+const local = (): Pick<Storage, 'getItem'> => (typeof localStorage === 'undefined' ? none : localStorage) // render phía máy chủ/test: không có storage
 
 type Store = Pick<Storage, 'getItem'>
 /** Giá trị người dùng đã chọn (null = chưa chọn tay). */
@@ -32,8 +34,8 @@ export const useFx = (): Ctx => {
 }
 
 export function FxProvider({ children }: { children: ReactNode }) {
-  const [fx, set] = useState<Fx>(() => initialFx(localStorage, prefersReduced()))
-  const [manual, setManual] = useState(() => manualFx(localStorage) !== null)
+  const [fx, set] = useState<Fx>(() => initialFx(local(), prefersReduced()))
+  const [manual, setManual] = useState(() => manualFx(local()) !== null)
   useEffect(() => { document.documentElement.dataset.fx = String(fx) }, [fx]) // CSS/cảnh có thể đọc [data-fx] trên <html>
   const setFx = useCallback((v: Fx) => { set(v); setManual(true); try { localStorage.setItem(KEY, String(v)) } catch { /* chỉ giữ trong phiên */ } }, [])
   const value = useMemo(() => ({ fx, manual, setFx, reduced: fx === 0 }), [fx, manual, setFx])
@@ -49,7 +51,7 @@ export function FxToggle() {
 /** Thông báo nhỏ, KHÔNG chặn: chỉ hiện khi máy/mạng chậm, người dùng chưa chọn tay, chưa bấm "Để sau" trong phiên này. */
 export function FxAdvice() {
   const { fx, manual, setFx } = useFx()
-  const [later, setLater] = useState(() => { try { return sessionStorage.getItem(LATER) === '1' } catch { return false } })
+  const [later, setLater] = useState(() => { try { return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(LATER) === '1' } catch { return false } })
   const [slow, setSlow] = useState(false)
   useEffect(() => { setSlow(slowEnv(readEnv())) }, [])
   if (!slow || manual || later || fx === 0) return null
