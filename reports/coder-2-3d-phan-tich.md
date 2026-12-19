@@ -8,8 +8,8 @@ Dữ liệu: `phan-tich-3D-110.csv` (110 dòng, cùng thư mục `coder-2-2d-sho
 |---|---|---|
 | A chung | 34 | không thêm gì (ống/cốc + thao tác đã có) |
 | B chung + hiệu ứng | 10 | đọc thêm khóa chưa có (gc/ga, fs, mir…) |
-| C chung + bình mới | 11 | profile lọ khí (9 thẻ, đã có 9 thẻ lọ trong 2D) / bình tam giác (2) |
-| D viết tay hoặc giữ 2D | 16 | reactor 6, pin/điện phân 7 (cell 5 + 2 cốc đôi có cầu muối/pin), Bunsen 3 |
+| C chung + bình mới | 11 | profile lọ khí / bình tam giác (tách số lọ và bình tam giác chưa đếm riêng) |
+| D viết tay hoặc giữ 2D | 16 | reactor 6, pin/điện phân 7 (cell 5 + DH10-004 cốc ba, DH12-011 cốc đôi), Bunsen 3 |
 **Ước lượng: 55/71 (77%) dựng được bằng cảnh chung ⇒ 94/110 (85%) có 3D; 16 thẻ D chỉ làm nếu có dụng cụ riêng: Bunsen (1 mô hình → 3 thẻ), pin/điện phân (1 mô hình + electron → 7 thẻ), sơ đồ reactor (1 → 6 thẻ).** Thẻ D nên giữ 2D ở lô đầu (2D đã chỉnh kỹ, hồ sơ thi dùng 2D).
 Theo mức nguy hiểm (chưa có 3D): mức 1: 3, mức 2: 32, mức 3: 23, mức 4: 13; dựng chung được: 2 / 26 / 18 / 9.
 
