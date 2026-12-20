@@ -7,4 +7,6 @@ export const CSQ: Record<string, Csq> = {
   // thẻ mức 3 đã live: chỉ dải cảnh báo
   'HH10-HAL-008': 'none', 'HH11-NS-013': 'none', 'HH12-IA-011': 'none', 'HH12-KLCT-013': 'none',
 }
-export const WARN_TEXT = 'CHỈ MÔ PHỎNG – KHÔNG THỬ NGOÀI ĐỜI · tủ hút – giáo viên thực hiện'
+export const WARN_TEXT = 'CHỈ MÔ PHỎNG · KHÔNG THỬ NGOÀI ĐỜI · tủ hút – giáo viên thực hiện'
+/** Dùng cho giao diện: chữ dải cảnh báo của thẻ (undefined = thẻ không cần). Truyền `warnOutside` cho cảnh khi giao diện tự vẽ dải ngoài canvas (cảnh khỏi chừa chỗ). */
+export const warnTextFor = (code: string): string | undefined => (CSQ[code] ? WARN_TEXT : undefined)

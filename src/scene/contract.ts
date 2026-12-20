@@ -16,6 +16,8 @@ export interface SceneProps {
   shot?: ShotId
   /** Đổi giá trị (tăng 1) = đặt lại góc nhìn về ban đầu (chỉ 3D): giao diện gắn nút "Đặt lại góc nhìn". */
   viewReset?: number
+  /** true = giao diện đã vẽ dải cảnh báo (warnTextFor) NGOÀI canvas: cảnh 3D không vẽ dải trong khung và không chừa chỗ cho nó. */
+  warnOutside?: boolean
   /** Mã thí nghiệm trong thư viện (vd 'DH10-012'). Bộ vẽ lấy kịch bản giai đoạn từ dữ liệu cảnh theo mã này. */
   itemId: string
   /** Trạng thái từ lõi. Không có → bộ vẽ chạy theo kịch bản giai đoạn của dữ liệu cảnh (hành vi hiện tại). Có → các trường dưới đây ghi đè kịch bản (xác nhận bởi coder-1):

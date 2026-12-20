@@ -127,13 +127,13 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const getState = useMemo(() => (i: number, p?: number) => phaseAt(scene, p ?? stateRef.current.progress, i, stateRef.current.state), [scene])
   const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
-  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) + (CSQ[props.itemId ?? ''] === 'plume' ? 0.5 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) + (CSQ[props.itemId ?? ''] === 'plume' ? (kinds[0] === 'tube' ? 0.55 : 0.4) : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
   const simple = n === 1 && !reactor && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
   const room0 = (size.width || 600) / 2 - 0.75 * ((size.height || 340) / (hUnits * 1.12)) - 14 // ước lượng lề trái cho chip (trước khi biết dải nhãn cao bao nhiêu)
   const phaseText = tagTexts(scene, progress).join('; ') // cùng chuỗi và cùng nguồn với 2D: báo cho khối 'Đang xảy ra' của sân khấu
   useEffect(() => { if (phaseText) onPhaseText?.(phaseText) }, [phaseText, onPhaseText])
   const model = buildLabels(scene, progress, state, n, adding, size.width || 600, room0, simple)
-  const warned = Boolean(CSQ[props.itemId ?? '']) // thẻ mức ≥3: dải cảnh báo ở đầu khung, camera chừa chỗ (đếm dòng theo bề ngang)
+  const warned = Boolean(CSQ[props.itemId ?? '']) && !props.warnOutside // thẻ mức ≥3: dải cảnh báo ở đầu khung, camera chừa chỗ (đếm dòng theo bề ngang)
   const topRes = warned ? Math.min(0.3, (Math.ceil((WARN_TEXT.length * 7.8) / Math.max(120, (size.width || 600) - 16)) * 18 + 8) / Math.max(200, size.height || 340)) : 0
   const reserve = Math.min(0.4, (model.lines * 17 + 12) / Math.max(200, size.height || 340)) // dải nhãn dưới bình (px) / chiều cao khung: đủ cho số dòng ước lượng
   const SP = n > 1 ? Math.min(3.2, Math.max(SP0, (hUnits / (1 - reserve - topRes)) * 1.12 * aspect / n)) : SP0 // trải các bình theo bề ngang để mỗi bình nằm trên đúng cột nhãn của nó (như 2D)
@@ -154,7 +154,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
         {cellMode && <CellRig scene={scene as unknown as { pin?: boolean; ph: unknown[] }} xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} getState={getState} frozen={Boolean(reducedMotion)} />}
-        {CSQ[props.itemId ?? ''] === 'plume' && kinds.map((k, i) => <Plume key={`pl${i}`} x={(i - (n - 1) / 2) * SP} mouth={SPEC[k].B + SPEC[k].IN} rise={Boolean(scene.hood) ? 0.75 : k === 'tube' ? 0.3 : 0.7} hood={Boolean(scene.hood)} getState={() => getState(i)} frozen={Boolean(reducedMotion)} />)}
+        {CSQ[props.itemId ?? ''] === 'plume' && kinds.map((k, i) => <Plume key={`pl${i}`} x={(i - (n - 1) / 2) * SP} mouth={SPEC[k].B + SPEC[k].IN} rise={k === 'tube' ? (scene.hood ? 0.3 : 0.3) : scene.hood ? 0.7 : 0.65} hood={Boolean(scene.hood)} getState={() => getState(i)} frozen={Boolean(reducedMotion)} />)}
         {scene.hood && <Hood />}
         {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
         {reactor && <Reactor3D colors={(scene as unknown as { rc?: string[] }).rc ?? []} getState={getState} frozen={Boolean(reducedMotion)} />}
@@ -164,7 +164,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
       </Canvas>
-      {CSQ[props.itemId ?? ''] && <p className="sc3warn">{WARN_TEXT}</p>}
+      {warned && <p className="sc3warn">{WARN_TEXT}</p>}
       <Labels3D model={model} scene={scene} progress={progress} widthPx={size.width || 600} room={(size.width || 600) / 2 - halfPx - 14} />
       </div>
     </Boundary>
