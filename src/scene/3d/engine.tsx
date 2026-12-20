@@ -144,7 +144,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const getState = useMemo(() => (i: number, p?: number) => phaseAt(scene, p ?? stateRef.current.progress, i, stateRef.current.state), [scene])
   const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
-  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : (scene as { pin?: boolean }).pin ? 2.5 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.4 : tools ? 0.35 : 0) + (csqOf(scene) === 'plume' ? (kinds[0] === 'tube' ? 0.55 : 0.4) : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : (scene as { pin?: boolean }).pin ? 2.5 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? (adding.some(Boolean) ? 0.4 : 0) : tools ? 0.35 : 0) + (csqOf(scene) === 'plume' ? (kinds[0] === 'tube' ? 0.55 : 0.4) : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
   const simple = n === 1 && !reactor && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
   const room0 = (size.width || 600) / 2 - 0.75 * ((size.height || 340) / (hUnits * 1.12)) - 14 // ước lượng lề trái cho chip (trước khi biết dải nhãn cao bao nhiêu)
   const phaseText = tagTexts(scene, progress).join('; ') // cùng chuỗi và cùng nguồn với 2D: báo cho khối 'Đang xảy ra' của sân khấu

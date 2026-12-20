@@ -205,6 +205,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
         <linearGradient id={`${uid}bn`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.3} /><stop offset="0.45" stopColor="#fff" stopOpacity={0.05} /><stop offset="1" stopColor="#000" stopOpacity={0.2} /></linearGradient>
         <linearGradient id={`${uid}lv`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.16} /><stop offset="0.3" stopColor="#fff" stopOpacity={0.1} /><stop offset="0.7" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.2} /></linearGradient>
         <linearGradient id={`${uid}ld`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.12} /><stop offset="1" stopColor="#000" stopOpacity={0.36} /></linearGradient>
+        <linearGradient id={`${uid}bs`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.2} /></linearGradient>
         <radialGradient id={`${uid}vg`} cx="0.5" cy="0.45" r="0.8"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.12} /></radialGradient>
         <linearGradient id={`${uid}cb`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="var(--sc-cb1)" /><stop offset="1" stopColor="var(--sc-cb2)" /></linearGradient>
         <radialGradient id={`${uid}cr`} cx="0.5" cy="0.4" r="0.7"><stop offset="0" stopColor="#fff" stopOpacity={0.28} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></radialGradient>
@@ -216,7 +217,8 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}cb)`} />
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}cr)`} />
       <rect y={BENCH - 30} width={VW} height={VH - BENCH + 30} fill={`url(#${uid}cf)`} />
-      <rect y={BENCH} width={VW} height={1} fill="var(--sc-bench)" opacity={0} />{/* mốc đo cho sân khấu (HUD); không vẽ */}
+      <rect y={BENCH} width={VW} height={1} fill="var(--sc-bench)" opacity={0} />
+      <rect y={BENCH - 14} width={VW} height={14} fill={`url(#${uid}bs)`} pointerEvents="none" />{/* mốc đo cho sân khấu (HUD); không vẽ */}
       {rackLayer}
       {scene.hood ? <><defs><clipPath id={`${uid}hood`}><rect x={0} y={Y0 + 50} width={VW} height={VH} /></clipPath></defs><g clipPath={`url(#${uid}hood)`}>{nodes}</g></> : nodes}
       {scene.pin && n > 1 && <g transform={`translate(0 ${BENCH})`}><Pin xs={xs} voltage={num(phaseAt(scene, progress, 0, state), 'vo')} u={Math.min(64, font)} p={progress} /></g>}

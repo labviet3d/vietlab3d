@@ -74,7 +74,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
       if (mc > 0) motes.current.instanceMatrix.needsUpdate = true
     }
     const ta = Math.min(1, num(s, 'ta'))
-    if (milkEdge.current) { fill(null, milkEdge.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R * 1.05, BOTTOM); milkEdge.current.visible = milkEdge.current.visible && ta > 0.25 } // dung dịch đục trắng: viền xám sau thân lỏng để thấy trên nền sáng
+    if (milkEdge.current) { fill(null, milkEdge.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R * 1.04, BOTTOM); milkEdge.current.visible = milkEdge.current.visible && ta > 0.25 } // dung dịch đục trắng: viền xám sau thân lỏng để thấy trên nền sáng
     liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).multiplyScalar(0.85).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.97) // vẩn đục: kéo hẳn về màu đục (trắng sữa) theo ta, không bị hạ sáng // ánh sáng cảnh mạnh: hạ để chất lỏng không cháy sáng thành trắng
     liquidMaterial.opacity = 0.74 + 0.24 * ta; liquidMaterial.emissive.copy(liquidMaterial.color).multiplyScalar(0.55 * ta) // đục trắng sữa: tự sáng thêm theo ta // cap dùng chung vật liệu
     const sk = str(s, 'sk'), sa = Math.min(1, num(s, 'sa')), sp = str(s, 'sp'), on = Boolean(sk) && sa > 0.02
@@ -272,7 +272,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
         <cylinderGeometry args={[1, 1, 1, 32]} />
       </mesh>
       <mesh ref={precipEdge} renderOrder={1}><cylinderGeometry args={[1, 1, 1, 32]} /><meshBasicMaterial color="#4c5d69" transparent opacity={0.65} side={BackSide} depthWrite={false} /></mesh>
-      <mesh ref={milkEdge} renderOrder={1} visible={false}><cylinderGeometry args={[1, 1, 1, 32]} /><meshBasicMaterial color="#566874" transparent opacity={0.6} side={BackSide} depthWrite={false} /></mesh>
+      <mesh ref={milkEdge} renderOrder={1} visible={false}><cylinderGeometry args={[1, 1, 1, 32]} /><meshBasicMaterial color="#44566a" transparent opacity={0.92} side={BackSide} depthWrite={false} /></mesh>
       <mesh ref={surfHi} rotation={[-Math.PI / 2, 0, 0]} renderOrder={6} visible={false}><ringGeometry args={[0.8, 0.9, 40]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.85} depthWrite={false} side={DoubleSide} /></mesh>
       <instancedMesh ref={motes} args={[undefined, undefined, 8]} count={0} frustumCulled={false} renderOrder={5}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.7} depthWrite={false} /></instancedMesh>
       <mesh ref={surfLine} rotation={[-Math.PI / 2, 0, 0]} renderOrder={6} visible={false}><ringGeometry args={[0.9, 1, 40]} /><meshBasicMaterial color="#15212a" transparent opacity={0.55} depthWrite={false} side={DoubleSide} /></mesh>

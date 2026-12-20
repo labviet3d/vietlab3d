@@ -12,10 +12,10 @@ export function buildLabels(scene: Scene, progress: number, state: unknown, n: n
   const tags = tagTexts(scene, progress)
   const act = simple && room >= 110 ? phaseChipsOf(scene, progress) : []
   const solo = n === 1 && act.length === 0 ? tags.filter((t) => !/^(?:Ống|Cốc|Bình)\s*\d/.test(t)).slice(0, 1) : []
-  const base = capLinesOf(scene as Scene & { rl?: string[] }, progress, state, solo), cpl = Math.max(8, Math.floor((widthPx - 8) / n / 8.2)) // ~8,2 px/ký tự ở 14 px
+  const base = capLinesOf(scene as Scene & { rl?: string[] }, progress, state, solo), cpl = Math.max(8, Math.floor(((widthPx - 8) / n - 24) / 8.8)) // ~8,8 px/ký tự đậm ở 14 px, trừ đệm 2×10 + khe
   const estimate = (caps: string[][]) => Math.max(...caps.map((l) => Math.ceil(l.join(' · ').length / cpl)))
   let caps = base.map((l, i) => (adding[i] ? [l[0], 'đang thêm…', ...l.slice(1)] : l))
-  if (estimate(caps) > 3) caps = base // hết chỗ: bỏ 'đang thêm…' thay vì cắt chữ
+  if (estimate(caps) > 3 || (n >= 3 && estimate(caps) > estimate(base))) caps = base // hết chỗ: bỏ 'đang thêm…' thay vì cắt chữ
   return { caps, act: act.map((x) => ({ text: x.text, o: x.o })), lines: Math.min(5, estimate(caps)) }
 }
 
