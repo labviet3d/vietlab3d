@@ -49,6 +49,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
   const layer = useRef<Mesh>(null), layerMat = useRef<MeshStandardMaterial>(null)
   const glow2 = useRef<Mesh>(null), glow2Mat = useRef<MeshBasicMaterial>(null)
   const puffs = useRef<InstancedMesh>(null), puffMat = useRef<MeshBasicMaterial>(null)
+  const etchG = useRef<Group>(null), foamM = useRef<Mesh>(null), foamCap = useRef<Mesh>(null), foamMat = useRef<MeshStandardMaterial>(null), froth = useRef<InstancedMesh>(null) // hậu quả định tính (3D-10 lô C): vết ăn mòn thành kính, khối than xốp, bọt sủi mặt chất lỏng
   const tint = useMemo(() => new Color(), [])
   const bubbleRing = useRef<InstancedMesh>(null), bubbles = useRef<InstancedMesh>(null), bubbleMat = useRef<MeshStandardMaterial>(null)
   const dummy = useMemo(() => new Object3D(), [])
@@ -168,6 +169,19 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
       }
       if (pm.count > 0) pm.instanceMatrix.needsUpdate = true
       if (puffMat.current) { puffMat.current.color.set(sm >= Math.max(st, gz) ? readable(str(s, 'smc') ?? '#dddddd', 0.82) : st >= gz ? '#ffffff' : '#6f808f'); puffMat.current.opacity = 0.3 + 0.35 * pf }
+    }
+    const et = Math.min(1, num(s, 'et')) // vết ăn mòn: vòng mờ trên thành kính, đậm dần theo et
+    if (etchG.current) { etchG.current.visible = et > 0.02; etchG.current.children.forEach((m, k) => { ((m as Mesh).material as MeshBasicMaterial).opacity = Math.min(0.75, 0.15 + 0.6 * et) * (k === 1 ? 0.8 : 1) }) }
+    const foamOn = on && sk === 'foam', fh = BOTTOM + INNER * (0.12 + 0.62 * sa) // khối than xốp phồng lên theo sa, không vượt miệng bình
+    if (foamM.current && foamCap.current) {
+      foamM.current.visible = foamCap.current.visible = foamOn
+      if (foamOn) { foamM.current.position.y = (BOTTOM + fh) / 2; foamM.current.scale.set(R * 0.72, Math.max(0.02, fh - BOTTOM), R * 0.72); foamCap.current.position.y = fh; foamCap.current.scale.set(R * 0.72, 0.16 + 0.1 * sa, R * 0.72); foamMat.current?.color.set(col); (foamCap.current.material as MeshStandardMaterial).color.set(col) }
+    }
+    const fs = Math.min(1, num(s, 'fs')), fr = froth.current // bọt sủi mặt chất lỏng, thấp, nằm TRONG bình
+    if (fr) {
+      fr.count = fs > 0.02 ? 12 : 0; fr.visible = fr.count > 0
+      for (let k = 0; k < fr.count; k++) { const a = k * 2.4 + t * 0.6, rr = R * 0.75 * (((k * 0.618) % 1) ** 0.5); dummy.position.set(Math.cos(a) * rr, Math.min(BOTTOM + INNER * 0.95, BOTTOM + h + 0.05 + ((k * 0.382 + t * 0.3) % 1) * 0.3 * fs), Math.sin(a) * rr); dummy.scale.setScalar(0.05 + 0.05 * ((k * 7) % 3) / 3); dummy.updateMatrix(); fr.setMatrixAt(k, dummy.matrix) }
+      if (fr.count > 0) fr.instanceMatrix.needsUpdate = true
     }
     const ga = Math.min(1, num(s, 'ga')) // khí trong bình (gc = màu, ga = độ đậm): khối khí mờ từ mặt chất lỏng lên miệng, KHÔNG che chất lỏng
     if (gasFill.current) {
@@ -305,6 +319,12 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
         <sphereGeometry args={[1, 14, 10]} />
         <meshBasicMaterial ref={glow2Mat} transparent opacity={0.4} depthWrite={false} />
       </mesh>
+      <group ref={etchG} visible={false}>
+        {[0.3, 0.5, 0.68].map((f) => <mesh key={f} position={[0, BOTTOM + INNER * f, 0]} renderOrder={4}><cylinderGeometry args={[R * 1.005, R * 1.005, 0.14, 20, 1, true]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.4} side={DoubleSide} depthWrite={false} /></mesh>)}
+      </group>
+      <mesh ref={foamM} visible={false}><cylinderGeometry args={[1, 1, 1, 16]} /><meshStandardMaterial ref={foamMat} color="#111111" roughness={0.95} /></mesh>
+      <mesh ref={foamCap} visible={false}><sphereGeometry args={[1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#111111" roughness={0.95} /></mesh>
+      <instancedMesh ref={froth} args={[undefined, undefined, 12]} count={0} frustumCulled={false} renderOrder={5}><sphereGeometry args={[1, 8, 6]} /><meshStandardMaterial color="#f4f7fa" roughness={0.25} transparent opacity={0.92} /></instancedMesh>
       <instancedMesh ref={puffs} args={[undefined, undefined, MAX_PUFFS]} count={0} frustumCulled={false} renderOrder={5}>
         <sphereGeometry args={[1, 8, 6]} />
         <meshBasicMaterial ref={puffMat} transparent opacity={0.3} depthWrite={false} />
