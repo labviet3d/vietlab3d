@@ -225,7 +225,7 @@ export default function Scene2D({ itemId, state, progress, size, reducedMotion, 
       <rect y={Y0} width={VW} height={VH} fill={`url(#${uid}vg)`} pointerEvents="none" />
       {scene.hood && <g transform={`translate(${VW / 2} ${BENCH})`}><HoodFrame w={VW - 40} top={hoodTop} fs={Math.max(22, font)} /></g>}
     </svg>
-    <div className="sc2cap" style={{ ...dynStyle({ '--lc': n >= 3 ? '4' : '3' }), gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, width: w > 0 && hh > 20 ? Math.min(w, Math.round((hh * VW) / VH)) : undefined, marginInline: 'auto' }}>
+    <div className="sc2cap" style={{ ...dynStyle({ '--lc': n >= 3 ? '4' : '3' }), gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, width: w > 0 && hh > 20 ? Math.min(w, Math.max(Math.round((hh * VW) / VH), n * 140)) : undefined, marginInline: 'auto' }}>
       {capLines.map((l, i) => <p key={i} className={open ? 'open' : undefined}>{l.map((t, j) => { const m = t.match(/^●(\d) (.*)$/); return <span key={j}>{j > 0 && ' · '}{m ? <><b style={{ color: rcols[Number(m[1])], background: dotBg(rcols[Number(m[1])]) }}>●</b> {m[2]}</> : t.replace(/\(([^)]{1,26})\)/g, (q) => q.replace(/ /g, '\u00a0'))}</span> })}</p>)}
       {longCap && <button type="button" className="sc2cap__more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? 'Thu gọn' : 'Xem đủ'}</button>}
     </div>
