@@ -55,9 +55,8 @@ export function FxAdvice() {
   const [slow, setSlow] = useState(false)
   useEffect(() => { setSlow(slowEnv(readEnv())) }, [])
   if (!slow || manual || later || fx === 0) return null
-  return <div role="status" className="v3-native flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line bg-s2 px-4 py-1 text-[0.875rem] text-ink">
-    <span>Mạng/máy đang chậm: bật Giảm hiệu ứng?</span>
-    <Button onPress={() => setFx(0)}>Bật</Button>
-    <Button variant="ghost" onPress={() => { setLater(true); try { sessionStorage.setItem(LATER, '1') } catch { /* bỏ qua */ } }}>Để sau</Button>
-  </div>
+  return <span role="status" className="inline-flex items-center gap-1"> {/* chip nhỏ trong thanh trên, không chiếm hàng riêng */}
+    <Button onPress={() => setFx(0)}><span className="min-[900px]:hidden">Máy chậm?</span><span className="hidden min-[900px]:inline">Máy chậm? Bật Giảm hiệu ứng</span></Button>
+    <span className="hidden min-[900px]:inline"><Button variant="ghost" onPress={() => { setLater(true); try { sessionStorage.setItem(LATER, '1') } catch { /* bỏ qua */ } }}>Để sau</Button></span>
+  </span>
 }

@@ -21,7 +21,7 @@ const PORT = 9500 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
       const fr=R(cv.closest('.rounded-3xl')),labs=[...sec.querySelectorAll('.sc3cap p,.sc3chip')].filter(vis).map(R),hudR=hud&&vis(hud)?R(hud):null,btnR=btn.map(R),chR=chips.map(R);
       const labBtn=labs.reduce((a,l)=>a+btnR.reduce((b,x)=>b+I(l,x),0),0),labHud=hudR?labs.reduce((a,l)=>a+I(l,hudR),0):0,labChip=labs.reduce((a,l)=>a+chR.reduce((b,x)=>b+I(l,x),0),0),labOut=labs.filter(l=>l[0]<fr[0]-1||l[2]>fr[2]+1||l[1]<fr[1]-1||l[3]>fr[3]+1).length;
       const wEl=sec.querySelector('[data-warn]'),wr=wEl&&vis(wEl)&&getComputedStyle(wEl).visibility!=='hidden'?R(wEl):null,warn=wr?{canvas:I(wr,c),chip:chips.reduce((a,e)=>a+I(wr,R(e)),0),btn:btnR.reduce((a,x)=>a+I(wr,x),0),hud:hudR?I(wr,hudR):0,out:(wr[0]<fr[0]-1||wr[2]>fr[2]+1||wr[1]<fr[1]-1||wr[3]>fr[3]+1)?1:0,fs:parseFloat(getComputedStyle(wEl).fontSize),lines:Math.round(wEl.offsetHeight/parseFloat(getComputedStyle(wEl).lineHeight))}:null;
-      return {warn,nLab:labs.length,labBtn,labHud,labChip,labOut,canvas:c.map(Math.round),chip:chips.reduce((a,e)=>a+I(R(e),c),0),nChip:chips.length,hud:hud&&vis(hud)?I(R(hud),c):0,nHud:hud?1:0,btn:btn.reduce((a,e)=>a+I(R(e),c),0),over:document.documentElement.scrollWidth-innerWidth}})()`;
+      return {chipHud:hudR?chR.reduce((a,x)=>a+I(x,hudR),0):0,warn,nLab:labs.length,labBtn,labHud,labChip,labOut,canvas:c.map(Math.round),chip:chips.reduce((a,e)=>a+I(R(e),c),0),nChip:chips.length,hud:hud&&vis(hud)?I(R(hud),c):0,nHud:hud?1:0,btn:btn.reduce((a,e)=>a+I(R(e),c),0),over:document.documentElement.scrollWidth-innerWidth}})()`;
     let bad = 0, n = 0, retried = 0; const sum = {};
     for (const w of ws.split(',').map(Number)) for (const code of codes.split(',')) {
       let r, h2; for (let t = 0; t < 3 && !r; t++) { if (t) { retried++; console.log('thử lại', w, code) } // đo lại cả thẻ tối đa 3 lần: swiftshader đôi khi treo trang (ev trả undefined)
@@ -34,7 +34,7 @@ const PORT = 9500 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
         r = await ev(M); if (!r) await sleep(1500) }
       if (!r) { console.log(w, code, 'ev lỗi (không đo được sau 3 lần)'); bad++; n++; continue }
       n++; if (!r.err) { r.h2d = h2; r.ratio = Math.round(100 * (r.canvas[3] - r.canvas[1]) / h2) } sum[w] = (sum[w] || []).concat(r.ratio || 0);
-      const ok = !r.err && r.chip === 0 && r.hud === 0 && r.btn === 0 && r.over <= 0 && r.labBtn === 0 && r.labHud === 0 && r.labChip === 0 && r.labOut === 0 && (!r.warn || (r.warn.canvas === 0 && r.warn.chip === 0 && r.warn.btn === 0 && r.warn.hud === 0 && r.warn.out === 0 && r.warn.fs >= 14)); if (!ok) bad++;
+      const ok = !r.err && r.chip === 0 && r.hud === 0 && r.btn === 0 && r.over <= 0 && r.labBtn === 0 && r.labHud === 0 && r.labChip === 0 && r.labOut === 0 && r.chipHud === 0 && (!r.warn || (r.warn.canvas === 0 && r.warn.chip === 0 && r.warn.btn === 0 && r.warn.hud === 0 && r.warn.out === 0 && r.warn.fs >= 14)); if (!ok) bad++;
       console.log(`${w}\t${code}\t${JSON.stringify(r)}\t${ok ? 'đạt' : 'LỖI'}`);
       if (process.env.SHOT && process.env.SHOT.split(',').includes(code)) { const s = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); fs.writeFileSync(path.join(out, `${code}-${w}.jpg`), Buffer.from(s.result.data, 'base64')) }
     }
