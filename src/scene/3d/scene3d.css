@@ -8,3 +8,6 @@
 .sc3sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Không cắt chữ: bỏ line-clamp của dải nhãn 2D, cho xuống dòng (camera đã chừa chỗ theo số dòng ước lượng). */
 .sc3cap p { font-size: 14px; line-height: 1.2; padding: 2px 10px; display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; text-wrap: balance; }
+
+/* dải cảnh báo thẻ mức ≥3 (3D-10): chữ tối trên nền vàng nhạt, cả sáng lẫn tối (biển báo), ≥14 px */
+.sc3warn { position: absolute; top: 0; left: 0; right: 0; margin: 0; padding: 3px 8px; font-size: 14px; font-weight: 700; line-height: 1.25; text-align: center; background: #fff1c2; color: #4a2800; border-bottom: 2px solid #b45f06; pointer-events: none; z-index: 3; }

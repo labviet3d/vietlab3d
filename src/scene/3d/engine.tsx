@@ -9,6 +9,7 @@ import type { SceneProps, ShotId } from '../contract'
 import { ADD_WIN, addOffset, planOf } from '../plan'
 import { vesselCount, vesselKind, vesselLabel } from '../scene2d'
 import { Hood } from './rig'
+import { SPEC } from './vessels'
 import type { K3 } from './vessels'
 import { phaseAt } from './state'
 import { useSceneBg } from './theme'
@@ -19,6 +20,8 @@ import { tagTexts } from '../labels'
 import { Burner3D } from './burner'
 import { Reactor3D } from './reactor'
 import { CellRig } from './cell'
+import { CSQ, WARN_TEXT } from './csq'
+import { Plume } from './effects/plume'
 import { buildLabels, Labels3D } from './labels3d'
 import { Vessel } from './vessel'
 
@@ -33,15 +36,15 @@ class Boundary extends Component<{ onError?: (e: unknown) => void; children: Rea
 
 /** Máy quay: 'bench' = vừa khung cả bàn (như trước); các kiểu khác gần hơn, đổi có easing (vài khung hình). Camera luôn nhìn vào `target` của OrbitControls (xoay trong giới hạn). */
 const SHOTS: Record<ShotId, { zoom: number; dy: number }> = { bench: { zoom: 1, dy: 0 }, apparatus: { zoom: 0.8, dy: 0.1 }, tube: { zoom: 0.58, dy: 0.55 }, flame: { zoom: 0.55, dy: -0.3 } }
-function CameraRig({ w, h, aspect, shot, ty, frozen, reserve, viewReset }: { w: number; h: number; aspect: number; shot: ShotId; ty: number; frozen: boolean; reserve: number; viewReset?: number }) {
+function CameraRig({ w, h, aspect, shot, ty, frozen, reserve, top = 0, viewReset }: { w: number; h: number; aspect: number; shot: ShotId; ty: number; frozen: boolean; reserve: number; top?: number; viewReset?: number }) {
   const camera = useThree((s) => s.camera), controls = useThree((s) => s.controls) as { target: Vector3; update: () => void } | null
   const invalidate = useThree((s) => s.invalidate)
   const goal = useMemo(() => {
     const t = Math.tan((FOV * Math.PI) / 360), sh = SHOTS[shot]
-    const dist = Math.max(h / 2 / (t * (1 - reserve)), w / 2 / (t * aspect)) * 1.12 * sh.zoom // reserve: phần dưới khung dành cho dải nhãn HTML → cảnh co vào phần trên
-    const lift = 2 * dist * t * reserve / 2 // dời cảnh lên nửa dải nhãn
+    const dist = Math.max(h / 2 / (t * (1 - reserve - top)), w / 2 / (t * aspect)) * 1.12 * sh.zoom // reserve: phần dưới khung dành cho dải nhãn HTML → cảnh co vào phần trên
+    const lift = 2 * dist * t * (reserve - top) / 2 // dải nhãn dưới (reserve) đẩy cảnh lên, dải cảnh báo trên (top) đẩy xuống // dời cảnh lên nửa dải nhãn
     return { pos: new Vector3(0, h * 0.42 - h * 0.17 + (shot === 'bench' ? 0 : sh.dy * 0.5) - lift, Math.max(shot === 'bench' ? 4.5 : 2.6, dist)), target: new Vector3(0, ty + sh.dy - lift, 0) }
-  }, [w, h, aspect, shot, ty, reserve])
+  }, [w, h, aspect, shot, ty, reserve, top])
   const first = useRef(true), easing = useRef(0) // easing (giây còn lại) chỉ chạy khi đích đổi (kiểu quay/cỡ khung): không kéo camera về lại khi người dùng xoay
   useEffect(() => { if (controls && /[?&]r3info\b/.test(location.search)) (window as unknown as { __ctl?: unknown }).__ctl = controls }, [controls]) // đo giới hạn xoay bằng scripts/drag-check.mjs
   useLayoutEffect(() => { // lần đầu (và khi cỡ khung đổi) đặt ngay; đổi kiểu quay thì chạy easing trong useFrame
@@ -124,16 +127,18 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const getState = useMemo(() => (i: number, p?: number) => phaseAt(scene, p ?? stateRef.current.progress, i, stateRef.current.state), [scene])
   const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
-  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) + (CSQ[props.itemId ?? ''] === 'plume' ? 0.5 : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
   const simple = n === 1 && !reactor && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
   const room0 = (size.width || 600) / 2 - 0.75 * ((size.height || 340) / (hUnits * 1.12)) - 14 // ước lượng lề trái cho chip (trước khi biết dải nhãn cao bao nhiêu)
   const phaseText = tagTexts(scene, progress).join('; ') // cùng chuỗi và cùng nguồn với 2D: báo cho khối 'Đang xảy ra' của sân khấu
   useEffect(() => { if (phaseText) onPhaseText?.(phaseText) }, [phaseText, onPhaseText])
   const model = buildLabels(scene, progress, state, n, adding, size.width || 600, room0, simple)
+  const warned = Boolean(CSQ[props.itemId ?? '']) // thẻ mức ≥3: dải cảnh báo ở đầu khung, camera chừa chỗ (đếm dòng theo bề ngang)
+  const topRes = warned ? Math.min(0.3, (Math.ceil((WARN_TEXT.length * 7.8) / Math.max(120, (size.width || 600) - 16)) * 18 + 8) / Math.max(200, size.height || 340)) : 0
   const reserve = Math.min(0.4, (model.lines * 17 + 12) / Math.max(200, size.height || 340)) // dải nhãn dưới bình (px) / chiều cao khung: đủ cho số dòng ước lượng
-  const SP = n > 1 ? Math.min(3.2, Math.max(SP0, (hUnits / (1 - reserve)) * 1.12 * aspect / n)) : SP0 // trải các bình theo bề ngang để mỗi bình nằm trên đúng cột nhãn của nó (như 2D)
+  const SP = n > 1 ? Math.min(3.2, Math.max(SP0, (hUnits / (1 - reserve - topRes)) * 1.12 * aspect / n)) : SP0 // trải các bình theo bề ngang để mỗi bình nằm trên đúng cột nhãn của nó (như 2D)
   const wUnits = Math.max(reactor ? 4.4 : 3.4, n * SP)
-  const pxPerUnit = (size.height || 340) / (Math.max(hUnits / (1 - reserve), wUnits / aspect) * 1.12), halfPx = ((n - 1) / 2 * SP + 0.75) * pxPerUnit // chiều ngang bình ngoài cùng → lề trống cho chip
+  const pxPerUnit = (size.height || 340) / (Math.max(hUnits / (1 - reserve - topRes), wUnits / aspect) * 1.12), halfPx = ((n - 1) / 2 * SP + 0.75) * pxPerUnit // chiều ngang bình ngoài cùng → lề trống cho chip
   return (
     <Boundary onError={onError}>
       <div ref={boxRef} className="sc3box" style={{ width: "100%" }}>
@@ -145,10 +150,11 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
         <directionalLight position={[-3.5, 3, -4]} intensity={0.9} color="#b9cbff" />{/* đèn viền (rim) từ phía sau: tách thành kính khỏi nền */}
-        <CameraRig viewReset={props.viewReset} w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(reactor ? 0.55 : burners.some(Boolean) ? 0.84 : cellMode ? 0.97 : 0) + (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
+        <CameraRig top={topRes} viewReset={props.viewReset} w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(reactor ? 0.55 : burners.some(Boolean) ? 0.84 : cellMode ? 0.97 : 0) + (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
         <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
         <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
         {cellMode && <CellRig scene={scene as unknown as { pin?: boolean; ph: unknown[] }} xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} getState={getState} frozen={Boolean(reducedMotion)} />}
+        {CSQ[props.itemId ?? ''] === 'plume' && kinds.map((k, i) => <Plume key={`pl${i}`} x={(i - (n - 1) / 2) * SP} mouth={SPEC[k].B + SPEC[k].IN} rise={Boolean(scene.hood) ? 0.75 : k === 'tube' ? 0.3 : 0.7} hood={Boolean(scene.hood)} getState={() => getState(i)} frozen={Boolean(reducedMotion)} />)}
         {scene.hood && <Hood />}
         {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
         {reactor && <Reactor3D colors={(scene as unknown as { rc?: string[] }).rc ?? []} getState={getState} frozen={Boolean(reducedMotion)} />}
@@ -158,6 +164,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <ReadyOnce onReady={onReady} />
         {reducedMotion && <Redraw deps={[progress, state, size.width, size.height]} />}
       </Canvas>
+      {CSQ[props.itemId ?? ''] && <p className="sc3warn">{WARN_TEXT}</p>}
       <Labels3D model={model} scene={scene} progress={progress} widthPx={size.width || 600} room={(size.width || 600) / 2 - halfPx - 14} />
       </div>
     </Boundary>

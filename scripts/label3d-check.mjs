@@ -19,7 +19,7 @@ const PROBE = `(()=>{
   const lum=(c)=>{const m=c.slice(0,3).map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return 0.2126*m[0]+0.7152*m[1]+0.0722*m[2]}
   const bg0=num(getComputedStyle(box).getPropertyValue('--sc-bg').trim().startsWith('#')?(()=>{const h=getComputedStyle(box).getPropertyValue('--sc-bg').trim();return 'rgb('+[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(',')+')'})():getComputedStyle(box).getPropertyValue('--sc-bg'))
   const base=bg0.length>=3?bg0.slice(0,3):[226,237,240]
-  const items=[...box.querySelectorAll('.sc3cap p,.sc3chip')].filter(e=>e.textContent.trim()&&getComputedStyle(e).opacity>0.5)
+  const items=[...box.querySelectorAll('.sc3cap p,.sc3chip,.sc3warn')].filter(e=>e.textContent.trim()&&getComputedStyle(e).opacity>0.5)
   return items.map(e=>{const cs=getComputedStyle(e),r=R(e),fg=num(cs.color),bgc=num(cs.backgroundColor),a=bgc.length>3?bgc[3]:1
     const bg=[0,1,2].map(k=>(bgc[k]??255)*a+base[k]*(1-a)),L1=lum(fg),L2=lum(bg),cr=(Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05)
     return {k:e.className||'cap',font:parseFloat(cs.fontSize),cr:+cr.toFixed(1),clipped:e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2,l:r.left,t:r.top,r:r.right,b:r.bottom,inside:r.left>=cv.left-1&&r.right<=cv.right+1&&r.top>=cv.top-1&&r.bottom<=cv.bottom+1,text:e.textContent.slice(0,40)}})})()`
