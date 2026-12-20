@@ -1,0 +1,16 @@
+mã,pa,calls,triangles,geometries,textures
+HH10-HAL-006,0.1,15,1418,17,3
+HH10-HAL-006,0.5,17,6298,19,3
+HH10-HAL-006,0.9,17,4138,19,3
+HH10-HAL-007,0.1,14,1842,17,3
+HH10-HAL-007,0.5,18,2390,20,3
+HH10-HAL-007,0.9,18,2390,20,3
+HH11-NS-014,0.1,10,1804,13,3
+HH11-NS-014,0.5,11,2188,15,3
+HH11-NS-014,0.9,11,1948,15,3
+HH11-HC-020,0.1,15,1970,18,3
+HH11-HC-020,0.5,13,1890,19,3
+HH11-HC-020,0.9,13,1890,19,3
+
+rò bộ nhớ (4 lần bật/tắt 3D),JSHeapUsedSize KB sau mỗi 4 lần:,26649,canvas còn lại:,1
+renderer.info.memory [geometries, textures, programs] trước:,[17,3,14],sau:,[17,3,14],renderer đã tạo/còn sống:,[5,1]

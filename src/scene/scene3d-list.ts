@@ -20,5 +20,5 @@ const LIVE_3D = new Set([
 ])
 /** Cảnh mức 3–4 đã dựng sẵn nhưng CHƯA bật: chờ chủ dự án xác nhận cách hiểu "tự điều chỉnh = chỉ cách xem" (research, 20/12). Đổi cờ khi được duyệt. */
 export const L34_ENABLED = false
-export const READY_L34 = new Set(['HH11-ROH-021', 'HH11-NS-012', 'HH11-HC-017', 'HH11-HC-019', 'HH11-HC-020', 'HH10-HAL-001', 'HH10-HAL-002', 'HH10-HAL-003', 'HH10-HAL-004', 'HH10-HAL-009', 'HH10-HAL-010', 'HH11-CBHH-002', 'HH11-NS-004', 'HH11-NS-005', 'HH11-NS-007', 'HH11-NS-008', 'HH11-NS-009', 'HH11-NS-010', 'HH12-DP-008', 'HH12-DP-009', 'HH12-LK-010', 'HH11-CBHH-001', 'HH11-NS-011', 'HH12-LK-016', 'HH12-POL-005', 'HH12-POL-006', 'HH12-POL-007'])
+export const READY_L34 = new Set(['HH10-HAL-006', 'HH10-HAL-007', 'HH11-NS-014', 'HH11-ROH-021', 'HH11-NS-012', 'HH11-HC-017', 'HH11-HC-019', 'HH11-HC-020', 'HH10-HAL-001', 'HH10-HAL-002', 'HH10-HAL-003', 'HH10-HAL-004', 'HH10-HAL-009', 'HH10-HAL-010', 'HH11-CBHH-002', 'HH11-NS-004', 'HH11-NS-005', 'HH11-NS-007', 'HH11-NS-008', 'HH11-NS-009', 'HH11-NS-010', 'HH12-DP-008', 'HH12-DP-009', 'HH12-LK-010', 'HH11-CBHH-001', 'HH11-NS-011', 'HH12-LK-016', 'HH12-POL-005', 'HH12-POL-006', 'HH12-POL-007'])
 export const SCENES_3D: ReadonlySet<string> = L34_ENABLED ? new Set([...LIVE_3D, ...READY_L34]) : LIVE_3D
