@@ -1,0 +1,124 @@
+mã thẻ,tên thẻ,ống/cốc số,nhãn hình,thiếu gì,đề xuất hiện tượng cần vẽ (giáo viên điền),nguồn/ghi chú
+DH10-002,Aluminium hydroxide – hydroxide lưỡng tính,1,Ống 1: thêm acid,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH10-002,Aluminium hydroxide – hydroxide lưỡng tính,1,Ống 1: thêm acid,trạng thái cuối giống hệt: DH10-002#2,,
+DH10-002,Aluminium hydroxide – hydroxide lưỡng tính,2,Ống 2: thêm base dư,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH10-002,Aluminium hydroxide – hydroxide lưỡng tính,2,Ống 2: thêm base dư,trạng thái cuối giống hệt: DH10-002#1,,
+DH10-004,"Thử độ dẫn điện của nước cất, dung dịch NaCl và dung dịch đường",1,Nước cất,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH10-004,"Thử độ dẫn điện của nước cất, dung dịch NaCl và dung dịch đường",3,Dung dịch đường,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH10-008,Potassium iodide bị oxi hóa thành iodine (nhận biết bằng hồ tinh bột),1,KI + H₂SO₄ + H₂O₂ + hồ tinh bột,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-001,Chuyển dịch cân bằng Fe³⁺ + SCN⁻ ⇌ [Fe(SCN)]²⁺,1,Ống 1: đối chứng,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-001,Chuyển dịch cân bằng Fe³⁺ + SCN⁻ ⇌ [Fe(SCN)]²⁺,2,Ống 2: thêm FeCl₃,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-001,Chuyển dịch cân bằng Fe³⁺ + SCN⁻ ⇌ [Fe(SCN)]²⁺,2,Ống 2: thêm FeCl₃,trạng thái cuối giống hệt: DH11-001#3,,
+DH11-001,Chuyển dịch cân bằng Fe³⁺ + SCN⁻ ⇌ [Fe(SCN)]²⁺,3,Ống 3: thêm KSCN,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-001,Chuyển dịch cân bằng Fe³⁺ + SCN⁻ ⇌ [Fe(SCN)]²⁺,3,Ống 3: thêm KSCN,trạng thái cuối giống hệt: DH11-001#2,,
+DH11-003,"Quỳ tím trong dung dịch acid, trung tính và base",1,Ống 1: HCl,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-003,"Quỳ tím trong dung dịch acid, trung tính và base",2,Ống 2: nước cất,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-003,"Quỳ tím trong dung dịch acid, trung tính và base",2,Ống 2: nước cất,trạng thái cuối giống hệt: DH12-007#1,,
+DH11-003,"Quỳ tím trong dung dịch acid, trung tính và base",3,Ống 3: NaOH,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-003,"Quỳ tím trong dung dịch acid, trung tính và base",3,Ống 3: NaOH,trạng thái cuối giống hệt: DH12-007#3,,
+DH11-004,So sánh pH của acid mạnh và acid yếu cùng nồng độ,1,"HCl 0,1 M","chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-004,So sánh pH của acid mạnh và acid yếu cùng nồng độ,2,"CH₃COOH 0,1 M","chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-004,So sánh pH của acid mạnh và acid yếu cùng nồng độ,3,Nước cất,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-004,So sánh pH của acid mạnh và acid yếu cùng nồng độ,3,Nước cất,trạng thái cuối giống hệt: DH11-005#3,,
+DH11-005,"Môi trường của dung dịch muối: Na₂CO₃, NH₄Cl và NaCl",1,Na₂CO₃,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-005,"Môi trường của dung dịch muối: Na₂CO₃, NH₄Cl và NaCl",2,NH₄Cl,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-005,"Môi trường của dung dịch muối: Na₂CO₃, NH₄Cl và NaCl",3,NaCl,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-005,"Môi trường của dung dịch muối: Na₂CO₃, NH₄Cl và NaCl",3,NaCl,trạng thái cuối giống hệt: DH11-004#3,,
+DH11-006,Chuẩn độ dung dịch HCl bằng dung dịch NaOH (chỉ thị phenolphthalein),1,Chuẩn độ HCl bằng NaOH,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-009,Tính base của dung dịch ammonia và phản ứng với HCl,1,NH₃ + phenolphthalein + HCl,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-014,Ethanol cháy trong không khí,1,Ethanol cháy (chén sứ minh họa),"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH11-016,Glycerol hòa tan copper(II) hydroxide,1,CuSO₄ + NaOH + glycerol,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH12-006,Tinh bột tác dụng với dung dịch iodine (màu xanh tím và sự mất màu khi đun),1,Hồ tinh bột + dung dịch iodine,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH12-007,"Tính acid – base của dung dịch glycine, glutamic acid và lysine",1,Ống 1: glycine,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH12-007,"Tính acid – base của dung dịch glycine, glutamic acid và lysine",1,Ống 1: glycine,trạng thái cuối giống hệt: DH11-003#2,,
+DH12-007,"Tính acid – base của dung dịch glycine, glutamic acid và lysine",2,Ống 2: glutamic acid,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH12-007,"Tính acid – base của dung dịch glycine, glutamic acid và lysine",3,Ống 3: lysine,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH12-007,"Tính acid – base của dung dịch glycine, glutamic acid và lysine",3,Ống 3: lysine,trạng thái cuối giống hệt: DH11-003#3,,
+DH12-008,Phản ứng biuret của protein (lòng trắng trứng),1,Lòng trắng trứng + NaOH + CuSO₄ (biuret),"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH12-018,Sục khí CO₂ vào nước vôi trong: vẩn đục rồi trong trở lại,1,CO₂ + nước vôi trong,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+DH12-022,Tạo phức [Cu(NH₃)₄]²⁺: Cu(OH)₂ tan trong dung dịch NH₃ dư,1,"CuSO₄ + NH₃ (ít, rồi dư)","chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+HH10-HAL-002,Chlorine tác dụng với dung dịch sodium hydroxide (nước Javel),1,Bình khí Cl₂ + dung dịch NaOH,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+HH10-HAL-007,Hydrogen fluoride ăn mòn silicon dioxide (thủy tinh),1,Thủy tinh + HF (mô phỏng sơ đồ),"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+HH10-HAL-011,Nước chlorine đẩy bromine ra khỏi dung dịch muối bromide,1,Dung dịch NaBr + nước chlorine,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+HH10-NLH-012,Cháy của butane (khí gas),1,Khí butane cháy,trạng thái cuối giống hệt: HH11-HC-015,,
+HH11-HC-015,Cháy của methane,1,Khí methane cháy,trạng thái cuối giống hệt: HH10-NLH-012,,
+HH11-HC-018,Ethylene làm mất màu nước bromine,1,Nước bromine + C₂H₄,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+HH11-ROH-021,Ethanol tách nước tạo ethylene,1,Ethanol + H₂SO₄ đặc (mô phỏng sơ đồ),"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+HH12-KLCT-013,Cân bằng chromate ⇌ dichromate,1,Cân bằng chromate ⇌ dichromate,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+HH12-KLCT-014,Fe²⁺ bị oxi hóa bởi MnO₄⁻ trong môi trường acid,1,Fe²⁺ + MnO₄⁻ (môi trường acid),"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+HH12-KLCT-015,Tạo phức [Cu(NH₃)₄]²⁺,1,Cu²⁺ + NH₃,"chỉ có màu/mức dung dịch, không có khóa hiện tượng hình (cục/bột/kết tủa/khí/bọt/đục/lớp)",,
+HH12-POL-005,Trùng hợp ethylene tạo polyethylene,1,Trùng hợp ethylene (sơ đồ công nghiệp),trạng thái cuối giống hệt: HH12-POL-006,,
+HH12-POL-006,Trùng hợp vinyl chloride tạo PVC,1,Trùng hợp vinyl chloride (sơ đồ công nghiệp),trạng thái cuối giống hệt: HH12-POL-005,,
+DH10-016,Halide + AgNO3 (3 ống),1-3,NaCl / NaBr / NaI,thiếu dòng hiện tượng (tag) ở trạng thái cuối; không nhắc AgNO3/kết tủa AgX,kết tủa màu gì ở từng ống (giáo viên điền),vòng 8
+DH11-015,Ethanol + Na,1,Ethanol + Na / Na đã tan hết,pha cuối còn cục kim loại (sa>0) nhưng nhãn ghi 'Na đã tan hết',đặt sa=0 ở pha cuối hoặc sửa nhãn,vòng 8; sửa ở dữ liệu
+DH11-014,Ethanol cháy,1,Ethanol cháy (chén sứ minh họa),dụng cụ là cốc (kind beaker) nhưng nhãn ghi chén sứ,đổi nhãn hoặc thêm dạng 'chén sứ',vòng 8
+HH10-HAL-007,HF ăn mòn thủy tinh,1,Thủy tinh + HF (mô phỏng sơ đồ),không có khóa vẽ vết khắc; chỉ có nét mờ,có cần vẽ vết khắc rõ không (giáo viên),vòng 8
+HH11-CBHH-002,Cân bằng hóa học NO2/N2O4,1-2,Ngâm nước đá / nước nóng,không có dữ liệu chậu nước đá / nước nóng; chỉ khác màu hai ống,thêm khóa chậu đá/nước nóng hoặc để nhãn,vòng 8
+DH12-010,PVA + borax: slime,1,(không có nhãn thao tác),thẻ nói 'Thêm borax' nhưng không nói cách thêm (rót/giọt/rắc),M1 dùng mặc định nhẹ nhất = rót; giáo viên xác nhận,motion M1 2026-12-19
+HH10-HAL-001,,,,,,khí Cl₂ vào nước: dữ liệu không nói dẫn khí qua ống hay bình khí sẵn
+HH10-HAL-002,,,,,,khí Cl₂ + NaOH: không nói sục qua ống dẫn
+HH10-HAL-010,,,,,,KMnO₄ + HCl đặc sinh Cl₂: không nói dẫn khí sang bình/dung dịch nào
+HH10-HAL-008,,,,,,NaCl + H₂SO₄ đặc sinh HCl: không nói dẫn khí
+HH10-HAL-002,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH10-HAL-003,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH10-HAL-004,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH10-HAL-005,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH10-HAL-006,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH10-NLH-012,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH11-NS-010,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH11-NS-012,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH11-NS-014,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH11-HC-015,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH11-HC-020,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH12-IA-011,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH12-IIA-012,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+DH10-011,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+DH11-014,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+DH12-001,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+DH12-017,,,,,,"chỉ có sóng nhiệt (ht), dữ liệu không nói nguồn nhiệt (đèn cồn/bếp điện/cách thủy): giữ sóng nhiệt, không vẽ đèn"
+HH10-HAL-003,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH10-HAL-004,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH10-HAL-009,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH10-TDPU-014,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH11-NS-006,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH11-ROH-022,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH12-NIT-004,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH12-DP-008,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH12-LK-010,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH12-IIA-012,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH12-KLCT-015,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH12-LK-016,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH10-002,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH11-007,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH11-013,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH11-016,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH11-017,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH12-002,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH12-003,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH12-005,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH12-020,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH12-021,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+DH12-022,,,,,,"kiểu kết tủa (bông/vón cục/mịn) không có trong dữ liệu: mặc định bông, giáo viên xác nhận"
+HH10-HAL-008,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+HH10-HAL-009,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+HH11-HC-017,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+HH11-HC-018,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+HH11-HC-019,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+HH11-ROH-021,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+HH12-EST-001,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+HH12-IIA-012,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+DH10-012,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+DH10-013,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+DH10-014,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+DH11-013,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+DH12-002,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+DH12-019,,,,,,loại khí không xác định được từ phương trình/nhãn: dùng bọt mặc định (GASP chưa áp)
+DH12-011,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+DH12-012,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+DH12-013,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+HH12-DP-008,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+HH12-DP-009,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+HH12-LK-010,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+DH12-019,Nước cứng tạm thời,1-2,Ống 1/2: mực dung dịch,"lv=0,28 (28% ống): mực thấp, khó thấy thể tích/độ đục; nên 0,4–0,5?",giáo viên/coder-1 cân nhắc (tôi không tự sửa dữ liệu),coder-2 2026-12-20
+DH10-002,Aluminium hydroxide – hydroxide lưỡng tính,1-2,Ống 1/2: mực dung dịch,"lv=0,28 (28% ống): mực thấp, nên 0,4–0,5 để thấy thể tích?",giáo viên/coder-1 cân nhắc (tôi không tự sửa dữ liệu),coder-2 2026-12-20
+DH12-006,Hồ tinh bột + iodine,-,Hồ tinh bột 'trắng đục nhẹ' trong lời,"dữ liệu thiếu khóa độ đục 'ta' ở pha đầu: hình trong, lời nói đục",giáo viên/coder-1 điền,coder-2 2026-12-20

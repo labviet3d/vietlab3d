@@ -1,0 +1,55 @@
+/* Cảnh 2D (module src/scene/2d). Màu/nét lấy từ token --scene-* khi có (labviet-design), nếu chưa có thì dùng token chung + giá trị dự phòng. */
+.sc2 {
+  --sc-ink: var(--scene-ink, var(--text, #1f2933));
+  --sc-bg: var(--scene-bg, #e2edf0);
+  --sc-bench: var(--scene-bench, #cdbda3);
+  --sc-glass: var(--scene-surface, rgba(255, 255, 255, 0.55));
+  --sc-water: #86bfdc;
+  --sc-pale-solid: #a3adb5;
+  --sc-warn: var(--g-nguyhiem, #b3362f);
+  --sc-hot: #e0702f;
+  display: block; width: 100%; height: auto;
+}
+:root[data-theme='dark'] .sc2 { --sc-bg: var(--scene-bg, #1b2530); --sc-bench: var(--scene-bench, #4e4741); --sc-glass: var(--scene-surface, rgba(255, 255, 255, 0.14)); --sc-water: #3f7fa6; --sc-pale-solid: #c6cfd6; --sc-hot: #f08a54; --sc-mix: 50%; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .sc2 { --sc-bg: var(--scene-bg, #1b2530); --sc-bench: var(--scene-bench, #4e4741); --sc-glass: var(--scene-surface, rgba(255, 255, 255, 0.14)); --sc-water: #3f7fa6; --sc-pale-solid: #c6cfd6; --sc-hot: #f08a54; --sc-mix: 50%; }
+}
+.sc2box { background: var(--sc-bench); overflow: hidden; }
+.sc2cap { display: grid; gap: 4px 8px; padding: 6px 10px 10px; background: var(--sc-bench); color: var(--sc-ink); font: 600 14.5px/1.3 var(--font-body, 'Noto Sans', system-ui, sans-serif); text-align: center; }
+.sc2cap p { text-wrap: balance; margin: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lc, 2); line-clamp: var(--lc, 2); }
+.sc2cap p.open { display: block; }
+.sc2cap__more { grid-column: 1 / -1; justify-self: center; min-height: 32px; padding: 2px 14px; border: 1px solid var(--sc-ink); border-radius: 999px; background: transparent; color: var(--sc-ink); font: inherit; font-size: 13px; cursor: pointer; }
+.sc2 text { font-family: var(--font-body, 'Noto Sans', system-ui, sans-serif); fill: var(--sc-ink); }
+.sc2 .sc-cap { font-weight: 700; }
+.sc2 .sc-stroke { stroke: var(--sc-ink); stroke-linejoin: round; stroke-linecap: round; }
+
+@keyframes sc-rise { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(var(--rise, -100px)) scale(var(--end, 1.3)); opacity: 0; } }
+@keyframes sc-drift { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 20% { opacity: 0.85; } 100% { transform: translate(var(--dx, 8px), var(--rise, -70px)) scale(1.5); opacity: 0; } }
+@keyframes sc-flicker { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.07) scaleX(0.96); } }
+@keyframes sc-fall { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(var(--fall, 60px)); opacity: 1; } }
+.sc2 .a-rise { transform-box: fill-box; transform-origin: center; animation: sc-rise var(--dur, 3s) linear infinite; animation-delay: var(--delay, 0s); }
+.sc2 .a-drift { animation: sc-drift var(--dur, 4s) ease-out infinite; animation-delay: var(--delay, 0s); }
+.sc2 .a-flick { animation: sc-flicker 0.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.sc2 .a-fall { animation: sc-fall var(--dur, 4s) ease-in infinite; animation-delay: var(--delay, 0s); }
+.sc2.static *, .sc2.static { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .sc2 * { animation-play-state: paused !important; } }
+
+/* lô A (cận cảnh): nền xanh-xám dịu + nét kính sáng mảnh */
+.sc2 { --sc-edge: rgba(72, 100, 128, 0.78); --sc-cb1: #eaf2f7; --sc-cb2: #bccdd9; }
+:root[data-theme='dark'] .sc2 { --sc-edge: rgba(214, 228, 246, 0.82); --sc-cb1: #2d3f5a; --sc-cb2: #121a28; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .sc2 { --sc-edge: rgba(214, 228, 246, 0.82); --sc-cb1: #2d3f5a; --sc-cb2: #121a28; } }
+.sc2cap { background: transparent; }
+.sc2cap p { justify-self: center; padding: 3px 12px; border-radius: 14px; background: color-mix(in srgb, var(--sc-cb2) 62%, transparent); backdrop-filter: blur(6px); }
+
+.sc2 { --cb1: var(--sc-cb1); --cb2: var(--sc-cb2); } /* sân khấu đọc để tô cùng gradient cho cả hộp */
+.sc2cap b { display: inline-block; padding: 0 6px; border-radius: 999px; line-height: 1.25; }
+
+/* N7 — mức đồ họa: sân khấu đặt data-fx='0|1|2' (0 = 'Giảm hiệu ứng' hoặc prefers-reduced-motion). Mức 0: ≤40% hạt/bọt, bỏ bóng/blur/vân, giữ nghĩa hiện tượng. */
+[data-fx='0'] .sc2 .a-drift, [data-fx='0'] .sc2 .a-flick, [data-fx='0'] .sc2 .a-fall, [data-fx='0'] .sc2 .a-rise { animation: none; }
+[data-fx='0'] .sc2 .a-drift { display: none; }
+[data-fx='0'] .sc2 .a-rise:not(:nth-of-type(3n+1)) { display: none; }
+[data-fx='0'] .sc2 .a-fall:not(:nth-of-type(3n+1)) { display: none; }
+[data-fx='0'] .sc2cap p { backdrop-filter: none; background: var(--sc-cb2); }
+[data-fx='0'] .sc2 [data-shadow] { display: none; }
+
+.sc2cap p { overflow-wrap: normal; word-break: keep-all; hyphens: manual; }

@@ -31,7 +31,7 @@ function clean(f) { return f.replace(/[↑↓]/g, '').replace(/_n$/, '').replace
 function groupOfSpecies(raw) {
   const f = clean(raw);
   if (!f || f === 'H2O') return null;
-  if (f === 'H^+') return 'Axit';
+  if (f === 'H^+') return 'Acid';
   if (/\^/.test(f)) { // ion
     if (/^[A-Z][a-z]?\d*\^\d*\+$/.test(f) && METALS.has(f.replace(/\d*\^.*/, ''))) return 'Muối';
     if (/\^\d*-$/.test(f) || /NH4\^\+/.test(f)) return 'Muối';
@@ -44,8 +44,8 @@ function groupOfSpecies(raw) {
   const els = at ? Object.keys(at) : [];
   if (at && at.C && !/^(Ca\(HCO3\)2|NaHCO3|NH4HCO3|H2CO3|CaCO3|Na2CO3|CaC2|C2Ag2)$/.test(f) && (at.H || /COO/.test(f))) return 'Hữu cơ';
   if (f === 'C' || f === 'S' || f === 'Br2' || f === 'I2') return 'Khác'; // phi kim rắn/lỏng, không thuộc enum
-  if (ACID.test(f)) return 'Axit';
-  if (/(^|\))OH\d*$|\(OH\)\d*$|^(Li|Na|K|Ca|Ba)OH$|\[.*\]OH$|Na\[Al\(OH\)4\]/.test(f) && !/\^/.test(f)) return 'Bazơ';
+  if (ACID.test(f)) return 'Acid';
+  if (/(^|\))OH\d*$|\(OH\)\d*$|^(Li|Na|K|Ca|Ba)OH$|\[.*\]OH$|Na\[Al\(OH\)4\]/.test(f) && !/\^/.test(f)) return 'Base';
   if (at && els.length === 2 && at.O && !at.H) return 'Khác'; // oxit
   if (/^(NH4|[A-Z][a-z]?\d*\(?NH4)/.test(f) || /^[A-Z]/.test(f)) return 'Muối';
   return 'Khác';
@@ -65,7 +65,7 @@ function byName(name) {
 }
 // Bản đoán theo tên của coder-2 (src/ui/groups.ts, nhánh ui-u0) để đếm số mục khác nhau.
 const C2 = [['Hữu cơ', /methane|butane|ethylene|acetylene|benzene|ethanol|phenol|aldehyde|ester|chất béo|xà phòng|cellulose|aniline|polymer|trùng|glucose|saccharose|tinh bột|glycine|glutamic|lysine|protein|glycerol|acetic|citric|ethyl|hexane|đường|hydrocarbon|vinyl|poly|nitro hóa/i],
-  ['Axit', /acid|hcl|(^|[^\p{L}])ph([^\p{L}]|$)|quỳ tím/iu], ['Bazơ', /hydroxide|naoh|kiềm|(^|[^\p{L}])base([^\p{L}]|$)|bazơ/iu],
+  ['Acid', /acid|hcl|(^|[^\p{L}])ph([^\p{L}]|$)|quỳ tím/iu], ['Base', /hydroxide|naoh|kiềm|(^|[^\p{L}])base([^\p{L}]|$)|bazơ/iu],
   ['Kim loại', /^(sắt|kẽm|đồng|magnesium|aluminium|iron|đinh|lưu huỳnh)|^sodium (tác dụng|cháy)|kim loại|điện phân|pin điện|mạ đồng/i],
   ['Khí', /chlorine|hydrogen|fluorine|nitrogen|oxygen|ammonia|(^|[^\p{L}])khí([^\p{L}]|$)|co₂|sulfur dioxide|sulfur trioxide|monoxide|dioxide/iu],
   ['Muối', /sulfate|chloride|nitrate|carbonate|iodide|bromide|muối|kmno|cuso|nacl|silver|chromate|ammonium|potassium|thiosulfate|borax/i]];

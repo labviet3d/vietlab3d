@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react'
-import { ask, MAX_QUESTION_CHARS } from '../chat'
+import { useEffect, useRef, useState } from 'react'
 import type { ChatReply } from '../chat'
+import { askAsync } from '../chat/lazy'
 import type { LibraryItem } from '../contract'
 import { filter, haystack, norm } from '../core/library'
-import raw from '../data/library.json'
+import { getLibraryItems } from './library-data'
 
-const LIB = raw as LibraryItem[]
+const LIB = getLibraryItems()
 const byCode = new Map(LIB.map((i) => [i.code, i]))
 
 interface Msg { q: string; reply: ChatReply; related: LibraryItem[] }
@@ -36,17 +36,24 @@ export function relatedItems(question: string, r: ChatReply): LibraryItem[] {
 /** Khung hỏi đáp tầng 1: chạy hoàn toàn trên máy (không mạng, không máy chủ). */
 export function ChatPanel({ onOpenItem, onOpenLibrary }: { onOpenItem: (i: LibraryItem) => void; onOpenLibrary: () => void }) {
   const [open, setOpen] = useState(false)
+  useEffect(() => { const f = () => setOpen(true); window.addEventListener('cq:open-chat', f); return () => window.removeEventListener('cq:open-chat', f) }, []) // điện thoại: mở từ menu 'Thêm'
   const [text, setText] = useState('')
   const [msgs, setMsgs] = useState<Msg[]>([])
   const input = useRef<HTMLTextAreaElement>(null)
 
-  function submit(e: React.FormEvent) {
+  const [pending, setPending] = useState(false)
+
+  async function submit(e: React.FormEvent) {
     e.preventDefault()
     const q = text.trim()
-    if (!q) return
-    const reply = ask(q)
-    setMsgs([...msgs, { q, reply, related: relatedItems(q, reply) }])
-    setText(''); input.current?.focus()
+    if (!q || pending) return
+    setText(''); setPending(true)
+    try {
+      const reply = await askAsync(q)
+      setMsgs((old) => [...old, { q, reply, related: relatedItems(q, reply) }])
+    } finally {
+      setPending(false); input.current?.focus()
+    }
   }
 
   return (
@@ -63,13 +70,14 @@ export function ChatPanel({ onOpenItem, onOpenLibrary }: { onOpenItem: (i: Libra
                 {m.related.map((it) => <button key={it.code} type="button" onClick={() => onOpenItem(it)}>Xem thí nghiệm: {it.name}</button>)}
                 {m.related.length === 0 && <button type="button" onClick={onOpenLibrary}>Mở Thư viện để tìm thí nghiệm</button>}
               </div>) })}
+            {pending && <p role="status">Đang tìm trong tài liệu…</p>}
           </div>
           <form onSubmit={submit}>
             <label>Câu hỏi về Hóa học
-              <textarea ref={input} value={text} maxLength={MAX_QUESTION_CHARS} rows={2} onChange={(e) => setText(e.currentTarget.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) submit(e) }} />
+              <textarea ref={input} value={text} maxLength={500} rows={2} onChange={(e) => setText(e.currentTarget.value)}
+                disabled={pending} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) void submit(e) }} />
             </label>
-            <button type="submit" disabled={!text.trim()}>Gửi</button>
+            <button type="submit" disabled={!text.trim() || pending}>{pending ? 'Đang tìm…' : 'Gửi'}</button>
           </form>
         </div>
       )}

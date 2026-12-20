@@ -28,10 +28,8 @@ jobs:
         env:
           MAX_INITIAL_JS_BYTES: '1100000'
         run: scripts/ci-size-guard.sh initial
-      # Hồ sơ đầy đủ (library.json) không được nằm ngoài chunk library-docs. CHƯA CHẶN: main còn 4 importer ở UI/scene
-      # (ui/steps, ui/chat, ui/library-tab, scene/safety) nên bước này báo lỗi; bỏ `continue-on-error` khi giao diện đã đổi.
-      - name: Hồ sơ đầy đủ không lọt vào gói (chưa chặn)
-        continue-on-error: true
+      # Hồ sơ đầy đủ (library.json) không được nằm ngoài chunk library-docs (giao diện đã đổi sang library-lite + docs tải trễ).
+      - name: Hồ sơ đầy đủ không lọt vào gói
         run: bash scripts/check-no-full-library.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

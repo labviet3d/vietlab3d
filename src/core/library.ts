@@ -296,6 +296,40 @@ export function phenOptions(it: LibraryItem, list: LibraryItem[]): { text: strin
   return shuffle([{ text: right, ok: true }, ...pool.map((x) => ({ text: firstSentence(x.phen), ok: false }))], seed + 1)
 }
 
+// --- Đáp án nhiễu gần chủ đề cho bước Dự đoán ---
+const SUB: Record<string, string> = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' }
+const plain = (t: string) => t.replace(/[₀-₉]/g, (c) => SUB[c])
+/** Công thức hóa học xuất hiện trong chữ (CO2, NH4NO3, HCl, I2...). */
+export const formulasIn = (t: string): Set<string> => new Set(plain(t).match(/\b(?:[A-Z][a-z]?\d*){2,}\b|\b[A-Z][a-z]?\d+\b/g) ?? [])
+/** Loại hiện tượng quan sát được (khí, kết tủa, đổi màu, nhiệt, cháy, tan) lấy từ chữ mô tả. */
+export function phenTypes(t: string): Set<string> {
+  const x = t.toLowerCase(), out = new Set<string>()
+  const rules: [string, RegExp][] = [['khi', /khí|sủi|bọt|bay lên/], ['ketua', /kết tủa|đục|vẩn|chất rắn/], ['mau', /màu|chuyển|nhạt|đậm|xanh|vàng|đỏ|tím|nâu|trắng/], ['nhiet', /nóng|nhiệt|lạnh|tỏa/], ['chay', /cháy|lửa|nổ|sáng/], ['tan', /tan|hòa tan|biến mất/]]
+  for (const [k, re] of rules) if (re.test(x)) out.add(k)
+  return out
+}
+const reactants = (it: LibraryItem) => new Set((it.eqs[0] ?? '').split(/->|→/)[0].split('+').map((x) => x.trim().replace(/^\d+\s*/, '')).filter((f) => f && f !== 'H2O' && f !== 'H+'))
+const cardText = (it: LibraryItem) => `${it.name} ${it.phen} ${it.eqs.join(' ')}`
+/** Độ gần chủ đề của thẻ x với thẻ it: cùng bài/chương > cùng loại hiện tượng > chung chất > cùng lớp/nhóm; phạt công thức lạ (không có trong thẻ). */
+export function similarity(it: LibraryItem, x: LibraryItem): { score: number; foreign: boolean } {
+  const mineF = formulasIn(cardText(it)), theirF = formulasIn(x.phen)
+  const shared = [...theirF].filter((f) => mineF.has(f)).length, alien = [...theirF].filter((f) => !mineF.has(f)).length
+  const mineT = phenTypes(it.phen), tShared = [...phenTypes(x.phen)].filter((k) => mineT.has(k)).length
+  const sameChap = x.chapter === it.chapter, sameLesson = sameChap && x.lesson === it.lesson
+  const score = (sameLesson ? 6 : sameChap ? 4 : 0) + Math.min(tShared, 2) * 3 + Math.min(shared, 2) * 2 + (x.grade === it.grade ? 1 : 0) + (x.group === it.group ? 1 : 0) - Math.min(alien, 2) * 3
+  return { score, foreign: !sameChap && tShared === 0 && shared === 0 }
+}
+/** Bước "Dự đoán": 1 đúng + 3 nhiễu gần chủ đề nhất (xếp theo similarity, hòa thì xáo có hạt giống). Loại thẻ cùng chất phản ứng (hiện tượng có thể cũng đúng) và hiện tượng trùng. */
+export function phenChoices(it: LibraryItem, list: LibraryItem[]): { text: string; ok: boolean }[] {
+  const right = firstSentence(it.phen), seed = hash(it.code), mine = reactants(it)
+  const cands = shuffle(list.filter((x) => x.code !== it.code && firstSentence(x.phen) !== right && ![...reactants(x)].some((f) => mine.has(f))), seed)
+    .map((x) => ({ x, s: similarity(it, x).score })).sort((a, b) => b.s - a.s)
+  const seen = new Set<string>(), pool: LibraryItem[] = []
+  for (const { x } of cands) { const text = firstSentence(x.phen); if (!seen.has(text)) { seen.add(text); pool.push(x) } if (pool.length === 3) break }
+  const clean = (t: string) => t.replace(/[;.]\s*$/, '')
+  return shuffle([{ text: clean(right), ok: true }, ...pool.map((x) => ({ text: clean(firstSentence(x.phen)), ok: false }))], seed + 1)
+}
+
 export interface LibQuestion {
   id: string; type: 'mcq' | 'num'; prompt: string; html?: boolean; explain: string
   options?: { id: string; text: string }[]; answer: string | number
