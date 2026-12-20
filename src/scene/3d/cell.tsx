@@ -32,7 +32,7 @@ export function CellRig({ scene, xs, getState, frozen }: { scene: { pin?: boolea
   // đường dây (mỗi dây: các điểm), dùng cho cả vẽ và electron
   const wires = useMemo(() => {
     const V = (x: number, y: number) => new Vector3(x, y, 0), w: Vector3[][] = []
-    if (pin) { w.push([V(xs[0], 1.8), V(xs[0], 2.35), V(xm - 0.4, 2.35)], [V(xs[n - 1], 1.8), V(xs[n - 1], 2.35), V(xm + 0.4, 2.35)]) }
+    if (pin) { w.push([V(xs[0], 1.8), V(xs[0], 2.12), V(xm - 0.4, 2.12)], [V(xs[n - 1], 1.8), V(xs[n - 1], 2.12), V(xm + 0.4, 2.12)]) }
     else if (conduct) xs.forEach((x) => w.push([V(x - 0.2, 1.8), V(x - 0.2, 2.05), V(x - 0.1, 2.25)], [V(x + 0.2, 1.8), V(x + 0.2, 2.05), V(x + 0.1, 2.25)]))
     else w.push([V(xs[0] - 0.2, 1.8), V(xs[0] - 0.2, 2.35), V(xs[0] - 0.4, 2.35)], [V(xs[0] + 0.2, 1.8), V(xs[0] + 0.2, 2.35), V(xs[0] + 0.4, 2.35)])
     return w
@@ -78,8 +78,8 @@ export function CellRig({ scene, xs, getState, frozen }: { scene: { pin?: boolea
           </group>
         )
       })}
-      {!conduct && <mesh position={[xm, 2.6, 0]}><boxGeometry args={[1.0, 0.5, 0.3]} /><meshStandardMaterial color="#44505b" roughness={0.6} /></mesh>}
-      {!conduct && <Tag text={pin ? `${String(num(s0, 'vo') || num(s1, 'vo') ? (num(s0, 'vo') || num(s1, 'vo')).toFixed(2).replace('.', ',') + ' V' : 'Vôn kế')}` : 'Nguồn'} position={[xm, 2.6, 0.2]} h={0.32} />}
+      {!conduct && <mesh position={[xm, pin ? 2.3 : 2.6, 0]}><boxGeometry args={[1.0, 0.5, 0.3]} /><meshStandardMaterial color="#44505b" roughness={0.6} /></mesh>}
+      {!conduct && <Tag text={pin ? `${String(num(s0, 'vo') || num(s1, 'vo') ? (num(s0, 'vo') || num(s1, 'vo')).toFixed(2).replace('.', ',') + ' V' : 'Vôn kế')}` : 'Nguồn'} position={[xm, pin ? 2.3 : 2.6, 0.2]} h={0.32} />}
       {!pin && !conduct && <><Tag text="−" position={[xs[0] - 0.2, 2.0, 0.25]} h={0.32} /><Tag text="+" position={[xs[0] + 0.2, 2.0, 0.25]} h={0.32} /></>}
       {conduct && xs.map((x, i) => (
         <mesh key={i} ref={(m) => { if (m) bulb.current[i] = m }} position={[x, 2.4, 0]}><sphereGeometry args={[0.22, 16, 12]} /><meshStandardMaterial color="#fff3b0" emissive="#ffd23a" emissiveIntensity={0.1} transparent opacity={0.55} /></mesh>

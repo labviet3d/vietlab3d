@@ -66,13 +66,13 @@ export function CellParts({ s, g, u, p = 0 }: { s: Phase; g: Geo; u: number; p?:
 export function Burner({ s }: { s: Phase }) {
   const fl = clamp(num(s, 'fl'), 0, 1), ended = (s as Record<string, unknown>).fl === 0 // dữ liệu ghi rõ fl:0 = đèn đã tắt (không phải chưa châm)
   return (
-    <g transform="scale(1.3)">
+    <g transform="scale(1.25)">
       <g className="sc-stroke" strokeWidth={3.5}>
         <path d="M-46 0 H46 L38 -16 H-38 Z" fill="var(--sc-pale-solid)" />
         <path d="M-14 -16 V-120 H14 V-16 Z" fill="var(--sc-glass)" />
         <circle cx={0} cy={-52} r={6} fill="var(--sc-ink)" />
         <path d="M-20 -120 H20 L14 -132 H-14 Z" fill="var(--sc-pale-solid)" />
-        {fl > 0.02 && <Flame y={-132} cone h={22 + 46 * fl} w={7 + 6 * fl} color={str(s, 'flc') ?? 'var(--sc-hot)'} />}
+        {fl > 0.02 && <Flame y={-132} cone h={28 + 58 * fl} w={8 + 7 * fl} color={str(s, 'flc') ?? 'var(--sc-hot)'} />}
       </g>
       {ended && <><circle cx={0} cy={-135} r={7} fill="#c2410c" fillOpacity={0.6} /><text x={0} y={-152} textAnchor="middle" fontSize={22} fontWeight={700} fill="var(--sc-ink)" stroke="none">Đã tắt</text></>}
     </g>
