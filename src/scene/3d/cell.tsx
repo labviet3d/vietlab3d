@@ -79,7 +79,7 @@ export function CellRig({ scene, xs, getState, frozen }: { scene: { pin?: boolea
         )
       })}
       {!conduct && <mesh position={[xm, 2.6, 0]}><boxGeometry args={[1.0, 0.5, 0.3]} /><meshStandardMaterial color="#44505b" roughness={0.6} /></mesh>}
-      {!conduct && <Tag text={pin ? `${String(num(s0, 'vo') || num(s1, 'vo') ? (num(s0, 'vo') || num(s1, 'vo')).toString().replace('.', ',') + ' V' : 'Vôn kế')}` : 'Nguồn'} position={[xm, 2.6, 0.2]} h={0.32} />}
+      {!conduct && <Tag text={pin ? `${String(num(s0, 'vo') || num(s1, 'vo') ? (num(s0, 'vo') || num(s1, 'vo')).toFixed(2).replace('.', ',') + ' V' : 'Vôn kế')}` : 'Nguồn'} position={[xm, 2.6, 0.2]} h={0.32} />}
       {!pin && !conduct && <><Tag text="−" position={[xs[0] - 0.2, 2.0, 0.25]} h={0.32} /><Tag text="+" position={[xs[0] + 0.2, 2.0, 0.25]} h={0.32} /></>}
       {conduct && xs.map((x, i) => (
         <mesh key={i} ref={(m) => { if (m) bulb.current[i] = m }} position={[x, 2.4, 0]}><sphereGeometry args={[0.22, 16, 12]} /><meshStandardMaterial color="#fff3b0" emissive="#ffd23a" emissiveIntensity={0.1} transparent opacity={0.55} /></mesh>
