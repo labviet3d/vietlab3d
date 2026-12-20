@@ -1,5 +1,7 @@
+import { lazy, Suspense } from 'react'
 import { Button } from './v3/button'
 import { PAGE } from './v3/classes'
+const Unreviewed = lazy(() => import('./v3/unreviewed')) // bảng đọc 5 tệp dữ liệu: tải khi mở tab Giáo viên
 // Viết lại ngắn từ legacy/js/teacher.js. Phần đối chiếu là gợi ý để giáo viên tự rà soát, không phải kết luận chính thức.
 const FLOW = [
   ['Dự đoán', 'Chọn thí nghiệm trong Thư viện, nêu tình huống, cho học sinh chọn dự đoán và bấm “Khóa dự đoán” trước khi xem kết quả.'],
@@ -31,6 +33,8 @@ export function TeacherTab({ onPresent }: { onPresent: () => void }) {
         <tbody>{NLS.map(([c, n, a]) => <tr key={c} className="border-b border-line align-top"><td className="p-2">{c}</td><td className="p-2">{n}</td><td className="p-2">{a}</td></tr>)}</tbody>
       </table></div>
       <p className="text-ink-2">Đây là gợi ý, không phải đánh giá chính thức. Thầy/cô đối chiếu với văn bản chính thức và chọn mức phù hợp. Tên chương/bài và mức nguy hiểm còn cần giáo viên duyệt.</p>
+      <h3 className="text-lg font-bold">Dữ liệu chưa được giáo viên duyệt</h3>
+      <Suspense fallback={<p role="status">Đang tải…</p>}><Unreviewed /></Suspense>
       <h3 className="text-lg font-bold">Phiếu học tập</h3>
       <p>Mở một thí nghiệm trong Thư viện rồi bấm “In / Lưu PDF phiếu học tập”.</p>
     </section>

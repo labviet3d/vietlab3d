@@ -105,6 +105,7 @@ export function AppV3() {
     </nav>
     <Sheet isOpen={more} onOpenChange={setMore} title="Thêm" theme={typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'}>
       <div className="grid gap-2">{TABS.filter((t) => !t.main).map((t) => <Button key={t.id} icon={t.icon} onPress={() => go(t.id)}>{t.label}</Button>)}
+        <span className="min-[900px]:hidden"><Button onPress={() => { setMore(false); window.dispatchEvent(new Event('cq:open-chat')) }}>Hỏi đáp</Button></span>
         <span className="min-[900px]:hidden"><Button onPress={() => { setMore(false); setPresent(!present) }}>Chế độ trình chiếu</Button></span>
         <span className="min-[900px]:hidden"><FxToggle /></span></div>
     </Sheet>

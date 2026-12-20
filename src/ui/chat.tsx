@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ChatReply } from '../chat'
 import { askAsync } from '../chat/lazy'
 import type { LibraryItem } from '../contract'
@@ -36,6 +36,7 @@ export function relatedItems(question: string, r: ChatReply): LibraryItem[] {
 /** Khung hỏi đáp tầng 1: chạy hoàn toàn trên máy (không mạng, không máy chủ). */
 export function ChatPanel({ onOpenItem, onOpenLibrary }: { onOpenItem: (i: LibraryItem) => void; onOpenLibrary: () => void }) {
   const [open, setOpen] = useState(false)
+  useEffect(() => { const f = () => setOpen(true); window.addEventListener('cq:open-chat', f); return () => window.removeEventListener('cq:open-chat', f) }, []) // điện thoại: mở từ menu 'Thêm'
   const [text, setText] = useState('')
   const [msgs, setMsgs] = useState<Msg[]>([])
   const input = useRef<HTMLTextAreaElement>(null)

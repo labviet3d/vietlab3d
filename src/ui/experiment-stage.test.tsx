@@ -24,7 +24,7 @@ describe('ExperimentStage', () => {
     expect(html(by('HH12-IA-011'))).toContain('CHỈ MÔ PHỎNG')
   })
   it('nút Xem 3D luôn hiện; bị khóa kèm lý do khi thẻ chưa có 3D (đọc từ sổ đăng ký)', () => {
-    for (const it of items.slice(0, 40)) {
+    for (const it of items) {
       const h = html(it)
       expect(h, it.code).toContain('Xem 3D'); expect(h).toContain('Xem 2D')
       if (!entryOf(it.code).has3D) expect(h, it.code).toContain('chưa có cảnh 3D')

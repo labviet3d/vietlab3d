@@ -82,7 +82,7 @@
 @media (max-width: 600px) { .stepper {  } }
 [data-theme='dark'] .tabs [aria-selected='true'] { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); color: var(--text); border-color: var(--accent); }
 
-@media (max-width: 899px) { .v3 .chat { top: .5rem; bottom: auto; right: 4.25rem; z-index: 40; } .v3 .chat-toggle { min-height: 44px; } .v3 .chat-log { max-height: 50dvh; } .exp > .muted { display: none; } }
+@media (max-width: 899px) { .v3 .chat:not(:has(.chat-box)) { display: none; } .v3 .chat { top: .5rem; bottom: auto; right: 4.25rem; z-index: 40; } .v3 .chat-toggle { min-height: 44px; } .v3 .chat-log { max-height: 50dvh; } .exp > .muted { display: none; } }
 /* Hỏi đáp: ở màn rộng nằm góc dưới trái (trong thanh bên), mở lên phía trên; không bao giờ đè nội dung chính */
 @media (min-width: 900px) { .v3 .chat { left: .75rem; right: auto; bottom: .75rem; display: flex; flex-direction: column-reverse; max-width: min(26rem, calc(100vw - 1.5rem)); z-index: 40; } .v3 .chat-box { margin: 0 0 .4rem; } }
 /* Quan sát ≥1024: dải an toàn mức 2-4 gọn hai dòng (≤64 px), nội dung bắt buộc giữ nguyên; mức 3-4 vẫn viền/màu nổi */
