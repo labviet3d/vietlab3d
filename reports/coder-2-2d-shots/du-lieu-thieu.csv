@@ -119,3 +119,6 @@ DH12-013,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin
 HH12-DP-008,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
 HH12-DP-009,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
 HH12-LK-010,,,,,,"chiều chuyển động electron/ion đặt theo quy ước (pin: electron Zn→Cu qua dây ngoài; điện phân: electron từ nguồn tới catot, cation về catot, anion về anot); ion vẽ chung ± không gán công thức. Giáo viên xác minh"
+DH12-019,Nước cứng tạm thời,1-2,Ống 1/2: mực dung dịch,"lv=0,28 (28% ống): mực thấp, khó thấy thể tích/độ đục; nên 0,4–0,5?",giáo viên/coder-1 cân nhắc (tôi không tự sửa dữ liệu),coder-2 2026-12-20
+DH10-002,Aluminium hydroxide – hydroxide lưỡng tính,1-2,Ống 1/2: mực dung dịch,"lv=0,28 (28% ống): mực thấp, nên 0,4–0,5 để thấy thể tích?",giáo viên/coder-1 cân nhắc (tôi không tự sửa dữ liệu),coder-2 2026-12-20
+DH12-006,Hồ tinh bột + iodine,-,Hồ tinh bột 'trắng đục nhẹ' trong lời,"dữ liệu thiếu khóa độ đục 'ta' ở pha đầu: hình trong, lời nói đục",giáo viên/coder-1 điền,coder-2 2026-12-20

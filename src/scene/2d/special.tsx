@@ -93,8 +93,8 @@ export function Pin({ xs, voltage, u, p = 0 }: { xs: number[]; voltage: number; 
       <text x={mid} y={-246} textAnchor="middle" fontSize={Math.min(u, 46)} stroke="none">Cầu muối</text>
       <path d={`M${a - 14} -262 L${a} -286 L${a + 14} -262 Z`} fill="var(--sc-ink)" stroke="none" />
       <path d={`M${b - 14} -286 L${b} -262 L${b + 14} -286 Z`} fill="var(--sc-ink)" stroke="none" />
-      <text x={a + 24} y={-176} textAnchor="start" fontSize={u * 0.8} fontWeight={700} stroke="none">(−) Zn</text>
-      <text x={b - 24} y={-176} textAnchor="end" fontSize={u * 0.8} fontWeight={700} stroke="none">(+) Cu</text>
+      <text x={a - 16} y={-206} textAnchor="end" fontSize={u * 1.0} fontWeight={700} stroke="none" paintOrder="stroke" style={{ stroke: 'var(--sc-bg)', strokeWidth: 6 }}>(−) Zn</text>
+      <text x={b + 16} y={-206} textAnchor="start" fontSize={u * 1.0} fontWeight={700} stroke="none" paintOrder="stroke" style={{ stroke: 'var(--sc-bg)', strokeWidth: 6 }}>(+) Cu</text>
     </g>
   )
 }

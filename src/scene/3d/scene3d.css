@@ -3,7 +3,7 @@
 :root[data-theme='dark'] .sc3box { --sc-bg: var(--scene-bg, #1b2530); --sc-bench: var(--scene-bench, #4e4741); --sc-edge: rgba(214, 228, 246, 0.82); --sc-cb1: #2d3f5a; --sc-cb2: #121a28; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .sc3box { --sc-bg: var(--scene-bg, #1b2530); --sc-bench: var(--scene-bench, #4e4741); --sc-edge: rgba(214, 228, 246, 0.82); --sc-cb1: #2d3f5a; --sc-cb2: #121a28; } }
 .sc3chip { transition: opacity 0.25s; position: absolute; margin: 0; padding: 6px 10px; border: 1px solid var(--sc-edge); border-radius: 10px; background: color-mix(in srgb, var(--sc-bg) 90%, transparent); color: var(--sc-ink); font: 600 14px/1.25 var(--font-body, 'Noto Sans', system-ui, sans-serif); pointer-events: none; }
-.sc3cap { position: absolute; left: 50%; bottom: 4px; top: auto; height: auto; transform: translateX(-50%); pointer-events: none; padding: 0; align-items: end; }
+.sc3cap { position: absolute; left: 4px; bottom: 4px; top: auto; height: auto; pointer-events: none; padding: 0; align-items: end; }
 .sc3cap p { height: auto; }
 .sc3sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Không cắt chữ: bỏ line-clamp của dải nhãn 2D, cho xuống dòng (camera đã chừa chỗ theo số dòng ước lượng). */
