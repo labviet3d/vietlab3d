@@ -1,3 +1,4 @@
+// (Cũng là vòng lặp 'mode-check' 110 thẻ: mở thẻ, bước Quan sát, sáng/tối, kiểm tương phản + tràn ngang + thời gian.)
 // Quét tương phản chữ trong DOM (>=4,5:1; chữ lớn >=3:1) ở bước Quan sát của mọi thẻ, theo cỡ màn hình và giao diện sáng/tối.
 // Dùng: node scripts/contrast-all.cjs http://127.0.0.1:4173 "390x720,1280x720" > out.txt  (sau vite build + preview). Mất ~vài phút mỗi 100 lượt.
 const { spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
@@ -18,15 +19,15 @@ const PORT = 9400 + Math.floor(Math.random() * 90), sleep = (ms) => new Promise(
     await send('Page.navigate', { url: base + '/' }); await sleep(1500);
     await ev(`[...document.querySelectorAll('[role=tab]')].find(t=>t.textContent.includes('Thư viện'))?.click()`); await sleep(800);
     const list = await ev(`[...document.querySelectorAll('main section ul > li > button')].map(b=>b.textContent.match(/([A-Z]{2}\\d+-[A-Z0-9-]+)/)?.[1]).filter(Boolean)`);
-    const out = { runs: 0, bad: [] };
+    const out = { runs: 0, bad: [], over: 0 }, t0 = Date.now();
     for (const [w, h] of sizes) {
       await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
       for (const theme of ['light', 'dark']) for (const c of list) {
         await send('Page.navigate', { url: `${base}/?open=${c}` }); await sleep(900);
         const r = await ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));localStorage.setItem('cq-theme','${theme}');document.documentElement.dataset.theme='${theme}';document.querySelector('input[name=predict]')?.click();await w(60);document.querySelector('form button[type=submit]')?.click();await w(700);return JSON.stringify(${probe})})()`);
-        out.runs++; let bad = JSON.parse(r || '[]'); if (typeof bad === 'string') bad = JSON.parse(bad); if (bad.length) { out.bad.push({ c, w, theme, bad: bad.slice(0, 3) }); console.log(`LỖI ${c} ${w}x${h} ${theme}: ${JSON.stringify(bad.slice(0, 3))}`) }
+        out.runs++; const ov = await ev('document.documentElement.scrollWidth-innerWidth'); if (ov > 0) { out.over++; console.log(`TRÀN NGANG ${c} ${w}x${h} ${theme}: ${ov}px`) } let bad = JSON.parse(r || '[]'); if (typeof bad === 'string') bad = JSON.parse(bad); if (bad.length) { out.bad.push({ c, w, theme, bad: bad.slice(0, 3) }); console.log(`LỖI ${c} ${w}x${h} ${theme}: ${JSON.stringify(bad.slice(0, 3))}`) }
       }
     }
-    console.log(`contrast-all: ${out.runs} lượt (thẻ × cỡ × sáng/tối), ${out.bad.length} lượt có lỗi`);
+    console.log(`contrast-all: ${out.runs} lượt (thẻ × cỡ × sáng/tối), ${out.bad.length} lượt có lỗi tương phản, ${out.over} lượt tràn ngang, ${Math.round((Date.now() - t0) / 60000)} phút`);
   } finally { proc.kill() }
 })();

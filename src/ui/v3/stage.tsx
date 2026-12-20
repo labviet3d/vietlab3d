@@ -97,7 +97,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
         setStrip((p) => (p.top === top && p.bot === bot ? p : { top, bot }))
         return
       }
-      const reserve = Boolean(frame && can3d && matchMedia('(max-width: 1199px)').matches) // 2D, <1200 px: giữ chỗ dải chip phương trình như ở 3D để bấm 2D↔3D không làm nội dung bên dưới nhảy
+      const reserve = Boolean(frame && matchMedia('(max-width: 1199px)').matches) // 2D, <1200 px (mọi thẻ, kể cả thẻ không có 3D): chừa dải chip để không đè hình; giữ chỗ dải chip phương trình như ở 3D để bấm 2D↔3D không làm nội dung bên dưới nhảy
       if (frame && reserve) {
         const c = frame.querySelector<HTMLElement>('[data-eq-chip]:not(.block)'), w = frame.querySelector<HTMLElement>('[data-warn]'), warnH = w ? w.offsetHeight : 0, top = strip3(c ? c.offsetHeight : 0, warnH)
         frame.style.setProperty('--r3-top', `${top}px`); frame.style.setProperty('--r3-warn', `${warnH ? warnH + 8 : 0}px`); setStrip((p) => (p.top === top && p.bot === 0 ? p : { top, bot: 0 })); frame.style.removeProperty('--r3-bot'); frame.style.removeProperty('--r3-hint')

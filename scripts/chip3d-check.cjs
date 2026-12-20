@@ -25,9 +25,10 @@ const PORT = 9500 + Math.floor(Math.random() * 300), sleep = (ms) => new Promise
     let bad = 0, n = 0, retried = 0; const sum = {};
     for (const w of ws.split(',').map(Number)) for (const code of codes.split(',')) {
       let r, h2; for (let t = 0; t < 3 && !r; t++) { if (t) { retried++; console.log('thử lại', w, code) } // đo lại cả thẻ tối đa 3 lần: swiftshader đôi khi treo trang (ev trả undefined)
+      if (process.env.REDUCED) await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       await send('Emulation.setDeviceMetricsOverride', { width: w, height: w < 600 ? 844 : 800, deviceScaleFactor: 1, mobile: w < 600 });
       await send('Page.navigate', { url: `${base}/?3d=1&open=${code}` }); await sleep(1500);
-      await ev(`localStorage.setItem('cq-3d','2d');localStorage.setItem('cq-theme','${process.env.THEME || 'light'}');document.documentElement.dataset.theme='${process.env.THEME || 'light'}';(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(100);document.querySelector('form button[type=submit]')?.click();await w(900);return 1})()`); await sleep(1300);
+      await ev(`localStorage.setItem('cq-3d','2d');${process.env.FX ? `localStorage.setItem('cq-fx','${process.env.FX}');` : ''}localStorage.setItem('cq-theme','${process.env.THEME || 'light'}');document.documentElement.dataset.theme='${process.env.THEME || 'light'}';(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('input[name=predict]')?.click();await w(100);document.querySelector('form button[type=submit]')?.click();await w(900);return 1})()`); await sleep(1300);
       h2 = await ev(`Math.round(document.querySelector('.xobserve .sc2box')?.getBoundingClientRect().height||0)`);
       await ev(`document.querySelector('button[aria-label="Xem 3D"]')?.click()`); await sleep(3200);
       await ev(`document.querySelector('.xobserve').scrollIntoView()`); await sleep(300);

@@ -258,3 +258,9 @@ Hàng chip (≥1200 px, 3D) rộng hết khung (trừ 1,5 rem; cột nút nằm 
 - **Tab Giáo viên:** thêm bảng 'Dữ liệu chưa được giáo viên duyệt' (`src/ui/v3/unreviewed.tsx`, tải trễ): nhóm chất 0/110 duyệt, tên chất 0/40, khoảng giá trị (18 thẻ) và hằng số (6) không có cờ, csq 0/40, kiểu kết tủa/bọt/hướng electron: không có cờ. 2 test.
 - **Thanh thời gian (≥1200):** đặt ngay dưới 'Hiện tượng', trước 'Đang xảy ra' và 'Lượng chất'. Đáy nhãn Trước/Trong/Sau ở 1280×720: trước 690–715 px (số của research, tôi chưa đo trước), sau max 707 px (110 thẻ 2D và 72 thẻ 3D), chỉ DH12-001 > 700 (707).
 - **Hỏi đáp (<900 px):** nút nổi không còn đè đầu trang; nằm trong menu 'Thêm' (mở khung bằng sự kiện). Nav dính: ở 390×844 DH12-007 cuộn 0 vẫn che nửa nút cảnh (1.153 px²), cuộn 300 px thì 0; DH10-004, DH11-001 0 che.
+
+## Vòng 4 (20/12): nav dính, fx=0, HH11-NS-010, vòng lặp 110 thẻ
+- **Nav Trước/Tiếp <900 px:** chỉ dính sau khi cuộn >120 px (trước đó tĩnh, cùng chỗ trong luồng nên không nhảy). `nav-check.cjs`, 20 thẻ × 390×844 + 390×720 × (cuộn 0, 300) = 80 lượt: nav ∩ nút/cảnh/nhãn/HUD/chip/nav chính = 0 ở 80/80 (trước: DH12-007 che 1.153 px² ở cuộn 0). Đổi lại ở cuộn 0 nav nằm dưới màn (40/80 lượt thấy nav = các lượt cuộn 300).
+- **HH11-NS-010:** nguyên nhân là ở thẻ KHÔNG có 3D, <1200 px, 2D không chừa dải chip (chỉ chừa khi `can3d`) nên chip đè hình. Sửa: chừa dải cho mọi thẻ <1200 px. `mid-check` 4 thẻ × 3 cỡ × 2D/3D = 24 lượt: 0 lỗi (trước: 3.794–8.875 px²).
+- **fx=0 và prefers-reduced-motion** (12 thẻ): chip3d-check 36/36 đạt cả hai chế độ; fit-check 1280×720: canvas ≤691, nhãn ≤687, hàng chip ≤740, nhãn thời gian ≤685 — giống mặc định.
+- **Vòng lặp 110 thẻ** (`contrast-all.cjs`, nay cũng đo tràn ngang): 1280×720, 110 thẻ × sáng/tối = 220 lượt, 6 phút: 0 lỗi tương phản, 0 tràn ngang.
