@@ -144,7 +144,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const getState = useMemo(() => (i: number, p?: number) => phaseAt(scene, p ?? stateRef.current.progress, i, stateRef.current.state), [scene])
   const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
-  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : (scene as { pin?: boolean }).pin ? 2.5 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? (adding.some(Boolean) ? 0.4 : 0) : tools ? 0.35 : 0) + (csqOf(scene) === 'plume' ? (kinds[0] === 'tube' ? 0.55 : 0.4) : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : (scene as { pin?: boolean }).pin ? 2.5 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.25 : tools ? 0.35 : 0) + (csqOf(scene) === 'plume' ? (kinds[0] === 'tube' ? 0.55 : 0.4) : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
   const simple = n === 1 && !reactor && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
   const room0 = (size.width || 600) / 2 - 0.75 * ((size.height || 340) / (hUnits * 1.12)) - 14 // ước lượng lề trái cho chip (trước khi biết dải nhãn cao bao nhiêu)
   const phaseText = tagTexts(scene, progress).join('; ') // cùng chuỗi và cùng nguồn với 2D: báo cho khối 'Đang xảy ra' của sân khấu
@@ -152,7 +152,8 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const model = buildLabels(scene, progress, state, n, adding, size.width || 600, room0, simple)
   const warned = Boolean(csqOf(scene)) && !props.warnOutside // thẻ mức ≥3: dải cảnh báo ở đầu khung, camera chừa chỗ (đếm dòng theo bề ngang)
   const topRes = warned ? Math.min(0.3, (Math.ceil((WARN_TEXT.length * 7.8) / Math.max(120, (size.width || 600) - 16)) * 18 + 8) / Math.max(200, size.height || 340)) : 0
-  const reserve = Math.min(0.4, (model.lines * 17 + 12) / Math.max(200, size.height || 340)) // dải nhãn dưới bình (px) / chiều cao khung: đủ cho số dòng ước lượng
+  const linesAll = Math.max(model.lines, ...[0.05, 0.5, 0.95].map((q) => buildLabels(scene, q, state, n, adding.map(() => false), size.width || 600, room0, simple).lines)) // lấy số dòng lớn nhất qua các pha: khung ổn định, không nhảy cỡ vật giữa các pha
+  const reserve = Math.min(0.4, (linesAll * 17 + 12) / Math.max(200, size.height || 340)) // dải nhãn dưới bình (px) / chiều cao khung: đủ cho số dòng ước lượng
   const SP = n > 1 ? Math.min(3.2, Math.max(SP0, (hUnits / (1 - reserve - topRes)) * 1.12 * aspect / n)) : SP0 // trải các bình theo bề ngang để mỗi bình nằm trên đúng cột nhãn của nó (như 2D)
   const wUnits = Math.max(reactor ? 4.4 : 3.4, n * SP)
   const pxPerUnit = (size.height || 340) / (Math.max(hUnits / (1 - reserve - topRes), wUnits / aspect) * 1.12), halfPx = ((n - 1) / 2 * SP + 0.75) * pxPerUnit // chiều ngang bình ngoài cùng → lề trống cho chip
