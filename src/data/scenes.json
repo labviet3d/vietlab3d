@@ -32,7 +32,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH10-HAL-002": {
   "v": "jar",
@@ -67,7 +69,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH10-HAL-003": {
   "v": "jar",
@@ -118,7 +122,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH10-HAL-004": {
   "v": "jar",
@@ -174,7 +180,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH10-HAL-005": {
   "v": "jar",
@@ -211,7 +219,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "flash",
+  "csqReviewed": false
  },
  "HH10-HAL-006": {
   "v": "beaker",
@@ -253,7 +263,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "etch",
+  "csqReviewed": false
  },
  "HH10-HAL-007": {
   "v": "tube",
@@ -293,7 +305,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "etch",
+  "csqReviewed": false
  },
  "HH10-HAL-008": {
   "v": "tube",
@@ -339,7 +353,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH10-HAL-009": {
   "v": "tube",
@@ -382,7 +398,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH10-HAL-010": {
   "v": "flask",
@@ -424,7 +442,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH10-HAL-011": {
   "v": "tube",
@@ -619,7 +639,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-CBHH-002": {
   "v": [
@@ -667,7 +689,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-NS-003": {
   "v": "jar",
@@ -705,7 +729,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-NS-004": {
   "v": "jar",
@@ -736,7 +762,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH11-NS-005": {
   "v": "jar",
@@ -777,7 +805,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH11-NS-006": {
   "v": [
@@ -873,7 +903,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH11-NS-008": {
   "v": "tube",
@@ -921,7 +953,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH11-NS-009": {
   "v": "tube",
@@ -963,7 +997,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH11-NS-010": {
   "v": "jar",
@@ -1010,7 +1046,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-NS-011": {
   "v": "reactor",
@@ -1050,7 +1088,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-NS-012": {
   "v": "beaker",
@@ -1086,7 +1126,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH11-NS-013": {
   "v": "tube",
@@ -1128,7 +1170,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-NS-014": {
   "v": "beaker",
@@ -1173,7 +1217,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "etch",
+  "csqReviewed": false
  },
  "HH11-HC-015": {
   "v": "burner",
@@ -1249,7 +1295,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-HC-017": {
   "v": "tube",
@@ -1284,7 +1332,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-HC-018": {
   "v": "tube",
@@ -1361,7 +1411,9 @@
     1,
     "top"
    ]
-  ]
+  ],
+  "csq": "plume",
+  "csqReviewed": false
  },
  "HH11-HC-020": {
   "v": "tube",
@@ -1398,7 +1450,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "etch",
+  "csqReviewed": false
  },
  "HH11-ROH-021": {
   "v": "tube",
@@ -1429,7 +1483,9 @@
     1,
     "top"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-ROH-022": {
   "v": "tube",
@@ -1464,7 +1520,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH11-CAR-023": {
   "v": "tube",
@@ -1604,7 +1662,9 @@
     2,
     "top"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-NIT-004": {
   "v": "tube",
@@ -1631,7 +1691,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-POL-005": {
   "v": "reactor",
@@ -1676,7 +1738,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-POL-006": {
   "v": "reactor",
@@ -1721,7 +1785,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-POL-007": {
   "v": "reactor",
@@ -1768,7 +1834,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-DP-008": {
   "v": "cell",
@@ -1804,7 +1872,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-DP-009": {
   "v": "cell",
@@ -1839,7 +1909,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-LK-010": {
   "v": "cell",
@@ -1874,7 +1946,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-IA-011": {
   "v": "beaker",
@@ -1920,7 +1994,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-IIA-012": {
   "v": "beaker",
@@ -1999,7 +2075,9 @@
     2,
     "mid"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "HH12-KLCT-014": {
   "v": "tube",
@@ -2131,7 +2209,9 @@
     2,
     "bottom"
    ]
-  ]
+  ],
+  "csq": "none",
+  "csqReviewed": false
  },
  "DH10-001": {
   "v": "tube",

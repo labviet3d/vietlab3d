@@ -229,3 +229,9 @@ Vòng 1 làm canvas 3D thấp (TB 333/415 px ở 1280). Sửa: khung sân khấu
 
 ## Bỏ giữ chỗ 'Đang xảy ra' ở 3D (20/12)
 3D đã phát phase text (coder-2, 1f56910), nên bỏ phần giữ chỗ chiều cao ở `stage.tsx`. Đo lại trên integration/ui-v2 = 3ac6f44 (12 thẻ × 3 cỡ × sáng/tối = 72 lượt mỗi script): chip3d-check 0 lỗi (nhãn/chip/nút/canvas không giao, nhãn trong khung, canvas/hộp 2D = 100%); shift-check tối đa 0 px (1280×720), 28 px (1000×800), 5 px (390×844) cả hai theme, kể cả DH10-001 (trước đó lệch 68–81 px). Hai script nay đo lại cả thẻ tối đa 3 lần khi swiftshader treo trang.
+
+## Trước/Tiếp dính đáy trên điện thoại (20/12)
+Trước: 390×844, Trước/Tiếp nằm dưới màn hình (nav tĩnh) 20/20 lượt đo. Sau: `StepNav` dính ngay trên thanh điều hướng dưới (`bottom-3.6rem`) khi màn cao ≥760 px: thấy được 20/20 (2D) và 12/12 (3D) lượt. Không che nút chính/thanh điều hướng dưới; khi mới mở (cuộn 0) thanh che nút Bắt đầu 1.542 px² (844) và che phần cảnh/nhãn/HUD ở 390×720 → nên ở màn thấp <760 px giữ nav tĩnh như cũ (Trước/Tiếp nằm dưới màn hình, nhưng không che nhãn). Cuộn 300 px: 0 che ở mọi trường hợp. Script `scripts/nav-check.cjs` (5 thẻ 2D, 3 thẻ 3D).
+
+## Nút 'Đặt lại góc nhìn' và khóa csq (20/12)
+Nút chữ (≥44 px, ngoài canvas, chỉ hiện ở 3D): ≥1200 trong cột nút (đúng rộng cột, không đổi cột), <1200 cùng hàng với câu nhắc (hàng 44 px, 2D giữ chỗ bằng h-11 nên không dịch). Tăng `viewReset` (SceneProps) 1 mỗi lần bấm. chip3d-check 15/15, shift-check tối đa 29 px (1000), 0 lần đo lại. Dữ liệu: `csq` + `csqReviewed:false` cho 40 thẻ mức ≥3 trong `scenes.json` (1 flash, 13 plume, 4 etch, 22 none theo đề xuất của coder-2), kiểu `Scene` thêm 2 trường tùy chọn ở `src/contract.ts`; test `src/data/csq.test.ts`; phiếu duyệt `scripts/csq-sheet.cjs gen` (cột trang_thai = chưa duyệt). Không có số lượng/điều kiện.

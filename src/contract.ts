@@ -87,6 +87,8 @@ export interface Scene {
   ph: ScenePhase[]                 // 3 giai đoạn (một số mục có ít hơn)
   tags: [string, number, number, string][] // [nhãn, từ giai đoạn, đến giai đoạn, vị trí]
   hood?: boolean; rc?: unknown; rl?: unknown; burette?: unknown; pin?: unknown
+  csq?: 'flash' | 'plume' | 'etch' | 'none' // hiệu ứng hậu quả cho thẻ mức ≥3 (chỉ hình minh họa, không số lượng/điều kiện); đề xuất của tác giả
+  csqReviewed?: boolean            // false cho tới khi giáo viên duyệt
 }
 export interface ProcChem {
   id: string; name: string; f: string // f: 'l' | 's' | 'g' | …
