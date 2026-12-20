@@ -84,11 +84,11 @@ export function AppV3() {
       <div className="min-w-0"><h1 className="truncate text-xl leading-tight font-bold">ChemQuest 3D</h1><p className="hidden text-[0.8125rem] text-ink-2 min-[900px]:block">Phòng thí nghiệm Hóa học · lớp 10–12</p></div>
       <div className="flex items-center gap-2">
         <span className="hidden min-[900px]:inline"><Button onPress={() => setPresent(!present)}>{present ? 'Thoát trình chiếu (Esc)' : 'Chế độ trình chiếu'}</Button></span>
+        <FxAdvice />
         <span className="hidden min-[900px]:inline"><FxToggle /></span>
         <ThemeToggle />
       </div>
     </header>
-    <FxAdvice />
     <div className="min-[900px]:grid min-[900px]:grid-cols-[14rem_minmax(0,1fr)]">
       <nav aria-label="Khu vực học tập" className="hidden border-r border-line bg-s1 p-3 min-[900px]:block min-[900px]:sticky min-[900px]:top-[57px] min-[900px]:h-[calc(100dvh-57px)]">
         <div role="tablist" aria-orientation="vertical" className="grid gap-1">
