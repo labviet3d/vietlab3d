@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import type { ReactNode } from 'react'
 import type { LibraryItem } from '../../contract'
 import type { SceneComponent, SceneState } from '../../scene/contract'
+import { warnTextFor } from '../../scene/3d/csq'
 import { canTry3D, logCapability, entryOf, load2D, load3D, loadNotes } from '../../scene/registry'
 import { Icon } from '../icons'
 import { Button } from './button'
@@ -25,6 +26,8 @@ function shortHud(hud: HudItem[]): HudItem[] {
   return hud
 }
 
+/** Dải trên khung 3D: 12 px lề + dải cảnh báo (nếu có) + 8 px + chip phương trình (nếu có) + 4 px; 0 nếu không có gì. */
+const strip3 = (chipH: number, warnH: number) => (chipH || warnH ? 12 + warnH + (chipH && warnH ? 8 : 0) + chipH + 4 : 0)
 const KEY3D = 'cq-3d'
 const pref3d = () => { try { return typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY3D) } catch { return null } }
 const save3d = (m: '2d' | '3d') => { try { localStorage.setItem(KEY3D, m) } catch { /* bỏ qua: không lưu được thì lần sau mở lại 2D */ } }
@@ -41,6 +44,7 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
   const [playing, setPlaying] = useState(false)
   const [error3d, setError3d] = useState(false)
   const [why, setWhy] = useState(false)
+  const warn = useMemo(() => (entry.has3D ? warnTextFor(item.code) : undefined), [entry.has3D, item.code]) // dải cảnh báo thẻ mức ≥3: ngoài canvas, cùng khu với chip phương trình
   const [vr, setVr] = useState(0) // tăng 1 → camera 3D về góc ban đầu (SceneProps.viewReset)
   const resetView = <Button className="w-full" onPress={() => setVr((v) => v + 1)}>Đặt lại góc nhìn</Button>
   const [notes, setNotes] = useState<Notes>(null)
@@ -88,16 +92,16 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
       const frame = el.parentElement
       if (mode === '3d' && frame) { // 3D: chip/HUD nằm ngoài vùng canvas: canvas co lại đúng bằng chiều cao của chúng (đo thật)
         const hgt = (q: string) => { const n = frame.querySelector<HTMLElement>(q); return n && n.offsetHeight ? n.offsetHeight : 0 }
-        const top = hgt('[data-eq-chip]:not(.block)') ? hgt('[data-eq-chip]:not(.block)') + 16 : 0, wide = matchMedia('(min-width: 1200px)').matches, bot = wide && hgt('[data-hud]') ? hgt('[data-hud]') + 12 + hgt('#xstage-no3d') : 0 // <1200: chip số liệu nằm trong luồng dưới hàng nút, không chiếm canvas
-        frame.style.setProperty('--r3-top', `${top}px`); frame.style.setProperty('--r3-bot', `${bot}px`); frame.style.setProperty('--r3-hint', `${hgt('#xstage-no3d')}px`)
+        const chipH = hgt('[data-eq-chip]:not(.block)'), warnH = hgt('[data-warn]'), top = strip3(chipH, warnH), wide = matchMedia('(min-width: 1200px)').matches, bot = wide && hgt('[data-hud]') ? hgt('[data-hud]') + 12 + hgt('#xstage-no3d') : 0 // <1200: chip số liệu nằm trong luồng dưới hàng nút, không chiếm canvas
+        frame.style.setProperty('--r3-top', `${top}px`); frame.style.setProperty('--r3-warn', `${warnH ? warnH + 8 : 0}px`); frame.style.setProperty('--r3-bot', `${bot}px`); frame.style.setProperty('--r3-hint', `${hgt('#xstage-no3d')}px`)
         setStrip((p) => (p.top === top && p.bot === bot ? p : { top, bot }))
         return
       }
       const reserve = Boolean(frame && can3d && matchMedia('(max-width: 1199px)').matches) // 2D, <1200 px: giữ chỗ dải chip phương trình như ở 3D để bấm 2D↔3D không làm nội dung bên dưới nhảy
       if (frame && reserve) {
-        const c = frame.querySelector<HTMLElement>('[data-eq-chip]:not(.block)'), top = c && c.offsetHeight ? c.offsetHeight + 16 : 0
-        frame.style.setProperty('--r3-top', `${top}px`); setStrip((p) => (p.top === top && p.bot === 0 ? p : { top, bot: 0 })); frame.style.removeProperty('--r3-bot'); frame.style.removeProperty('--r3-hint')
-      } else { frame?.style.removeProperty('--r3-top'); frame?.style.removeProperty('--r3-bot'); frame?.style.removeProperty('--r3-hint'); setStrip((p) => (p.top || p.bot ? { top: 0, bot: 0 } : p)) }
+        const c = frame.querySelector<HTMLElement>('[data-eq-chip]:not(.block)'), w = frame.querySelector<HTMLElement>('[data-warn]'), warnH = w ? w.offsetHeight : 0, top = strip3(c ? c.offsetHeight : 0, warnH)
+        frame.style.setProperty('--r3-top', `${top}px`); frame.style.setProperty('--r3-warn', `${warnH ? warnH + 8 : 0}px`); setStrip((p) => (p.top === top && p.bot === 0 ? p : { top, bot: 0 })); frame.style.removeProperty('--r3-bot'); frame.style.removeProperty('--r3-hint')
+      } else { frame?.style.removeProperty('--r3-top'); frame?.style.removeProperty('--r3-warn'); frame?.style.removeProperty('--r3-bot'); frame?.style.removeProperty('--r3-hint'); setStrip((p) => (p.top || p.bot ? { top: 0, bot: 0 } : p)) }
       // Cảnh CẬN CẢNH (không có bàn): nền hộp là gradient --cb1/--cb2 của chính cảnh (CSS thuần, đổi theo giao diện sáng/tối); ở đây chỉ đặt vị trí HUD
       const svg = el.querySelector('svg')
       if (svg && (svg.hasAttribute('data-closeup') || getComputedStyle(svg).getPropertyValue('--cb1').trim())) {
@@ -133,10 +137,11 @@ export function ExperimentStage({ item, state, hud = [], children }: { item: Lib
         <div className="relative grid grid-rows-[minmax(0,1fr)_auto_auto] overflow-hidden rounded-3xl bg-s1 min-[1024px]:h-[calc(clamp(300px,calc(100dvh-410px),560px)+var(--r3-top,0px))] min-[1200px]:h-[calc(clamp(320px,calc(100dvh-354px),640px)+var(--r3-top,0px)+var(--r3-bot,0px))]"> {/* 3D: khung cao thêm đúng bằng dải chip, canvas giữ nguyên chiều cao như hộp 2D */}
           <div ref={box} className="relative grid h-[calc(clamp(190px,27dvh,320px)+var(--r3-top,0px))] min-h-0 place-items-center overflow-hidden p-2 min-[1024px]:h-auto [&_.sc2box]:absolute [&_.sc3box]:absolute [&_.sc3box]:inset-0 [&_.sc3box]:top-[var(--r3-top,0px)]! [&_.sc3box]:bottom-[var(--r3-bot,0px)]! [&_.sc3box>div]:h-full! [&_.sc3box>div]:w-full! min-[1200px]:[&_.sc3box>div]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:w-[calc(100%-10.5rem)]! min-[1200px]:[&_.sc2box>svg]:[mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] min-[1200px]:[&_.sc2box]:bg-[image:linear-gradient(to_bottom,var(--sc-bg)_var(--bench-y,78%),var(--sc-bench)_var(--bench-y,78%))]! min-[1200px]:[&_.sc2box:has(>svg[data-closeup])]:bg-[image:linear-gradient(to_bottom,var(--cb1),var(--cb2))]! [&_.sc2box]:inset-0 max-[1199px]:[&_.sc2box]:top-[var(--r3-top,0px)]! [&_.sc2box]:flex! [&_.sc2box]:flex-col [&_.sc2box>svg]:h-0! [&_.sc2box>svg]:min-h-0 [&_.sc2box>svg]:flex-1 [&_canvas]:max-h-full">
             <Suspense fallback={<span role="status" aria-label="Đang tải cảnh" className="block size-7 animate-spin rounded-full border-[3px] border-line-strong border-t-ink-2 motion-reduce:animate-none" />}>
-              <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onPhaseText={onPhaseText} viewReset={vr} onReady={onReady} onError={onError} />
+              <Scene key={`${item.code}-${mode}`} itemId={item.code} state={state} progress={progress} size={size} reducedMotion={reduced} onPhaseText={onPhaseText} viewReset={vr} warnOutside={Boolean(warn)} onReady={onReady} onError={onError} />
             </Suspense>
           </div>
           <EquationChip item={item} />
+          {warn && <p data-warn role="note" className={`absolute top-3 left-3 z-10 m-0 max-w-[calc(100%-1.5rem)] rounded-xl bg-[#fff1c2] px-3 py-1 text-[0.875rem] leading-snug font-semibold text-[#4a2800] min-[1200px]:max-w-[calc(100%-12rem)]${mode === '3d' ? '' : ' invisible'}`}>{warn}</p>}
           {hud.length > 0 && <dl data-hud className={mode === '3d' ? 'static flex flex-wrap gap-1.5 px-3 pb-1 text-[0.875rem] min-[1200px]:absolute min-[1200px]:bottom-[calc(var(--r3-hint,0px)+0.5rem)] min-[1200px]:left-3 min-[1200px]:z-10 min-[1200px]:max-w-[calc(100%-12rem)] min-[1200px]:p-0' : "absolute top-12 left-3 z-10 grid max-w-[60%] gap-0.5 min-[1200px]:top-[calc(var(--bench-y,78%)+var(--hud-gap,6px))] min-[1200px]:[transform:translateY(var(--hud-up,0%))] min-[1200px]:flex min-[1200px]:max-w-[calc(100%-12rem)] min-[1200px]:flex-wrap min-[1200px]:gap-1.5 min-[1200px]:rounded-none min-[1200px]:border-0 min-[1200px]:bg-transparent min-[1200px]:p-0 rounded-2xl border border-line bg-s2 px-3 py-2 text-[0.875rem] max-[639px]:static max-[639px]:flex max-[639px]:max-w-none max-[639px]:flex-wrap max-[639px]:gap-1.5 max-[639px]:rounded-none max-[639px]:border-0 max-[639px]:bg-transparent max-[639px]:px-3 max-[639px]:py-1"} aria-label="Số liệu hiện tại">
             {shortHud(hud).map((h) => <div key={h.label} className={mode === '3d' ? 'flex shrink-0 gap-1.5 whitespace-nowrap rounded-full border border-line bg-s2 px-2.5 py-0.5' : "flex justify-between gap-3 whitespace-nowrap min-[1200px]:shrink-0 min-[1200px]:gap-1.5 min-[1200px]:rounded-full min-[1200px]:border min-[1200px]:border-line min-[1200px]:bg-s2 min-[1200px]:px-2.5 min-[1200px]:py-0.5 min-[1200px]:text-[0.875rem] max-[639px]:gap-1.5 max-[639px]:rounded-full max-[639px]:border max-[639px]:border-line max-[639px]:bg-s2 max-[639px]:px-2.5 max-[639px]:py-0.5"}><dt className="text-ink-2" title={h.label}>{h.label}</dt><dd className="font-semibold tabular-nums text-ink">{h.value}</dd></div>)}
           </dl>}
