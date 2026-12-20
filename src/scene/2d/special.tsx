@@ -64,14 +64,17 @@ export function CellParts({ s, g, u, p = 0 }: { s: Phase; g: Geo; u: number; p?:
 }
 
 export function Burner({ s }: { s: Phase }) {
-  const fl = clamp(num(s, 'fl'), 0, 1)
+  const fl = clamp(num(s, 'fl'), 0, 1), ended = (s as Record<string, unknown>).fl === 0 // dữ liệu ghi rõ fl:0 = đèn đã tắt (không phải chưa châm)
   return (
-    <g className="sc-stroke" strokeWidth={3.5}>
-      <path d="M-46 0 H46 L38 -16 H-38 Z" fill="var(--sc-pale-solid)" />
-      <path d="M-14 -16 V-120 H14 V-16 Z" fill="var(--sc-glass)" />
-      <circle cx={0} cy={-52} r={6} fill="var(--sc-ink)" />
-      <path d="M-20 -120 H20 L14 -132 H-14 Z" fill="var(--sc-pale-solid)" />
-      {fl > 0.02 && <Flame y={-132} cone h={30 + 64 * fl} w={7 + 6 * fl} color={str(s, 'flc') ?? 'var(--sc-hot)'} />}
+    <g transform="scale(1.3)">
+      <g className="sc-stroke" strokeWidth={3.5}>
+        <path d="M-46 0 H46 L38 -16 H-38 Z" fill="var(--sc-pale-solid)" />
+        <path d="M-14 -16 V-120 H14 V-16 Z" fill="var(--sc-glass)" />
+        <circle cx={0} cy={-52} r={6} fill="var(--sc-ink)" />
+        <path d="M-20 -120 H20 L14 -132 H-14 Z" fill="var(--sc-pale-solid)" />
+        {fl > 0.02 && <Flame y={-132} cone h={22 + 46 * fl} w={7 + 6 * fl} color={str(s, 'flc') ?? 'var(--sc-hot)'} />}
+      </g>
+      {ended && <><circle cx={0} cy={-135} r={7} fill="#c2410c" fillOpacity={0.6} /><text x={0} y={-152} textAnchor="middle" fontSize={22} fontWeight={700} fill="var(--sc-ink)" stroke="none">Đã tắt</text></>}
     </g>
   )
 }
@@ -86,7 +89,7 @@ export function Pin({ xs, voltage, u, p = 0 }: { xs: number[]; voltage: number; 
       <path d={`M${a} -190 V-320 H${mid - u * 2.2} M${b} -190 V-320 H${mid + u * 2.2}`} strokeWidth={3} />
       {voltage > 0.05 && <Electrons pts={[[a, -190], [a, -320], [mid - u * 2.2, -320]]} p={p} n={3} u={u} />}
       {voltage > 0.05 && <Electrons pts={[[mid + u * 2.2, -320], [b, -320], [b, -190]]} p={p} n={3} u={u} />}
-      <text x={mid} y={-320 + u * 0.35} textAnchor="middle" fontSize={u} fontWeight={700} stroke="none">{voltage > 0.05 ? voltage.toFixed(2) : '0'} V</text>
+      <text x={mid} y={-320 + u * 0.35} textAnchor="middle" fontSize={u} fontWeight={700} stroke="none">{voltage > 0.05 ? voltage.toFixed(2).replace('.', ',') : '0'} V</text>
       <text x={mid} y={-246} textAnchor="middle" fontSize={Math.min(u, 46)} stroke="none">Cầu muối</text>
       <path d={`M${a - 14} -262 L${a} -286 L${a + 14} -262 Z`} fill="var(--sc-ink)" stroke="none" />
       <path d={`M${b - 14} -286 L${b} -262 L${b + 14} -286 Z`} fill="var(--sc-ink)" stroke="none" />

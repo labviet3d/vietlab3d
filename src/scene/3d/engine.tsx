@@ -3,7 +3,8 @@ import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Component, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { PerspectiveCamera, Vector3 } from 'three'
+import { Box3, PerspectiveCamera, Vector3 } from 'three'
+import type { Mesh } from 'three'
 import type { Scene } from '../../contract'
 import type { SceneProps, ShotId } from '../contract'
 import { ADD_WIN, addOffset, planOf } from '../plan'
@@ -20,6 +21,7 @@ import { tagTexts } from '../labels'
 import { Burner3D } from './burner'
 import { Reactor3D } from './reactor'
 import { CellRig } from './cell'
+import { Table } from './effects/table'
 import { csqOf, WARN_TEXT } from './csq'
 import { Plume } from './effects/plume'
 import { buildLabels, Labels3D } from './labels3d'
@@ -63,6 +65,21 @@ function CameraRig({ w, h, aspect, shot, ty, frozen, reserve, top = 0, viewReset
     camera.position.lerp(goal.pos, k); controls.target.lerp(goal.target, k); controls.update()
     easing.current -= dt // tối đa 1,2 s: đích có thể nằm ngoài giới hạn xoay (nghiêng ≤ π/2) nên không bao giờ 'tới' hẳn
   })
+  return null
+}
+
+/** Chỉ khi ?r3info: đo tỉ lệ chiều cao khung bị bình kính chiếm (hộp bao 3D của các mặt kính chiếu lên màn hình, KHÔNG đọc từ điểm ảnh nên đo được cả vật nhạt). */
+function ShareProbe() {
+  const { scene, camera } = useThree()
+  useEffect(() => {
+    if (!/[?&]r3info\b/.test(location.search)) return
+    ;(window as unknown as { __share?: () => number }).__share = () => {
+      let lo = 1, hi = -1; const b = new Box3(), v = new Vector3()
+      scene.traverse((o) => { if (o.name !== 'glass3d' || !(o as Mesh).isMesh) return; o.updateWorldMatrix(true, false); b.setFromObject(o)
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { v.set(x, y, z).project(camera); lo = Math.min(lo, v.y); hi = Math.max(hi, v.y) } })
+      return hi > lo ? (hi - lo) / 2 : 0
+    }
+  }, [scene, camera])
   return null
 }
 
@@ -127,7 +144,7 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
   const getState = useMemo(() => (i: number, p?: number) => phaseAt(scene, p ?? stateRef.current.progress, i, stateRef.current.state), [scene])
   const SP0 = kinds.some((k) => k === 'beaker') ? 1.45 : 1.25
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 2
-  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.8 : tools ? 0.45 : 0) + (csqOf(scene) === 'plume' ? (kinds[0] === 'tube' ? 0.55 : 0.4) : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
+  const hUnits = (hasLamp ? (kinds.every((k) => k === 'beaker') ? 3.0 : 5.3) : tall ? (n === 1 ? 2.6 : 2.9) : reactor ? 2.1 : burners.some(Boolean) ? 2.55 : cellMode ? (conduct3 ? 2.45 : 2.95) : 2.1) + (plans.some((pl) => pl?.drip) ? 0.4 : tools ? 0.35 : 0) + (csqOf(scene) === 'plume' ? (kinds[0] === 'tube' ? 0.55 : 0.4) : 0) // chiều cao khung (đơn vị cảnh) — đã siết để vật chiếm ≥60% (1 ống) / ≥50% (nhiều bình)
   const simple = n === 1 && !reactor && !hasLamp && !scene.hood && !(scene as { pin?: boolean }).pin
   const room0 = (size.width || 600) / 2 - 0.75 * ((size.height || 340) / (hUnits * 1.12)) - 14 // ước lượng lề trái cho chip (trước khi biết dải nhãn cao bao nhiêu)
   const phaseText = tagTexts(scene, progress).join('; ') // cùng chuỗi và cùng nguồn với 2D: báo cho khối 'Đang xảy ra' của sân khấu
@@ -150,15 +167,16 @@ export function Engine({ scene, props }: { scene: Scene; props: SceneProps }) {
         <hemisphereLight args={['#f8fcff', '#9ca8a8', 2.25]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
         <directionalLight position={[-3.5, 3, -4]} intensity={0.9} color="#b9cbff" />{/* đèn viền (rim) từ phía sau: tách thành kính khỏi nền */}
+        <ShareProbe />
         <CameraRig top={topRes} viewReset={props.viewReset} w={wUnits} h={hUnits} aspect={aspect} shot={shot} reserve={reserve} frozen={Boolean(reducedMotion)} ty={(reactor ? 0.55 : burners.some(Boolean) ? 0.84 : cellMode ? 0.97 : 0) + (hasLamp ? 1.75 : tall ? 1.45 : 0.95) + (tools ? 0.3 : 0) - (hasLamp ? 0.62 : tall ? 0.52 : 0.42)} />
-        <mesh position={[0, -0.17, 0]}><boxGeometry args={[5, 0.34, 2.2]} /><meshStandardMaterial color="#d3c2aa" roughness={0.72} /></mesh>
+        <Table w={Math.max(4.6, n * SP + 2.4)} />
         <ContactShadows xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} r={kinds.some((k) => k === 'beaker') ? 0.62 : 0.4} />
         {cellMode && <CellRig scene={scene as unknown as { pin?: boolean; ph: unknown[] }} xs={kinds.map((_, i) => (i - (n - 1) / 2) * SP)} getState={getState} frozen={Boolean(reducedMotion)} />}
         {csqOf(scene) === 'plume' && kinds.map((k, i) => <Plume key={`pl${i}`} x={(i - (n - 1) / 2) * SP} mouth={SPEC[k].B + SPEC[k].IN} rise={k === 'tube' ? (scene.hood ? 0.3 : 0.3) : scene.hood ? 0.7 : 0.65} hood={Boolean(scene.hood)} getState={() => getState(i)} frozen={Boolean(reducedMotion)} />)}
         {scene.hood && <Hood />}
         {hasLamp && kinds[0] === 'tube' && <Tag text="Giá đỡ" position={[(0 - (n - 1) / 2) * SP + 1.0, 2.15, 0]} />}
         {reactor && <Reactor3D colors={(scene as unknown as { rc?: string[] }).rc ?? []} getState={getState} frozen={Boolean(reducedMotion)} />}
-        {!reactor && kinds.map((kind, i) => burners[i] ? <Burner3D key={i} x={(i - (n - 1) / 2) * SP} i={i} getState={getState} frozen={Boolean(reducedMotion)} /> : <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
+        {!reactor && kinds.map((kind, i) => burners[i] ? <Burner3D key={i} x={(i - (n - 1) / 2) * SP} i={i} getState={getState} getP={() => stateRef.current.progress} frozen={Boolean(reducedMotion)} /> : <Vessel key={i} scene={scene} i={i} itemId={props.itemId} getP={() => stateRef.current.progress} x={(i - (n - 1) / 2) * SP} getState={getState} frozen={reducedMotion} kind={kind} q={q} />)}
         <OrbitControls makeDefault minDistance={3.6} maxDistance={10} minPolarAngle={Math.PI / 2 - 0.55} maxPolarAngle={Math.PI / 2} minAzimuthAngle={-0.9} maxAzimuthAngle={0.9} enablePan={false} enableDamping dampingFactor={0.12} autoRotate={false} />
         </EnvProvider>
         <ReadyOnce onReady={onReady} />

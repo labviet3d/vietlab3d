@@ -29,7 +29,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
   const hasLamp = useMemo(() => scene.ph.some((p) => [p].flat().some((q) => q && 'lamp' in (q as object))), [scene])
   const liquidCap = useRef<Mesh>(null), precipCap = useRef<Mesh>(null)
   const [lampOn, setLampOn] = useState(false), lampOnRef = useRef(false)
-  const pTop = useRef<Mesh>(null), liquid = useRef<Mesh>(null), surfLine = useRef<Mesh>(null)
+  const pTop = useRef<Mesh>(null), liquid = useRef<Mesh>(null), surfLine = useRef<Mesh>(null), surfHi = useRef<Mesh>(null), milkEdge = useRef<Mesh>(null), precipEdge = useRef<Mesh>(null), motes = useRef<InstancedMesh>(null) // surfHi: đường sáng mảnh ở mặt thoáng; motes: đốm sáng lơ lửng cho thấy thể tích
   const inkGlass = useMemo(() => new ShaderMaterial({ // kính "viền mực": gần như trong suốt ở giữa, đậm dần ở mép theo góc nhìn (không transmission, nhẹ cho máy yếu)
     transparent: true, depthWrite: false,
     uniforms: { ink: { value: new Color('#15212a') } },
@@ -67,7 +67,14 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
     fill(liquidCap.current, liquid.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R, BOTTOM)
     if (liquidCap.current) liquidCap.current.visible = liquidCap.current.visible && h > 0.01
     if (surfLine.current) { surfLine.current.visible = h > 0.01; surfLine.current.position.y = BOTTOM + h + 0.002; surfLine.current.scale.setScalar(R) } // vòng mực: thấy rõ mực nước ở dung dịch nhạt
+    if (surfHi.current) { surfHi.current.visible = h > 0.01; surfHi.current.position.y = BOTTOM + h + 0.006; surfHi.current.scale.setScalar(R) }
+    if (motes.current) { // 8 đốm sáng nhỏ trôi chậm trong chất lỏng (tất định theo thời gian; khung tĩnh khi Giảm hiệu ứng)
+      const mc = h > 0.25 ? 8 : 0; motes.current.count = mc; motes.current.visible = mc > 0
+      for (let k = 0; k < mc; k++) { const a = k * 2.4 + t * 0.15, rr = R * 0.62 * (((k * 0.618) % 1) ** 0.5); dummy.position.set(Math.cos(a) * rr, BOTTOM + 0.12 + (h - 0.2) * ((k * 0.382 + Math.sin(t * 0.3 + k) * 0.08 + 0.5) % 1), Math.sin(a) * rr); dummy.scale.setScalar(0.026 + 0.012 * (k % 3)); dummy.updateMatrix(); motes.current.setMatrixAt(k, dummy.matrix) }
+      if (mc > 0) motes.current.instanceMatrix.needsUpdate = true
+    }
     const ta = Math.min(1, num(s, 'ta'))
+    if (milkEdge.current) { fill(null, milkEdge.current, kind, str(s, 'lq') ? BOTTOM + h : 0, R * 1.05, BOTTOM); milkEdge.current.visible = milkEdge.current.visible && ta > 0.25 } // dung dịch đục trắng: viền xám sau thân lỏng để thấy trên nền sáng
     liquidMaterial.color.set(liquidView(str(s, 'lq') ?? '#ffffff')).multiplyScalar(0.85).lerp(tint.set(str(s, 'tc') ?? '#cccccc'), ta * 0.97) // vẩn đục: kéo hẳn về màu đục (trắng sữa) theo ta, không bị hạ sáng // ánh sáng cảnh mạnh: hạ để chất lỏng không cháy sáng thành trắng
     liquidMaterial.opacity = 0.74 + 0.24 * ta; liquidMaterial.emissive.copy(liquidMaterial.color).multiplyScalar(0.55 * ta) // đục trắng sữa: tự sáng thêm theo ta // cap dùng chung vật liệu
     const sk = str(s, 'sk'), sa = Math.min(1, num(s, 'sa')), sp = str(s, 'sp'), on = Boolean(sk) && sa > 0.02
@@ -109,6 +116,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
     if (precip.current) {
       const ph = 0.08 + 0.62 * pa
       fill(precipCap.current, precip.current, kind, pa > 0.02 && h > 0.05 ? BOTTOM + ph : 0, PR, BOTTOM)
+      if (precipEdge.current) fill(null, precipEdge.current, kind, pa > 0.02 && h > 0.05 ? BOTTOM + ph : 0, PR * 1.07, BOTTOM) // viền xám sau lớp kết tủa: kết tủa trắng vẫn thấy trên nền sáng
       if (precipCap.current) precipCap.current.visible = precipCap.current.visible && pa > 0.02 && h > 0.05
     }
     precipMaterial.color.set(readable(str(s, 'pc') ?? '#cccccc', 0.92)).multiplyScalar(0.95); precipMaterial.emissive.copy(precipMaterial.color) // phát sáng nhẹ: kết tủa trắng nổi lên dưới lớp chất lỏng
@@ -120,7 +128,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
         const susp = k >= n, u = (k * 0.618) % 1
         const y = susp ? Math.max(BOTTOM + 0.1, top + 0.05 + ((k * 0.37 + t * 0.12 * rate) % 1) * Math.max(0.05, h - 0.2) * 0.6) : BOTTOM + 0.03 + u * (top - BOTTOM - 0.03)
         dummy.position.set((((k * 0.7548) % 1) - 0.5) * PR * 1.5, y, (((k * 0.5698) % 1) - 0.5) * PR * 1.3)
-        const sz = (pk === 'fine' ? 0.022 : pk === 'curd' ? 0.05 : 0.07) * (susp ? 0.6 : 1) * (0.8 + 0.4 * ((k * 7) % 3) / 2)
+        const sz = (pk === 'fine' ? 0.034 : pk === 'curd' ? 0.07 : 0.09) * (susp ? 0.6 : 1) * (0.8 + 0.4 * ((k * 7) % 3) / 2)
         dummy.scale.set(sz, pk === 'floc' ? sz * 0.55 : sz, sz); dummy.updateMatrix(); pgr.current.setMatrixAt(k, dummy.matrix)
       }
       pgr.current.instanceMatrix.needsUpdate = true
@@ -255,7 +263,7 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
             <mesh><boxGeometry args={[0.14, 0.1, 0.14]} /><meshStandardMaterial color="#5a3f26" roughness={0.8} /></mesh>
           </group>
         )}
-      <mesh renderOrder={3}>
+      <mesh name="glass3d" renderOrder={3}>
         <latheGeometry args={[profile, 32]} />
         <primitive object={inkGlass} attach="material" />
       </mesh>
@@ -263,6 +271,10 @@ export function Vessel({ scene, i, x, getState, getP, itemId, frozen, kind, q }:
       <mesh ref={liquid} renderOrder={2} material={liquidMaterial}>
         <cylinderGeometry args={[1, 1, 1, 32]} />
       </mesh>
+      <mesh ref={precipEdge} renderOrder={1}><cylinderGeometry args={[1, 1, 1, 32]} /><meshBasicMaterial color="#4c5d69" transparent opacity={0.65} side={BackSide} depthWrite={false} /></mesh>
+      <mesh ref={milkEdge} renderOrder={1} visible={false}><cylinderGeometry args={[1, 1, 1, 32]} /><meshBasicMaterial color="#566874" transparent opacity={0.6} side={BackSide} depthWrite={false} /></mesh>
+      <mesh ref={surfHi} rotation={[-Math.PI / 2, 0, 0]} renderOrder={6} visible={false}><ringGeometry args={[0.8, 0.9, 40]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.85} depthWrite={false} side={DoubleSide} /></mesh>
+      <instancedMesh ref={motes} args={[undefined, undefined, 8]} count={0} frustumCulled={false} renderOrder={5}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.7} depthWrite={false} /></instancedMesh>
       <mesh ref={surfLine} rotation={[-Math.PI / 2, 0, 0]} renderOrder={6} visible={false}><ringGeometry args={[0.9, 1, 40]} /><meshBasicMaterial color="#15212a" transparent opacity={0.55} depthWrite={false} side={DoubleSide} /></mesh>
       <mesh ref={pTop} rotation={[-Math.PI / 2, 0, 0]} renderOrder={6} visible={false}><ringGeometry args={[0.86, 1, 40]} /><meshBasicMaterial color="#587b96" transparent opacity={0.85} depthWrite={false} side={DoubleSide} /></mesh>
       <mesh ref={liquidCap} renderOrder={2} visible={false} material={liquidMaterial}>
